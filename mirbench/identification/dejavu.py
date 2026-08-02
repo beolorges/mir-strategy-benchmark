@@ -76,11 +76,16 @@ def identify_dejavu(
     segments: list[tuple[float, float]],
     references_dir: Path,
     config: dict | None = None,
-) -> list[str]:
+) -> list[tuple[str, float]]:
     """
     Fingerprinta `references_dir` e reconhece cada trecho de `segments` contra
-    esse catálogo. Devolve um rótulo por trecho, na mesma ordem recebida —
-    nunca reordena, nunca funde, nunca descarta um trecho.
+    esse catálogo. Devolve um par `(rótulo, confidence)` por trecho, na mesma
+    ordem recebida — nunca reordena, nunca funde, nunca descarta um trecho.
+
+    `confidence` é o `input_confidence` do próprio Dejavu: a fração dos hashes
+    do trecho consultado que bateram com a faixa escolhida
+    (`hashes_matched_in_input / input_total_hashes`, em [0, 1]). Um trecho sem
+    nenhum hash casado devolve `("unknown", 0.0)`.
     """
     from dejavu import Dejavu
     from dejavu.logic.recognizer.file_recognizer import FileRecognizer
@@ -91,7 +96,7 @@ def identify_dejavu(
     djv = Dejavu(config or default_config())
     djv = _fingerprint_catalog(djv, references_dir)
 
-    labels: list[str] = []
+    predictions: list[tuple[str, float]] = []
     with tempfile.TemporaryDirectory(prefix="mirbench_dejavu_") as scratch:
         for i, (start, end) in enumerate(segments):
             clip = slice_waveform(y, sr, start, end)
@@ -100,13 +105,15 @@ def identify_dejavu(
             result = djv.recognize(FileRecognizer, str(clip_path))
             matches = result.get("results", [])
             if not matches:
-                labels.append(UNKNOWN_LABEL)
+                predictions.append((UNKNOWN_LABEL, 0.0))
                 continue
 
             best = max(matches, key=lambda m: m["hashes_matched_in_input"])
             song_name = best["song_name"]
             if isinstance(song_name, bytes):
                 song_name = song_name.decode("utf-8")
-            labels.append(stems.get(song_name, song_name))
+            label = stems.get(song_name, song_name)
+            confidence = float(best.get("input_confidence", 0.0))
+            predictions.append((label, confidence))
 
-    return labels
+    return predictions

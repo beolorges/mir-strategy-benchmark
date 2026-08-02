@@ -5,7 +5,7 @@ Musical Retrieval Identification Benchmarking CLI.
 Duas etapas **desacopladas**, sem nenhum pós-processamento (sem merges de trechos):
 
 1. **Segmentação** — recebe só o vídeo, devolve as trocas de música (tempos, sem rótulo).
-2. **Identificação** — recebe o vídeo + os tempos, devolve os mesmos tempos com um rótulo (`file`) anexado.
+2. **Identificação** — recebe o vídeo + os tempos, devolve os mesmos tempos com um rótulo (`file`) e uma confiança (`confidence`, opcional e específica de cada método) anexados.
 
 Dois benchmarks separados avaliam cada etapa isoladamente. A identificação é sempre
 medida sobre as fronteiras do *ground truth* (segmentação oráculo), para não misturar

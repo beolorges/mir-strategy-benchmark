@@ -50,9 +50,9 @@ def _cmd_identify(args: argparse.Namespace) -> None:
     times = [(s.start_time, s.end_time) for s in segmentation.segments]
 
     identifier = IDENTIFIERS[args.method]
-    labels = identifier(y, SR, times, Path(args.references))
+    predictions = identifier(y, SR, times, Path(args.references))
 
-    result = label_segments(segmentation, labels, method=args.method)
+    result = label_segments(segmentation, predictions, method=args.method)
     out_path = result.save(args.output)
     print(f"{len(result.segments)} segmento(s) rotulado(s) -> {out_path}")
 

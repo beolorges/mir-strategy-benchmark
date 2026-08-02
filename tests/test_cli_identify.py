@@ -11,10 +11,10 @@ def _run(monkeypatch, argv):
 
 
 def _stub_identifier(y, sr, segments, references_dir):
-    return [f"ref_{i}.mp3" for i in range(len(segments))]
+    return [(f"ref_{i}.mp3", round(0.9 - 0.1 * i, 2)) for i in range(len(segments))]
 
 
-def test_identify_only_adds_file(two_tone_wav, tmp_path, monkeypatch):
+def test_identify_only_adds_file_and_confidence(two_tone_wav, tmp_path, monkeypatch):
     monkeypatch.setitem(identification.IDENTIFIERS, "stub", _stub_identifier)
 
     seg_path = tmp_path / "segments.json"
@@ -40,8 +40,10 @@ def test_identify_only_adds_file(two_tone_wav, tmp_path, monkeypatch):
     payload = json.loads(out.read_text())
     assert payload["method"] == "stub"
     assert payload["segments"] == [
-        {"start_time": 0.0, "end_time": 10.0, "duration": 10.0, "file": "ref_0.mp3"},
-        {"start_time": 12.0, "end_time": 22.0, "duration": 10.0, "file": "ref_1.mp3"},
+        {"start_time": 0.0, "end_time": 10.0, "duration": 10.0,
+         "file": "ref_0.mp3", "confidence": 0.9},
+        {"start_time": 12.0, "end_time": 22.0, "duration": 10.0,
+         "file": "ref_1.mp3", "confidence": 0.8},
     ]
 
 

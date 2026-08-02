@@ -110,9 +110,9 @@ def identify_item(item: Item, method: str) -> IdentificationResult:
     times = [(s.start_time, s.end_time) for s in gt.segments]
 
     identifier = IDENTIFIERS[method]
-    labels = identifier(y, SR, times, item.references_dir)
+    predictions = identifier(y, SR, times, item.references_dir)
 
-    return label_segments(seg_result, labels, method=method)
+    return label_segments(seg_result, predictions, method=method)
 
 
 def run_identification_benchmark(

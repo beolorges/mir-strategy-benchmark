@@ -1,8 +1,10 @@
 """Registro de métodos de identificação (query-by-example).
 
 Cada método recebe (waveform do vídeo, sample_rate, lista de trechos (start, end),
-diretório de referências) e devolve uma lista de nomes de arquivo — um rótulo por
-trecho, na mesma ordem. Não reordena, não mescla, não descarta trechos.
+diretório de referências) e devolve uma lista de `(rótulo, confidence)` — um par por
+trecho, na mesma ordem. `confidence` é `None` quando o método não produz uma medida
+de confiança; a escala e o significado variam por método. Não reordena, não mescla,
+não descarta trechos.
 
 Adicionar um método novo: um arquivo novo neste pacote + uma entrada em IDENTIFIERS.
 """
@@ -14,7 +16,8 @@ from typing import Callable
 
 import numpy as np
 
-Identifier = Callable[[np.ndarray, int, list[tuple[float, float]], Path], list[str]]
+Prediction = tuple[str, "float | None"]
+Identifier = Callable[[np.ndarray, int, list[tuple[float, float]], Path], list[Prediction]]
 
 from mirbench.identification.dejavu import identify_dejavu  # noqa: E402
 

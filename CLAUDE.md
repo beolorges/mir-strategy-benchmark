@@ -21,10 +21,13 @@ mirbench/
 
 - `mirbench segment` devolve tempos **sem** campo `file`.
 - `mirbench identify` recebe um `SegmentationResult` e devolve um `IdentificationResult`
-  com **os mesmos tempos, byte a byte** — só acrescenta `file`. Ver
+  com **os mesmos tempos, byte a byte** — só acrescenta `file` e `confidence`. Ver
   `mirbench.schemas.label_segments`, coberto por
-  `tests/test_schemas.py::test_label_segments_only_adds_file`. Não introduzir merges,
-  reordenação ou arredondamento nesse caminho.
+  `tests/test_schemas.py::test_label_segments_only_adds_file_and_confidence`. Não
+  introduzir merges, reordenação ou arredondamento nesse caminho.
+- Métodos de identificação devolvem `list[tuple[str, float | None]]` (rótulo,
+  confidence) — `confidence` é `None` quando o método não produz uma medida
+  (escala e definição variam por método; ver `identification/__init__.py`).
 - Nenhuma estratégia de pós-processamento (merge de trechos, confidence-guided merge,
   same-label merge, sandwich merge) deve ser adicionada — decisão explícita do escopo
   deste projeto, ao contrário de `tcc/chords`.

@@ -53,8 +53,8 @@ def test_segmentation_result_has_no_file_field():
     assert "file" not in json.loads(result.model_dump_json())["segments"][0]
 
 
-def test_label_segments_only_adds_file():
-    """Invariante central: identify acrescenta `file` e não toca nos tempos."""
+def test_label_segments_only_adds_file_and_confidence():
+    """Invariante central: identify acrescenta `file`/`confidence` e não toca nos tempos."""
     seg_result = SegmentationResult.model_validate({
         "item_id": "dkc",
         "video_file": "video.mp4",
@@ -66,7 +66,11 @@ def test_label_segments_only_adds_file():
         ],
     })
 
-    identified = label_segments(seg_result, ["a.mp3", "b.mp3", "c.mp3"], method="dejavu")
+    identified = label_segments(
+        seg_result,
+        [("a.mp3", 0.9), ("b.mp3", 0.4), ("c.mp3", None)],
+        method="dejavu",
+    )
 
     before = json.loads(seg_result.model_dump_json())["segments"]
     after = json.loads(identified.model_dump_json())["segments"]
@@ -74,7 +78,28 @@ def test_label_segments_only_adds_file():
     assert len(before) == len(after)
     for original, labeled in zip(before, after):
         assert labeled.pop("file") in {"a.mp3", "b.mp3", "c.mp3"}
+        labeled.pop("confidence")
         assert labeled == original
+
+
+def test_label_segments_accepts_plain_string_labels():
+    """Um rótulo sem confidence (str puro) vira confidence=None."""
+    seg_result = SegmentationResult(
+        item_id="x", video_file="v.mp4", method="m",
+        segments=[Segment(start_time=0.0, end_time=1.0)],
+    )
+    identified = label_segments(seg_result, ["a.mp3"], method="dejavu")
+    assert identified.segments[0].file == "a.mp3"
+    assert identified.segments[0].confidence is None
+
+
+def test_label_segments_carries_confidence_through():
+    seg_result = SegmentationResult(
+        item_id="x", video_file="v.mp4", method="m",
+        segments=[Segment(start_time=0.0, end_time=1.0)],
+    )
+    identified = label_segments(seg_result, [("a.mp3", 0.73)], method="dejavu")
+    assert identified.segments[0].confidence == 0.73
 
 
 def test_label_segments_preserves_order_and_identity():
@@ -97,7 +122,7 @@ def test_label_segments_rejects_length_mismatch():
         item_id="x", video_file="v.mp4", method="m",
         segments=[Segment(start_time=0.0, end_time=1.0)],
     )
-    with pytest.raises(ValueError, match="rótulo"):
+    with pytest.raises(ValueError, match="previsão"):
         label_segments(seg_result, ["a.mp3", "b.mp3"], method="dejavu")
 
 
@@ -108,12 +133,22 @@ def test_identification_result_round_trip():
         "method": "dejavu",
         "segments": [
             {"start_time": 1.75, "end_time": 33.92, "duration": 32.17,
-             "file": "track_0001.mp3"},
+             "file": "track_0001.mp3", "confidence": 0.87},
         ],
     }
     result = IdentificationResult.model_validate(payload)
     assert json.loads(result.model_dump_json()) == payload
     assert isinstance(result.segments[0], LabeledSegment)
+
+
+def test_ground_truth_style_payload_without_confidence_defaults_to_none():
+    """ground_truth.json (importado do vmdb) não tem `confidence` — deve continuar válido."""
+    payload = {
+        "item_id": "dkc", "video_file": "video.mp4", "method": "ground_truth",
+        "segments": [{"start_time": 0.0, "end_time": 10.0, "duration": 10.0, "file": "a.mp3"}],
+    }
+    result = IdentificationResult.model_validate(payload)
+    assert result.segments[0].confidence is None
 
 
 def test_result_load_and_save(tmp_path):

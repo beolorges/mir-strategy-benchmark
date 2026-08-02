@@ -1,9 +1,9 @@
 """Contratos de I/O das duas entradas do CLI.
 
-O ponto central deste módulo é `label_segments`: a identificação **acrescenta o campo
-`file` e nada mais**. Os tempos que entram são exatamente os que saem — o rótulo é
-casado por índice com o segmento, e não há caminho de código capaz de mexer numa
-fronteira.
+O ponto central deste módulo é `label_segments`: a identificação **acrescenta os
+campos `file` e `confidence`, e nada mais**. Os tempos que entram são exatamente os
+que saem — o rótulo é casado por índice com o segmento, e não há caminho de código
+capaz de mexer numa fronteira.
 """
 
 from __future__ import annotations
@@ -37,9 +37,16 @@ class Segment(BaseModel):
 
 
 class LabeledSegment(Segment):
-    """Um trecho de música com a faixa de referência atribuída."""
+    """Um trecho de música com a faixa de referência atribuída.
+
+    `confidence` é a confiança que o método de identificação atribuiu ao
+    próprio palpite — escala e definição variam por método (ex.: fração de
+    hashes casados no Dejavu, correlação de Pearson no croma). `None` quando
+    o método não produz uma medida de confiança.
+    """
 
     file: str
+    confidence: float | None = None
 
 
 class _Result(BaseModel):
@@ -73,28 +80,41 @@ class IdentificationResult(_Result):
     segments: list[LabeledSegment]
 
 
+Prediction = tuple[str, "float | None"]
+
+
 def label_segments(
     segmentation: SegmentationResult,
-    labels: list[str],
+    predictions: list[str | Prediction],
     method: str,
 ) -> IdentificationResult:
     """
-    Casa `labels[i]` com `segmentation.segments[i]` e devolve o resultado rotulado.
+    Casa `predictions[i]` com `segmentation.segments[i]` e devolve o resultado
+    rotulado. Cada previsão é um rótulo (`str`) ou um par `(rótulo, confidence)`
+    — um `str` puro vira `confidence=None`.
 
     Os campos de tempo são copiados verbatim do segmento original: nenhum
     arredondamento, reordenação, mesclagem ou descarte acontece aqui.
     """
-    if len(labels) != len(segmentation.segments):
+    if len(predictions) != len(segmentation.segments):
         raise ValueError(
-            f"esperado um rótulo por segmento: {len(segmentation.segments)} "
-            f"segmento(s), {len(labels)} rótulo(s)"
+            f"esperado uma previsão por segmento: {len(segmentation.segments)} "
+            f"segmento(s), {len(predictions)} previsão(ões)"
         )
+
+    labeled_segments: list[LabeledSegment] = []
+    for segment, prediction in zip(segmentation.segments, predictions):
+        if isinstance(prediction, str):
+            label, confidence = prediction, None
+        else:
+            label, confidence = prediction
+        labeled_segments.append(
+            LabeledSegment(**segment.model_dump(), file=label, confidence=confidence)
+        )
+
     return IdentificationResult(
         item_id=segmentation.item_id,
         video_file=segmentation.video_file,
         method=method,
-        segments=[
-            LabeledSegment(**segment.model_dump(), file=label)
-            for segment, label in zip(segmentation.segments, labels)
-        ],
+        segments=labeled_segments,
     )

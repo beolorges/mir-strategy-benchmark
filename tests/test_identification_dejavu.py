@@ -48,25 +48,36 @@ def test_identifies_each_segment_against_its_source_track(dejavu_catalog):
     refs_dir, video = dejavu_catalog
     segments = [(0.0, 3.0), (3.0, 6.0)]
 
-    labels = identify_dejavu(video, SR, segments, refs_dir)
+    predictions = identify_dejavu(video, SR, segments, refs_dir)
 
+    labels = [label for label, _ in predictions]
     assert labels == ["track_a.wav", "track_b.wav"]
+
+
+def test_confident_matches_report_positive_confidence(dejavu_catalog):
+    refs_dir, video = dejavu_catalog
+    predictions = identify_dejavu(video, SR, [(0.0, 3.0)], refs_dir)
+
+    label, confidence = predictions[0]
+    assert label == "track_a.wav"
+    assert 0.0 < confidence <= 1.0
 
 
 def test_preserves_segment_order_and_count(dejavu_catalog):
     refs_dir, video = dejavu_catalog
     segments = [(3.0, 6.0), (0.0, 3.0), (0.0, 3.0)]
 
-    labels = identify_dejavu(video, SR, segments, refs_dir)
+    predictions = identify_dejavu(video, SR, segments, refs_dir)
 
-    assert len(labels) == 3
+    labels = [label for label, _ in predictions]
+    assert len(predictions) == 3
     assert labels == ["track_b.wav", "track_a.wav", "track_a.wav"]
 
 
-def test_unmatched_segment_returns_unknown(dejavu_catalog):
+def test_unmatched_segment_returns_unknown_with_zero_confidence(dejavu_catalog):
     refs_dir, video = dejavu_catalog
     silence = np.zeros(3 * SR, dtype=np.float32)
 
-    labels = identify_dejavu(silence, SR, [(0.0, 3.0)], refs_dir)
+    predictions = identify_dejavu(silence, SR, [(0.0, 3.0)], refs_dir)
 
-    assert labels == ["unknown"]
+    assert predictions == [("unknown", 0.0)]
