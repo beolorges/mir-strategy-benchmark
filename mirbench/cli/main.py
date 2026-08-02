@@ -10,6 +10,31 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
 """
 
 import argparse
+from pathlib import Path
+
+from mirbench.segmentation import SEGMENTERS
+
+
+def _cmd_segment(args: argparse.Namespace) -> None:
+    from mirbench.audio import extract_audio, load_waveform, SR
+    from mirbench.schemas import Segment, SegmentationResult
+
+    video_path = Path(args.video)
+    wav_path = extract_audio(video_path)
+    y = load_waveform(wav_path, sr=SR)
+
+    segmenter = SEGMENTERS[args.method]
+    raw_segments = segmenter(y, SR)
+
+    item_id = args.item_id if args.item_id else video_path.parent.name
+    result = SegmentationResult(
+        item_id=item_id,
+        video_file=video_path.name,
+        method=args.method,
+        segments=[Segment(start_time=s, end_time=e) for s, e in raw_segments],
+    )
+    out_path = result.save(args.output)
+    print(f"{len(result.segments)} segmento(s) -> {out_path}")
 
 
 def _cmd_import_vmdb(args: argparse.Namespace) -> None:
@@ -35,6 +60,18 @@ def main() -> None:
     subparsers.add_parser("version", help="Mostra a versão instalada.")
 
     sp = subparsers.add_parser(
+        "segment",
+        help="Entrada 1: vídeo -> trechos de música (sem rótulo).",
+    )
+    sp.add_argument("--video", required=True, help="Caminho do vídeo (ou áudio)")
+    sp.add_argument("--item-id", help="Default: nome da pasta que contém o vídeo")
+    sp.add_argument(
+        "--method", required=True, choices=list(SEGMENTERS),
+        help="Método de segmentação",
+    )
+    sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
+
+    sp = subparsers.add_parser(
         "import-vmdb",
         help="Importa tcc/vmdb/dataset para o layout de mirbench.",
     )
@@ -51,6 +88,8 @@ def main() -> None:
     if args.command == "version":
         from mirbench import __version__
         print(__version__)
+    elif args.command == "segment":
+        _cmd_segment(args)
     elif args.command == "import-vmdb":
         _cmd_import_vmdb(args)
 

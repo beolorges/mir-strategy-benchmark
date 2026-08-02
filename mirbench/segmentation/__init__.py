@@ -15,4 +15,8 @@ import numpy as np
 
 Segmenter = Callable[[np.ndarray, int], list[tuple[float, float]]]
 
-SEGMENTERS: dict[str, Segmenter] = {}
+from mirbench.segmentation.self_similarity import segment_self_similarity  # noqa: E402
+
+SEGMENTERS: dict[str, Segmenter] = {
+    "self_similarity": segment_self_similarity,
+}
