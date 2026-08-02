@@ -16,4 +16,8 @@ import numpy as np
 
 Identifier = Callable[[np.ndarray, int, list[tuple[float, float]], Path], list[str]]
 
-IDENTIFIERS: dict[str, Identifier] = {}
+from mirbench.identification.dejavu import identify_dejavu  # noqa: E402
+
+IDENTIFIERS: dict[str, Identifier] = {
+    "dejavu": identify_dejavu,
+}

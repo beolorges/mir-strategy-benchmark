@@ -12,6 +12,7 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
 import argparse
 from pathlib import Path
 
+from mirbench.identification import IDENTIFIERS
 from mirbench.segmentation import SEGMENTERS
 
 
@@ -35,6 +36,25 @@ def _cmd_segment(args: argparse.Namespace) -> None:
     )
     out_path = result.save(args.output)
     print(f"{len(result.segments)} segmento(s) -> {out_path}")
+
+
+def _cmd_identify(args: argparse.Namespace) -> None:
+    from mirbench.audio import extract_audio, load_waveform, SR
+    from mirbench.schemas import SegmentationResult, label_segments
+
+    video_path = Path(args.video)
+    wav_path = extract_audio(video_path)
+    y = load_waveform(wav_path, sr=SR)
+
+    segmentation = SegmentationResult.load(args.segments)
+    times = [(s.start_time, s.end_time) for s in segmentation.segments]
+
+    identifier = IDENTIFIERS[args.method]
+    labels = identifier(y, SR, times, Path(args.references))
+
+    result = label_segments(segmentation, labels, method=args.method)
+    out_path = result.save(args.output)
+    print(f"{len(result.segments)} segmento(s) rotulado(s) -> {out_path}")
 
 
 def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
@@ -89,6 +109,19 @@ def main() -> None:
     sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
 
     sp = subparsers.add_parser(
+        "identify",
+        help="Entrada 2: vídeo + trechos -> trechos rotulados (só acrescenta `file`).",
+    )
+    sp.add_argument("--video", required=True, help="Caminho do vídeo (ou áudio)")
+    sp.add_argument("--segments", required=True, help="JSON produzido por `mirbench segment`")
+    sp.add_argument("--references", required=True, help="Pasta com o catálogo de referências")
+    sp.add_argument(
+        "--method", required=True, choices=list(IDENTIFIERS),
+        help="Método de identificação",
+    )
+    sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
+
+    sp = subparsers.add_parser(
         "bench-segmentation",
         help="Benchmark de segmentação: boundary F1 vs ground truth.",
     )
@@ -123,6 +156,8 @@ def main() -> None:
         print(__version__)
     elif args.command == "segment":
         _cmd_segment(args)
+    elif args.command == "identify":
+        _cmd_identify(args)
     elif args.command == "bench-segmentation":
         _cmd_bench_segmentation(args)
     elif args.command == "import-vmdb":

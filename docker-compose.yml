@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mirbench-dejavu-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MIRBENCH_DB_PASSWORD:-dejavu}
+      MYSQL_DATABASE: ${MIRBENCH_DB_NAME:-dejavu}
+    ports:
+      - "${MIRBENCH_DB_HOST_PORT:-3307}:3306"
+    volumes:
+      - mirbench_dejavu_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MIRBENCH_DB_PASSWORD:-dejavu}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mirbench_dejavu_mysql:

@@ -5,7 +5,9 @@ para a suíte rodar em segundos.
 """
 
 import json
+import os
 import shutil
+import socket
 import subprocess
 from pathlib import Path
 
@@ -14,6 +16,20 @@ import pytest
 import soundfile as sf
 
 SR = 16000
+
+
+def has_dejavu_db() -> bool:
+    """Testa se o MySQL do docker-compose (usado pelo Dejavu) está acessível."""
+    host = os.environ.get("MIRBENCH_DB_HOST", "127.0.0.1")
+    port = int(os.environ.get("MIRBENCH_DB_HOST_PORT", "3307"))
+    try:
+        with socket.create_connection((host, port), timeout=1.0):
+            return True
+    except OSError:
+        return False
+
+
+requires_docker_db = pytest.mark.docker
 
 
 def sine(freq: float, seconds: float, sr: int = SR, amplitude: float = 0.5) -> np.ndarray:

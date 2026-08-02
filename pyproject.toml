@@ -12,9 +12,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# O pacote `dejavu` (worldveil/dejavu) não entra aqui: seu setup.py fixa
+# numpy==1.17.2/scipy==1.3.1/etc, que não instalam em Python 3.11. Instale-o
+# à parte, sem resolver dependências, depois de instalar este extra:
+#   pip install --no-deps "git+https://github.com/worldveil/dejavu.git@master"
+# Ver README.md para detalhes.
 dejavu = [
-    "PyMySQL>=1.1.0",
+    "mysql-connector-python>=8.0",
     "pydub>=0.25.1",
+    "matplotlib>=3.5",
 ]
 dev = [
     "pytest>=7.4",
