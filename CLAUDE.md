@@ -10,7 +10,7 @@ mirbench/
 ├── schemas.py           pydantic: Segment, LabeledSegment, SegmentationResult, IdentificationResult
 ├── audio.py             extração de áudio (ffmpeg), load/slice/write de waveform
 ├── dataset.py           descoberta de items/ no dataset
-├── segmentation/        um arquivo por método + registro SEGMENTERS
+├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
 ├── benchmark/           segmentation.py (boundary F1), identification.py (music/full accuracy)
 ├── importers/vmdb.py    mapeia tcc/vmdb/dataset para o layout novo
@@ -41,12 +41,24 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 ## Dependências
 
-`pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval` (core). `PyMySQL`, `pydub` +
-`dejavu` (git, não PyPI) no extra `dejavu`. `pytest`, `soundfile` no extra `dev`.
+`pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval` (core). `mysql-connector-python`,
+`pydub`, `matplotlib` + `dejavu` (git com `--no-deps`, não PyPI) no extra `dejavu`.
+`pytest`, `soundfile` no extra `dev`.
 
 ## Origem no TCC
 
 - `self_similarity` ← `tcc/chords/chords/retrieval/models.py:196-233` (`_detect_music_segments`)
+- `energy` ← mesmo arquivo, `_silence_boundaries` (linhas 170-193) sozinho — ablação de
+  `self_similarity` sem a etapa de auto-similaridade
 - `dejavu` ← Dejavu real (`worldveil/dejavu`), nunca avaliado de fato no TCC
   (`tcc/artigo_final.tex:641` usava o Modelo A como proxy)
+- `chroma` ← `_chroma_pearson_loop` + pré-filtro de onset (linhas 90-153, 309-336,
+  Fase 2 do Modelo C)
 - `benchmark/identification.py` ← portado de `tcc/chords/chords/evaluate/benchmark.py:85-132`
+
+## Métodos registrados
+
+| Registro | Chave | Módulo |
+|---|---|---|
+| `SEGMENTERS` | `self_similarity`, `energy` | `segmentation/self_similarity.py`, `segmentation/energy.py` |
+| `IDENTIFIERS` | `dejavu`, `chroma` | `identification/dejavu.py`, `identification/chroma.py` |
