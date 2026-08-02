@@ -8,7 +8,6 @@ uma troca entre duas músicas.
 
 from __future__ import annotations
 
-import json
 import warnings
 from pathlib import Path
 from typing import Sequence
@@ -103,10 +102,3 @@ def run_segmentation_benchmark(
         "mean": mean,
         "items": per_item,
     }
-
-
-def save_benchmark(results: dict, path: str | Path) -> Path:
-    out = Path(path)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return out

@@ -58,7 +58,8 @@ def _cmd_identify(args: argparse.Namespace) -> None:
 
 
 def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
-    from mirbench.benchmark.segmentation import run_segmentation_benchmark, save_benchmark
+    from mirbench.benchmark import save_benchmark
+    from mirbench.benchmark.segmentation import run_segmentation_benchmark
 
     result = run_segmentation_benchmark(
         dataset_root=args.dataset,
@@ -69,6 +70,24 @@ def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
     for window, scores in result["mean"].items():
         print(f"  janela={window}  precision={scores['precision']:.3f}  "
               f"recall={scores['recall']:.3f}  f1={scores['f1']:.3f}")
+    if args.output:
+        out_path = save_benchmark(result, args.output)
+        print(f"\nResultado salvo em: {out_path}")
+
+
+def _cmd_bench_identification(args: argparse.Namespace) -> None:
+    from mirbench.benchmark import save_benchmark
+    from mirbench.benchmark.identification import run_identification_benchmark
+
+    result = run_identification_benchmark(
+        dataset_root=args.dataset,
+        method=args.method,
+        limit=args.limit,
+        item_ids=args.items,
+    )
+    print(f"  music_accuracy={result['mean_music_accuracy']}  "
+          f"full_accuracy={result['mean_full_accuracy']}  "
+          f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
@@ -138,6 +157,22 @@ def main() -> None:
     sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
 
     sp = subparsers.add_parser(
+        "bench-identification",
+        help="Benchmark de identificação: music/full accuracy vs ground truth.",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument(
+        "--method", required=True, choices=list(IDENTIFIERS),
+        help="Método de identificação",
+    )
+    sp.add_argument("--items", nargs="+", help="Filtrar item_ids específicos (default: todos)")
+    sp.add_argument(
+        "--limit", type=float, default=1800.0,
+        help="Limite de tempo em segundos por item (default: 1800.0)",
+    )
+    sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
+
+    sp = subparsers.add_parser(
         "import-vmdb",
         help="Importa tcc/vmdb/dataset para o layout de mirbench.",
     )
@@ -160,6 +195,8 @@ def main() -> None:
         _cmd_identify(args)
     elif args.command == "bench-segmentation":
         _cmd_bench_segmentation(args)
+    elif args.command == "bench-identification":
+        _cmd_bench_identification(args)
     elif args.command == "import-vmdb":
         _cmd_import_vmdb(args)
 
