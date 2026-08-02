@@ -82,9 +82,12 @@ TCC em alguns casos, mas isola a contribuição de cada técnica.
 
 - **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerância de
   0.5s e 3s.
-- **Identificação**: `music_accuracy` (tempo correto / tempo total de música no GT) e
-  `full_accuracy` (tempo correto de música + silêncio corretamente identificado / tempo
-  total).
+- **Identificação**: `music_accuracy` (tempo correto / tempo total de música no GT,
+  pondera trechos longos mais que curtos) e `segment_accuracy` (trechos com rótulo
+  certo / total de trechos, por contagem). Como a identificação sempre roda sobre as
+  fronteiras do próprio ground truth, não existe noção de "silêncio identificado
+  corretamente" aqui — por isso não há uma métrica equivalente ao `full_accuracy` do
+  TCC (que fazia sentido lá porque o pipeline também segmentava).
 
 ## Testes
 

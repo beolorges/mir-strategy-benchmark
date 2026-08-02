@@ -94,7 +94,7 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         item_ids=args.items,
     )
     print(f"  music_accuracy={result['mean_music_accuracy']}  "
-          f"full_accuracy={result['mean_full_accuracy']}  "
+          f"segment_accuracy={result['mean_segment_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
@@ -182,7 +182,7 @@ def main() -> None:
 
     sp = subparsers.add_parser(
         "bench-identification",
-        help="Benchmark de identificação: music/full accuracy vs ground truth.",
+        help="Benchmark de identificação: music/segment accuracy vs ground truth.",
     )
     sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
     sp.add_argument(

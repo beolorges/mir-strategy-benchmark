@@ -1,9 +1,13 @@
-"""Benchmark de identificação: music_accuracy e full_accuracy vs ground truth.
+"""Benchmark de identificação: music_accuracy e segment_accuracy vs ground truth.
 
-Métricas portadas de `tcc/chords/chords/evaluate/benchmark.py:85-132`. Rodam
-sempre sobre as fronteiras do *ground truth* (segmentação oráculo) — nunca
-sobre a saída de um segmentador — para isolar a qualidade da identificação do
-erro de segmentação.
+Rodam sempre sobre as fronteiras do *ground truth* (segmentação oráculo) —
+nunca sobre a saída de um segmentador — para isolar a qualidade da
+identificação do erro de segmentação. Como a segmentação é sempre a correta
+aqui (as fronteiras vêm do próprio GT), não existe noção de "silêncio
+identificado corretamente" — por isso a métrica é music_accuracy (ponderada
+pelo tempo) e segment_accuracy (ponderada por contagem), não o full_accuracy
+do TCC (`tcc/chords/chords/evaluate/benchmark.py:85-132`), que fazia sentido
+lá porque o pipeline também segmentava.
 """
 
 from __future__ import annotations
@@ -39,60 +43,38 @@ def _overlap(a_start: float, a_end: float, b_start: float, b_end: float) -> floa
     return max(0.0, min(a_end, b_end) - max(a_start, b_start))
 
 
-def _covered_time(segs: list[Segment3], limit: float) -> float:
-    """Tempo total coberto por qualquer trecho (união), recortado a [0, limit]."""
-    events: list[tuple[float, int]] = []
-    for s, e, _ in _clip(segs, limit):
-        events.append((s, 1))
-        events.append((e, -1))
-    events.sort()
-    total = 0.0
-    depth = 0
-    prev = 0.0
-    for t, delta in events:
-        if depth > 0:
-            total += t - prev
-        depth += delta
-        prev = t
-    return total
-
-
 def compute_accuracies(
     gt: list[Segment3],
     pred: list[Segment3],
     limit: float,
 ) -> tuple[float, float]:
     """
-    Devolve (music_accuracy, full_accuracy).
+    Devolve (music_accuracy, segment_accuracy).
 
-    music_accuracy: tempo correto / tempo total de música no ground truth.
-    full_accuracy: (tempo correto de música + silêncio corretamente
-    identificado) / limite. Silêncio correto é o tempo em que nem o GT nem a
-    previsão têm rótulo.
+    music_accuracy: tempo correto / tempo total de música no ground truth
+    (pondera trechos longos mais que curtos).
+
+    segment_accuracy: fração de trechos (por contagem, não por tempo) cujo
+    rótulo bate exatamente com o do ground truth. `pred[i]` é comparado a
+    `gt[i]` diretamente — válido porque a identificação roda sobre as
+    próprias fronteiras do ground truth, então os dois sempre têm a mesma
+    contagem e ordem.
     """
-    gt = _clip(gt, limit)
-    pred = _clip(pred, limit)
+    gt_clipped = _clip(gt, limit)
+    pred_clipped = _clip(pred, limit)
 
-    total_gt_music = sum(e - s for s, e, _ in gt)
+    total_gt_music = sum(e - s for s, e, _ in gt_clipped)
     correct_music = 0.0
-    for gs, ge, glabel in gt:
-        for ps, pe, plabel in pred:
+    for gs, ge, glabel in gt_clipped:
+        for ps, pe, plabel in pred_clipped:
             if plabel == glabel:
                 correct_music += _overlap(gs, ge, ps, pe)
     music_acc = (correct_music / total_gt_music) if total_gt_music > 0 else 0.0
 
-    gt_covered = _covered_time(gt, limit)
-    pred_covered = _covered_time(pred, limit)
-    both_covered = 0.0
-    for gs, ge, _ in gt:
-        for ps, pe, _ in pred:
-            both_covered += _overlap(gs, ge, ps, pe)
-    union_covered = gt_covered + pred_covered - both_covered
-    correct_silence = limit - union_covered
+    correct_segments = sum(1 for (_, _, gl), (_, _, pl) in zip(gt, pred) if gl == pl)
+    segment_acc = (correct_segments / len(gt)) if gt else 0.0
 
-    full_acc = (correct_music + correct_silence) / limit if limit > 0 else 0.0
-
-    return round(music_acc, 4), round(full_acc, 4)
+    return round(music_acc, 4), round(segment_acc, 4)
 
 
 def identify_item(item: Item, method: str, limit: float | None = None) -> IdentificationResult:
@@ -127,7 +109,7 @@ def run_identification_benchmark(
     limit: float = DEFAULT_LIMIT_SEC,
     item_ids: list[str] | None = None,
 ) -> dict:
-    """Roda `method` sobre o ground truth de todo item e mede music/full accuracy."""
+    """Roda `method` sobre o ground truth de todo item e mede music/segment accuracy."""
     items = load_dataset(dataset_root, item_ids=item_ids)
     if not items:
         raise ValueError(f"nenhum item encontrado em {dataset_root}")
@@ -139,22 +121,22 @@ def run_identification_benchmark(
         effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
 
         pred_triples = _to_triples(identify_item(item, method, limit=effective_limit).segments)
-        music_acc, full_acc = compute_accuracies(gt_triples, pred_triples, effective_limit)
+        music_acc, segment_acc = compute_accuracies(gt_triples, pred_triples, effective_limit)
 
         per_item[item.item_id] = {
             "music_accuracy": music_acc,
-            "full_accuracy": full_acc,
+            "segment_accuracy": segment_acc,
             "effective_limit_sec": round(effective_limit, 1),
         }
 
     n = len(per_item)
     mean_music = round(sum(v["music_accuracy"] for v in per_item.values()) / n, 4) if n else None
-    mean_full = round(sum(v["full_accuracy"] for v in per_item.values()) / n, 4) if n else None
+    mean_segment = round(sum(v["segment_accuracy"] for v in per_item.values()) / n, 4) if n else None
 
     return {
         "method": method,
         "items_evaluated": n,
         "mean_music_accuracy": mean_music,
-        "mean_full_accuracy": mean_full,
+        "mean_segment_accuracy": mean_segment,
         "items": per_item,
     }

@@ -1,4 +1,4 @@
-"""Benchmarks: segmentação (boundary F1) e identificação (music/full accuracy)."""
+"""Benchmarks: segmentação (boundary F1) e identificação (music/segment accuracy)."""
 
 from __future__ import annotations
 

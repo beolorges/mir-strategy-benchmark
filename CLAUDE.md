@@ -12,7 +12,7 @@ mirbench/
 ├── dataset.py           descoberta de items/ no dataset
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
-├── benchmark/           segmentation.py (boundary F1), identification.py (music/full accuracy)
+├── benchmark/           segmentation.py (boundary F1), identification.py (music/segment accuracy)
 ├── importers/vmdb.py    mapeia tcc/vmdb/dataset para o layout novo
 └── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, import-vmdb
 ```
@@ -54,7 +54,10 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   (`tcc/artigo_final.tex:641` usava o Modelo A como proxy)
 - `chroma` ← `_chroma_pearson_loop` + pré-filtro de onset (linhas 90-153, 309-336,
   Fase 2 do Modelo C)
-- `benchmark/identification.py` ← portado de `tcc/chords/chords/evaluate/benchmark.py:85-132`
+- `benchmark/identification.py` ← `music_accuracy` portado de
+  `tcc/chords/chords/evaluate/benchmark.py:85-132`; `segment_accuracy` é próprio do
+  mirbench (substitui o `full_accuracy` do TCC, que não faz sentido quando a
+  segmentação usada é sempre a do ground truth — não há "silêncio" a acertar)
 
 ## Métodos registrados
 
