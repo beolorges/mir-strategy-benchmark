@@ -19,8 +19,10 @@ import numpy as np
 Prediction = tuple[str, "float | None"]
 Identifier = Callable[[np.ndarray, int, list[tuple[float, float]], Path], list[Prediction]]
 
+from mirbench.identification.chroma import identify_chroma  # noqa: E402
 from mirbench.identification.dejavu import identify_dejavu  # noqa: E402
 
 IDENTIFIERS: dict[str, Identifier] = {
     "dejavu": identify_dejavu,
+    "chroma": identify_chroma,
 }

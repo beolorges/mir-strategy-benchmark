@@ -47,6 +47,33 @@ def test_identify_only_adds_file_and_confidence(two_tone_wav, tmp_path, monkeypa
     ]
 
 
+def test_identify_forwards_prefilter_and_top_k_only_for_chroma(two_tone_wav, tmp_path, monkeypatch):
+    captured = {}
+
+    def _spy_identifier(y, sr, segments, references_dir, **kwargs):
+        captured.update(kwargs)
+        return [("ref.mp3", 0.5) for _ in segments]
+
+    monkeypatch.setitem(identification.IDENTIFIERS, "chroma", _spy_identifier)
+
+    seg_path = tmp_path / "segments.json"
+    seg_path.write_text(json.dumps({
+        "item_id": "x", "video_file": "v", "method": "m",
+        "segments": [{"start_time": 0.0, "end_time": 1.0, "duration": 1.0}],
+    }))
+    refs_dir = tmp_path / "references"
+    refs_dir.mkdir()
+
+    _run(monkeypatch, [
+        "identify", "--video", str(two_tone_wav),
+        "--segments", str(seg_path), "--references", str(refs_dir),
+        "--method", "chroma", "--prefilter", "none", "--top-k", "3",
+        "-o", str(tmp_path / "out.json"),
+    ])
+
+    assert captured == {"prefilter": "none", "top_k": 3}
+
+
 def test_identify_unknown_method_exits(two_tone_wav, tmp_path, monkeypatch):
     import pytest
 
