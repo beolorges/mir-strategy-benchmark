@@ -22,7 +22,7 @@ def _cmd_segment(args: argparse.Namespace) -> None:
 
     video_path = Path(args.video)
     wav_path = extract_audio(video_path)
-    y = load_waveform(wav_path, sr=SR)
+    y = load_waveform(wav_path, sr=SR, duration=args.limit)
 
     segmenter = SEGMENTERS[args.method]
     raw_segments = segmenter(y, SR)
@@ -73,6 +73,7 @@ def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
         method=args.method,
         windows=tuple(args.windows),
         item_ids=args.items,
+        limit=args.limit,
     )
     for window, scores in result["mean"].items():
         print(f"  janela={window}  precision={scores['precision']:.3f}  "
@@ -132,6 +133,10 @@ def main() -> None:
         "--method", required=True, choices=list(SEGMENTERS),
         help="Método de segmentação",
     )
+    sp.add_argument(
+        "--limit", type=float, default=None,
+        help="Limite de tempo do vídeo em segundos (default: sem limite)",
+    )
     sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
 
     sp = subparsers.add_parser(
@@ -168,6 +173,10 @@ def main() -> None:
     sp.add_argument(
         "--windows", nargs="+", type=float, default=[0.5, 3.0],
         help="Janelas de tolerância em segundos (default: 0.5 3.0)",
+    )
+    sp.add_argument(
+        "--limit", type=float, default=1800.0,
+        help="Limite de tempo em segundos por item (default: 1800.0)",
     )
     sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
 

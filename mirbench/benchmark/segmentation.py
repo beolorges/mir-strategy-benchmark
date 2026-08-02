@@ -21,22 +21,36 @@ from mirbench.schemas import Segment, SegmentationResult
 from mirbench.segmentation import SEGMENTERS
 
 DEFAULT_WINDOWS: tuple[float, ...] = (0.5, 3.0)
+DEFAULT_LIMIT_SEC = 1800.0
 
 
-def _to_intervals(segments: Sequence[Segment]) -> np.ndarray:
+def _to_intervals(segments: Sequence[Segment], limit: float | None = None) -> np.ndarray:
     if not segments:
         return np.zeros((0, 2))
-    return np.array([[s.start_time, s.end_time] for s in segments], dtype=float)
+    rows: list[list[float]] = []
+    for s in segments:
+        start, end = s.start_time, s.end_time
+        if limit is not None:
+            start, end = max(0.0, min(start, limit)), max(0.0, min(end, limit))
+        if end > start:
+            rows.append([start, end])
+    return np.array(rows, dtype=float) if rows else np.zeros((0, 2))
 
 
 def boundary_scores(
     gt_segments: Sequence[Segment],
     pred_segments: Sequence[Segment],
     windows: tuple[float, ...] = DEFAULT_WINDOWS,
+    limit: float | None = None,
 ) -> dict[str, dict[str, float]]:
-    """Precisão/recall/F1 de fronteiras, para cada janela de tolerância."""
-    ref = _to_intervals(gt_segments)
-    est = _to_intervals(pred_segments)
+    """Precisão/recall/F1 de fronteiras, para cada janela de tolerância.
+
+    `limit`, se dado, recorta os trechos de ambos os lados a [0, limit] antes
+    de comparar — usado para alinhar um vídeo cujo áudio foi truncado com um
+    ground truth que termina antes do fim real do vídeo.
+    """
+    ref = _to_intervals(gt_segments, limit)
+    est = _to_intervals(pred_segments, limit)
 
     scores: dict[str, dict[str, float]] = {}
     for window in windows:
@@ -51,10 +65,16 @@ def boundary_scores(
     return scores
 
 
-def segment_item(item: Item, method: str) -> SegmentationResult:
-    """Roda o segmentador `method` sobre o vídeo do item."""
+def segment_item(item: Item, method: str, limit: float | None = None) -> SegmentationResult:
+    """Roda o segmentador `method` sobre o vídeo do item.
+
+    `limit`, se dado, trunca o áudio carregado a esse tanto de segundos —
+    necessário para vídeos de horas de duração cujo ground truth só cobre os
+    primeiros ~30 minutos (senão a separação harmônica do self_similarity
+    tenta processar o vídeo inteiro).
+    """
     wav_path = extract_audio(item.video_path)
-    y = load_waveform(wav_path, sr=SR)
+    y = load_waveform(wav_path, sr=SR, duration=limit)
     raw_segments = SEGMENTERS[method](y, SR)
     return SegmentationResult(
         item_id=item.item_id,
@@ -69,6 +89,7 @@ def run_segmentation_benchmark(
     method: str,
     windows: tuple[float, ...] = DEFAULT_WINDOWS,
     item_ids: list[str] | None = None,
+    limit: float = DEFAULT_LIMIT_SEC,
 ) -> dict:
     """Roda `method` em todo item do dataset e mede boundary F1 vs ground truth."""
     items = load_dataset(dataset_root, item_ids=item_ids)
@@ -78,11 +99,14 @@ def run_segmentation_benchmark(
     per_item: dict[str, dict] = {}
     for item in items:
         gt = item.ground_truth()
-        pred = segment_item(item, method)
+        last_gt_end = max((s.end_time for s in gt.segments), default=0.0)
+        effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
+        pred = segment_item(item, method, limit=effective_limit)
         per_item[item.item_id] = {
-            "windows": boundary_scores(gt.segments, pred.segments, windows),
+            "windows": boundary_scores(gt.segments, pred.segments, windows, limit=effective_limit),
             "gt_segments": len(gt.segments),
             "pred_segments": len(pred.segments),
+            "effective_limit_sec": round(effective_limit, 1),
         }
 
     mean: dict[str, dict[str, float]] = {}

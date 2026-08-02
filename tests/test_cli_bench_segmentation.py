@@ -11,7 +11,7 @@ def _run(monkeypatch, argv):
     main()
 
 
-def _fake_perfect_segment_item(item, method):
+def _fake_perfect_segment_item(item, method, limit=None):
     gt = item.ground_truth()
     return SegmentationResult(
         item_id=gt.item_id,

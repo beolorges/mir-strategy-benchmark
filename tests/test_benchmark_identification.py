@@ -66,7 +66,7 @@ def test_multiple_segments_mixed_correctness():
     assert music_acc == pytest.approx(0.5)
 
 
-def _fake_identify_item(item, method):
+def _fake_identify_item(item, method, limit=None):
     """Stub de injeção: devolve o próprio ground truth (accuracy perfeita)."""
     gt = item.ground_truth()
     return IdentificationResult(
@@ -104,3 +104,18 @@ def test_run_identification_benchmark_empty_dataset_raises(tmp_path):
     (tmp_path / "items").mkdir()
     with pytest.raises(ValueError):
         run_identification_benchmark(tmp_path, method="dejavu")
+
+
+def test_run_identification_benchmark_passes_effective_limit_to_identify_item(dataset_root, monkeypatch):
+    """Cada item do fixture tem GT terminando em 10.0s; limit=1800.0 (default)
+    não deve ser repassado cru — o efetivo é min(limit, fim do GT)."""
+    captured_limits = []
+
+    def _spy_identify_item(item, method, limit=None):
+        captured_limits.append(limit)
+        return _fake_identify_item(item, method, limit=limit)
+
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify_item)
+    run_identification_benchmark(dataset_root, method="dejavu")
+
+    assert captured_limits == [10.0, 10.0]

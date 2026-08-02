@@ -95,8 +95,14 @@ def compute_accuracies(
     return round(music_acc, 4), round(full_acc, 4)
 
 
-def identify_item(item: Item, method: str) -> IdentificationResult:
-    """Roda `method` sobre as fronteiras do ground truth do item (segmentação oráculo)."""
+def identify_item(item: Item, method: str, limit: float | None = None) -> IdentificationResult:
+    """Roda `method` sobre as fronteiras do ground truth do item (segmentação oráculo).
+
+    `limit`, se dado, trunca o áudio carregado a esse tanto de segundos — os
+    vídeos deste dataset variam de ~15 min a mais de 4h, mas o ground truth
+    nunca passa de ~30 min, então carregar o vídeo inteiro é desperdício (e,
+    para os mais longos, caro).
+    """
     gt = item.ground_truth()
     seg_result = SegmentationResult(
         item_id=gt.item_id,
@@ -106,7 +112,7 @@ def identify_item(item: Item, method: str) -> IdentificationResult:
     )
 
     wav_path = extract_audio(item.video_path)
-    y = load_waveform(wav_path, sr=SR)
+    y = load_waveform(wav_path, sr=SR, duration=limit)
     times = [(s.start_time, s.end_time) for s in gt.segments]
 
     identifier = IDENTIFIERS[method]
@@ -129,10 +135,10 @@ def run_identification_benchmark(
     per_item: dict[str, dict] = {}
     for item in items:
         gt_triples = _to_triples(item.ground_truth().segments)
-        pred_triples = _to_triples(identify_item(item, method).segments)
-
         last_gt_end = max((e for _, e, _ in gt_triples), default=0.0)
-        effective_limit = min(limit, last_gt_end)
+        effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
+
+        pred_triples = _to_triples(identify_item(item, method, limit=effective_limit).segments)
         music_acc, full_acc = compute_accuracies(gt_triples, pred_triples, effective_limit)
 
         per_item[item.item_id] = {

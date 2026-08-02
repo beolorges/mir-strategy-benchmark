@@ -1,5 +1,11 @@
 .claude/
 __pycache__/
+
+# Ferramenta de migração local, usada uma vez para importar tcc/vmdb/dataset.
+# Permanece no disco (necessária para reimportar/atualizar o dataset), mas não
+# faz mais parte do código versionado do projeto.
+mirbench/importers/
+tests/test_importers_vmdb.py
 *.py[cod]
 *.egg-info/
 build/
