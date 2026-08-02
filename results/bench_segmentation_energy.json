@@ -1,0 +1,338 @@
+{
+  "method": "energy",
+  "items_evaluated": 20,
+  "mean": {
+    "0.5s": {
+      "precision": 0.1251,
+      "recall": 0.2927,
+      "f1": 0.1404
+    },
+    "3.0s": {
+      "precision": 0.2276,
+      "recall": 0.4432,
+      "f1": 0.225
+    }
+  },
+  "items": {
+    "bust-a-move": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.2115,
+          "recall": 0.5366,
+          "f1": 0.3034
+        },
+        "3.0s": {
+          "precision": 0.3846,
+          "recall": 0.9756,
+          "f1": 0.5517
+        }
+      },
+      "gt_segments": 41,
+      "pred_segments": 104
+    },
+    "capcoms-soccer-shootout": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0333,
+          "recall": 0.0157,
+          "f1": 0.0214
+        },
+        "3.0s": {
+          "precision": 0.05,
+          "recall": 0.0236,
+          "f1": 0.0321
+        }
+      },
+      "gt_segments": 77,
+      "pred_segments": 30
+    },
+    "chrono-trigger": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.2432,
+          "recall": 0.3462,
+          "f1": 0.2857
+        },
+        "3.0s": {
+          "precision": 0.4595,
+          "recall": 0.6538,
+          "f1": 0.5397
+        }
+      },
+      "gt_segments": 26,
+      "pred_segments": 37
+    },
+    "clock-tower": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0229,
+          "recall": 0.5,
+          "f1": 0.0437
+        },
+        "3.0s": {
+          "precision": 0.0314,
+          "recall": 0.6875,
+          "f1": 0.0601
+        }
+      },
+      "gt_segments": 9,
+      "pred_segments": 175
+    },
+    "donkey-kong-country": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0465,
+          "recall": 0.0417,
+          "f1": 0.044
+        },
+        "3.0s": {
+          "precision": 0.1279,
+          "recall": 0.1146,
+          "f1": 0.1209
+        }
+      },
+      "gt_segments": 48,
+      "pred_segments": 43
+    },
+    "doom": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.1818,
+          "recall": 0.75,
+          "f1": 0.2927
+        },
+        "3.0s": {
+          "precision": 0.197,
+          "recall": 0.8125,
+          "f1": 0.3171
+        }
+      },
+      "gt_segments": 9,
+      "pred_segments": 33
+    },
+    "f-zero": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.4,
+          "recall": 0.4211,
+          "f1": 0.4103
+        },
+        "3.0s": {
+          "precision": 0.5,
+          "recall": 0.5263,
+          "f1": 0.5128
+        }
+      },
+      "gt_segments": 28,
+      "pred_segments": 20
+    },
+    "final-fantasy-iv": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0943,
+          "recall": 0.1786,
+          "f1": 0.1235
+        },
+        "3.0s": {
+          "precision": 0.1226,
+          "recall": 0.2321,
+          "f1": 0.1605
+        }
+      },
+      "gt_segments": 42,
+      "pred_segments": 53
+    },
+    "front-mission-gun-hazard": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.1786,
+          "recall": 0.7843,
+          "f1": 0.2909
+        },
+        "3.0s": {
+          "precision": 0.183,
+          "recall": 0.8039,
+          "f1": 0.2982
+        }
+      },
+      "gt_segments": 29,
+      "pred_segments": 112
+    },
+    "harvest-moon": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0022,
+          "recall": 0.05,
+          "f1": 0.0043
+        },
+        "3.0s": {
+          "precision": 0.0078,
+          "recall": 0.175,
+          "f1": 0.015
+        }
+      },
+      "gt_segments": 20,
+      "pred_segments": 446
+    },
+    "jurassic-park": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0968,
+          "recall": 0.3333,
+          "f1": 0.15
+        },
+        "3.0s": {
+          "precision": 0.2419,
+          "recall": 0.8333,
+          "f1": 0.375
+        }
+      },
+      "gt_segments": 9,
+      "pred_segments": 31
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0378,
+          "recall": 0.4242,
+          "f1": 0.0695
+        },
+        "3.0s": {
+          "precision": 0.0541,
+          "recall": 0.6061,
+          "f1": 0.0993
+        }
+      },
+      "gt_segments": 22,
+      "pred_segments": 185
+    },
+    "mortal-kombat": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0921,
+          "recall": 0.4455,
+          "f1": 0.1526
+        },
+        "3.0s": {
+          "precision": 0.1466,
+          "recall": 0.7091,
+          "f1": 0.243
+        }
+      },
+      "gt_segments": 55,
+      "pred_segments": 266
+    },
+    "simcity": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "3.0s": {
+          "precision": 0.5,
+          "recall": 0.0435,
+          "f1": 0.08
+        }
+      },
+      "gt_segments": 21,
+      "pred_segments": 1
+    },
+    "star-fox": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0932,
+          "recall": 0.25,
+          "f1": 0.1358
+        },
+        "3.0s": {
+          "precision": 0.1356,
+          "recall": 0.3636,
+          "f1": 0.1975
+        }
+      },
+      "gt_segments": 29,
+      "pred_segments": 59
+    },
+    "street-fighter-ii": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.3214,
+          "recall": 0.1098,
+          "f1": 0.1636
+        },
+        "3.0s": {
+          "precision": 0.6786,
+          "recall": 0.2317,
+          "f1": 0.3455
+        }
+      },
+      "gt_segments": 41,
+      "pred_segments": 14
+    },
+    "super-mario-kart": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.2857,
+          "recall": 0.0388,
+          "f1": 0.0684
+        },
+        "3.0s": {
+          "precision": 0.4286,
+          "recall": 0.0583,
+          "f1": 0.1026
+        }
+      },
+      "gt_segments": 76,
+      "pred_segments": 7
+    },
+    "super-mario-world": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.1,
+          "recall": 0.2547,
+          "f1": 0.1436
+        },
+        "3.0s": {
+          "precision": 0.1259,
+          "recall": 0.3208,
+          "f1": 0.1809
+        }
+      },
+      "gt_segments": 97,
+      "pred_segments": 135
+    },
+    "super-metroid": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.056,
+          "recall": 0.3611,
+          "f1": 0.097
+        },
+        "3.0s": {
+          "precision": 0.0733,
+          "recall": 0.4722,
+          "f1": 0.1269
+        }
+      },
+      "gt_segments": 21,
+      "pred_segments": 116
+    },
+    "tetris-attack": {
+      "windows": {
+        "0.5s": {
+          "precision": 0.0054,
+          "recall": 0.0116,
+          "f1": 0.0074
+        },
+        "3.0s": {
+          "precision": 0.1033,
+          "recall": 0.2209,
+          "f1": 0.1407
+        }
+      },
+      "gt_segments": 46,
+      "pred_segments": 92
+    }
+  }
+}
