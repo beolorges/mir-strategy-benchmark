@@ -2,106 +2,106 @@
   "method": "dejavu",
   "items_evaluated": 20,
   "mean_music_accuracy": 0.0868,
-  "mean_full_accuracy": 0.2126,
+  "mean_segment_accuracy": 0.0516,
   "items": {
     "bust-a-move": {
       "music_accuracy": 0.1562,
-      "full_accuracy": 0.2156,
+      "segment_accuracy": 0.1463,
       "effective_limit_sec": 1800.0
     },
     "capcoms-soccer-shootout": {
       "music_accuracy": 0.0329,
-      "full_accuracy": 0.0619,
+      "segment_accuracy": 0.013,
       "effective_limit_sec": 1800.0
     },
     "chrono-trigger": {
       "music_accuracy": 0.0001,
-      "full_accuracy": 0.2153,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1763.8
     },
     "clock-tower": {
       "music_accuracy": 0.0,
-      "full_accuracy": 0.8603,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1798.0
     },
     "donkey-kong-country": {
       "music_accuracy": 0.1731,
-      "full_accuracy": 0.3281,
+      "segment_accuracy": 0.1042,
       "effective_limit_sec": 1800.0
     },
     "doom": {
       "music_accuracy": 0.0,
-      "full_accuracy": 0.0127,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1800.0
     },
     "f-zero": {
       "music_accuracy": 0.0,
-      "full_accuracy": 0.0379,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1800.0
     },
     "final-fantasy-iv": {
       "music_accuracy": 0.0187,
-      "full_accuracy": 0.2123,
+      "segment_accuracy": 0.0476,
       "effective_limit_sec": 1800.0
     },
     "front-mission-gun-hazard": {
       "music_accuracy": 0.0483,
-      "full_accuracy": 0.1325,
+      "segment_accuracy": 0.1034,
       "effective_limit_sec": 1800.0
     },
     "harvest-moon": {
       "music_accuracy": 0.3832,
-      "full_accuracy": 0.4455,
+      "segment_accuracy": 0.1,
       "effective_limit_sec": 1800.0
     },
     "jurassic-park": {
       "music_accuracy": 0.0481,
-      "full_accuracy": 0.1317,
+      "segment_accuracy": 0.1111,
       "effective_limit_sec": 1800.0
     },
     "legend-of-zelda-the-a-link-to-the-past": {
       "music_accuracy": 0.0,
-      "full_accuracy": 0.0472,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1800.0
     },
     "mortal-kombat": {
       "music_accuracy": 0.0917,
-      "full_accuracy": 0.2292,
+      "segment_accuracy": 0.0727,
       "effective_limit_sec": 1163.7
     },
     "simcity": {
       "music_accuracy": 0.4504,
-      "full_accuracy": 0.452,
+      "segment_accuracy": 0.1429,
       "effective_limit_sec": 1800.0
     },
     "star-fox": {
       "music_accuracy": 0.0996,
-      "full_accuracy": 0.1608,
+      "segment_accuracy": 0.0345,
       "effective_limit_sec": 1787.9
     },
     "street-fighter-ii": {
       "music_accuracy": 0.0283,
-      "full_accuracy": 0.194,
+      "segment_accuracy": 0.0244,
       "effective_limit_sec": 973.7
     },
     "super-mario-kart": {
       "music_accuracy": 0.0498,
-      "full_accuracy": 0.1479,
+      "segment_accuracy": 0.0263,
       "effective_limit_sec": 1800.0
     },
     "super-mario-world": {
       "music_accuracy": 0.0164,
-      "full_accuracy": 0.0482,
+      "segment_accuracy": 0.0103,
       "effective_limit_sec": 1800.0
     },
     "super-metroid": {
       "music_accuracy": 0.1397,
-      "full_accuracy": 0.1989,
+      "segment_accuracy": 0.0952,
       "effective_limit_sec": 1800.0
     },
     "tetris-attack": {
       "music_accuracy": 0.0001,
-      "full_accuracy": 0.12,
+      "segment_accuracy": 0.0,
       "effective_limit_sec": 1741.9
     }
   }
