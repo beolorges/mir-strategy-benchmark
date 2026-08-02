@@ -37,6 +37,23 @@ def _cmd_segment(args: argparse.Namespace) -> None:
     print(f"{len(result.segments)} segmento(s) -> {out_path}")
 
 
+def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
+    from mirbench.benchmark.segmentation import run_segmentation_benchmark, save_benchmark
+
+    result = run_segmentation_benchmark(
+        dataset_root=args.dataset,
+        method=args.method,
+        windows=tuple(args.windows),
+        item_ids=args.items,
+    )
+    for window, scores in result["mean"].items():
+        print(f"  janela={window}  precision={scores['precision']:.3f}  "
+              f"recall={scores['recall']:.3f}  f1={scores['f1']:.3f}")
+    if args.output:
+        out_path = save_benchmark(result, args.output)
+        print(f"\nResultado salvo em: {out_path}")
+
+
 def _cmd_import_vmdb(args: argparse.Namespace) -> None:
     from mirbench.importers.vmdb import import_vmdb
 
@@ -72,6 +89,22 @@ def main() -> None:
     sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
 
     sp = subparsers.add_parser(
+        "bench-segmentation",
+        help="Benchmark de segmentação: boundary F1 vs ground truth.",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument(
+        "--method", required=True, choices=list(SEGMENTERS),
+        help="Método de segmentação",
+    )
+    sp.add_argument("--items", nargs="+", help="Filtrar item_ids específicos (default: todos)")
+    sp.add_argument(
+        "--windows", nargs="+", type=float, default=[0.5, 3.0],
+        help="Janelas de tolerância em segundos (default: 0.5 3.0)",
+    )
+    sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
+
+    sp = subparsers.add_parser(
         "import-vmdb",
         help="Importa tcc/vmdb/dataset para o layout de mirbench.",
     )
@@ -90,6 +123,8 @@ def main() -> None:
         print(__version__)
     elif args.command == "segment":
         _cmd_segment(args)
+    elif args.command == "bench-segmentation":
+        _cmd_bench_segmentation(args)
     elif args.command == "import-vmdb":
         _cmd_import_vmdb(args)
 
