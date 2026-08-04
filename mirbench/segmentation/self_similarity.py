@@ -1,6 +1,6 @@
 """Segmentação por auto-similaridade (Método A).
 
-Duas etapas, portadas de `tcc/chords/chords/retrieval/models.py`:
+Duas etapas:
 
 1. Gate de energia/planaridade espectral acha as regiões musicais grosseiras
    (silêncio vs. música), com dilatação de pequenos gaps.

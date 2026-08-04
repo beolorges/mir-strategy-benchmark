@@ -2,7 +2,6 @@
 mirbench — CLI de benchmarking de recuperação e identificação musical.
 
 Subcomandos são adicionados incrementalmente, um por método/etapa:
-  import-vmdb          Importa o dataset do TCC para o layout de mirbench.
   segment              Entrada 1: vídeo → trechos (sem rótulo).
   identify              Entrada 2: vídeo + trechos → trechos rotulados.
   bench-segmentation    Benchmark de segmentação vs ground truth.
@@ -93,26 +92,11 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         limit=args.limit,
         item_ids=args.items,
     )
-    print(f"  music_accuracy={result['mean_music_accuracy']}  "
-          f"segment_accuracy={result['mean_segment_accuracy']}  "
+    print(f"  segment_accuracy={result['mean_segment_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
-
-
-def _cmd_import_vmdb(args: argparse.Namespace) -> None:
-    from mirbench.importers.vmdb import import_vmdb
-
-    imported = import_vmdb(
-        source=args.source,
-        dest=args.dest,
-        mode=args.mode,
-        slugs=args.slugs,
-    )
-    print(f"{len(imported)} item(s) importado(s) para {args.dest}:")
-    for item_id in imported:
-        print(f"  - {item_id}")
 
 
 def main() -> None:
@@ -182,7 +166,7 @@ def main() -> None:
 
     sp = subparsers.add_parser(
         "bench-identification",
-        help="Benchmark de identificação: music/segment accuracy vs ground truth.",
+        help="Benchmark de identificação: segment accuracy vs ground truth.",
     )
     sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
     sp.add_argument(
@@ -195,18 +179,6 @@ def main() -> None:
         help="Limite de tempo em segundos por item (default: 1800.0)",
     )
     sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
-
-    sp = subparsers.add_parser(
-        "import-vmdb",
-        help="Importa tcc/vmdb/dataset para o layout de mirbench.",
-    )
-    sp.add_argument("--source", required=True, help="Raiz de tcc/vmdb/dataset")
-    sp.add_argument("--dest", required=True, help="Raiz do dataset de destino")
-    sp.add_argument(
-        "--mode", choices=["link", "copy"], default="link",
-        help="link (symlink/hardlink, default) ou copy (duplica os arquivos)",
-    )
-    sp.add_argument("--slugs", nargs="+", help="Filtrar slugs específicos (default: todos)")
 
     args = parser.parse_args()
 
@@ -221,8 +193,6 @@ def main() -> None:
         _cmd_bench_segmentation(args)
     elif args.command == "bench-identification":
         _cmd_bench_identification(args)
-    elif args.command == "import-vmdb":
-        _cmd_import_vmdb(args)
 
 
 if __name__ == "__main__":

@@ -17,12 +17,7 @@ FLATNESS_THRESHOLD = 0.4
 
 
 def silence_boundaries(y: np.ndarray, sr: int) -> list[tuple[float, float]]:
-    """
-    Regiões grosseiras de música, por energia (RMS) e planaridade espectral.
-
-    Portado de `tcc/chords/chords/retrieval/models.py:170-193`
-    (`_silence_boundaries`).
-    """
+    """Regiões grosseiras de música, por energia (RMS) e planaridade espectral."""
     frame_len = int(FRAME_SEC * sr)
     hop = frame_len // 2
     fps = sr / hop

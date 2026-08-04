@@ -31,10 +31,18 @@ dataset/
         └── ground_truth.json     ← schema de IdentificationResult
 ```
 
-Importe a partir do dataset do TCC (`tcc/vmdb/dataset`):
+Para montar um dataset próprio, crie um diretório por item com essa estrutura.
+`ground_truth.json` segue o mesmo schema que `mirbench identify` produz:
 
-```bash
-mirbench import-vmdb --source ../tcc/vmdb/dataset --dest ./dataset
+```json
+{
+  "item_id": "meu-item",
+  "video_file": "video.mp4",
+  "method": "ground_truth",
+  "segments": [
+    {"start_time": 10.5, "end_time": 51.4, "duration": 40.9, "file": "faixa_0001.mp3"}
+  ]
+}
 ```
 
 ## Uso
@@ -58,16 +66,15 @@ mirbench bench-identification --dataset ./dataset --method dejavu            # o
 ## Métodos
 
 Nenhum método aqui aplica pós-processamento (merge de trechos, confidence-guided
-merge, same-label merge, sandwich merge) — decisão de escopo deliberada, ao
-contrário do pipeline completo do TCC. Isso torna os números mais baixos que os do
-TCC em alguns casos, mas isola a contribuição de cada técnica.
+merge, same-label merge, sandwich merge) — decisão de escopo deliberada, para isolar a
+contribuição de cada técnica.
 
 ### Segmentação (recebe só o vídeo)
 
 | Método | Descrição | Custo relativo |
 |---|---|---|
-| `self_similarity` | Gate de energia/planaridade para achar regiões musicais + picos de novidade de Foote sobre a auto-similaridade de croma (sincronizada por batida) para cortar trocas de música dentro delas. | Alto — batida, HPSS e croma por região |
-| `energy` | Ablação de `self_similarity`: só o gate de energia/planaridade, sem a etapa de auto-similaridade. Mede quanto a auto-similaridade contribui isoladamente; nunca produz mais trechos que `self_similarity` no mesmo vídeo. | Baixo — só RMS/planaridade espectral |
+| `self_similarity` | Segmentação por novidade (Foote, 2000): gate de energia/planaridade acha regiões musicais grosseiras, e picos da função de novidade sobre a matriz de auto-similaridade de croma (sincronizada por batida) cortam trocas de música dentro delas. | Alto — batida, HPSS e croma por região |
+| `energy` | Ablação de `self_similarity`: só o gate de energia/planaridade (segmentação por energia/silêncio), sem a etapa de novidade. Mede quanto a auto-similaridade contribui isoladamente; nunca produz mais trechos que `self_similarity` no mesmo vídeo. | Baixo — só RMS/planaridade espectral |
 
 ### Identificação (recebe vídeo + tempos)
 
@@ -82,12 +89,11 @@ TCC em alguns casos, mas isola a contribuição de cada técnica.
 
 - **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerância de
   0.5s e 3s.
-- **Identificação**: `music_accuracy` (tempo correto / tempo total de música no GT,
-  pondera trechos longos mais que curtos) e `segment_accuracy` (trechos com rótulo
-  certo / total de trechos, por contagem). Como a identificação sempre roda sobre as
-  fronteiras do próprio ground truth, não existe noção de "silêncio identificado
-  corretamente" aqui — por isso não há uma métrica equivalente ao `full_accuracy` do
-  TCC (que fazia sentido lá porque o pipeline também segmentava).
+- **Identificação**: `segment_accuracy` — fração de trechos (por contagem, não por
+  tempo) cujo rótulo previsto bate com o do ground truth. Como a identificação sempre
+  roda sobre as fronteiras do próprio ground truth, não existe noção de "segmentação
+  errada" nem de "silêncio identificado corretamente" a medir aqui — só se o rótulo
+  bateu ou não.
 
 ## Testes
 

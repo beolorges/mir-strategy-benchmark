@@ -35,7 +35,6 @@ def test_bench_identification_writes_json(dataset_root, tmp_path, monkeypatch):
 
     payload = json.loads(out.read_text())
     assert payload["items_evaluated"] == 2
-    assert payload["mean_music_accuracy"] == 1.0
     assert payload["mean_segment_accuracy"] == 1.0
 
 
@@ -46,4 +45,4 @@ def test_bench_identification_without_output_still_runs(dataset_root, monkeypatc
         "bench-identification", "--dataset", str(dataset_root), "--method", "dejavu",
     ])
     out = capsys.readouterr().out
-    assert "music_accuracy=1.0" in out
+    assert "segment_accuracy=1.0" in out

@@ -1,11 +1,10 @@
 """Identificação por similaridade de croma (loop-aware, com separação harmônica).
 
-Porta `_chroma_pearson_loop` e o pré-filtro de onset da Fase 2 do TCC
-(`tcc/chords/chords/retrieval/models.py:90-153,309-336`). O pré-filtro de
-onset reduz o catálogo a um top-K por correlação de onset antes do croma
+Correlação de Pearson entre croma CQT harmônico, com um pré-filtro opcional de
+onset que reduz o catálogo a um top-K por correlação de onset antes do croma
 (mais caro) — não é pós-processamento de fusão de trechos, é otimização de
-busca, por isso fica ligado por padrão (reproduz a Fase 2 do TCC) e pode ser
-desligado para medir o croma puro contra o catálogo inteiro.
+busca, por isso fica ligado por padrão e pode ser desligado para medir o
+croma puro contra o catálogo inteiro.
 """
 
 from __future__ import annotations

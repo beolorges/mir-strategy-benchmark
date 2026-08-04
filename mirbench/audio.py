@@ -2,7 +2,7 @@
 
 Só demux: o áudio sai do container de vídeo como PCM mono 16 kHz e é usado como
 está. Não há separação de fontes — o que chega aos métodos é a mistura completa
-(música + efeitos + voz), igual ao que o TCC usava.
+(música + efeitos + voz).
 """
 
 from __future__ import annotations

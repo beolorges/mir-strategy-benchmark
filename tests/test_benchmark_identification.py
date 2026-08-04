@@ -1,66 +1,44 @@
 import pytest
 
 import mirbench.benchmark.identification as ident_bench
-from mirbench.benchmark.identification import compute_accuracies, run_identification_benchmark
+from mirbench.benchmark.identification import compute_segment_accuracy, run_identification_benchmark
 from mirbench.schemas import IdentificationResult, LabeledSegment
 
 
 def test_perfect_match():
     gt = [(0.0, 10.0, "a")]
     pred = [(0.0, 10.0, "a")]
-    music_acc, segment_acc = compute_accuracies(gt, pred, limit=10.0)
-    assert music_acc == 1.0
-    assert segment_acc == 1.0
+    assert compute_segment_accuracy(gt, pred) == 1.0
 
 
-def test_wrong_label_scores_zero_on_both_metrics():
+def test_wrong_label():
     gt = [(0.0, 10.0, "a")]
     pred = [(0.0, 10.0, "b")]
-    music_acc, segment_acc = compute_accuracies(gt, pred, limit=10.0)
-    assert music_acc == 0.0
-    assert segment_acc == 0.0
+    assert compute_segment_accuracy(gt, pred) == 0.0
 
 
 def test_no_prediction():
     gt = [(0.0, 10.0, "a")]
-    music_acc, segment_acc = compute_accuracies(gt, [], limit=10.0)
-    assert music_acc == 0.0
-    assert segment_acc == 0.0
+    assert compute_segment_accuracy(gt, []) == 0.0
 
 
 def test_no_ground_truth_segments_gives_zero_not_division_error():
-    music_acc, segment_acc = compute_accuracies([], [], limit=10.0)
-    assert music_acc == 0.0
-    assert segment_acc == 0.0
+    assert compute_segment_accuracy([], []) == 0.0
 
 
-def test_partial_overlap_correct_label():
-    """music_accuracy pondera pelo tempo de sobreposição; segment_accuracy só
-    olha o rótulo por posição — bate mesmo com os tempos diferentes, porque
-    na prática pred[i] sempre compartilha a fronteira de gt[i] (a
-    identificação roda sobre o próprio ground truth)."""
+def test_ignores_time_only_compares_label_by_position():
+    """pred[i] é comparado a gt[i] só pelo rótulo — os tempos nem entram na
+    conta, porque na prática pred[i] sempre compartilha a fronteira de
+    gt[i] (a identificação roda sobre o próprio ground truth)."""
     gt = [(0.0, 10.0, "a")]
-    pred = [(5.0, 15.0, "a")]
-    music_acc, segment_acc = compute_accuracies(gt, pred, limit=15.0)
-    assert music_acc == pytest.approx(0.5)
-    assert segment_acc == 1.0
-
-
-def test_segments_beyond_limit_are_clipped_for_music_accuracy_only():
-    """segment_accuracy não usa `limit` — é contagem por rótulo, não por tempo."""
-    gt = [(0.0, 20.0, "a")]
-    pred = [(0.0, 20.0, "a")]
-    music_acc, segment_acc = compute_accuracies(gt, pred, limit=10.0)
-    assert music_acc == 1.0
-    assert segment_acc == 1.0
+    pred = [(999.0, 1000.0, "a")]
+    assert compute_segment_accuracy(gt, pred) == 1.0
 
 
 def test_multiple_segments_mixed_correctness():
-    gt = [(0.0, 10.0, "a"), (10.0, 20.0, "b")]
-    pred = [(0.0, 10.0, "a"), (10.0, 20.0, "c")]
-    music_acc, segment_acc = compute_accuracies(gt, pred, limit=20.0)
-    assert music_acc == pytest.approx(0.5)
-    assert segment_acc == pytest.approx(0.5)
+    gt = [(0.0, 10.0, "a"), (10.0, 20.0, "b"), (20.0, 30.0, "c")]
+    pred = [(0.0, 10.0, "a"), (10.0, 20.0, "x"), (20.0, 30.0, "c")]
+    assert compute_segment_accuracy(gt, pred) == pytest.approx(2 / 3, abs=1e-4)
 
 
 def _fake_identify_item(item, method, limit=None):
@@ -84,7 +62,6 @@ def test_run_identification_benchmark_aggregates_across_items(dataset_root, monk
 
     assert result["method"] == "dejavu"
     assert result["items_evaluated"] == 2
-    assert result["mean_music_accuracy"] == 1.0
     assert result["mean_segment_accuracy"] == 1.0
     assert set(result["items"]) == {"item-a", "item-b"}
 
