@@ -1,6 +1,10 @@
 .claude/
 __pycache__/
 
+# Specs/planos gerados pela skill superpowers:brainstorming — ferramenta de trabalho
+# local, não faz parte do histórico versionado do projeto.
+docs/superpowers/
+
 # Ferramenta de migração local, usada uma vez para importar tcc/vmdb/dataset.
 # Permanece no disco (necessária para reimportar/atualizar o dataset), mas não
 # faz mais parte do código versionado do projeto.
