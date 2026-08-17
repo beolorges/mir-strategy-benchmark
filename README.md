@@ -18,7 +18,9 @@ pip install -e ".[dev]"
 ```
 
 Para o método `dejavu` (identificação), veja `docker-compose.yml` e instale o extra
-`dejavu` (ver seção abaixo).
+`dejavu` (ver seção abaixo). Para o método `encodec`, instale o extra `encodec`
+(`torch`, `transformers`) — o checkpoint (`facebook/encodec_32khz`) é baixado
+automaticamente do HuggingFace Hub no primeiro uso.
 
 ## Layout do dataset
 
@@ -56,11 +58,11 @@ mirbench segment --video dataset/items/<item_id>/video.mp4 \
 mirbench identify --video dataset/items/<item_id>/video.mp4 \
                   --segments segments.json \
                   --references dataset/items/<item_id>/references \
-                  --method dejavu -o labels.json          # ou --method chroma [--prefilter none]
+                  --method dejavu -o labels.json          # ou chroma [--prefilter none] / encodec
 
 # benchmarks
 mirbench bench-segmentation   --dataset ./dataset --method self_similarity   # ou --method energy
-mirbench bench-identification --dataset ./dataset --method dejavu            # ou --method chroma
+mirbench bench-identification --dataset ./dataset --method dejavu            # ou chroma / encodec
 ```
 
 ## Métodos
@@ -82,8 +84,17 @@ contribuição de cada técnica.
 |---|---|---|
 | `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — veja `docker-compose.yml`. | Fração dos hashes do trecho que bateram com a faixa escolhida, em [0, 1]. |
 | `chroma` | Correlação de Pearson entre croma CQT harmônico (loop-aware — testa múltiplas fases da referência), com pré-filtro opcional por correlação de onset (`--prefilter onset\|none`, `--top-k`, ligado por padrão). | O próprio coeficiente de Pearson do candidato escolhido. |
+| `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15s do trecho e da referência, comparados por cosseno. Requer o extra `encodec` (`torch`, `transformers`). | O próprio cosseno do candidato escolhido. |
 
 `confidence` não tem a mesma escala entre métodos — cada um define a sua.
+
+O desempenho do `encodec` varia bastante por item — em alguns catálogos discrimina bem
+(alta confidence, rótulos variados e corretos), em outros colapsa numa única
+referência que nem aparece no ground truth daquele item, independente de como o trecho
+é agregado (testado: média bruta, recorte no início/meio do trecho, normalização por
+quadro, histograma de códigos discretos — o padrão de colapso persiste). Não é um
+comportamento uniforme; até onde investigamos, parece ligado ao conteúdo específico de
+cada jogo, não a um parâmetro ajustável do método.
 
 ## Métricas
 

@@ -43,11 +43,19 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 `pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval` (core). `mysql-connector-python`,
 `pydub`, `matplotlib` + `dejavu` (git com `--no-deps`, não PyPI) no extra `dejavu`.
-`pytest`, `soundfile` no extra `dev`.
+`torch`, `transformers` no extra `encodec`. `pytest`, `soundfile` no extra `dev`.
 
 ## Métodos registrados
 
 | Registro | Chave | Módulo |
 |---|---|---|
 | `SEGMENTERS` | `self_similarity`, `energy` | `segmentation/self_similarity.py`, `segmentation/energy.py` |
-| `IDENTIFIERS` | `dejavu`, `chroma` | `identification/dejavu.py`, `identification/chroma.py` |
+| `IDENTIFIERS` | `dejavu`, `chroma`, `encodec` | `identification/dejavu.py`, `identification/chroma.py`, `identification/encodec.py` |
+
+## Notas de implementação por método
+
+- `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (15s) antes da
+  média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
+  longos (dataset tem até ~370s) colapsam para um vetor quase constante e perdem todo
+  sinal discriminativo (verificado empiricamente, não é só teoria). Mesmo com a
+  correção, o desempenho varia muito por item — ver README.md.

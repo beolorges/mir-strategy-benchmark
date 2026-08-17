@@ -22,6 +22,10 @@ dejavu = [
     "pydub>=0.25.1",
     "matplotlib>=3.5",
 ]
+encodec = [
+    "torch>=2.0",
+    "transformers>=4.40",
+]
 dev = [
     "pytest>=7.4",
     "soundfile>=0.12",
@@ -41,4 +45,5 @@ packages = ["mirbench"]
 testpaths = ["tests"]
 markers = [
     "docker: requer o MySQL do docker-compose rodando (Dejavu)",
+    "torch: requer torch/transformers instalados (extra encodec)",
 ]
