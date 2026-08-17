@@ -41,6 +41,15 @@ def has_torch() -> bool:
     return True
 
 
+def has_imagebind() -> bool:
+    try:
+        import imagebind  # noqa: F401
+        import torch  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 def sine(freq: float, seconds: float, sr: int = SR, amplitude: float = 0.5) -> np.ndarray:
     """Senoide pura de `freq` Hz."""
     t = np.linspace(0.0, seconds, int(sr * seconds), endpoint=False)

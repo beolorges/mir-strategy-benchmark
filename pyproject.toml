@@ -26,6 +26,15 @@ encodec = [
     "torch>=2.0",
     "transformers>=4.40",
 ]
+# ImageBind (facebookresearch/ImageBind, CC-BY-NC 4.0 — uso não-comercial) não é
+# publicado no PyPI, mas instala limpo direto do git. O único ajuste necessário é
+# fixar setuptools<81: imagebind/data.py importa pkg_resources, removido do
+# setuptools nas versões mais recentes. Baixa automaticamente o checkpoint
+# `imagebind_huge` (~4.5GB) no primeiro uso.
+imagebind = [
+    "imagebind @ git+https://github.com/facebookresearch/ImageBind.git",
+    "setuptools<81",
+]
 dev = [
     "pytest>=7.4",
     "soundfile>=0.12",
@@ -46,4 +55,5 @@ testpaths = ["tests"]
 markers = [
     "docker: requer o MySQL do docker-compose rodando (Dejavu)",
     "torch: requer torch/transformers instalados (extra encodec)",
+    "imagebind: requer o pacote imagebind instalado (extra imagebind, checkpoint ~4.5GB)",
 ]

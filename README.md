@@ -20,7 +20,16 @@ pip install -e ".[dev]"
 Para o método `dejavu` (identificação), veja `docker-compose.yml` e instale o extra
 `dejavu` (ver seção abaixo). Para o método `encodec`, instale o extra `encodec`
 (`torch`, `transformers`) — o checkpoint (`facebook/encodec_32khz`) é baixado
-automaticamente do HuggingFace Hub no primeiro uso.
+automaticamente do HuggingFace Hub no primeiro uso. Para o método `imagebind`,
+instale o extra `imagebind` — o checkpoint (`imagebind_huge`, ~4.5GB) é baixado
+automaticamente no primeiro uso. Duas ressalvas:
+- Licença CC-BY-NC 4.0 (uso não-comercial) — confirme que se aplica ao seu caso.
+- O extra já fixa `setuptools<81` (`imagebind/data.py` importa `pkg_resources`,
+  removido do setuptools em versões recentes). Se o carregamento de áudio falhar com
+  erro de `torchcodec`/bibliotecas nativas do FFmpeg, é porque `torchaudio.load`
+  passou a depender do `torchcodec`, que em versões recentes só reconhece FFmpeg até
+  a versão 6 — `mirbench.identification.imagebind` já contorna isso lendo os WAVs
+  via `soundfile` em vez de deixar o ImageBind chamar `torchaudio.load` direto.
 
 ## Layout do dataset
 
@@ -58,11 +67,11 @@ mirbench segment --video dataset/items/<item_id>/video.mp4 \
 mirbench identify --video dataset/items/<item_id>/video.mp4 \
                   --segments segments.json \
                   --references dataset/items/<item_id>/references \
-                  --method dejavu -o labels.json          # ou chroma [--prefilter none] / encodec
+                  --method dejavu -o labels.json    # ou chroma [--prefilter none] / encodec / imagebind
 
 # benchmarks
 mirbench bench-segmentation   --dataset ./dataset --method self_similarity   # ou --method energy
-mirbench bench-identification --dataset ./dataset --method dejavu            # ou chroma / encodec
+mirbench bench-identification --dataset ./dataset --method dejavu       # ou chroma / encodec / imagebind
 ```
 
 ## Métodos
@@ -85,16 +94,23 @@ contribuição de cada técnica.
 | `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — veja `docker-compose.yml`. | Fração dos hashes do trecho que bateram com a faixa escolhida, em [0, 1]. |
 | `chroma` | Correlação de Pearson entre croma CQT harmônico (loop-aware — testa múltiplas fases da referência), com pré-filtro opcional por correlação de onset (`--prefilter onset\|none`, `--top-k`, ligado por padrão). | O próprio coeficiente de Pearson do candidato escolhido. |
 | `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15s do trecho e da referência, comparados por cosseno. Requer o extra `encodec` (`torch`, `transformers`). | O próprio cosseno do candidato escolhido. |
+| `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): usa a própria amostragem de áudio do ImageBind (3 clipes de 2s distribuídos ao longo da duração, não só do início — evita o colapso por trecho longo que o Encodec tem), comparados por cosseno. Requer o extra `imagebind`. | O próprio cosseno do candidato escolhido. |
 
 `confidence` não tem a mesma escala entre métodos — cada um define a sua.
 
-O desempenho do `encodec` varia bastante por item — em alguns catálogos discrimina bem
-(alta confidence, rótulos variados e corretos), em outros colapsa numa única
-referência que nem aparece no ground truth daquele item, independente de como o trecho
-é agregado (testado: média bruta, recorte no início/meio do trecho, normalização por
-quadro, histograma de códigos discretos — o padrão de colapso persiste). Não é um
-comportamento uniforme; até onde investigamos, parece ligado ao conteúdo específico de
-cada jogo, não a um parâmetro ajustável do método.
+Tanto `encodec` quanto `imagebind` têm desempenho bem variável por item: em alguns
+catálogos discriminam bem (alta confidence, rótulos variados e corretos), em outros
+colapsam numa única referência (às vezes uma que nem aparece no ground truth daquele
+item) que atrai a maioria dos trechos, independente de sua duração ou conteúdo real.
+Para o `encodec` isso foi testado com várias estratégias de agregação (média bruta,
+recorte no início/meio do trecho, normalização por quadro, histograma de códigos
+discretos) e o padrão de colapso persiste — não é um problema de como o trecho é
+resumido. O `imagebind` evita a causa específica que gerava esse colapso no Encodec
+(amostra o áudio inteiro, não só o começo), mas ainda assim mostra o mesmo tipo de
+padrão em alguns itens (uma referência específica dominando com confidence alta,
+mesmo estando errada). Até onde investigamos, isso parece ligado ao conteúdo
+específico de cada jogo (times com muito efeito sonoro sobre a música, catálogos com
+faixas nunca tocadas na janela avaliada), não a um parâmetro ajustável dos métodos.
 
 ## Métricas
 
