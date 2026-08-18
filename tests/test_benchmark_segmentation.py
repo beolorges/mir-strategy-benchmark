@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 import mirbench.benchmark.segmentation as seg_bench
@@ -125,3 +127,137 @@ def test_run_segmentation_benchmark_passes_effective_limit_to_segment_item(datas
 
     # limit=5.0 é menor que o fim do GT (10.0) -> effective_limit = 5.0
     assert captured_limits == [5.0, 5.0]
+
+
+# ── Cache incremental ──────────────────────────────────────────────────────
+
+def _spy_segment_item(calls):
+    def _run(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_perfect_segment_item(item, method, limit=limit)
+    return _run
+
+
+def test_run_segmentation_benchmark_computes_all_items_without_cache(dataset_root, monkeypatch):
+    calls = []
+    monkeypatch.setattr(seg_bench, "segment_item", _spy_segment_item(calls))
+
+    run_segmentation_benchmark(dataset_root, method="self_similarity")
+
+    assert sorted(calls) == ["item-a", "item-b"]
+
+
+def test_run_segmentation_benchmark_reuses_cached_items(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "self_similarity",
+        "items": {
+            "item-a": {
+                "windows": {"0.5s": {"precision": 0.11, "recall": 0.22, "f1": 0.33}},
+                "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0,
+            },
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(seg_bench, "segment_item", _spy_segment_item(calls))
+
+    result = run_segmentation_benchmark(
+        dataset_root, method="self_similarity", windows=(0.5,), cache_path=cache_path,
+    )
+
+    assert calls == ["item-b"]  # item-a veio do cache, não foi recalculado
+    assert result["items"]["item-a"]["windows"]["0.5s"]["f1"] == 0.33
+    assert result["items"]["item-b"]["windows"]["0.5s"]["f1"] == 1.0  # recalculado (perfeito)
+
+
+def test_run_segmentation_benchmark_force_recomputes_everything(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "self_similarity",
+        "items": {
+            "item-a": {"windows": {"0.5s": {"precision": 0.0, "recall": 0.0, "f1": 0.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+            "item-b": {"windows": {"0.5s": {"precision": 0.0, "recall": 0.0, "f1": 0.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(seg_bench, "segment_item", _spy_segment_item(calls))
+
+    result = run_segmentation_benchmark(
+        dataset_root, method="self_similarity", windows=(0.5,), cache_path=cache_path, force=True,
+    )
+
+    assert sorted(calls) == ["item-a", "item-b"]
+    assert result["items"]["item-a"]["windows"]["0.5s"]["f1"] == 1.0
+
+
+def test_run_segmentation_benchmark_force_items_recomputes_only_those(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "self_similarity",
+        "items": {
+            "item-a": {"windows": {"0.5s": {"precision": 0.0, "recall": 0.0, "f1": 0.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+            "item-b": {"windows": {"0.5s": {"precision": 0.0, "recall": 0.0, "f1": 0.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(seg_bench, "segment_item", _spy_segment_item(calls))
+
+    run_segmentation_benchmark(
+        dataset_root, method="self_similarity", windows=(0.5,),
+        cache_path=cache_path, force_items=["item-a"],
+    )
+
+    assert calls == ["item-a"]
+
+
+def test_run_segmentation_benchmark_drops_cached_items_no_longer_in_dataset(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "self_similarity",
+        "items": {
+            "item-a": {"windows": {"0.5s": {"precision": 1.0, "recall": 1.0, "f1": 1.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+            "item-b": {"windows": {"0.5s": {"precision": 1.0, "recall": 1.0, "f1": 1.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+            "item-c-removida": {"windows": {"0.5s": {"precision": 1.0, "recall": 1.0, "f1": 1.0}},
+                                 "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_perfect_segment_item)
+
+    result = run_segmentation_benchmark(
+        dataset_root, method="self_similarity", windows=(0.5,), cache_path=cache_path,
+    )
+
+    assert "item-c-removida" not in result["items"]
+    assert result["items_evaluated"] == 2
+
+
+def test_run_segmentation_benchmark_cache_miss_on_missing_window(dataset_root, tmp_path, monkeypatch):
+    """Cache calculado com uma janela diferente da pedida agora -> recalcula."""
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "self_similarity",
+        "items": {
+            "item-a": {"windows": {"3.0s": {"precision": 1.0, "recall": 1.0, "f1": 1.0}},
+                       "gt_segments": 1, "pred_segments": 1, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(seg_bench, "segment_item", _spy_segment_item(calls))
+
+    run_segmentation_benchmark(
+        dataset_root, method="self_similarity", windows=(0.5,), cache_path=cache_path,
+    )
+
+    # item-a não tinha a janela 0.5s calculada -> precisou recalcular
+    assert "item-a" in calls

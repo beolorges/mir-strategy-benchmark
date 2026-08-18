@@ -43,3 +43,49 @@ def test_bench_segmentation_without_output_still_runs(dataset_root, monkeypatch,
     ])
     out = capsys.readouterr().out
     assert "f1=1.000" in out
+
+
+def test_bench_segmentation_reuses_output_as_cache_on_rerun(dataset_root, tmp_path, monkeypatch):
+    calls = []
+
+    def _spy(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_perfect_segment_item(item, method, limit=limit)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _spy)
+    out = tmp_path / "bench.json"
+
+    _run(monkeypatch, [
+        "bench-segmentation", "--dataset", str(dataset_root),
+        "--method", "self_similarity", "-o", str(out),
+    ])
+    assert sorted(calls) == ["item-a", "item-b"]
+
+    calls.clear()
+    _run(monkeypatch, [
+        "bench-segmentation", "--dataset", str(dataset_root),
+        "--method", "self_similarity", "-o", str(out),
+    ])
+    assert calls == []  # tudo veio do cache (o mesmo -o de antes)
+
+
+def test_bench_segmentation_force_ignores_cache(dataset_root, tmp_path, monkeypatch):
+    calls = []
+
+    def _spy(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_perfect_segment_item(item, method, limit=limit)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _spy)
+    out = tmp_path / "bench.json"
+
+    _run(monkeypatch, [
+        "bench-segmentation", "--dataset", str(dataset_root),
+        "--method", "self_similarity", "-o", str(out),
+    ])
+    calls.clear()
+    _run(monkeypatch, [
+        "bench-segmentation", "--dataset", str(dataset_root),
+        "--method", "self_similarity", "-o", str(out), "--force",
+    ])
+    assert sorted(calls) == ["item-a", "item-b"]

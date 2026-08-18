@@ -13,9 +13,26 @@ mirbench/
 ├── dataset.py           descoberta de items/ no dataset
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
-├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy)
-└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification
+├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), report.py (tabelas do README)
+└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-all, update-readme
 ```
+
+## Cache incremental e tabelas do README
+
+- Os benchmarks são **incrementais**: cada `results/bench_*.json` é também o cache.
+  `run_*_benchmark(cache_path=...)` reaproveita itens já presentes no arquivo apontado
+  e só recalcula os que faltam. `benchmark.load_cached_items` lê o dict `items` de um
+  JSON anterior; um cache ilegível é tratado como ausente, nunca como erro. `force=True`
+  ignora o cache inteiro; `force_items` recalcula só os `item_ids` listados. Isso é o
+  que torna barato acrescentar itens novos ao dataset (só o custo dos itens novos).
+- `bench-all` roda todos os métodos registrados dos dois lados com cache, **segue em
+  frente se um método falhar** (reporta as falhas no fim, não aborta), e no fim chama
+  `update_readme_tables`.
+- As duas tabelas de resultados do README ficam entre marcadores HTML
+  (`<!-- mirbench:results:segmentation -->` / `:identification`). `report.py` regrava só
+  o conteúdo entre os marcadores a partir de `results/*.json` — **não editar os números
+  à mão**; rodar `mirbench update-readme` (ou `bench-all`). Remover os marcadores quebra
+  o update (`ValueError`).
 
 ## Contratos que não podem quebrar
 

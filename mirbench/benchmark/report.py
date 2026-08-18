@@ -1,0 +1,109 @@
+"""Geração das tabelas de resultados do README a partir de `results/*.json`.
+
+As duas tabelas (segmentação e identificação) ficam entre marcadores HTML no
+README; `update_readme_tables` regrava só o que está entre eles, sem tocar no
+resto do arquivo. Ver `mirbench update-readme` / `mirbench bench-all`.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+DEFAULT_RESULTS_DIR = "results"
+
+SEGMENTATION_START = "<!-- mirbench:results:segmentation -->"
+SEGMENTATION_END = "<!-- /mirbench:results:segmentation -->"
+IDENTIFICATION_START = "<!-- mirbench:results:identification -->"
+IDENTIFICATION_END = "<!-- /mirbench:results:identification -->"
+
+SEGMENTATION_WINDOWS = ("0.5s", "3.0s")
+
+
+def _fmt(value: float | None) -> str:
+    return f"{value:.3f}" if value is not None else "-"
+
+
+def _load_results(results_dir: Path, prefix: str) -> list[dict]:
+    entries = []
+    for path in sorted(results_dir.glob(f"{prefix}_*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        entries.append(data)
+    return entries
+
+
+def build_segmentation_table(results_dir: str | Path) -> str:
+    """Tabela markdown de P/R/F1@0.5s e @3s por método, uma linha por
+    `results/bench_segmentation_<método>.json`, ordenada por F1@3s decrescente."""
+    entries = _load_results(Path(results_dir), "bench_segmentation")
+    if not entries:
+        return "_Nenhum resultado de segmentação encontrado em `results/`._"
+
+    rows = []
+    for data in entries:
+        mean = data.get("mean", {})
+        m05 = mean.get(SEGMENTATION_WINDOWS[0], {})
+        m3 = mean.get(SEGMENTATION_WINDOWS[1], {})
+        rows.append((
+            data.get("method", "?"),
+            m05.get("precision"), m05.get("recall"), m05.get("f1"),
+            m3.get("precision"), m3.get("recall"), m3.get("f1"),
+        ))
+    rows.sort(key=lambda r: r[6] if r[6] is not None else -1.0, reverse=True)
+
+    lines = [
+        "| Método | P@0.5s | R@0.5s | F1@0.5s | P@3s | R@3s | F1@3s |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for method, p05, r05, f05, p3, r3, f3 in rows:
+        lines.append(
+            f"| `{method}` | {_fmt(p05)} | {_fmt(r05)} | {_fmt(f05)} | "
+            f"{_fmt(p3)} | {_fmt(r3)} | {_fmt(f3)} |"
+        )
+    return "\n".join(lines)
+
+
+def build_identification_table(results_dir: str | Path) -> str:
+    """Tabela markdown de `segment_accuracy` por método, uma linha por
+    `results/bench_identification_<método>.json`, ordenada por acurácia decrescente."""
+    entries = _load_results(Path(results_dir), "bench_identification")
+    if not entries:
+        return "_Nenhum resultado de identificação encontrado em `results/`._"
+
+    rows = [(data.get("method", "?"), data.get("mean_segment_accuracy")) for data in entries]
+    rows.sort(key=lambda r: r[1] if r[1] is not None else -1.0, reverse=True)
+
+    lines = ["| Método | segment_accuracy |", "|---|---|"]
+    for method, acc in rows:
+        lines.append(f"| `{method}` | {_fmt(acc)} |")
+    return "\n".join(lines)
+
+
+def _replace_between_markers(text: str, start: str, end: str, new_content: str) -> str:
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+    if not pattern.search(text):
+        raise ValueError(f"marcador não encontrado no README: {start} ... {end}")
+    return pattern.sub(f"{start}\n{new_content}\n{end}", text, count=1)
+
+
+def update_readme_tables(
+    readme_path: str | Path,
+    results_dir: str | Path = DEFAULT_RESULTS_DIR,
+) -> None:
+    """Regrava só o conteúdo entre os marcadores de resultados no README, a
+    partir dos arquivos em `results_dir`. O resto do arquivo fica intocado."""
+    path = Path(readme_path)
+    text = path.read_text(encoding="utf-8")
+
+    text = _replace_between_markers(
+        text, SEGMENTATION_START, SEGMENTATION_END, build_segmentation_table(results_dir),
+    )
+    text = _replace_between_markers(
+        text, IDENTIFICATION_START, IDENTIFICATION_END, build_identification_table(results_dir),
+    )
+
+    path.write_text(text, encoding="utf-8")

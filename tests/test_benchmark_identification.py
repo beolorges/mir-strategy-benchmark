@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 import mirbench.benchmark.identification as ident_bench
@@ -93,3 +95,98 @@ def test_run_identification_benchmark_passes_effective_limit_to_identify_item(da
     run_identification_benchmark(dataset_root, method="dejavu")
 
     assert captured_limits == [10.0, 10.0]
+
+
+# ── Cache incremental ──────────────────────────────────────────────────────
+
+def _spy_identify_item(calls):
+    def _run(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit=limit)
+    return _run
+
+
+def test_run_identification_benchmark_computes_all_items_without_cache(dataset_root, monkeypatch):
+    calls = []
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify_item(calls))
+
+    run_identification_benchmark(dataset_root, method="dejavu")
+
+    assert sorted(calls) == ["item-a", "item-b"]
+
+
+def test_run_identification_benchmark_reuses_cached_items(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "dejavu",
+        "items": {"item-a": {"segment_accuracy": 0.42, "effective_limit_sec": 10.0}},
+    }))
+
+    calls = []
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify_item(calls))
+
+    result = run_identification_benchmark(dataset_root, method="dejavu", cache_path=cache_path)
+
+    assert calls == ["item-b"]
+    assert result["items"]["item-a"]["segment_accuracy"] == 0.42
+    assert result["items"]["item-b"]["segment_accuracy"] == 1.0
+
+
+def test_run_identification_benchmark_force_recomputes_everything(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "dejavu",
+        "items": {
+            "item-a": {"segment_accuracy": 0.0, "effective_limit_sec": 10.0},
+            "item-b": {"segment_accuracy": 0.0, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify_item(calls))
+
+    result = run_identification_benchmark(
+        dataset_root, method="dejavu", cache_path=cache_path, force=True,
+    )
+
+    assert sorted(calls) == ["item-a", "item-b"]
+    assert result["items"]["item-a"]["segment_accuracy"] == 1.0
+
+
+def test_run_identification_benchmark_force_items_recomputes_only_those(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "dejavu",
+        "items": {
+            "item-a": {"segment_accuracy": 0.0, "effective_limit_sec": 10.0},
+            "item-b": {"segment_accuracy": 0.0, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    calls = []
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify_item(calls))
+
+    run_identification_benchmark(
+        dataset_root, method="dejavu", cache_path=cache_path, force_items=["item-b"],
+    )
+
+    assert calls == ["item-b"]
+
+
+def test_run_identification_benchmark_drops_cached_items_no_longer_in_dataset(dataset_root, tmp_path, monkeypatch):
+    cache_path = tmp_path / "cache.json"
+    cache_path.write_text(json.dumps({
+        "method": "dejavu",
+        "items": {
+            "item-a": {"segment_accuracy": 1.0, "effective_limit_sec": 10.0},
+            "item-b": {"segment_accuracy": 1.0, "effective_limit_sec": 10.0},
+            "item-c-removida": {"segment_accuracy": 1.0, "effective_limit_sec": 10.0},
+        },
+    }))
+
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    result = run_identification_benchmark(dataset_root, method="dejavu", cache_path=cache_path)
+
+    assert "item-c-removida" not in result["items"]
+    assert result["items_evaluated"] == 2

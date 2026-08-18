@@ -128,28 +128,52 @@ Benchmark completo nos 20 itens validados do dataset (`results/bench_*.json`).
 
 ### Segmentação (boundary F-measure)
 
+<!-- mirbench:results:segmentation -->
 | Método | P@0.5s | R@0.5s | F1@0.5s | P@3s | R@3s | F1@3s |
 |---|---|---|---|---|---|---|
-| `self_similarity` | 0.205 | 0.432 | **0.253** | 0.317 | 0.614 | **0.379** |
+| `self_similarity` | 0.205 | 0.432 | 0.253 | 0.317 | 0.614 | 0.379 |
 | `energy` | 0.125 | 0.293 | 0.140 | 0.228 | 0.443 | 0.225 |
+<!-- /mirbench:results:segmentation -->
 
 A auto-similaridade contribui de forma clara: quase o dobro de F1 em relação ao gate de
 energia sozinho.
 
 ### Identificação (`segment_accuracy`, sobre as fronteiras do ground truth)
 
+<!-- mirbench:results:identification -->
 | Método | segment_accuracy |
 |---|---|
-| `encodec` | **0.378** |
+| `encodec` | 0.378 |
 | `chroma` | 0.353 |
 | `imagebind` | 0.328 |
 | `dejavu` | 0.052 |
+<!-- /mirbench:results:identification -->
 
 Os três métodos baseados em similaridade (croma, embedding acústico, embedding
 semântico) ficam próximos entre si (0.33–0.38) e muito acima do fingerprinting exato
 do Dejavu — esperado, já que o Dejavu depende de casar hashes acústicos exatos, o que
 degrada rápido em áudio de gameplay sem separação de fontes (música + efeitos + voz
 misturados), enquanto os métodos de similaridade toleram melhor esse tipo de ruído.
+
+### Reproduzindo (e o dataset vai crescer)
+
+As duas tabelas acima ficam entre marcadores HTML (`<!-- mirbench:results:* -->`) e são
+regravadas por código — não edite os números à mão. Um comando roda todos os métodos e
+atualiza as tabelas:
+
+```bash
+mirbench bench-all --dataset ./dataset
+```
+
+Isso é **incremental**: cada `results/bench_*.json` serve de cache. Ao rodar de novo,
+só itens ainda não presentes ali são recalculados — então acrescentar itens novos ao
+dataset custa apenas o tempo desses itens, não uma nova rodada completa (que leva horas).
+`bench-all` também segue em frente se um método falhar (ex.: Dejavu sem MySQL), reportando
+as falhas no fim em vez de abortar tudo.
+
+Para forçar recálculo: `--force` (tudo) ou, por benchmark individual, `--force-items <id...>`
+(só os itens listados). Para só regravar as tabelas a partir dos JSONs existentes, sem
+rodar nada: `mirbench update-readme`.
 
 ## Testes
 

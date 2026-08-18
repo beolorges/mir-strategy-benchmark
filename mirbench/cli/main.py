@@ -6,6 +6,8 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
   identify              Entrada 2: vídeo + trechos → trechos rotulados.
   bench-segmentation    Benchmark de segmentação vs ground truth.
   bench-identification  Benchmark de identificação vs ground truth.
+  bench-all             Roda todos os métodos + atualiza as tabelas do README.
+  update-readme         Só regrava as tabelas do README a partir de results/*.json.
 """
 
 import argparse
@@ -73,6 +75,9 @@ def _cmd_bench_segmentation(args: argparse.Namespace) -> None:
         windows=tuple(args.windows),
         item_ids=args.items,
         limit=args.limit,
+        cache_path=args.output,
+        force=args.force,
+        force_items=args.force_items,
     )
     for window, scores in result["mean"].items():
         print(f"  janela={window}  precision={scores['precision']:.3f}  "
@@ -91,12 +96,68 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         method=args.method,
         limit=args.limit,
         item_ids=args.items,
+        cache_path=args.output,
+        force=args.force,
+        force_items=args.force_items,
     )
     print(f"  segment_accuracy={result['mean_segment_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
+
+
+def _cmd_update_readme(args: argparse.Namespace) -> None:
+    from mirbench.benchmark.report import update_readme_tables
+
+    update_readme_tables(args.readme, results_dir=args.results_dir)
+    print(f"Tabelas de {args.readme} atualizadas a partir de {args.results_dir}/")
+
+
+def _cmd_bench_all(args: argparse.Namespace) -> None:
+    from mirbench.benchmark import save_benchmark
+    from mirbench.benchmark.identification import run_identification_benchmark
+    from mirbench.benchmark.report import update_readme_tables
+    from mirbench.benchmark.segmentation import run_segmentation_benchmark
+
+    results_dir = Path(args.results_dir)
+    failures: list[tuple[str, str, Exception]] = []
+
+    for method in SEGMENTERS:
+        out_path = results_dir / f"bench_segmentation_{method}.json"
+        print(f"\n== bench-segmentation --method {method} ==")
+        try:
+            result = run_segmentation_benchmark(
+                dataset_root=args.dataset, method=method,
+                cache_path=out_path, force=args.force,
+            )
+            save_benchmark(result, out_path)
+            print(f"  ok — {result['items_evaluated']} item(s) -> {out_path}")
+        except Exception as exc:
+            print(f"  [FALHOU] {exc}")
+            failures.append(("segmentation", method, exc))
+
+    for method in IDENTIFIERS:
+        out_path = results_dir / f"bench_identification_{method}.json"
+        print(f"\n== bench-identification --method {method} ==")
+        try:
+            result = run_identification_benchmark(
+                dataset_root=args.dataset, method=method,
+                cache_path=out_path, force=args.force,
+            )
+            save_benchmark(result, out_path)
+            print(f"  ok — {result['items_evaluated']} item(s) -> {out_path}")
+        except Exception as exc:
+            print(f"  [FALHOU] {exc}")
+            failures.append(("identification", method, exc))
+
+    update_readme_tables(args.readme, results_dir=results_dir)
+    print(f"\nTabelas de {args.readme} atualizadas a partir de {results_dir}/")
+
+    if failures:
+        print(f"\n{len(failures)} método(s) falharam:")
+        for kind, method, exc in failures:
+            print(f"  - {kind}/{method}: {exc}")
 
 
 def main() -> None:
@@ -163,6 +224,14 @@ def main() -> None:
         help="Limite de tempo em segundos por item (default: 1800.0)",
     )
     sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
+    sp.add_argument(
+        "--force", action="store_true",
+        help="Ignora o cache em --output e recalcula todos os itens",
+    )
+    sp.add_argument(
+        "--force-items", nargs="+",
+        help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
+    )
 
     sp = subparsers.add_parser(
         "bench-identification",
@@ -179,6 +248,40 @@ def main() -> None:
         help="Limite de tempo em segundos por item (default: 1800.0)",
     )
     sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
+    sp.add_argument(
+        "--force", action="store_true",
+        help="Ignora o cache em --output e recalcula todos os itens",
+    )
+    sp.add_argument(
+        "--force-items", nargs="+",
+        help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
+    )
+
+    sp = subparsers.add_parser(
+        "update-readme",
+        help="Regrava as tabelas de resultados do README a partir de results/*.json.",
+    )
+    sp.add_argument("--readme", default="README.md", help="Caminho do README (default: README.md)")
+    sp.add_argument(
+        "--results-dir", default="results",
+        help="Pasta com os bench_*.json (default: results)",
+    )
+
+    sp = subparsers.add_parser(
+        "bench-all",
+        help="Roda bench-segmentation e bench-identification pra todos os métodos "
+             "registrados, com cache incremental, e atualiza as tabelas do README.",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument(
+        "--results-dir", default="results",
+        help="Pasta onde salvar/ler bench_*.json (default: results)",
+    )
+    sp.add_argument("--readme", default="README.md", help="Caminho do README (default: README.md)")
+    sp.add_argument(
+        "--force", action="store_true",
+        help="Ignora o cache e recalcula todos os itens de todos os métodos",
+    )
 
     args = parser.parse_args()
 
@@ -193,6 +296,10 @@ def main() -> None:
         _cmd_bench_segmentation(args)
     elif args.command == "bench-identification":
         _cmd_bench_identification(args)
+    elif args.command == "update-readme":
+        _cmd_update_readme(args)
+    elif args.command == "bench-all":
+        _cmd_bench_all(args)
 
 
 if __name__ == "__main__":

@@ -46,3 +46,49 @@ def test_bench_identification_without_output_still_runs(dataset_root, monkeypatc
     ])
     out = capsys.readouterr().out
     assert "segment_accuracy=1.0" in out
+
+
+def test_bench_identification_reuses_output_as_cache_on_rerun(dataset_root, tmp_path, monkeypatch):
+    calls = []
+
+    def _spy(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit=limit)
+
+    monkeypatch.setattr(ident_bench, "identify_item", _spy)
+    out = tmp_path / "bench.json"
+
+    _run(monkeypatch, [
+        "bench-identification", "--dataset", str(dataset_root),
+        "--method", "dejavu", "-o", str(out),
+    ])
+    assert sorted(calls) == ["item-a", "item-b"]
+
+    calls.clear()
+    _run(monkeypatch, [
+        "bench-identification", "--dataset", str(dataset_root),
+        "--method", "dejavu", "-o", str(out),
+    ])
+    assert calls == []
+
+
+def test_bench_identification_force_items_recomputes_only_those(dataset_root, tmp_path, monkeypatch):
+    calls = []
+
+    def _spy(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit=limit)
+
+    monkeypatch.setattr(ident_bench, "identify_item", _spy)
+    out = tmp_path / "bench.json"
+
+    _run(monkeypatch, [
+        "bench-identification", "--dataset", str(dataset_root),
+        "--method", "dejavu", "-o", str(out),
+    ])
+    calls.clear()
+    _run(monkeypatch, [
+        "bench-identification", "--dataset", str(dataset_root),
+        "--method", "dejavu", "-o", str(out), "--force-items", "item-a",
+    ])
+    assert calls == ["item-a"]

@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Sequence
 
 from mirbench.audio import SR, extract_audio, load_waveform
+from mirbench.benchmark import load_cached_items
 from mirbench.dataset import Item, load_dataset
 from mirbench.identification import IDENTIFIERS
 from mirbench.schemas import IdentificationResult, LabeledSegment, Segment, SegmentationResult, label_segments
@@ -72,14 +73,32 @@ def run_identification_benchmark(
     method: str,
     limit: float = DEFAULT_LIMIT_SEC,
     item_ids: list[str] | None = None,
+    cache_path: str | Path | None = None,
+    force: bool = False,
+    force_items: list[str] | None = None,
 ) -> dict:
-    """Roda `method` sobre o ground truth de todo item e mede segment_accuracy."""
+    """Roda `method` sobre o ground truth de todo item e mede segment_accuracy.
+
+    Se `cache_path` aponta pra um `results/bench_identification_*.json` de uma
+    rodada anterior, itens já presentes lá são reaproveitados em vez de
+    recalculados — rodar de novo com o mesmo `cache_path` só processa itens
+    novos. `force=True` ignora o cache inteiro; `force_items` recalcula só os
+    item_ids listados.
+    """
     items = load_dataset(dataset_root, item_ids=item_ids)
     if not items:
         raise ValueError(f"nenhum item encontrado em {dataset_root}")
 
+    cached = {} if force else load_cached_items(cache_path)
+    force_items_set = set(force_items or [])
+
     per_item: dict[str, dict] = {}
     for item in items:
+        cached_entry = cached.get(item.item_id)
+        if item.item_id not in force_items_set and cached_entry is not None:
+            per_item[item.item_id] = cached_entry
+            continue
+
         gt_triples = _to_triples(item.ground_truth().segments)
         last_gt_end = max((e for _, e, _ in gt_triples), default=0.0)
         effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
