@@ -42,13 +42,17 @@ def compute_segment_accuracy(gt: list[Segment3], pred: list[Segment3]) -> float:
     return round(correct / len(gt), 4)
 
 
-def identify_item(item: Item, method: str, limit: float | None = None) -> IdentificationResult:
+def identify_item(
+    item: Item,
+    method: str,
+    limit: float | None = None,
+    source_separation: str = "none",
+) -> IdentificationResult:
     """Roda `method` sobre as fronteiras do ground truth do item (segmentação oráculo).
 
-    `limit`, se dado, trunca o áudio carregado a esse tanto de segundos — os
-    vídeos deste dataset variam de ~15 min a mais de 4h, mas o ground truth
-    nunca passa de ~30 min, então carregar o vídeo inteiro é desperdício (e,
-    para os mais longos, caro).
+    `source_separation="cinematic"` aplica o separador BandIt Plus ao áudio de
+    consulta antes de chamar o identificador. As referências não são separadas
+    (já são trilhas limpas). Requer o extra `ossl` + `MIRBENCH_MSS_DIR`.
     """
     gt = item.ground_truth()
     seg_result = SegmentationResult(
@@ -60,6 +64,11 @@ def identify_item(item: Item, method: str, limit: float | None = None) -> Identi
 
     wav_path = extract_audio(item.video_path)
     y = load_waveform(wav_path, sr=SR, duration=limit)
+
+    if source_separation == "cinematic":
+        from mirbench.preprocessing.source_separation import separate_music_stem
+        y = separate_music_stem(y, SR)
+
     times = [(s.start_time, s.end_time) for s in gt.segments]
 
     identifier = IDENTIFIERS[method]
@@ -76,6 +85,7 @@ def run_identification_benchmark(
     cache_path: str | Path | None = None,
     force: bool = False,
     force_items: list[str] | None = None,
+    source_separation: str = "none",
 ) -> dict:
     """Roda `method` sobre o ground truth de todo item e mede segment_accuracy.
 
@@ -103,7 +113,10 @@ def run_identification_benchmark(
         last_gt_end = max((e for _, e, _ in gt_triples), default=0.0)
         effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
 
-        pred_triples = _to_triples(identify_item(item, method, limit=effective_limit).segments)
+        pred_triples = _to_triples(
+            identify_item(item, method, limit=effective_limit,
+                          source_separation=source_separation).segments
+        )
         segment_acc = compute_segment_accuracy(gt_triples, pred_triples)
 
         per_item[item.item_id] = {

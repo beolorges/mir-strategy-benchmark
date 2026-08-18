@@ -47,6 +47,10 @@ def _cmd_identify(args: argparse.Namespace) -> None:
     wav_path = extract_audio(video_path)
     y = load_waveform(wav_path, sr=SR)
 
+    if args.source_separation == "cinematic":
+        from mirbench.preprocessing.source_separation import separate_music_stem
+        y = separate_music_stem(y, SR)
+
     segmentation = SegmentationResult.load(args.segments)
     times = [(s.start_time, s.end_time) for s in segmentation.segments]
 
@@ -99,6 +103,7 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         cache_path=args.output,
         force=args.force,
         force_items=args.force_items,
+        source_separation=args.source_separation,
     )
     print(f"  segment_accuracy={result['mean_segment_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
@@ -203,6 +208,12 @@ def main() -> None:
         "--top-k", type=int, default=None,
         help="Só para --method chroma: tamanho do top-K do pré-filtro (default do método: 5)",
     )
+    sp.add_argument(
+        "--source-separation", choices=["none", "cinematic"], default="none",
+        dest="source_separation",
+        help="Separação de fontes aplicada ao áudio de consulta antes da identificação "
+             "(default: none; cinematic=BandIt Plus, requer extra ossl + MIRBENCH_MSS_DIR)",
+    )
     sp.add_argument("-o", "--output", required=True, help="Caminho do JSON de saída")
 
     sp = subparsers.add_parser(
@@ -255,6 +266,11 @@ def main() -> None:
     sp.add_argument(
         "--force-items", nargs="+",
         help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
+    )
+    sp.add_argument(
+        "--source-separation", choices=["none", "cinematic"], default="none",
+        dest="source_separation",
+        help="Separação de fontes aplicada ao áudio de consulta (default: none)",
     )
 
     sp = subparsers.add_parser(

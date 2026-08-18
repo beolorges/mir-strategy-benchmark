@@ -43,7 +43,7 @@ def test_multiple_segments_mixed_correctness():
     assert compute_segment_accuracy(gt, pred) == pytest.approx(2 / 3, abs=1e-4)
 
 
-def _fake_identify_item(item, method, limit=None):
+def _fake_identify_item(item, method, limit=None, source_separation="none"):
     """Stub de injeção: devolve o próprio ground truth (accuracy perfeita)."""
     gt = item.ground_truth()
     return IdentificationResult(
@@ -87,7 +87,7 @@ def test_run_identification_benchmark_passes_effective_limit_to_identify_item(da
     não deve ser repassado cru — o efetivo é min(limit, fim do GT)."""
     captured_limits = []
 
-    def _spy_identify_item(item, method, limit=None):
+    def _spy_identify_item(item, method, limit=None, source_separation="none"):
         captured_limits.append(limit)
         return _fake_identify_item(item, method, limit=limit)
 
@@ -100,7 +100,7 @@ def test_run_identification_benchmark_passes_effective_limit_to_identify_item(da
 # ── Cache incremental ──────────────────────────────────────────────────────
 
 def _spy_identify_item(calls):
-    def _run(item, method, limit=None):
+    def _run(item, method, limit=None, source_separation="none"):
         calls.append(item.item_id)
         return _fake_identify_item(item, method, limit=limit)
     return _run

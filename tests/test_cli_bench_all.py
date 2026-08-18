@@ -35,7 +35,7 @@ def _fake_perfect_segment_item(item, method, limit=None):
     )
 
 
-def _fake_identify_item(item, method, limit=None):
+def _fake_identify_item(item, method, limit=None, source_separation="none"):
     gt = item.ground_truth()
     return IdentificationResult(
         item_id=gt.item_id,
@@ -81,7 +81,7 @@ def test_bench_all_runs_every_method_and_updates_readme(dataset_root, tmp_path, 
 
 
 def test_bench_all_continues_past_a_failing_method(dataset_root, tmp_path, monkeypatch, capsys):
-    def _boom_identify(item, method, limit=None):
+    def _boom_identify(item, method, limit=None, source_separation="none"):
         if method == "dejavu":
             raise RuntimeError("MySQL fora do ar")
         return _fake_identify_item(item, method, limit=limit)
@@ -114,7 +114,7 @@ def test_bench_all_reuses_cache_on_rerun(dataset_root, tmp_path, monkeypatch):
         seg_calls.append((method, item.item_id))
         return _fake_perfect_segment_item(item, method, limit=limit)
 
-    def _id_spy(item, method, limit=None):
+    def _id_spy(item, method, limit=None, source_separation="none"):
         id_calls.append((method, item.item_id))
         return _fake_identify_item(item, method, limit=limit)
 
