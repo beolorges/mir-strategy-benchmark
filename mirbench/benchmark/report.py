@@ -1,6 +1,6 @@
 """Geração das tabelas de resultados do README a partir de `results/*.json`.
 
-As duas tabelas (segmentação e identificação) ficam entre marcadores HTML no
+As três tabelas (segmentação, identificação, pipeline) ficam entre marcadores HTML no
 README; `update_readme_tables` regrava só o que está entre eles, sem tocar no
 resto do arquivo. Ver `mirbench update-readme` / `mirbench bench-all`.
 """
@@ -17,6 +17,8 @@ SEGMENTATION_START = "<!-- mirbench:results:segmentation -->"
 SEGMENTATION_END = "<!-- /mirbench:results:segmentation -->"
 IDENTIFICATION_START = "<!-- mirbench:results:identification -->"
 IDENTIFICATION_END = "<!-- /mirbench:results:identification -->"
+PIPELINE_START = "<!-- mirbench:results:pipeline -->"
+PIPELINE_END = "<!-- /mirbench:results:pipeline -->"
 
 SEGMENTATION_WINDOWS = ("0.5s", "3.0s")
 
@@ -83,6 +85,31 @@ def build_identification_table(results_dir: str | Path) -> str:
     return "\n".join(lines)
 
 
+def build_pipeline_table(results_dir: str | Path) -> str:
+    """Tabela markdown de frame_accuracy por combinação seg×id, a partir de
+    `results/bench_pipeline_<seg>_<id>.json`, ordenada por frame_accuracy decrescente."""
+    entries = _load_results(Path(results_dir), "bench_pipeline")
+    if not entries:
+        return "_Nenhum resultado de pipeline encontrado em `results/`._"
+
+    rows = [
+        (
+            data.get("seg_method", "?"),
+            data.get("id_method", "?"),
+            data.get("source_separation", "none"),
+            data.get("mean_frame_accuracy"),
+        )
+        for data in entries
+    ]
+    rows.sort(key=lambda r: r[3] if r[3] is not None else -1.0, reverse=True)
+
+    lines = ["| Segmentador | Identificador | Sep. fontes | frame_accuracy |", "|---|---|---|---|"]
+    for seg, idn, sep, fa in rows:
+        sep_label = sep if sep != "none" else "-"
+        lines.append(f"| `{seg}` | `{idn}` | {sep_label} | {_fmt(fa)} |")
+    return "\n".join(lines)
+
+
 def _replace_between_markers(text: str, start: str, end: str, new_content: str) -> str:
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
     if not pattern.search(text):
@@ -105,5 +132,9 @@ def update_readme_tables(
     text = _replace_between_markers(
         text, IDENTIFICATION_START, IDENTIFICATION_END, build_identification_table(results_dir),
     )
+    if PIPELINE_START in text:
+        text = _replace_between_markers(
+            text, PIPELINE_START, PIPELINE_END, build_pipeline_table(results_dir),
+        )
 
     path.write_text(text, encoding="utf-8")

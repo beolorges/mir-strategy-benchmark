@@ -13,8 +13,9 @@ mirbench/
 ├── dataset.py           descoberta de items/ no dataset
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
-├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), report.py (tabelas do README)
-└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-all, update-readme
+├── preprocessing/       source_separation.py (BandIt Plus via MSST subprocess)
+├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), report.py (tabelas do README)
+└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-pipeline, bench-all, update-readme
 ```
 
 ## Cache incremental e tabelas do README
@@ -27,12 +28,15 @@ mirbench/
   que torna barato acrescentar itens novos ao dataset (só o custo dos itens novos).
 - `bench-all` roda todos os métodos registrados dos dois lados com cache, **segue em
   frente se um método falhar** (reporta as falhas no fim, não aborta), e no fim chama
-  `update_readme_tables`.
-- As duas tabelas de resultados do README ficam entre marcadores HTML
-  (`<!-- mirbench:results:segmentation -->` / `:identification`). `report.py` regrava só
-  o conteúdo entre os marcadores a partir de `results/*.json` — **não editar os números
-  à mão**; rodar `mirbench update-readme` (ou `bench-all`). Remover os marcadores quebra
-  o update (`ValueError`).
+  `update_readme_tables`. **`bench-pipeline` não é incluído no `bench-all`** — requer
+  escolha explícita de par (segmentador, identificador).
+- As três tabelas de resultados do README ficam entre marcadores HTML
+  (`<!-- mirbench:results:segmentation -->`, `:identification`, `:pipeline`).
+  `report.py` regrava só o conteúdo entre os marcadores a partir de `results/*.json`
+  — **não editar os números à mão**; rodar `mirbench update-readme` (ou `bench-all`).
+  Remover os dois primeiros marcadores quebra o update (`ValueError`); o marcador de
+  pipeline é opcional — se não estiver no README, `update_readme_tables` pula essa
+  tabela silenciosamente.
 
 ## Contratos que não podem quebrar
 
@@ -61,13 +65,17 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 `pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval` (core). `mysql-connector-python`,
 `pydub`, `matplotlib` + `dejavu` (git com `--no-deps`, não PyPI) no extra `dejavu`.
 `torch`, `transformers` no extra `encodec`. `imagebind` (git, CC-BY-NC 4.0) +
-`setuptools<81` no extra `imagebind`. `pytest`, `soundfile` no extra `dev`.
+`setuptools<81` no extra `imagebind`. `ml-collections`, `omegaconf`, `pytorch-lightning`,
+`asteroid-filterbanks`, `pb-bss-eval`, `spafe==0.3.2`, `pedalboard`, `torch-audiomentations`,
+`audiomentations==0.24.0`, `pyAudioAnalysis>=0.3.14`, `panns-inference>=0.1.1` no extra
+`ossl` (requer clone de ZFTurbo/MSST em `MIRBENCH_MSS_DIR`; `asteroid` instalar com
+`--no-deps` — `pesq` não compila em Python 3.11/Windows). `pytest`, `soundfile` no extra `dev`.
 
 ## Métodos registrados
 
 | Registro | Chave | Módulo |
 |---|---|---|
-| `SEGMENTERS` | `self_similarity`, `energy` | `segmentation/self_similarity.py`, `segmentation/energy.py` |
+| `SEGMENTERS` | `self_similarity`, `energy`, `music_events` | `segmentation/self_similarity.py`, `segmentation/energy.py`, `segmentation/music_events.py` |
 | `IDENTIFIERS` | `dejavu`, `chroma`, `encodec`, `imagebind` | `identification/dejavu.py`, `identification/chroma.py`, `identification/encodec.py`, `identification/imagebind.py` |
 
 ## Notas de implementação por método
@@ -87,3 +95,22 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   completo. **Cuidado**: não tente "consertar" isso trocando a versão do `torchaudio`
   — já foi tentado (downgrade pra 2.4.0) e isso puxa uma versão de `torch` incompatível
   com o `numpy` já instalado, quebrando os outros métodos (`encodec` inclusive).
+- `music_events.py`: não usa `pyAudioAnalysis.audioSegmentation.silence_removal`
+  diretamente — o dep chain desse pacote (`hmmlearn`, `eyed3`, `imbalanced-learn`,
+  `plotly`, ...) é muito pesado para Windows; o algoritmo de silêncio (energia por
+  frame, threshold = 0.2*Ehigh + 0.8*Elow, Elow/Ehigh = decil inf/sup) foi replicado
+  diretamente em `_silence_removal`. PANNs Cnn14 (`panns-inference`) usa `wget` para
+  baixar checkpoints, que não existe no Windows — o `music_events.py` baixa o checkpoint
+  via `urllib.request.urlretrieve` antes de instanciar `AudioTagging`, e o CSV de labels
+  do AudioSet (`panns_data/class_labels_indices.csv`) precisa existir em `~/panns_data/`
+  (também baixável via urllib; `panns_inference.config` baixa com `wget` no import, então
+  deve ser pré-baixado antes do primeiro import em Windows).
+- `bench-pipeline` (`benchmark/pipeline.py`): combina `segment_item` + `identify_item`
+  e mede `frame_accuracy` (grade 1s). **Não** faz parte do `bench-all` — requer escolha
+  explícita de par. O cache usa o mesmo mecanismo de `load_cached_items` dos outros
+  benchmarks. O marcador de pipeline no README é opcional; se ausente, `update_readme_tables`
+  ignora silenciosamente (não levanta `ValueError`).
+- `source_separation.py` (`preprocessing/`): invoca `inference.py` do MSST via
+  subprocess (não importa o código de treino). Config BandIt Plus e checkpoint (~142MB)
+  são baixados para `~/.cache/mirbench/` no primeiro uso. O stem de saída está em
+  `out/input/music.wav`. Requer `MIRBENCH_MSS_DIR` apontando para clone local do MSST.
