@@ -1,77 +1,265 @@
-"""Testes da métrica frame-level (pipeline.py). Sem modelos — Python puro."""
+"""Testes da métrica frame-level e do run_pipeline_benchmark."""
+
+import json
 
 import pytest
 
-from mirbench.benchmark.pipeline import NO_MUSIC, frame_accuracy, frame_labels
+import mirbench.benchmark.identification as ident_bench
+import mirbench.benchmark.pipeline as pipeline_mod
+import mirbench.benchmark.segmentation as seg_bench
+from mirbench.benchmark.pipeline import (
+    NO_MUSIC,
+    frame_accuracy,
+    frame_labels,
+    run_pipeline_benchmark,
+)
+from mirbench.schemas import (
+    IdentificationResult,
+    LabeledSegment,
+    Segment,
+    SegmentationResult,
+)
 
 
-def _labeled(segments):
-    """Converte [(start, end, label), ...] para lista de tuplas (3-element)."""
-    return segments
-
-
-# ---------------------------------------------------------------------------
-# frame_labels
-# ---------------------------------------------------------------------------
+# ── frame_labels ──────────────────────────────────────────────────────────────
 
 def test_frame_labels_perfect_coverage():
-    """Um segmento cobrindo exatamente [0, 3) → 3 frames com o rótulo correto."""
-    segs = [(0.0, 3.0, "track_a")]
-    labels = frame_labels(segs, resolution=1.0, limit=3.0)
-    assert labels == ["track_a", "track_a", "track_a"]
+    """Um único segmento cobrindo toda a duração — todos os frames recebem o rótulo."""
+    segs = [(0.0, 10.0, "a")]
+    labels = frame_labels(segs, resolution=1.0, limit=10.0)
+    assert len(labels) == 10
+    assert all(lb == "a" for lb in labels)
 
 
 def test_frame_labels_gap_becomes_no_music():
-    """Dois segmentos com gap de 1s → frame central = NO_MUSIC."""
-    segs = [(0.0, 1.0, "track_a"), (2.0, 3.0, "track_b")]
-    labels = frame_labels(segs, resolution=1.0, limit=3.0)
-    assert labels == ["track_a", NO_MUSIC, "track_b"]
+    """Gap entre segmentos → frames no gap recebem NO_MUSIC."""
+    segs = [(0.0, 3.0, "a"), (7.0, 10.0, "b")]
+    labels = frame_labels(segs, resolution=1.0, limit=10.0)
+    assert labels[0] == "a"   # centro 0.5s → coberto por "a"
+    assert labels[2] == "a"   # centro 2.5s → coberto por "a"
+    assert labels[3] == NO_MUSIC  # centro 3.5s → gap
+    assert labels[6] == NO_MUSIC  # centro 6.5s → gap
+    assert labels[7] == "b"   # centro 7.5s → coberto por "b"
 
 
 def test_frame_labels_empty_segments():
     """Sem segmentos → todos os frames são NO_MUSIC."""
-    labels = frame_labels([], resolution=1.0, limit=3.0)
-    assert labels == [NO_MUSIC, NO_MUSIC, NO_MUSIC]
+    labels = frame_labels([], resolution=1.0, limit=5.0)
+    assert len(labels) == 5
+    assert all(lb == NO_MUSIC for lb in labels)
 
 
 def test_frame_labels_zero_limit():
-    """limit=0 → lista vazia."""
-    labels = frame_labels([(0.0, 10.0, "x")], resolution=1.0, limit=0.0)
-    assert labels == []
+    """Limite zero → lista vazia."""
+    assert frame_labels([(0.0, 10.0, "a")], resolution=1.0, limit=0.0) == []
 
 
 def test_frame_labels_half_second_resolution():
-    """Resolução de 0.5s: centros em 0.25 e 0.75 → ambos dentro de [0, 1)."""
-    segs = [(0.0, 1.0, "track_a")]
-    labels = frame_labels(segs, resolution=0.5, limit=1.0)
-    assert labels == ["track_a", "track_a"]
+    """Resolução de 0.5s: 10s → 20 frames."""
+    segs = [(0.0, 10.0, "x")]
+    labels = frame_labels(segs, resolution=0.5, limit=10.0)
+    assert len(labels) == 20
+    assert all(lb == "x" for lb in labels)
 
 
 def test_frame_labels_boundary_edge():
-    """Segmento [0, 2): centro do frame 1 está em 1.5 → frame 1 = NO_MUSIC (fora)."""
-    segs = [(0.0, 2.0, "track_a")]
-    # Com resolution=1.0, limit=3.0 → frames: centro 0.5, 1.5, 2.5
-    # Segmento [0, 2): cobre 0.5 e 1.5; NÃO cobre 2.5
+    """Centro do frame exatamente na borda do segmento não deve cair dentro."""
+    # seg cobre [0, 1), centro do frame 1 = 1.5s → fora do seg → NO_MUSIC
+    segs = [(0.0, 1.0, "a")]
     labels = frame_labels(segs, resolution=1.0, limit=3.0)
-    assert labels == ["track_a", "track_a", NO_MUSIC]
+    assert labels[0] == "a"
+    assert labels[1] == NO_MUSIC
+    assert labels[2] == NO_MUSIC
 
 
-# ---------------------------------------------------------------------------
-# frame_accuracy
-# ---------------------------------------------------------------------------
+# ── frame_accuracy ────────────────────────────────────────────────────────────
 
 def test_frame_accuracy_perfect():
     assert frame_accuracy(["a", "b", "c"], ["a", "b", "c"]) == 1.0
 
 
 def test_frame_accuracy_all_wrong():
-    assert frame_accuracy(["a", "a", "a"], ["b", "b", "b"]) == 0.0
+    assert frame_accuracy(["a", "b"], ["x", "y"]) == 0.0
 
 
 def test_frame_accuracy_partial():
-    result = frame_accuracy(["a", "a", NO_MUSIC], ["a", "b", NO_MUSIC])
-    assert result == pytest.approx(2 / 3, rel=1e-4)
+    acc = frame_accuracy(["a", "b", "c", "d"], ["a", "b", "x", "x"])
+    assert acc == pytest.approx(0.5, abs=1e-4)
 
 
 def test_frame_accuracy_empty():
     assert frame_accuracy([], []) == 0.0
+
+
+# ── run_pipeline_benchmark ────────────────────────────────────────────────────
+
+def _fake_segment_item(item, method, limit=None):
+    gt = item.ground_truth()
+    return SegmentationResult(
+        item_id=gt.item_id,
+        video_file=gt.video_file,
+        method=method,
+        segments=[Segment(start_time=s.start_time, end_time=s.end_time) for s in gt.segments],
+    )
+
+
+def _fake_identify_item(item, method, limit=None, source_separation="none"):
+    gt = item.ground_truth()
+    return IdentificationResult(
+        item_id=gt.item_id,
+        video_file=gt.video_file,
+        method=method,
+        segments=[
+            LabeledSegment(start_time=s.start_time, end_time=s.end_time, file=s.file)
+            for s in gt.segments
+        ],
+    )
+
+
+def test_run_pipeline_benchmark_perfect_pipeline(dataset_root, monkeypatch):
+    """Segmentação + identificação perfeitas → frame_accuracy = 1.0."""
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="self_similarity", id_method="chroma",
+    )
+    assert result["seg_method"] == "self_similarity"
+    assert result["id_method"] == "chroma"
+    assert result["items_evaluated"] == 2
+    assert result["mean_frame_accuracy"] == 1.0
+
+
+def test_run_pipeline_benchmark_aggregates_two_items(dataset_root, monkeypatch):
+    """mean_frame_accuracy é a média dos dois items."""
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="self_similarity", id_method="chroma",
+    )
+    assert set(result["items"]) == {"item-a", "item-b"}
+    for v in result["items"].values():
+        assert "frame_accuracy" in v
+        assert "effective_limit_sec" in v
+
+
+def test_run_pipeline_benchmark_empty_dataset_raises(tmp_path):
+    (tmp_path / "items").mkdir()
+    with pytest.raises(ValueError):
+        run_pipeline_benchmark(tmp_path, seg_method="energy", id_method="chroma")
+
+
+def test_run_pipeline_benchmark_source_separation_propagated(dataset_root, monkeypatch):
+    """source_separation é passado para identify_item."""
+    sep_values = []
+
+    def _spy_identify(item, method, limit=None, source_separation="none"):
+        sep_values.append(source_separation)
+        return _fake_identify_item(item, method, limit=limit)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _spy_identify)
+
+    run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma",
+        source_separation="cinematic",
+    )
+    assert all(v == "cinematic" for v in sep_values)
+    assert len(sep_values) == 2
+
+
+def test_run_pipeline_benchmark_cache_reuse(dataset_root, tmp_path, monkeypatch):
+    """Items já no cache não chamam segment_item nem identify_item."""
+    cache = tmp_path / "pipe.json"
+    cache.write_text(json.dumps({
+        "seg_method": "energy",
+        "id_method": "chroma",
+        "items": {
+            "item-a": {"frame_accuracy": 0.75, "effective_limit_sec": 10.0,
+                       "gt_segments": 1, "pred_segments": 1},
+            "item-b": {"frame_accuracy": 0.80, "effective_limit_sec": 10.0,
+                       "gt_segments": 1, "pred_segments": 1},
+        },
+    }))
+
+    seg_calls: list[str] = []
+    id_calls:  list[str] = []
+
+    def _seg_spy(item, method, limit=None):
+        seg_calls.append(item.item_id)
+        return _fake_segment_item(item, method, limit=limit)
+
+    def _id_spy(item, method, limit=None, source_separation="none"):
+        id_calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit=limit)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _seg_spy)
+    monkeypatch.setattr(ident_bench, "identify_item", _id_spy)
+
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma", cache_path=cache,
+    )
+    assert seg_calls == []
+    assert id_calls  == []
+    assert result["items"]["item-a"]["frame_accuracy"] == 0.75
+
+
+def test_run_pipeline_benchmark_force_recomputes(dataset_root, tmp_path, monkeypatch):
+    """force=True ignora o cache."""
+    calls = []
+
+    def _seg_spy(item, method, limit=None):
+        calls.append(item.item_id)
+        return _fake_segment_item(item, method, limit=limit)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _seg_spy)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    cache = tmp_path / "pipe.json"
+    run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma", cache_path=cache,
+    )
+    calls.clear()
+    run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma",
+        cache_path=cache, force=True,
+    )
+    assert sorted(calls) == ["item-a", "item-b"]
+
+
+# ── CLI bench-pipeline ────────────────────────────────────────────────────────
+
+import sys
+from mirbench.cli.main import main
+
+
+def _run(monkeypatch, argv):
+    monkeypatch.setattr(sys, "argv", ["mirbench", *argv])
+    main()
+
+
+def test_cli_bench_pipeline_writes_json(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    out = tmp_path / "pipe.json"
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "energy", "--id-method", "chroma", "-o", str(out),
+    ])
+    payload = json.loads(out.read_text())
+    assert payload["mean_frame_accuracy"] == 1.0
+    assert payload["items_evaluated"] == 2
+
+
+def test_cli_bench_pipeline_without_output(dataset_root, monkeypatch, capsys):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "energy", "--id-method", "chroma",
+    ])
+    out = capsys.readouterr().out
+    assert "frame_accuracy=1.0" in out

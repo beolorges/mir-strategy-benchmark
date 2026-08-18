@@ -6,6 +6,7 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
   identify              Entrada 2: vídeo + trechos → trechos rotulados.
   bench-segmentation    Benchmark de segmentação vs ground truth.
   bench-identification  Benchmark de identificação vs ground truth.
+  bench-pipeline        Benchmark end-to-end: segmentador × identificador → frame accuracy.
   bench-all             Roda todos os métodos + atualiza as tabelas do README.
   update-readme         Só regrava as tabelas do README a partir de results/*.json.
 """
@@ -106,6 +107,28 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         source_separation=args.source_separation,
     )
     print(f"  segment_accuracy={result['mean_segment_accuracy']}  "
+          f"({result['items_evaluated']} item(s))")
+    if args.output:
+        out_path = save_benchmark(result, args.output)
+        print(f"\nResultado salvo em: {out_path}")
+
+
+def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
+    from mirbench.benchmark import save_benchmark
+    from mirbench.benchmark.pipeline import run_pipeline_benchmark
+
+    result = run_pipeline_benchmark(
+        dataset_root=args.dataset,
+        seg_method=args.seg_method,
+        id_method=args.id_method,
+        limit=args.limit,
+        item_ids=args.items,
+        cache_path=args.output,
+        force=args.force,
+        force_items=args.force_items,
+        source_separation=args.source_separation,
+    )
+    print(f"  frame_accuracy={result['mean_frame_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
@@ -274,6 +297,39 @@ def main() -> None:
     )
 
     sp = subparsers.add_parser(
+        "bench-pipeline",
+        help="Benchmark end-to-end: segmentador × identificador → frame accuracy.",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument(
+        "--seg-method", required=True, choices=list(SEGMENTERS), dest="seg_method",
+        help="Método de segmentação",
+    )
+    sp.add_argument(
+        "--id-method", required=True, choices=list(IDENTIFIERS), dest="id_method",
+        help="Método de identificação",
+    )
+    sp.add_argument("--items", nargs="+", help="Filtrar item_ids específicos (default: todos)")
+    sp.add_argument(
+        "--limit", type=float, default=1800.0,
+        help="Limite de tempo em segundos por item (default: 1800.0)",
+    )
+    sp.add_argument("-o", "--output", help="Caminho do JSON de saída (opcional)")
+    sp.add_argument(
+        "--force", action="store_true",
+        help="Ignora o cache em --output e recalcula todos os itens",
+    )
+    sp.add_argument(
+        "--force-items", nargs="+",
+        help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
+    )
+    sp.add_argument(
+        "--source-separation", choices=["none", "cinematic"], default="none",
+        dest="source_separation",
+        help="Separação de fontes antes da identificação (default: none)",
+    )
+
+    sp = subparsers.add_parser(
         "update-readme",
         help="Regrava as tabelas de resultados do README a partir de results/*.json.",
     )
@@ -312,6 +368,8 @@ def main() -> None:
         _cmd_bench_segmentation(args)
     elif args.command == "bench-identification":
         _cmd_bench_identification(args)
+    elif args.command == "bench-pipeline":
+        _cmd_bench_pipeline(args)
     elif args.command == "update-readme":
         _cmd_update_readme(args)
     elif args.command == "bench-all":
