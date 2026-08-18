@@ -69,10 +69,19 @@ mirbench identify --video dataset/items/<item_id>/video.mp4 \
                   --references dataset/items/<item_id>/references \
                   --method dejavu -o labels.json    # ou chroma [--prefilter none] / encodec / imagebind
 
-# benchmarks
+# benchmarks (um método por vez)
 mirbench bench-segmentation   --dataset ./dataset --method self_similarity   # ou --method energy
 mirbench bench-identification --dataset ./dataset --method dejavu       # ou chroma / encodec / imagebind
+
+# todos os métodos de uma vez + regrava as tabelas do README (incremental — ver "Reproduzindo")
+mirbench bench-all      --dataset ./dataset
+mirbench update-readme                                # só regrava as tabelas a partir de results/*.json
 ```
+
+`bench-segmentation`/`bench-identification` aceitam `-o results/bench_<...>.json` para
+salvar (e reusar como cache), `--items <id...>` para rodar só alguns itens, e
+`--force`/`--force-items` para ignorar o cache. Detalhes na seção
+[Reproduzindo](#reproduzindo-e-o-dataset-vai-crescer).
 
 ## Métodos
 
