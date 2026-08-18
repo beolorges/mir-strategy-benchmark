@@ -39,6 +39,30 @@ dev = [
     "pytest>=7.4",
     "soundfile>=0.12",
 ]
+# Extra `ossl` — source separation (BandIt Plus via ZFTurbo/MSST) +
+# silence detection (pyAudioAnalysis) + event detection (PANNs).
+#
+# Requer também o clone do MSST apontado por MIRBENCH_MSS_DIR — não é PyPI:
+#   git clone https://github.com/ZFTurbo/Music-Source-Separation-Training $MIRBENCH_MSS_DIR
+#
+# Atenção: `asteroid` falha ao construir `pesq` (C extension) no Python 3.11 /
+# Windows; instale sem resolver deps e adicione as sub-deps manualmente:
+#   pip install --no-deps asteroid asteroid-filterbanks pb-bss-eval
+#   pip install spafe==0.3.2 pedalboard torch-audiomentations audiomentations==0.24.0
+#   pip install ml-collections omegaconf pytorch-lightning
+ossl = [
+    "ml-collections",
+    "omegaconf>=2.2.3",
+    "pytorch-lightning>=2.0",
+    "asteroid-filterbanks>=0.4.0",
+    "pb-bss-eval>=0.0.2",
+    "spafe==0.3.2",
+    "pedalboard~=0.8.1",
+    "torch-audiomentations",
+    "audiomentations==0.24.0",
+    "pyAudioAnalysis>=0.3.14",
+    "panns-inference>=0.1.1",
+]
 
 [project.scripts]
 mirbench = "mirbench.cli.main:main"
@@ -56,4 +80,5 @@ markers = [
     "docker: requer o MySQL do docker-compose rodando (Dejavu)",
     "torch: requer torch/transformers instalados (extra encodec)",
     "imagebind: requer o pacote imagebind instalado (extra imagebind, checkpoint ~4.5GB)",
+    "ossl: requer o extra ossl instalado + MIRBENCH_MSS_DIR apontando para clone do MSST",
 ]
