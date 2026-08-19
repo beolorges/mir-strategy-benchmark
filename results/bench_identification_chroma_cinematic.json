@@ -1,0 +1,88 @@
+{
+  "method": "chroma",
+  "source_separation": "cinematic",
+  "items_evaluated": 20,
+  "mean_segment_accuracy": 0.3761,
+  "items": {
+    "bust-a-move": {
+      "segment_accuracy": 0.0732,
+      "effective_limit_sec": 1800.0
+    },
+    "capcoms-soccer-shootout": {
+      "segment_accuracy": 0.2078,
+      "effective_limit_sec": 1800.0
+    },
+    "chrono-trigger": {
+      "segment_accuracy": 0.3077,
+      "effective_limit_sec": 1763.8
+    },
+    "clock-tower": {
+      "segment_accuracy": 0.2222,
+      "effective_limit_sec": 1798.0
+    },
+    "donkey-kong-country": {
+      "segment_accuracy": 0.5,
+      "effective_limit_sec": 1800.0
+    },
+    "doom": {
+      "segment_accuracy": 0.7778,
+      "effective_limit_sec": 1800.0
+    },
+    "f-zero": {
+      "segment_accuracy": 0.8929,
+      "effective_limit_sec": 1800.0
+    },
+    "final-fantasy-iv": {
+      "segment_accuracy": 0.2857,
+      "effective_limit_sec": 1800.0
+    },
+    "front-mission-gun-hazard": {
+      "segment_accuracy": 0.6207,
+      "effective_limit_sec": 1800.0
+    },
+    "harvest-moon": {
+      "segment_accuracy": 0.15,
+      "effective_limit_sec": 1800.0
+    },
+    "jurassic-park": {
+      "segment_accuracy": 0.8889,
+      "effective_limit_sec": 1800.0
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "segment_accuracy": 0.5909,
+      "effective_limit_sec": 1800.0
+    },
+    "mortal-kombat": {
+      "segment_accuracy": 0.0182,
+      "effective_limit_sec": 1163.7
+    },
+    "simcity": {
+      "segment_accuracy": 0.4286,
+      "effective_limit_sec": 1800.0
+    },
+    "star-fox": {
+      "segment_accuracy": 0.2759,
+      "effective_limit_sec": 1787.9
+    },
+    "street-fighter-ii": {
+      "segment_accuracy": 0.0976,
+      "effective_limit_sec": 973.7
+    },
+    "super-mario-kart": {
+      "segment_accuracy": 0.2368,
+      "effective_limit_sec": 1800.0
+    },
+    "super-mario-world": {
+      "segment_accuracy": 0.2268,
+      "effective_limit_sec": 1800.0
+    },
+    "super-metroid": {
+      "segment_accuracy": 0.5238,
+      "effective_limit_sec": 1800.0
+    },
+    "tetris-attack": {
+      "segment_accuracy": 0.1957,
+      "effective_limit_sec": 1741.9
+    }
+  }
+}

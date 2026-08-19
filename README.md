@@ -185,12 +185,16 @@ energia sozinho.
 ### Identificação (`segment_accuracy`, sobre as fronteiras do ground truth)
 
 <!-- mirbench:results:identification -->
-| Método | segment_accuracy |
-|---|---|
-| `encodec` | 0.378 |
-| `chroma` | 0.353 |
-| `imagebind` | 0.328 |
-| `dejavu` | 0.052 |
+| Método | Sep. fontes | segment_accuracy |
+|---|---|---|
+| `encodec` | — | 0.378 |
+| `chroma` | `cinematic` | 0.376 |
+| `imagebind` | `cinematic` | 0.369 |
+| `encodec` | `cinematic` | 0.355 |
+| `chroma` | — | 0.353 |
+| `imagebind` | — | 0.328 |
+| `dejavu` | `cinematic` | 0.070 |
+| `dejavu` | — | 0.052 |
 <!-- /mirbench:results:identification -->
 
 Os três métodos baseados em similaridade (croma, embedding acústico, embedding
