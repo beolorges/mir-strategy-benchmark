@@ -8,6 +8,7 @@ from mirbench.benchmark.report import (
     SEGMENTATION_END,
     SEGMENTATION_START,
     build_identification_table,
+    build_pipeline_table,
     build_segmentation_table,
     update_readme_tables,
 )
@@ -55,10 +56,30 @@ def test_build_identification_table_sorted_by_accuracy_desc(tmp_path):
     table = build_identification_table(tmp_path)
     lines = table.splitlines()
 
+    # sem source_separation: coluna simples
     assert lines[0] == "| Método | segment_accuracy |"
     assert "encodec" in lines[2]
     assert "dejavu" in lines[3]
     assert "0.378" in lines[2]
+
+
+def test_build_identification_table_shows_sep_fontes_column(tmp_path):
+    """Quando há resultado com source_separation != none, mostra coluna Sep. fontes."""
+    _write(tmp_path, "bench_identification_chroma.json", {
+        "method": "chroma", "source_separation": "none", "mean_segment_accuracy": 0.35,
+    })
+    _write(tmp_path, "bench_identification_chroma_cinematic.json", {
+        "method": "chroma", "source_separation": "cinematic", "mean_segment_accuracy": 0.42,
+    })
+
+    table = build_identification_table(tmp_path)
+    lines = table.splitlines()
+
+    assert lines[0] == "| Método | Sep. fontes | segment_accuracy |"
+    # cinematic (0.42) antes de none (0.35)
+    assert "cinematic" in lines[2]
+    assert "0.420" in lines[2]
+    assert "—" in lines[3]   # none é exibido como —
 
 
 def test_build_identification_table_empty_dir(tmp_path):

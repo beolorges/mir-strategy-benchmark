@@ -129,6 +129,7 @@ def run_identification_benchmark(
 
     return {
         "method": method,
+        "source_separation": source_separation,
         "items_evaluated": n,
         "mean_segment_accuracy": mean_segment,
         "items": per_item,

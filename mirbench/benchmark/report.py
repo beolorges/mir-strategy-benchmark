@@ -71,17 +71,32 @@ def build_segmentation_table(results_dir: str | Path) -> str:
 
 def build_identification_table(results_dir: str | Path) -> str:
     """Tabela markdown de `segment_accuracy` por método, uma linha por
-    `results/bench_identification_<método>.json`, ordenada por acurácia decrescente."""
+    `results/bench_identification_<método>.json`, ordenada por acurácia decrescente.
+    Inclui coluna "Sep. fontes" quando algum resultado usa source_separation != "none"."""
     entries = _load_results(Path(results_dir), "bench_identification")
     if not entries:
         return "_Nenhum resultado de identificação encontrado em `results/`._"
 
-    rows = [(data.get("method", "?"), data.get("mean_segment_accuracy")) for data in entries]
-    rows.sort(key=lambda r: r[1] if r[1] is not None else -1.0, reverse=True)
+    rows = [
+        (
+            data.get("method", "?"),
+            data.get("source_separation", "none"),
+            data.get("mean_segment_accuracy"),
+        )
+        for data in entries
+    ]
+    rows.sort(key=lambda r: r[2] if r[2] is not None else -1.0, reverse=True)
 
-    lines = ["| Método | segment_accuracy |", "|---|---|"]
-    for method, acc in rows:
-        lines.append(f"| `{method}` | {_fmt(acc)} |")
+    has_sep = any(sep != "none" for _, sep, _ in rows)
+    if has_sep:
+        lines = ["| Método | Sep. fontes | segment_accuracy |", "|---|---|---|"]
+        for method, sep, acc in rows:
+            sep_label = f"`{sep}`" if sep != "none" else "—"
+            lines.append(f"| `{method}` | {sep_label} | {_fmt(acc)} |")
+    else:
+        lines = ["| Método | segment_accuracy |", "|---|---|"]
+        for method, _, acc in rows:
+            lines.append(f"| `{method}` | {_fmt(acc)} |")
     return "\n".join(lines)
 
 
