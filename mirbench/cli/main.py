@@ -110,6 +110,7 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
         force=args.force,
         force_items=args.force_items,
         source_separation=args.source_separation,
+        runs_dir=args.runs_dir,
     )
     print(f"  segment_accuracy={result['mean_segment_accuracy']}  "
           f"({result['items_evaluated']} item(s))")
@@ -334,6 +335,11 @@ def main() -> None:
         "--source-separation", choices=["none", "cinematic"], default="none",
         dest="source_separation",
         help="Separação de fontes aplicada ao áudio de consulta (default: none)",
+    )
+    sp.add_argument(
+        "--runs-dir", default=None, dest="runs_dir",
+        help="Salva JSON detalhado (gt vs pred por segmento) nesta pasta. "
+             "Todos os itens são recomputados quando esta flag está ativa.",
     )
 
     sp = subparsers.add_parser(
