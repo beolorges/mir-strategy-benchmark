@@ -1,53 +1,119 @@
 # mirbench
 
-Musical Retrieval Identification Benchmarking CLI.
+**Musical Retrieval Identification Benchmarking** — CLI para avaliação desacoplada de segmentação e identificação musical em vídeos de gameplay.
 
-Duas etapas **desacopladas**, sem nenhum pós-processamento (sem merges de trechos):
+O projeto avalia duas etapas de forma independente, sem qualquer pós-processamento (sem merge de trechos):
 
-1. **Segmentação** — recebe só o vídeo, devolve as trocas de música (tempos, sem rótulo).
-2. **Identificação** — recebe o vídeo + os tempos, devolve os mesmos tempos com um rótulo (`file`) e uma confiança (`confidence`, opcional e específica de cada método) anexados.
+1. **Segmentação** — recebe o vídeo e devolve os intervalos de troca de música (tempos, sem rótulo).
+2. **Identificação** — recebe o vídeo e os tempos, e devolve os mesmos intervalos com um rótulo (`file`) e uma confiança (`confidence`) anexados.
 
-Dois benchmarks separados avaliam cada etapa isoladamente. A identificação é sempre
-medida sobre as fronteiras do *ground truth* (segmentação oráculo), para não misturar
-erro de fronteira com erro de classificação.
+A identificação é sempre avaliada sobre as fronteiras do *ground truth* (segmentação oráculo), isolando o erro de classificação do erro de fronteira.
+
+---
+
+## Sumário
+
+- [Requisitos do sistema](#requisitos-do-sistema)
+- [Instalação](#instalação)
+- [Layout do dataset](#layout-do-dataset)
+- [Configuração do banco de dados — Dejavu](#configuração-do-banco-de-dados--dejavu)
+- [Adicionando cenários ao banco de dados](#adicionando-cenários-ao-banco-de-dados)
+- [Uso](#uso)
+- [Métodos](#métodos)
+- [Métricas](#métricas)
+- [Resultados](#resultados)
+- [Reproduzindo os resultados](#reproduzindo-os-resultados)
+- [Testes](#testes)
+
+---
+
+## Requisitos do sistema
+
+| Dependência | Versão mínima | Observação |
+|---|---|---|
+| **Python** | 3.11 | Testado em 3.11.x; 3.12 não validado |
+| **ffmpeg** | 6.x ou 7.x | Extração de áudio dos vídeos (`extract_audio`) |
+| **Git** | — | Necessário para instalar `dejavu` e `imagebind` via git |
+| **Docker** | — | Necessário apenas para o método `dejavu` (MySQL) |
+| **NVIDIA GPU + CUDA** | CUDA 12.8+ (driver ≥ 520) | Opcional; acelera a separação de fontes BandIt Plus (extra `ossl`) de ~2h/item para ~10min/item. Sem GPU, o processamento ocorre em CPU. |
+
+> **ffmpeg no PATH**: `mirbench` chama `ffmpeg` e `ffprobe` como subprocessos. Verifique com `ffmpeg -version`.
+
+---
 
 ## Instalação
+
+### 1. Instalar o pacote base (inclui ferramentas de desenvolvimento e testes)
 
 ```bash
 pip install -e ".[dev]"
 ```
 
-Para o método `dejavu` (identificação), veja `docker-compose.yml` e instale o extra
-`dejavu` (ver seção abaixo). Para o método `encodec`, instale o extra `encodec`
-(`torch`, `transformers`) — o checkpoint (`facebook/encodec_32khz`) é baixado
-automaticamente do HuggingFace Hub no primeiro uso. Para o método `imagebind`,
-instale o extra `imagebind` — o checkpoint (`imagebind_huge`, ~4.5GB) é baixado
-automaticamente no primeiro uso. Duas ressalvas:
-- Licença CC-BY-NC 4.0 (uso não-comercial) — confirme que se aplica ao seu caso.
-- O extra já fixa `setuptools<81` (`imagebind/data.py` importa `pkg_resources`,
-  removido do setuptools em versões recentes). Se o carregamento de áudio falhar com
-  erro de `torchcodec`/bibliotecas nativas do FFmpeg, é porque `torchaudio.load`
-  passou a depender do `torchcodec`, que em versões recentes só reconhece FFmpeg até
-  a versão 6 — `mirbench.identification.imagebind` já contorna isso lendo os WAVs
-  via `soundfile` em vez de deixar o ImageBind chamar `torchaudio.load` direto.
+Instala: `pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval`, `pytest`, `soundfile`.
 
-Para o método `music_events` (segmentação), instale o extra `ossl` e clone o repositório
-[ZFTurbo/Music-Source-Separation-Training](https://github.com/ZFTurbo/Music-Source-Separation-Training),
-apontando a variável `MIRBENCH_MSS_DIR` para o clone:
+### 2. Extras opcionais
+
+Instale apenas os extras correspondentes aos métodos que pretende utilizar.
+
+#### Extra `dejavu` — fingerprinting acústico
+
+```bash
+pip install -e ".[dejavu]"
+pip install --no-deps "git+https://github.com/worldveil/dejavu.git@master"
+```
+
+> O pacote `dejavu` não é instalado como dependência normal porque seu `setup.py` fixa versões incompatíveis com Python 3.11 (`numpy==1.17.2`, `scipy==1.3.1`). O flag `--no-deps` ignora essas restrições — os componentes de que `mirbench` necessita funcionam com as versões atuais.
+
+Requer também o MySQL em execução — consulte a seção [Configuração do banco de dados](#configuração-do-banco-de-dados--dejavu).
+
+#### Extra `encodec` — embeddings acústicos
+
+```bash
+pip install -e ".[encodec]"
+```
+
+Instala: `torch>=2.0`, `transformers>=4.40`. O checkpoint `facebook/encodec_32khz` é baixado automaticamente do HuggingFace Hub no primeiro uso.
+
+> Para utilizar GPU com `encodec` e `imagebind`, instale o PyTorch com suporte a CUDA **antes** dos extras:
+> ```bash
+> pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+> ```
+> Substitua `cu128` pela versão de CUDA correspondente ao seu driver (`cu121`, `cu124`, `cu126`, `cu128`). Verifique a versão do driver com `nvidia-smi`.
+
+#### Extra `imagebind` — embeddings semânticos
+
+```bash
+pip install -e ".[imagebind]"
+```
+
+Instala: `imagebind` (via git, licença **CC-BY-NC 4.0** — apenas uso não-comercial), `setuptools<81`.
+
+O checkpoint `imagebind_huge` (~4,5 GB) é baixado automaticamente no primeiro uso.
+
+> `imagebind/data.py` importa `pkg_resources`, removido do `setuptools` a partir da versão 81. O extra já fixa `setuptools<81` para contornar isso.
+
+#### Extra `ossl` — segmentação por eventos musicais (BandIt Plus + PANNs)
 
 ```bash
 pip install -e ".[ossl]"
-# instalar asteroid sem a extensão C pesq (que não compila no Python 3.11/Windows):
 pip install --no-deps asteroid
-git clone https://github.com/ZFTurbo/Music-Source-Separation-Training $HOME/msst
-export MIRBENCH_MSS_DIR=$HOME/msst
+pip install asteroid-filterbanks pb-bss-eval
 ```
 
-O `ossl` extra inclui o modelo BandIt Plus (separação de fontes), os checkpoints de
-PANNs Cnn14 (~300MB, baixado automaticamente via `urllib` no primeiro uso) e todas as
-suas dependências. Nota: `asteroid` deve ser instalado com `--no-deps` porque a extensão
-C `pesq` não compila em Python 3.11/Windows; os demais componentes do asteroid que o
-`ossl` usa são instalados normalmente.
+> `asteroid` falha ao compilar a extensão C `pesq` no Python 3.11 e no Windows. Instale-o com `--no-deps` e adicione as sub-dependências necessárias separadamente, conforme indicado acima.
+
+Clone o repositório MSST (Music Source Separation Training) e configure a variável de ambiente:
+
+```bash
+git clone --depth=1 https://github.com/ZFTurbo/Music-Source-Separation-Training $HOME/msst
+export MIRBENCH_MSS_DIR=$HOME/msst   # Windows: $env:MIRBENCH_MSS_DIR = "$HOME\msst"
+```
+
+O checkpoint BandIt Plus (~142 MB) e o CSV de labels do AudioSet são baixados automaticamente em `~/.cache/mirbench/` no primeiro uso.
+
+> **Windows**: `wget` não está disponível por padrão. O `mirbench` contorna isso usando `urllib.request.urlretrieve` para todos os downloads automáticos.
+
+---
 
 ## Layout do dataset
 
@@ -55,13 +121,14 @@ C `pesq` não compila em Python 3.11/Windows; os demais componentes do asteroid 
 dataset/
 └── items/
     └── <item_id>/
-        ├── video.mp4
-        ├── references/*.mp3      ← catálogo de referência daquele item
-        └── ground_truth.json     ← schema de IdentificationResult
+        ├── video.mp4              ← vídeo de gameplay (qualquer codec suportado pelo ffmpeg)
+        ├── references/
+        │   ├── faixa_0001.mp3     ← catálogo de referência do item
+        │   └── faixa_0002.mp3
+        └── ground_truth.json      ← anotações no schema de IdentificationResult
 ```
 
-Para montar um dataset próprio, crie um diretório por item com essa estrutura.
-`ground_truth.json` segue o mesmo schema que `mirbench identify` produz:
+`ground_truth.json` segue o mesmo schema produzido por `mirbench identify`:
 
 ```json
 {
@@ -74,97 +141,152 @@ Para montar um dataset próprio, crie um diretório por item com essa estrutura.
 }
 ```
 
-## Uso
+---
+
+## Configuração do banco de dados — Dejavu
+
+O método `dejavu` requer um servidor MySQL. O `docker-compose.yml` inclui uma configuração pronta:
 
 ```bash
-# entrada 1 — segmentação (só vídeo)
-mirbench segment --video dataset/items/<item_id>/video.mp4 \
-                  --method self_similarity -o segments.json
+docker compose up -d
+```
 
-# entrada 2 — identificação (vídeo + tempos)
+Isso sobe um container MySQL 8.0 na porta **3307** (para não conflitar com instâncias locais na 3306). As credenciais padrão são configuráveis via variáveis de ambiente:
+
+| Variável | Padrão |
+|---|---|
+| `MIRBENCH_DB_HOST` | `127.0.0.1` |
+| `MIRBENCH_DB_HOST_PORT` | `3307` |
+| `MIRBENCH_DB_USER` | `root` |
+| `MIRBENCH_DB_PASSWORD` | `dejavu` |
+| `MIRBENCH_DB_NAME` | `dejavu` |
+
+O banco é inicializado automaticamente na primeira execução do `dejavu` — não é necessário criar tabelas manualmente.
+
+> O `mirbench` limpa e re-fingerprinta o banco a cada item processado, portanto o banco não precisa ser persistido entre execuções do benchmark. Os dados do catálogo de referências ficam em `items/<id>/references/`.
+
+---
+
+## Adicionando cenários ao banco de dados
+
+O banco de dados do Dejavu é reconstruído automaticamente a partir dos arquivos de referência do dataset a cada execução do benchmark — não há estado persistente a gerenciar entre runs.
+
+Para adicionar um novo cenário (item) ao benchmark:
+
+1. Crie o diretório `dataset/items/<novo-item-id>/`.
+2. Coloque o vídeo em `video.mp4`.
+3. Adicione as faixas de referência em `references/*.mp3` (ou `.wav`).
+4. Crie o `ground_truth.json` com as anotações de tempo e rótulo.
+5. Execute o benchmark normalmente — o cache incremental (`results/bench_*.json`) garante que apenas o novo item será processado:
+
+```bash
+mirbench bench-all --dataset ./dataset
+```
+
+O Dejavu re-fingerprinta o catálogo de cada item do zero no início de cada identificação, portanto não é necessário nenhum passo adicional de "registro" no banco.
+
+---
+
+## Uso
+
+### Rodada única (um item)
+
+```bash
+# Etapa 1 — segmentação
+mirbench segment --video dataset/items/<item_id>/video.mp4 \
+                 --method self_similarity \
+                 -o segments.json
+
+# Etapa 2 — identificação
 mirbench identify --video dataset/items/<item_id>/video.mp4 \
                   --segments segments.json \
                   --references dataset/items/<item_id>/references \
-                  --method dejavu -o labels.json    # ou chroma [--prefilter none] / encodec / imagebind
-
-# benchmarks (um método por vez)
-mirbench bench-segmentation   --dataset ./dataset --method self_similarity   # ou --method energy / music_events
-mirbench bench-identification --dataset ./dataset --method dejavu       # ou chroma / encodec / imagebind
-
-# benchmark end-to-end (segmentador × identificador → frame accuracy)
-mirbench bench-pipeline --dataset ./dataset --seg-method music_events --id-method chroma \
-                        -o results/bench_pipeline_music_events_chroma.json
-# com separação de fontes na etapa de identificação também:
-mirbench bench-pipeline --dataset ./dataset --seg-method self_similarity --id-method chroma \
-                        --source-separation cinematic -o results/bench_pipeline_...json
-
-# todos os métodos de uma vez + regrava as tabelas do README (incremental — ver "Reproduzindo")
-mirbench bench-all      --dataset ./dataset
-mirbench update-readme                                # só regrava as tabelas a partir de results/*.json
+                  --method chroma \
+                  -o labels.json
 ```
 
-`bench-segmentation`/`bench-identification` aceitam `-o results/bench_<...>.json` para
-salvar (e reusar como cache), `--items <id...>` para rodar só alguns itens, e
-`--force`/`--force-items` para ignorar o cache. `bench-pipeline` tem os mesmos flags,
-mais `--source-separation {none,cinematic}` para aplicar separação de fontes antes da
-identificação. `bench-pipeline` **não** é executado pelo `bench-all` (os benchmarks de
-segmentação e identificação isolados são suficientes para diagnóstico; o pipeline requer
-escolha explícita de par). Detalhes na seção
-[Reproduzindo](#reproduzindo-e-o-dataset-vai-crescer).
+### Benchmarks isolados
+
+```bash
+# Segmentação — boundary F-measure vs. ground truth
+mirbench bench-segmentation --dataset ./dataset --method self_similarity
+mirbench bench-segmentation --dataset ./dataset --method energy
+mirbench bench-segmentation --dataset ./dataset --method music_events   # requer extra ossl
+
+# Identificação — segment_accuracy vs. ground truth (sobre fronteiras oráculo)
+mirbench bench-identification --dataset ./dataset --method chroma
+mirbench bench-identification --dataset ./dataset --method encodec
+mirbench bench-identification --dataset ./dataset --method imagebind
+mirbench bench-identification --dataset ./dataset --method dejavu       # requer MySQL
+
+# Com separação de fontes (requer extra ossl + stems pré-computados)
+mirbench precompute-separation --dataset ./dataset
+mirbench bench-identification --dataset ./dataset --method chroma --source-separation cinematic
+```
+
+### Pipeline end-to-end
+
+```bash
+mirbench bench-pipeline --dataset ./dataset \
+                        --seg-method self_similarity \
+                        --id-method chroma \
+                        -o results/bench_pipeline_self_similarity_chroma.json
+```
+
+`bench-pipeline` mede `frame_accuracy` — o único número que avalia segmentação e identificação em conjunto. Não é executado pelo `bench-all`; requer escolha explícita do par segmentador/identificador.
+
+### Todos os métodos de uma vez
+
+```bash
+mirbench bench-all --dataset ./dataset
+mirbench update-readme   # só regrava as tabelas a partir de results/*.json, sem rodar nada
+```
+
+#### Flags comuns
+
+| Flag | Descrição |
+|---|---|
+| `-o <arquivo.json>` | Salva o resultado e serve de cache incremental em rodadas futuras |
+| `--items <id> [<id>...]` | Processa apenas os itens especificados |
+| `--force` | Ignora o cache e recalcula todos os itens |
+| `--force-items <id> [<id>...]` | Recalcula apenas os itens especificados, mantendo o restante do cache |
+| `--limit <segundos>` | Limita o áudio processado por item (padrão: 1800 s) |
+| `--source-separation cinematic` | Aplica separação de fontes BandIt Plus ao áudio de consulta antes da identificação |
+
+---
 
 ## Métodos
 
-Nenhum método aqui aplica pós-processamento (merge de trechos, confidence-guided
-merge, same-label merge, sandwich merge) — decisão de escopo deliberada, para isolar a
-contribuição de cada técnica.
+Nenhum método aplica pós-processamento (merge de trechos, confidence-guided merge, same-label merge, sandwich merge) — decisão de escopo deliberada para isolar a contribuição de cada técnica.
 
-### Segmentação (recebe só o vídeo)
+### Segmentação
 
 | Método | Descrição | Custo relativo |
 |---|---|---|
-| `self_similarity` | Segmentação por novidade (Foote, 2000): gate de energia/planaridade acha regiões musicais grosseiras, e picos da função de novidade sobre a matriz de auto-similaridade de croma (sincronizada por batida) cortam trocas de música dentro delas. | Alto — batida, HPSS e croma por região |
-| `energy` | Ablação de `self_similarity`: só o gate de energia/planaridade (segmentação por energia/silêncio), sem a etapa de novidade. Mede quanto a auto-similaridade contribui isoladamente; nunca produz mais trechos que `self_similarity` no mesmo vídeo. | Baixo — só RMS/planaridade espectral |
-| `music_events` | Pipeline OSSL (arXiv:2506.12573, §3.1): separação de fontes (BandIt Plus) → detecção de silêncio por energia de frame (win=20ms, step=20ms, weight=0.2) → mescla de gaps ≤ 1s → filtro de duração ≥ 10s → filtro PANNs AudioSet (P(Music) ≥ 0.3). Requer o extra `ossl` e `MIRBENCH_MSS_DIR`. | Muito alto — separação de fontes + PANNs (CPU) |
+| `self_similarity` | Novidade de Foote (2000): gate de energia/planaridade espectral detecta regiões musicais; picos da função de novidade sobre a matriz de auto-similaridade de croma (sincronizada por batida) cortam as trocas dentro delas. | Alto — HPSS, batida e croma por região |
+| `energy` | Ablação de `self_similarity`: apenas o gate de energia/planaridade espectral, sem a etapa de novidade. Quantifica a contribuição isolada da auto-similaridade. | Baixo — apenas RMS e planaridade |
+| `music_events` | Pipeline OSSL (arXiv:2506.12573, §3.1): separação de fontes BandIt Plus → detecção de silêncio por energia de frame (janela 20 ms, passo 20 ms) → mesclagem de gaps ≤ 1 s → filtro de duração ≥ 10 s → filtro PANNs Cnn14 (P(Music) ≥ 0,3). Requer o extra `ossl` e `MIRBENCH_MSS_DIR`. | Muito alto — separação de fontes + PANNs |
 
-### Identificação (recebe vídeo + tempos)
+### Identificação
 
 | Método | Descrição | `confidence` |
 |---|---|---|
-| `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — veja `docker-compose.yml`. | Fração dos hashes do trecho que bateram com a faixa escolhida, em [0, 1]. |
-| `chroma` | Correlação de Pearson entre croma CQT harmônico (loop-aware — testa múltiplas fases da referência), com pré-filtro opcional por correlação de onset (`--prefilter onset\|none`, `--top-k`, ligado por padrão). | O próprio coeficiente de Pearson do candidato escolhido. |
-| `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15s do trecho e da referência, comparados por cosseno. Requer o extra `encodec` (`torch`, `transformers`). | O próprio cosseno do candidato escolhido. |
-| `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): usa a própria amostragem de áudio do ImageBind (3 clipes de 2s distribuídos ao longo da duração, não só do início — evita o colapso por trecho longo que o Encodec tem), comparados por cosseno. Requer o extra `imagebind`. | O próprio cosseno do candidato escolhido. |
+| `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — consulte `docker-compose.yml`. | Fração dos hashes do trecho que corresponderam à faixa identificada, em [0, 1]. |
+| `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos, com suporte a loop (testa múltiplas fases da referência) e pré-filtro opcional por correlação de onset (`--prefilter onset\|none`, `--top-k`; ativado por padrão). | Coeficiente de Pearson do candidato selecionado. |
+| `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15 s do trecho, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
+| `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): 3 clipes de 2 s distribuídos ao longo do trecho (evita o colapso por embedding de segmentos longos que afeta o Encodec), comparados por cosseno. Requer o extra `imagebind`. | Similaridade de cosseno do candidato selecionado. |
 
-`confidence` não tem a mesma escala entre métodos — cada um define a sua.
+> `confidence` não é comparável entre métodos — cada um define sua própria escala.
 
-Tanto `encodec` quanto `imagebind` têm desempenho bem variável por item: em alguns
-catálogos discriminam bem (alta confidence, rótulos variados e corretos), em outros
-colapsam numa única referência (às vezes uma que nem aparece no ground truth daquele
-item) que atrai a maioria dos trechos, independente de sua duração ou conteúdo real.
-Para o `encodec` isso foi testado com várias estratégias de agregação (média bruta,
-recorte no início/meio do trecho, normalização por quadro, histograma de códigos
-discretos) e o padrão de colapso persiste — não é um problema de como o trecho é
-resumido. O `imagebind` evita a causa específica que gerava esse colapso no Encodec
-(amostra o áudio inteiro, não só o começo), mas ainda assim mostra o mesmo tipo de
-padrão em alguns itens (uma referência específica dominando com confidence alta,
-mesmo estando errada). Até onde investigamos, isso parece ligado ao conteúdo
-específico de cada jogo (times com muito efeito sonoro sobre a música, catálogos com
-faixas nunca tocadas na janela avaliada), não a um parâmetro ajustável dos métodos.
+---
 
 ## Métricas
 
-- **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerância de
-  0.5s e 3s.
-- **Identificação**: `segment_accuracy` — fração de trechos (por contagem, não por
-  tempo) cujo rótulo previsto bate com o do ground truth. Como a identificação sempre
-  roda sobre as fronteiras do próprio ground truth, não existe noção de "segmentação
-  errada" nem de "silêncio identificado corretamente" a medir aqui — só se o rótulo
-  bateu ou não.
-- **Pipeline** (`bench-pipeline`): `frame_accuracy` — fração de frames de 1 segundo
-  nos quais o rótulo previsto pelo pipeline (segmentador + identificador) coincide com o
-  do ground truth. Frames não cobertos por nenhum segmento (silêncio) recebem o rótulo
-  sentinela `__silence__`. É o único número que avalia segmentação e identificação
-  juntas, e é a métrica principal do paper OSSL (arXiv:2506.12573).
+- **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerâncias de 0,5 s e 3,0 s (padrão MIREX).
+- **Identificação**: `segment_accuracy` — fração de trechos (por contagem) cujo rótulo previsto corresponde ao do ground truth. Medida sempre sobre as fronteiras do ground truth, isolando erros de classificação de erros de segmentação.
+- **Pipeline** (`bench-pipeline`): `frame_accuracy` — fração de frames de 1 s nos quais o rótulo previsto pelo pipeline (segmentador + identificador) corresponde ao do ground truth. Frames não cobertos por nenhum segmento recebem o rótulo sentinela `__silence__`.
+
+---
 
 ## Resultados
 
@@ -179,8 +301,7 @@ Benchmark completo nos 20 itens validados do dataset (`results/bench_*.json`).
 | `energy` | 0.125 | 0.293 | 0.140 | 0.228 | 0.443 | 0.225 |
 <!-- /mirbench:results:segmentation -->
 
-A auto-similaridade contribui de forma clara: quase o dobro de F1 em relação ao gate de
-energia sozinho.
+A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro em relação ao gate de energia isolado.
 
 ### Identificação (`segment_accuracy`, sobre as fronteiras do ground truth)
 
@@ -197,41 +318,47 @@ energia sozinho.
 | `dejavu` | — | 0.052 |
 <!-- /mirbench:results:identification -->
 
-Os três métodos baseados em similaridade (croma, embedding acústico, embedding
-semântico) ficam próximos entre si (0.33–0.38) e muito acima do fingerprinting exato
-do Dejavu — esperado, já que o Dejavu depende de casar hashes acústicos exatos, o que
-degrada rápido em áudio de gameplay sem separação de fontes (música + efeitos + voz
-misturados), enquanto os métodos de similaridade toleram melhor esse tipo de ruído.
+Os três métodos baseados em similaridade (croma, embedding acústico e embedding semântico) ficam próximos entre si (0,33–0,38) e consideravelmente acima do fingerprinting exato do Dejavu. A separação de fontes melhora chroma (+6,7%) e imagebind (+12,5%), mas reduz levemente o encodec (−6,2%), possivelmente por artefatos da separação que afetam os embeddings de baixo nível. O Dejavu apresenta o maior ganho relativo com separação (+35,5%), reflexo de sua alta sensibilidade a ruído de fundo.
 
-### Pipeline end-to-end (`frame_accuracy`, 1-segundo)
+### Pipeline end-to-end (`frame_accuracy`, resolução de 1 s)
 
 <!-- mirbench:results:pipeline -->
 _Nenhum resultado de pipeline encontrado em `results/`._
 <!-- /mirbench:results:pipeline -->
 
-### Reproduzindo (e o dataset vai crescer)
+---
 
-As três tabelas acima ficam entre marcadores HTML (`<!-- mirbench:results:* -->`) e são
-regravadas por código — não edite os números à mão. Um comando roda todos os métodos e
-atualiza as tabelas de segmentação e identificação:
+## Reproduzindo os resultados
+
+As tabelas de resultados acima ficam entre marcadores HTML (`<!-- mirbench:results:* -->`) e são gerenciadas por código — **não edite os números manualmente**. Para reproduzir:
 
 ```bash
+# Todos os benchmarks de segmentação e identificação (incremental — processa apenas itens ausentes do cache)
 mirbench bench-all --dataset ./dataset
+
+# Com separação de fontes (requer extra ossl)
+mirbench precompute-separation --dataset ./dataset   # pré-computa stems BandIt Plus (~10 min/item com GPU)
+mirbench bench-identification --dataset ./dataset --method chroma    --source-separation cinematic -o results/bench_identification_chroma_cinematic.json
+mirbench bench-identification --dataset ./dataset --method encodec   --source-separation cinematic -o results/bench_identification_encodec_cinematic.json
+mirbench bench-identification --dataset ./dataset --method imagebind --source-separation cinematic -o results/bench_identification_imagebind_cinematic.json
+mirbench bench-identification --dataset ./dataset --method dejavu    --source-separation cinematic -o results/bench_identification_dejavu_cinematic.json
+
+# Atualizar as tabelas do README a partir dos JSONs existentes
+mirbench update-readme
 ```
 
-Isso é **incremental**: cada `results/bench_*.json` serve de cache. Ao rodar de novo,
-só itens ainda não presentes ali são recalculados — então acrescentar itens novos ao
-dataset custa apenas o tempo desses itens, não uma nova rodada completa (que leva horas).
-`bench-all` também segue em frente se um método falhar (ex.: Dejavu sem MySQL), reportando
-as falhas no fim em vez de abortar tudo.
+O mecanismo de cache é incremental: cada `results/bench_*.json` armazena os resultados por item. Ao rodar novamente, apenas os itens ausentes do arquivo são processados — adicionar um novo item ao dataset implica recalcular apenas esse item. Para forçar recálculo completo: `--force`. Para recalcular itens específicos: `--force-items <id>`.
 
-Para forçar recálculo: `--force` (tudo) ou, por benchmark individual, `--force-items <id...>`
-(só os itens listados). Para só regravar as tabelas a partir dos JSONs existentes, sem
-rodar nada: `mirbench update-readme`.
+`bench-all` continua em frente caso um método falhe (por exemplo, Dejavu sem MySQL disponível), reportando as falhas ao final.
+
+---
 
 ## Testes
 
 ```bash
-pytest                 # suíte completa, sem Docker
-pytest -m docker        # inclui os testes de integração do Dejavu (requer MySQL rodando)
+pytest                  # suíte completa, sem dependências externas
+pytest -m docker        # inclui testes de integração do Dejavu (requer MySQL via docker compose up -d)
+pytest -m torch         # inclui testes do Encodec (requer extra encodec)
+pytest -m imagebind     # inclui testes do ImageBind (requer extra imagebind e checkpoint ~4,5 GB)
+pytest -m ossl          # inclui testes de separação de fontes (requer extra ossl + MIRBENCH_MSS_DIR)
 ```
