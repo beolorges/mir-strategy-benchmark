@@ -112,7 +112,6 @@ def separate_music_stem(y: np.ndarray, sr: int) -> np.ndarray:
                 "--start_check_point", str(ckpt),
                 "--input_folder",     str(tmp),
                 "--store_dir",        str(out_dir),
-                "--force_cpu",
             ],
             check=True,
             cwd=str(mss_dir),
