@@ -4,6 +4,7 @@ mirbench — CLI de benchmarking de recuperação e identificação musical.
 Subcomandos são adicionados incrementalmente, um por método/etapa:
   segment              Entrada 1: vídeo → trechos (sem rótulo).
   identify              Entrada 2: vídeo + trechos → trechos rotulados.
+  precompute-separation Pré-computa stems de separação de fontes (BandIt Plus) para todos os itens.
   bench-segmentation    Benchmark de segmentação vs ground truth.
   bench-identification  Benchmark de identificação vs ground truth.
   bench-pipeline        Benchmark end-to-end: segmentador × identificador → frame accuracy.
@@ -49,8 +50,12 @@ def _cmd_identify(args: argparse.Namespace) -> None:
     y = load_waveform(wav_path, sr=SR)
 
     if args.source_separation == "cinematic":
-        from mirbench.preprocessing.source_separation import separate_music_stem
-        y = separate_music_stem(y, SR)
+        from mirbench.preprocessing.source_separation import separate_music_stem, stem_path
+        precomputed = stem_path(video_path.parent, args.source_separation)
+        if precomputed.exists():
+            y = load_waveform(precomputed, sr=SR)
+        else:
+            y = separate_music_stem(y, SR)
 
     segmentation = SegmentationResult.load(args.segments)
     times = [(s.start_time, s.end_time) for s in segmentation.segments]
@@ -111,6 +116,41 @@ def _cmd_bench_identification(args: argparse.Namespace) -> None:
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
+
+
+def _cmd_precompute_separation(args: argparse.Namespace) -> None:
+    from mirbench.audio import SR, extract_audio, load_waveform, write_wav
+    from mirbench.dataset import load_dataset
+    from mirbench.preprocessing.source_separation import separate_music_stem, stem_path
+
+    items = load_dataset(args.dataset, item_ids=args.items)
+    ok, skipped, failed = 0, 0, []
+    for item in items:
+        out = stem_path(item.video_path.parent, args.sep)
+        if out.exists() and not args.force:
+            print(f"  {item.item_id}: já existe ({out.name}), pulando")
+            skipped += 1
+            continue
+        try:
+            wav_path = extract_audio(item.video_path)
+            y = load_waveform(wav_path, sr=SR, duration=args.limit)
+            print(f"  {item.item_id}: separando ({len(y)/SR:.1f}s de áudio)...")
+            music = separate_music_stem(y, SR)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            write_wav(music, SR, out)
+            print(f"  {item.item_id}: salvo em {out}")
+            ok += 1
+        except Exception as exc:
+            print(f"  {item.item_id}: FALHOU — {exc}")
+            failed.append((item.item_id, exc))
+
+    print(f"\n{ok} computado(s), {skipped} pulado(s)", end="")
+    if failed:
+        print(f", {len(failed)} falhou(aram):")
+        for iid, exc in failed:
+            print(f"  - {iid}: {exc}")
+    else:
+        print()
 
 
 def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
@@ -297,6 +337,25 @@ def main() -> None:
     )
 
     sp = subparsers.add_parser(
+        "precompute-separation",
+        help="Pré-computa stems de separação de fontes e salva em items/{id}/stems/.",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument(
+        "--sep", choices=["cinematic"], default="cinematic",
+        help="Tipo de separação (default: cinematic = BandIt Plus)",
+    )
+    sp.add_argument("--items", nargs="+", help="Filtrar item_ids específicos (default: todos)")
+    sp.add_argument(
+        "--limit", type=float, default=1800.0,
+        help="Limite de tempo em segundos por item (default: 1800.0)",
+    )
+    sp.add_argument(
+        "--force", action="store_true",
+        help="Recomputa mesmo que o stem já exista",
+    )
+
+    sp = subparsers.add_parser(
         "bench-pipeline",
         help="Benchmark end-to-end: segmentador × identificador → frame accuracy.",
     )
@@ -368,6 +427,8 @@ def main() -> None:
         _cmd_bench_segmentation(args)
     elif args.command == "bench-identification":
         _cmd_bench_identification(args)
+    elif args.command == "precompute-separation":
+        _cmd_precompute_separation(args)
     elif args.command == "bench-pipeline":
         _cmd_bench_pipeline(args)
     elif args.command == "update-readme":

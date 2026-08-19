@@ -63,11 +63,17 @@ def identify_item(
     )
 
     wav_path = extract_audio(item.video_path)
-    y = load_waveform(wav_path, sr=SR, duration=limit)
 
     if source_separation == "cinematic":
-        from mirbench.preprocessing.source_separation import separate_music_stem
-        y = separate_music_stem(y, SR)
+        from mirbench.preprocessing.source_separation import separate_music_stem, stem_path
+        precomputed = stem_path(item.video_path.parent, source_separation)
+        if precomputed.exists():
+            y = load_waveform(precomputed, sr=SR, duration=limit)
+        else:
+            y = load_waveform(wav_path, sr=SR, duration=limit)
+            y = separate_music_stem(y, SR)
+    else:
+        y = load_waveform(wav_path, sr=SR, duration=limit)
 
     times = [(s.start_time, s.end_time) for s in gt.segments]
 

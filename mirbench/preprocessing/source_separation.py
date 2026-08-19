@@ -57,6 +57,15 @@ def _ensure_model() -> tuple[Path, Path]:
     return config, ckpt
 
 
+def stem_path(item_dir: str | Path, sep_type: str = "cinematic") -> Path:
+    """Caminho canônico do stem pré-computado: <item_dir>/stems/music_<sep_type>.wav.
+
+    O arquivo não precisa existir — essa função só devolve o caminho esperado,
+    sem criar diretórios nem verificar existência.
+    """
+    return Path(item_dir) / "stems" / f"music_{sep_type}.wav"
+
+
 def separate_music_stem(y: np.ndarray, sr: int) -> np.ndarray:
     """Separa o stem de música de `y`, devolvendo array à mesma taxa `sr`.
 
