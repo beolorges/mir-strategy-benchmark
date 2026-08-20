@@ -60,15 +60,8 @@ def _cmd_identify(args: argparse.Namespace) -> None:
     segmentation = SegmentationResult.load(args.segments)
     times = [(s.start_time, s.end_time) for s in segmentation.segments]
 
-    kwargs = {}
-    if args.method == "chroma":
-        if args.prefilter is not None:
-            kwargs["prefilter"] = args.prefilter
-        if args.top_k is not None:
-            kwargs["top_k"] = args.top_k
-
     identifier = IDENTIFIERS[args.method]
-    predictions = identifier(y, SR, times, Path(args.references), **kwargs)
+    predictions = identifier(y, SR, times, Path(args.references))
 
     result = label_segments(segmentation, predictions, method=args.method)
     out_path = result.save(args.output)
@@ -263,14 +256,6 @@ def main() -> None:
     sp.add_argument(
         "--method", required=True, choices=list(IDENTIFIERS),
         help="Método de identificação",
-    )
-    sp.add_argument(
-        "--prefilter", choices=["onset", "none"], default=None,
-        help="Só para --method chroma: pré-filtro de onset (default do método: onset)",
-    )
-    sp.add_argument(
-        "--top-k", type=int, default=None,
-        help="Só para --method chroma: tamanho do top-K do pré-filtro (default do método: 5)",
     )
     sp.add_argument(
         "--source-separation", choices=["none", "cinematic"], default="none",

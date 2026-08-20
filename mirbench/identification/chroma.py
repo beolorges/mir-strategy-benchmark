@@ -1,10 +1,13 @@
 """Identificação por similaridade de croma (loop-aware, com separação harmônica).
 
-Correlação de Pearson entre croma CQT harmônico, com um pré-filtro opcional de
-onset que reduz o catálogo a um top-K por correlação de onset antes do croma
-(mais caro) — não é pós-processamento de fusão de trechos, é otimização de
-busca, por isso fica ligado por padrão e pode ser desligado para medir o
-croma puro contra o catálogo inteiro.
+Correlação de Pearson entre croma CQT harmônico contra o catálogo inteiro.
+
+Havia um pré-filtro de onset (top-K por correlação cruzada de envelope antes
+do croma) para reduzir custo — removido: medido contra o dataset, ele
+descartava a referência correta em ~85% dos casos mesmo quando a consulta era
+o próprio áudio indexado (ranqueia por "quão percussiva é a faixa", não por
+similaridade), tornando-se o gargalo dominante do método em vez de uma
+otimização de busca.
 """
 
 from __future__ import annotations
@@ -19,37 +22,23 @@ from mirbench.audio import slice_waveform
 
 SNIPPET_SEC = 15.0
 MIN_REF_SEC = 1.0
-TOP_K = 5
 N_PHASES = 8
 
 UNKNOWN_LABEL = "unknown"
 
 
-def _znorm(x: np.ndarray) -> np.ndarray:
-    return (x - x.mean()) / (x.std() + 1e-8)
-
-
-def _fft_correlate(target: np.ndarray, ref: np.ndarray) -> np.ndarray:
-    n = 1 << (len(target) + len(ref) - 1).bit_length()
-    return np.fft.irfft(
-        np.fft.rfft(target, n) * np.fft.rfft(ref[::-1], n), n
-    )[:len(target) - len(ref) + 1]
-
-
-def _onset_score(ref_env: np.ndarray, seg_env: np.ndarray) -> float:
-    nr, ns = len(ref_env), len(seg_env)
-    corr = _fft_correlate(seg_env, ref_env) if nr <= ns else _fft_correlate(ref_env, seg_env)
-    return float(np.max(corr)) / nr
-
-
-def _chroma_pearson_loop(y_ref: np.ndarray, y_seg: np.ndarray, sr: int) -> float:
-    """Pearson entre croma CQT harmônico; testa múltiplas fases da referência
-    para lidar com faixas em loop mais curtas que o trecho consultado."""
+def _to_chroma(y: np.ndarray, sr: int) -> np.ndarray:
+    """Croma CQT do conteúdo harmônico de `y`. Isolado para ser cacheado por
+    referência/segmento — cada waveform só precisa passar por HPSS + CQT uma
+    vez, mesmo comparado contra múltiplos candidatos do outro lado."""
     warnings.filterwarnings("ignore")
-    h_ref = librosa.effects.harmonic(y_ref)
-    h_seg = librosa.effects.harmonic(y_seg)
-    cr = librosa.feature.chroma_cqt(y=h_ref, sr=sr)
-    cs = librosa.feature.chroma_cqt(y=h_seg, sr=sr)
+    return librosa.feature.chroma_cqt(y=librosa.effects.harmonic(y), sr=sr)
+
+
+def _chroma_pearson_loop(cr: np.ndarray, cs: np.ndarray) -> float:
+    """Pearson entre dois cromas CQT já computados (`_to_chroma`); testa
+    múltiplas fases do primeiro (referência) para lidar com faixas em loop
+    mais curtas que o segundo (trecho consultado)."""
     t_ref, t_seg = cr.shape[1], cs.shape[1]
 
     if t_ref >= t_seg:
@@ -69,8 +58,12 @@ def _chroma_pearson_loop(y_ref: np.ndarray, y_seg: np.ndarray, sr: int) -> float
     return best_r
 
 
-def _load_references(references_dir: Path, sr: int) -> dict[str, dict]:
-    refs: dict[str, dict] = {}
+def _load_references(references_dir: Path, sr: int) -> dict[str, np.ndarray]:
+    """Croma CQT harmônico de cada referência, já computado — cada faixa do
+    catálogo é comparada contra vários trechos de consulta ao longo do item,
+    então HPSS + CQT rodam uma vez por referência aqui, não uma vez por par
+    (referência, trecho)."""
+    refs: dict[str, np.ndarray] = {}
     for path in sorted(references_dir.iterdir()):
         if not path.is_file():
             continue
@@ -83,10 +76,7 @@ def _load_references(references_dir: Path, sr: int) -> dict[str, dict]:
             y_trim, _ = librosa.effects.trim(y, top_db=20)
             if len(y_trim) < sr:
                 continue
-            refs[path.name] = {
-                "onset": _znorm(librosa.onset.onset_strength(y=y_trim, sr=sr)),
-                "audio": y_trim,
-            }
+            refs[path.name] = _to_chroma(y_trim, sr)
         except Exception:
             continue
     return refs
@@ -97,18 +87,12 @@ def identify_chroma(
     sr: int,
     segments: list[tuple[float, float]],
     references_dir: Path,
-    prefilter: str = "onset",
-    top_k: int = TOP_K,
 ) -> list[tuple[str, float]]:
     """
     Reconhece cada trecho de `segments` por correlação de Pearson entre croma
-    CQT harmônico (loop-aware) contra o catálogo em `references_dir`. Devolve
-    `(rótulo, confidence)` por trecho, na mesma ordem recebida — a confidence
-    é o próprio coeficiente de Pearson do candidato escolhido.
-
-    `prefilter="onset"` (default): reduz o catálogo a `top_k` candidatos por
-    correlação de onset antes do croma. `prefilter="none"`: croma contra o
-    catálogo inteiro.
+    CQT harmônico (loop-aware) contra o catálogo inteiro em `references_dir`.
+    Devolve `(rótulo, confidence)` por trecho, na mesma ordem recebida — a
+    confidence é o próprio coeficiente de Pearson do candidato escolhido.
     """
     references_dir = Path(references_dir)
     refs = _load_references(references_dir, sr)
@@ -120,16 +104,8 @@ def identify_chroma(
             predictions.append((UNKNOWN_LABEL, 0.0))
             continue
 
-        if prefilter == "onset":
-            seg_env = _znorm(librosa.onset.onset_strength(y=seg, sr=sr))
-            onset_scores = {name: _onset_score(ref["onset"], seg_env) for name, ref in refs.items()}
-            candidates = sorted(onset_scores, key=onset_scores.__getitem__, reverse=True)[:top_k]
-        elif prefilter == "none":
-            candidates = list(refs)
-        else:
-            raise ValueError(f"prefilter desconhecido: {prefilter!r} (use 'onset' ou 'none')")
-
-        chroma_scores = {name: _chroma_pearson_loop(refs[name]["audio"], seg, sr) for name in candidates}
+        cs = _to_chroma(seg, sr)
+        chroma_scores = {name: _chroma_pearson_loop(cr, cs) for name, cr in refs.items()}
         best = max(chroma_scores, key=chroma_scores.__getitem__)
         predictions.append((best, float(chroma_scores[best])))
 

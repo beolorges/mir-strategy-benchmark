@@ -8,6 +8,17 @@ faixas de itens diferentes na mesma consulta.
 Requer um MySQL acessível — ver `docker-compose.yml` — e o pacote `dejavu`
 instalado separadamente (ver README.md e o comentário em pyproject.toml sobre
 por que ele não é uma dependência normal).
+
+O hash do Dejavu é derivado de posições de bin de frequência num espectrograma
+de `NFFT` fixo (`dejavu.config.settings.DEFAULT_WINDOW_SIZE`) — a mesma nota
+cai em bins diferentes dependendo da taxa de amostragem em que o áudio é
+fingerprintado. As referências são fingerprintadas na taxa nativa de cada
+arquivo (tipicamente 44100 Hz para os MP3s do catálogo); a consulta recortada
+do vídeo, se gravada nos 16000 Hz que `mirbench.audio` usa para os outros
+métodos, produz hashes que quase nunca colidem com os do catálogo — verificado
+empiricamente: <1% de sobreposição de hashes contra a mesma faixa sem ruído
+nenhum, mesmo casando exatamente o trecho fingerprintado. Por isso o clipe é
+reamostrado para `DEFAULT_FS` antes de gravar o WAV de consulta.
 """
 
 from __future__ import annotations
@@ -87,7 +98,9 @@ def identify_dejavu(
     (`hashes_matched_in_input / input_total_hashes`, em [0, 1]). Um trecho sem
     nenhum hash casado devolve `("unknown", 0.0)`.
     """
+    import librosa
     from dejavu import Dejavu
+    from dejavu.config.settings import DEFAULT_FS
     from dejavu.logic.recognizer.file_recognizer import FileRecognizer
 
     references_dir = Path(references_dir)
@@ -100,7 +113,9 @@ def identify_dejavu(
     with tempfile.TemporaryDirectory(prefix="mirbench_dejavu_") as scratch:
         for i, (start, end) in enumerate(segments):
             clip = slice_waveform(y, sr, start, end)
-            clip_path = write_wav(clip, sr, Path(scratch) / f"segment_{i:04d}.wav")
+            if sr != DEFAULT_FS:
+                clip = librosa.resample(clip.astype(np.float32), orig_sr=sr, target_sr=DEFAULT_FS)
+            clip_path = write_wav(clip, DEFAULT_FS, Path(scratch) / f"segment_{i:04d}.wav")
 
             result = djv.recognize(FileRecognizer, str(clip_path))
             matches = result.get("results", [])

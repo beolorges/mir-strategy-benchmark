@@ -48,24 +48,6 @@ def test_confidence_is_pearson_correlation_in_valid_range(chroma_catalog):
     assert confidence > 0.5  # correspondência exata deve correlacionar fortemente
 
 
-def test_prefilter_none_matches_prefilter_onset_on_small_catalog(chroma_catalog):
-    """Com um catálogo menor que top_k, o pré-filtro não teria efeito —
-    os dois modos devem concordar."""
-    refs_dir, video = chroma_catalog
-    segments = [(0.0, 8.0), (8.0, 16.0)]
-
-    with_prefilter = identify_chroma(video, SR, segments, refs_dir, prefilter="onset")
-    without_prefilter = identify_chroma(video, SR, segments, refs_dir, prefilter="none")
-
-    assert [label for label, _ in with_prefilter] == [label for label, _ in without_prefilter]
-
-
-def test_unknown_prefilter_raises(chroma_catalog):
-    refs_dir, video = chroma_catalog
-    with pytest.raises(ValueError, match="prefilter"):
-        identify_chroma(video, SR, [(0.0, 8.0)], refs_dir, prefilter="bogus")
-
-
 def test_preserves_segment_order_and_count(chroma_catalog):
     refs_dir, video = chroma_catalog
     segments = [(8.0, 16.0), (0.0, 8.0), (0.0, 8.0)]

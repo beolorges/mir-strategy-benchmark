@@ -272,7 +272,7 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 | Método | Descrição | `confidence` |
 |---|---|---|
 | `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — consulte `docker-compose.yml`. | Fração dos hashes do trecho que corresponderam à faixa identificada, em [0, 1]. |
-| `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos, com suporte a loop (testa múltiplas fases da referência) e pré-filtro opcional por correlação de onset (`--prefilter onset\|none`, `--top-k`; ativado por padrão). | Coeficiente de Pearson do candidato selecionado. |
+| `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos contra o catálogo inteiro, com suporte a loop (testa múltiplas fases da referência). | Coeficiente de Pearson do candidato selecionado. |
 | `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15 s do trecho, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
 | `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): 3 clipes de 2 s distribuídos ao longo do trecho (evita o colapso por embedding de segmentos longos que afeta o Encodec), comparados por cosseno. Requer o extra `imagebind`. | Similaridade de cosseno do candidato selecionado. |
 
@@ -308,17 +308,19 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 <!-- mirbench:results:identification -->
 | Método | Sep. fontes | segment_accuracy |
 |---|---|---|
+| `chroma` | `cinematic` | 0.630 |
+| `dejavu` | — | 0.627 |
+| `chroma` | — | 0.611 |
+| `dejavu` | `cinematic` | 0.605 |
 | `encodec` | — | 0.378 |
-| `chroma` | `cinematic` | 0.376 |
 | `imagebind` | `cinematic` | 0.369 |
 | `encodec` | `cinematic` | 0.355 |
-| `chroma` | — | 0.353 |
 | `imagebind` | — | 0.328 |
-| `dejavu` | `cinematic` | 0.070 |
-| `dejavu` | — | 0.052 |
 <!-- /mirbench:results:identification -->
 
-Os três métodos baseados em similaridade (croma, embedding acústico e embedding semântico) ficam próximos entre si (0,33–0,38) e consideravelmente acima do fingerprinting exato do Dejavu. A separação de fontes melhora chroma (+6,7%) e imagebind (+12,5%), mas reduz levemente o encodec (−6,2%), possivelmente por artefatos da separação que afetam os embeddings de baixo nível. O Dejavu apresenta o maior ganho relativo com separação (+35,5%), reflexo de sua alta sensibilidade a ruído de fundo.
+O fingerprinting exato (Dejavu) e o croma ficam próximos entre si e claramente à frente (0,61–0,63) dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
+
+A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho pequeno (+3,1%), mas piora levemente dejavu (−3,5%) e encodec (−6,1%). Para o Dejavu isso é esperado: fingerprinting por constellation map já é resistente a mistura de fundo por natureza (é assim que funciona sobre gravações de rádio/TV ruidosas no uso original), então não precisa da separação para acertar — e o estágio de separação de fontes introduz seus próprios artefatos, que aqui custam mais do que ajudam.
 
 ### Pipeline end-to-end (`frame_accuracy`, resolução de 1 s)
 
