@@ -27,6 +27,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from tqdm import tqdm
+
 import numpy as np
 
 from mirbench.audio import slice_waveform, write_wav
@@ -103,15 +105,18 @@ def identify_dejavu(
     from dejavu.config.settings import DEFAULT_FS
     from dejavu.logic.recognizer.file_recognizer import FileRecognizer
 
+    tqdm.write(f"Default SR in identify dejavu is {sr}")
+
     references_dir = Path(references_dir)
     stems = _stem_to_filename(references_dir)
+    tqdm.write(f"Current references_dir {references_dir}")
 
     djv = Dejavu(config or default_config())
     djv = _fingerprint_catalog(djv, references_dir)
 
     predictions: list[tuple[str, float]] = []
     with tempfile.TemporaryDirectory(prefix="mirbench_dejavu_") as scratch:
-        for i, (start, end) in enumerate(segments):
+        for i, (start, end) in tqdm(enumerate(segments), total=len(segments)):
             clip = slice_waveform(y, sr, start, end)
             if sr != DEFAULT_FS:
                 clip = librosa.resample(clip.astype(np.float32), orig_sr=sr, target_sr=DEFAULT_FS)
@@ -123,7 +128,7 @@ def identify_dejavu(
                 predictions.append((UNKNOWN_LABEL, 0.0))
                 continue
 
-            best = max(matches, key=lambda m: m["hashes_matched_in_input"])
+            best = matches[0]
             song_name = best["song_name"]
             if isinstance(song_name, bytes):
                 song_name = song_name.decode("utf-8")

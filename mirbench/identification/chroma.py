@@ -15,12 +15,14 @@ from __future__ import annotations
 import warnings
 from pathlib import Path
 
+from tqdm import tqdm
+
 import librosa
 import numpy as np
 
 from mirbench.audio import slice_waveform
 
-SNIPPET_SEC = 15.0
+SNIPPET_SEC = 60.0
 MIN_REF_SEC = 1.0
 N_PHASES = 8
 
@@ -96,9 +98,10 @@ def identify_chroma(
     """
     references_dir = Path(references_dir)
     refs = _load_references(references_dir, sr)
+    tqdm.write(f"Current references_dir {references_dir}")
 
     predictions: list[tuple[str, float]] = []
-    for start, end in segments:
+    for start, end in tqdm(segments):
         seg = slice_waveform(y, sr, start, end)
         if len(seg) < sr or not refs:
             predictions.append((UNKNOWN_LABEL, 0.0))

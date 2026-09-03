@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-SR = 16000
+SR = 44_100
 CACHE_DIRNAME = ".mirbench_cache"
 
 # Formatos que já são áudio: dispensam o passo do ffmpeg.
