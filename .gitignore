@@ -22,6 +22,7 @@ dataset/
 out/
 *.wav
 *.mp4
+*.out
 
 # Checkpoint do ImageBind (~4.5GB), baixado automaticamente no primeiro uso.
 .checkpoints/

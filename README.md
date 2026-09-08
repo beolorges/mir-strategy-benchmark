@@ -115,6 +115,23 @@ O checkpoint BandIt Plus (~142 MB) e o CSV de labels do AudioSet são baixados a
 
 ---
 
+#### Extra NMPF
+Follow installation process from [the original repo](https://github.com/raraz15/neural-music-fp#installation) to create a specific conda environment for this method.
+
+You may also want to install soundfile with conda
+```
+conda activate afp
+
+# 1. Desinstale completamente o numpy e tensorflow atuais (rode duas vezes se necessário)
+pip uninstall -y numpy tensorflow
+
+# 2. Instale as versões que têm compatibilidade binária perfeita para Python 3.11
+pip install tensorflow==2.15.0 numpy==1.26.4 pandas
+
+# 3. Install cudnn
+conda install -c conda-forge cudnn
+```
+
 ## Layout do dataset
 
 ```
