@@ -16,11 +16,13 @@ import numpy as np
 Segmenter = Callable[[np.ndarray, int], list[tuple[float, float]]]
 
 from mirbench.segmentation.energy import segment_energy  # noqa: E402
+from mirbench.segmentation.fixed_grid import segment_fixed_grid  # noqa: E402
 from mirbench.segmentation.music_events import segment_music_events  # noqa: E402
 from mirbench.segmentation.self_similarity import segment_self_similarity  # noqa: E402
 
 SEGMENTERS: dict[str, Segmenter] = {
     "self_similarity": segment_self_similarity,
     "energy": segment_energy,
+    "fixed_grid": segment_fixed_grid,
     "music_events": segment_music_events,
 }
