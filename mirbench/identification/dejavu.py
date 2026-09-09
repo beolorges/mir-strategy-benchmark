@@ -83,12 +83,54 @@ def _fingerprint_catalog(djv, references_dir: Path):
     return djv
 
 
+def _apply_settings_overrides(overrides: dict[str, int]) -> None:
+    """Sobrescreve constantes de fingerprint do Dejavu em tempo de execução.
+
+    `dejavu.config.settings` é onde os defaults moram, mas `dejavu.logic.fingerprint`
+    faz `from ...settings import DEFAULT_FAN_VALUE, DEFAULT_AMP_MIN, PEAK_NEIGHBORHOOD_SIZE`
+    no import — `DEFAULT_FAN_VALUE` e `DEFAULT_AMP_MIN` viram valores default dos
+    parâmetros `fan_value` / `amp_min` da função `fingerprint`, capturados nesse
+    momento. Patchar só `settings` (ou até os globais do módulo `fingerprint`) não
+    muda esses defaults já capturados — é preciso reconstruir `fingerprint.__defaults__`.
+    `PEAK_NEIGHBORHOOD_SIZE` é lido como global do módulo dentro de `get_2D_peaks`,
+    então patchar o global basta pra ele.
+    """
+    import inspect
+
+    import dejavu.config.settings as _settings
+    import dejavu.logic.fingerprint as _fp
+
+    for name, value in overrides.items():
+        setattr(_settings, name, value)
+        if hasattr(_fp, name):
+            setattr(_fp, name, value)
+
+    name_map = {"DEFAULT_FAN_VALUE": "fan_value", "DEFAULT_AMP_MIN": "amp_min"}
+    wanted = {name_map[k]: v for k, v in overrides.items() if k in name_map}
+    if wanted:
+        params = [
+            p for p in inspect.signature(_fp.fingerprint).parameters.values()
+            if p.default is not inspect.Parameter.empty
+        ]
+        _fp.fingerprint.__defaults__ = tuple(
+            wanted.get(p.name, p.default) for p in params
+        )
+        effective = dict(zip([p.name for p in params], _fp.fingerprint.__defaults__))
+        for pname, pval in wanted.items():
+            if effective.get(pname) != pval:
+                raise RuntimeError(
+                    f"não consegui ajustar dejavu.fingerprint.{pname}={pval} "
+                    f"(assinatura do Dejavu mudou?): {effective}"
+                )
+
+
 def identify_dejavu(
     y: np.ndarray,
     sr: int,
     segments: list[tuple[float, float]],
     references_dir: Path,
     config: dict | None = None,
+    settings_overrides: dict[str, int] | None = None,
 ) -> list[tuple[str, float]]:
     """
     Fingerprinta `references_dir` e reconhece cada trecho de `segments` contra
@@ -99,11 +141,19 @@ def identify_dejavu(
     do trecho consultado que bateram com a faixa escolhida
     (`hashes_matched_in_input / input_total_hashes`, em [0, 1]). Um trecho sem
     nenhum hash casado devolve `("unknown", 0.0)`.
+
+    `settings_overrides`, se dado, ajusta as constantes de fingerprint do Dejavu
+    (ex.: `DEFAULT_FAN_VALUE`, `DEFAULT_AMP_MIN`, `PEAK_NEIGHBORHOOD_SIZE`) antes
+    de fingerprintar — ver `_apply_settings_overrides`. Sem ele, o comportamento
+    é o default do Dejavu.
     """
     import librosa
     from dejavu import Dejavu
     from dejavu.config.settings import DEFAULT_FS
     from dejavu.logic.recognizer.file_recognizer import FileRecognizer
+
+    if settings_overrides:
+        _apply_settings_overrides(settings_overrides)
 
     tqdm.write(f"Default SR in identify dejavu is {sr}")
 
