@@ -325,6 +325,7 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 <!-- mirbench:results:identification -->
 | Método | Sep. fontes | segment_accuracy |
 |---|---|---|
+| `dejavu_tuned` | — | 0.731 |
 | `chroma` | `cinematic` | 0.630 |
 | `dejavu` | — | 0.627 |
 | `chroma` | — | 0.611 |
