@@ -250,7 +250,9 @@ mirbench bench-pipeline --dataset ./dataset \
                         -o results/bench_pipeline_self_similarity_chroma.json
 ```
 
-`bench-pipeline` mede `frame_accuracy` — o único número que avalia segmentação e identificação em conjunto. Não é executado pelo `bench-all`; requer escolha explícita do par segmentador/identificador.
+`bench-pipeline` mede `frame_accuracy` — o único número que avalia segmentação e identificação em conjunto. O identificador roda sobre as fronteiras produzidas pelo segmentador, então as duas etapas contribuem para o erro. Não é executado pelo `bench-all`; requer escolha explícita do par segmentador/identificador.
+
+`--seg-method ground_truth` usa as fronteiras do próprio ground truth como entrada da identificação (nenhum segmentador roda): dá o **teto** do pipeline para um identificador — quanto ele erra quando a segmentação é perfeita, na mesma métrica. A diferença para o par real mede o custo da segmentação.
 
 ### Todos os métodos de uma vez
 
@@ -283,12 +285,14 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 | `self_similarity` | Novidade de Foote (2000): gate de energia/planaridade espectral detecta regiões musicais; picos da função de novidade sobre a matriz de auto-similaridade de croma (sincronizada por batida) cortam as trocas dentro delas. | Alto — HPSS, batida e croma por região |
 | `energy` | Ablação de `self_similarity`: apenas o gate de energia/planaridade espectral, sem a etapa de novidade. Quantifica a contribuição isolada da auto-similaridade. | Baixo — apenas RMS e planaridade |
 | `music_events` | Pipeline OSSL (arXiv:2506.12573, §3.1): separação de fontes BandIt Plus → detecção de silêncio por energia de frame (janela 20 ms, passo 20 ms) → mesclagem de gaps ≤ 1 s → filtro de duração ≥ 10 s → filtro PANNs Cnn14 (P(Music) ≥ 0,3). Requer o extra `ossl` e `MIRBENCH_MSS_DIR`. | Muito alto — separação de fontes + PANNs |
+| `fixed_grid` | Grade fixa: janelas de 10 s a partir de 0, sem análise de conteúdo (nenhuma detecção de silêncio, nenhum filtro de duração). Último trecho parcial mantido. Linha de base — não decide nada, só recorta. | Nenhum |
 
 ### Identificação
 
 | Método | Descrição | `confidence` |
 |---|---|---|
 | `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — consulte `docker-compose.yml`. | Fração dos hashes do trecho que corresponderam à faixa identificada, em [0, 1]. |
+| `dejavu_tuned` | `dejavu` com três constantes de fingerprint ajustadas para trilhas de jogos ([dataset-v2m](https://github.com/FelipeMarra/dataset-v2m-4-gameplay-videos-v1#tuning-dejavu)): `DEFAULT_FAN_VALUE` 15→10, `DEFAULT_AMP_MIN`→7, `PEAK_NEIGHBORHOOD_SIZE` 20→7. Mesma seleção de match (`matches[0]`, alinhamento temporal). | Idem `dejavu`. |
 | `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos contra o catálogo inteiro, com suporte a loop (testa múltiplas fases da referência). | Coeficiente de Pearson do candidato selecionado. |
 | `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15 s do trecho, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
 | `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): 3 clipes de 2 s distribuídos ao longo do trecho (evita o colapso por embedding de segmentos longos que afeta o Encodec), comparados por cosseno. Requer o extra `imagebind`. | Similaridade de cosseno do candidato selecionado. |
@@ -326,8 +330,8 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 | Método | Sep. fontes | segment_accuracy |
 |---|---|---|
 | `dejavu_tuned` | — | 0.731 |
+| `dejavu` | — | 0.710 |
 | `chroma` | `cinematic` | 0.630 |
-| `dejavu` | — | 0.627 |
 | `chroma` | — | 0.611 |
 | `dejavu` | `cinematic` | 0.605 |
 | `encodec` | — | 0.378 |
@@ -336,9 +340,11 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 | `imagebind` | — | 0.328 |
 <!-- /mirbench:results:identification -->
 
-O fingerprinting exato (Dejavu) e o croma ficam próximos entre si e claramente à frente (0,61–0,63) dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
+O fingerprinting exato (Dejavu) lidera (0,71 sem ajuste, 0,73 com o ajuste do dataset-v2m), com o croma logo atrás (0,61–0,63) e ambos bem à frente dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
 
-A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho pequeno (+3,1%), mas piora levemente dejavu (−3,5%) e encodec (−6,1%). Para o Dejavu isso é esperado: fingerprinting por constellation map já é resistente a mistura de fundo por natureza (é assim que funciona sobre gravações de rádio/TV ruidosas no uso original), então não precisa da separação para acertar — e o estágio de separação de fontes introduz seus próprios artefatos, que aqui custam mais do que ajudam.
+O ajuste `dejavu_tuned` (constantes de fingerprint do dataset-v2m) rende ~+2 pontos sobre o `dejavu` base — ganho pequeno neste dataset.
+
+A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho pequeno (+3,1%), mas piora encodec (−6,1%). Para o Dejavu a separação também não ajuda: fingerprinting por constellation map já é resistente a mistura de fundo por natureza (é assim que funciona sobre gravações de rádio/TV ruidosas no uso original), e o estágio de separação introduz artefatos próprios que custam mais do que ajudam. *(As linhas `cinematic` foram medidas antes da correção de retrieval top-1 do Dejavu; o delta exato de separação para o Dejavu será revisto num re-run.)*
 
 ### Pipeline end-to-end (`frame_accuracy`, resolução de 1 s)
 
@@ -348,6 +354,10 @@ A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho peq
 | `ground_truth` | `dejavu_tuned` | - | 0.768 |
 | `fixed_grid` | `dejavu_tuned` | - | 0.579 |
 <!-- /mirbench:results:pipeline -->
+
+Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), a acurácia cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy`.
+
+O custo não é uniforme. Ele se concentra em itens com muito silêncio ou trechos curtos: `clock-tower` (jogo de horror, música esparsa) despenca de 0,99 para 0,13, porque a grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música". Alguns itens até melhoram levemente com a grade (`f-zero`, `jurassic-park`, +0,08), onde o ground truth é esparso e a cobertura densa da grade acaba se alinhando melhor. Um segmentador que detecte silêncio (`self_similarity`, `music_events`) deve fechar boa parte dessa distância — comparação para um follow-up.
 
 ---
 
