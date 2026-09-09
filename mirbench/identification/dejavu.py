@@ -173,6 +173,7 @@ def identify_dejavu(
             clip_path = write_wav(clip, DEFAULT_FS, Path(scratch) / f"segment_{i:04d}.wav")
 
             result = djv.recognize(FileRecognizer, str(clip_path))
+            clip_path.unlink(missing_ok=True)  # já consumido; não acumular WAVs no scratch
             matches = result.get("results", [])
             if not matches:
                 predictions.append((UNKNOWN_LABEL, 0.0))
