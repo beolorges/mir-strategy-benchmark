@@ -345,7 +345,8 @@ A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho peq
 <!-- mirbench:results:pipeline -->
 | Segmentador | Identificador | Sep. fontes | frame_accuracy |
 |---|---|---|---|
-| `fixed_grid` | `dejavu_tuned` | - | 0.768 |
+| `ground_truth` | `dejavu_tuned` | - | 0.768 |
+| `fixed_grid` | `dejavu_tuned` | - | 0.579 |
 <!-- /mirbench:results:pipeline -->
 
 ---
