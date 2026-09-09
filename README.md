@@ -342,7 +342,9 @@ A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho peq
 ### Pipeline end-to-end (`frame_accuracy`, resolução de 1 s)
 
 <!-- mirbench:results:pipeline -->
-_Nenhum resultado de pipeline encontrado em `results/`._
+| Segmentador | Identificador | Sep. fontes | frame_accuracy |
+|---|---|---|---|
+| `fixed_grid` | `dejavu_tuned` | - | 0.768 |
 <!-- /mirbench:results:pipeline -->
 
 ---
