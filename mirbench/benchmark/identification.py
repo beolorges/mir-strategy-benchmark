@@ -48,20 +48,29 @@ def identify_item(
     method: str,
     limit: float | None = None,
     source_separation: str = "none",
+    segmentation: SegmentationResult | None = None,
 ) -> IdentificationResult:
-    """Roda `method` sobre as fronteiras do ground truth do item (segmentação oráculo).
+    """Roda `method` sobre as fronteiras de `segmentation` (default: ground truth do item).
+
+    Sem `segmentation`, opera sobre as fronteiras do ground truth (segmentação
+    oráculo) — é assim que `bench-identification` isola a métrica de
+    classificação. O `bench-pipeline` passa aqui a saída de um segmentador real
+    (via `segmentation=`) para medir o pipeline de ponta a ponta.
 
     `source_separation="cinematic"` aplica o separador BandIt Plus ao áudio de
     consulta antes de chamar o identificador. As referências não são separadas
     (já são trilhas limpas). Requer o extra `ossl` + `MIRBENCH_MSS_DIR`.
     """
     gt = item.ground_truth()
-    seg_result = SegmentationResult(
-        item_id=gt.item_id,
-        video_file=gt.video_file,
-        method="ground_truth",
-        segments=[Segment(start_time=s.start_time, end_time=s.end_time) for s in gt.segments],
-    )
+    if segmentation is None:
+        seg_result = SegmentationResult(
+            item_id=gt.item_id,
+            video_file=gt.video_file,
+            method="ground_truth",
+            segments=[Segment(start_time=s.start_time, end_time=s.end_time) for s in gt.segments],
+        )
+    else:
+        seg_result = segmentation
 
     wav_path = extract_audio(item.video_path)
 
@@ -76,7 +85,7 @@ def identify_item(
     else:
         y = load_waveform(wav_path, sr=SR, duration=limit)
 
-    times = [(s.start_time, s.end_time) for s in gt.segments]
+    times = [(s.start_time, s.end_time) for s in seg_result.segments]
 
     identifier = IDENTIFIERS[method]
     predictions = identifier(y, SR, times, item.references_dir)

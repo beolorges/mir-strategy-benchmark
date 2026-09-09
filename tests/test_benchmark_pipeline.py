@@ -103,15 +103,30 @@ def _fake_segment_item(item, method, limit=None):
     )
 
 
-def _fake_identify_item(item, method, limit=None, source_separation="none"):
+def _fake_identify_item(item, method, limit=None, source_separation="none", segmentation=None):
+    """Rotula cada trecho recebido com o `file` do trecho de GT que cobre seu centro.
+
+    Sem `segmentation`, opera sobre as fronteiras do ground truth (como o
+    `bench-identification`). Com `segmentation`, opera sobre a saída do
+    segmentador — é assim que o `bench-pipeline` mede o pipeline real.
+    """
     gt = item.ground_truth()
+    src = segmentation.segments if segmentation is not None else gt.segments
+
+    def _label(seg):
+        mid = (seg.start_time + seg.end_time) / 2
+        for g in gt.segments:
+            if g.start_time <= mid < g.end_time:
+                return g.file
+        return "unknown"
+
     return IdentificationResult(
         item_id=gt.item_id,
         video_file=gt.video_file,
         method=method,
         segments=[
-            LabeledSegment(start_time=s.start_time, end_time=s.end_time, file=s.file)
-            for s in gt.segments
+            LabeledSegment(start_time=s.start_time, end_time=s.end_time, file=_label(s))
+            for s in src
         ],
     )
 
@@ -154,9 +169,9 @@ def test_run_pipeline_benchmark_source_separation_propagated(dataset_root, monke
     """source_separation é passado para identify_item."""
     sep_values = []
 
-    def _spy_identify(item, method, limit=None, source_separation="none"):
+    def _spy_identify(item, method, limit=None, source_separation="none", segmentation=None):
         sep_values.append(source_separation)
-        return _fake_identify_item(item, method, limit=limit)
+        return _fake_identify_item(item, method, limit=limit, segmentation=segmentation)
 
     monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
     monkeypatch.setattr(ident_bench, "identify_item", _spy_identify)
@@ -190,9 +205,9 @@ def test_run_pipeline_benchmark_cache_reuse(dataset_root, tmp_path, monkeypatch)
         seg_calls.append(item.item_id)
         return _fake_segment_item(item, method, limit=limit)
 
-    def _id_spy(item, method, limit=None, source_separation="none"):
+    def _id_spy(item, method, limit=None, source_separation="none", segmentation=None):
         id_calls.append(item.item_id)
-        return _fake_identify_item(item, method, limit=limit)
+        return _fake_identify_item(item, method, limit=limit, segmentation=segmentation)
 
     monkeypatch.setattr(seg_bench, "segment_item", _seg_spy)
     monkeypatch.setattr(ident_bench, "identify_item", _id_spy)
@@ -226,6 +241,76 @@ def test_run_pipeline_benchmark_force_recomputes(dataset_root, tmp_path, monkeyp
         cache_path=cache, force=True,
     )
     assert sorted(calls) == ["item-a", "item-b"]
+
+
+def test_run_pipeline_benchmark_scores_over_segmenter_boundaries(dataset_root, monkeypatch):
+    """O identificador roda sobre as fronteiras do segmentador, não do GT.
+
+    GT do fixture: um trecho (0, 10, track_0001.wav). O segmentador falso
+    devolve dois trechos (0, 5) e (5, 10); o identificador falso acerta o
+    primeiro e erra o segundo. frame_accuracy deve ser 0.5 — só possível se
+    as fronteiras do segmentador chegaram à pontuação.
+    """
+    def _seg(item, method, limit=None):
+        return SegmentationResult(
+            item_id=item.item_id, video_file="video.mp4", method=method,
+            segments=[Segment(start_time=0.0, end_time=5.0),
+                      Segment(start_time=5.0, end_time=10.0)],
+        )
+
+    def _id(item, method, limit=None, source_separation="none", segmentation=None):
+        segs = segmentation.segments  # AttributeError se o bug (segmentation=None) voltar
+        files = ["track_0001.wav", "track_0002.wav"]
+        return IdentificationResult(
+            item_id=item.item_id, video_file="video.mp4", method=method,
+            segments=[LabeledSegment(start_time=s.start_time, end_time=s.end_time, file=f)
+                      for s, f in zip(segs, files)],
+        )
+
+    monkeypatch.setattr(seg_bench, "segment_item", _seg)
+    monkeypatch.setattr(ident_bench, "identify_item", _id)
+
+    result = run_pipeline_benchmark(dataset_root, seg_method="energy", id_method="chroma")
+    assert result["items"]["item-a"]["frame_accuracy"] == pytest.approx(0.5)
+    assert result["items"]["item-a"]["pred_segments"] == 2
+
+
+def test_run_pipeline_benchmark_ground_truth_seg_method(dataset_root, monkeypatch):
+    """seg_method='ground_truth' usa as fronteiras do GT e nunca chama segment_item."""
+    seg_calls: list[str] = []
+
+    def _seg_spy(item, method, limit=None):
+        seg_calls.append(item.item_id)
+        return _fake_segment_item(item, method, limit=limit)
+
+    def _id(item, method, limit=None, source_separation="none", segmentation=None):
+        assert segmentation is not None
+        assert segmentation.method == "ground_truth"
+        return _fake_identify_item(item, method, segmentation=segmentation)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _seg_spy)
+    monkeypatch.setattr(ident_bench, "identify_item", _id)
+
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="ground_truth", id_method="chroma",
+    )
+    assert seg_calls == []
+    assert result["seg_method"] == "ground_truth"
+    assert result["mean_frame_accuracy"] == 1.0
+
+
+def test_cli_bench_pipeline_accepts_ground_truth_seg_method(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    out = tmp_path / "pipe.json"
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "ground_truth", "--id-method", "chroma", "-o", str(out),
+    ])
+    payload = json.loads(out.read_text())
+    assert payload["seg_method"] == "ground_truth"
+    assert payload["mean_frame_accuracy"] == 1.0
 
 
 # ── CLI bench-pipeline ────────────────────────────────────────────────────────

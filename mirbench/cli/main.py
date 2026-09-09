@@ -352,8 +352,8 @@ def main() -> None:
     )
     sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
     sp.add_argument(
-        "--seg-method", required=True, choices=list(SEGMENTERS), dest="seg_method",
-        help="Método de segmentação",
+        "--seg-method", required=True, choices=[*SEGMENTERS, "ground_truth"], dest="seg_method",
+        help="Método de segmentação ('ground_truth' = fronteiras do GT, para o teto do pipeline)",
     )
     sp.add_argument(
         "--id-method", required=True, choices=list(IDENTIFIERS), dest="id_method",

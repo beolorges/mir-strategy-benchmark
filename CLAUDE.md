@@ -105,8 +105,12 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   do AudioSet (`panns_data/class_labels_indices.csv`) precisa existir em `~/panns_data/`
   (também baixável via urllib; `panns_inference.config` baixa com `wget` no import, então
   deve ser pré-baixado antes do primeiro import em Windows).
-- `bench-pipeline` (`benchmark/pipeline.py`): combina `segment_item` + `identify_item`
-  e mede `frame_accuracy` (grade 1s). **Não** faz parte do `bench-all` — requer escolha
+- `bench-pipeline` (`benchmark/pipeline.py`): roda o segmentador `seg_method` e
+  passa **as fronteiras dele** para `identify_item(..., segmentation=seg_result)` —
+  as duas etapas contribuem para o erro. Mede `frame_accuracy` (grade 1s).
+  `--seg-method ground_truth` é um pseudo-segmentador: usa as fronteiras do GT como
+  entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline para um
+  `id_method` na mesma métrica. **Não** faz parte do `bench-all` — requer escolha
   explícita de par. O cache usa o mesmo mecanismo de `load_cached_items` dos outros
   benchmarks. O marcador de pipeline no README é opcional; se ausente, `update_readme_tables`
   ignora silenciosamente (não levanta `ValueError`).

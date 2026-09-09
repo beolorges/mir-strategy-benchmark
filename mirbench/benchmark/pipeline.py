@@ -14,6 +14,7 @@ from pathlib import Path
 
 NO_MUSIC = "__silence__"
 RESOLUTION_SEC = 1.0  # grade 1-segundo (mesma resolução do OSSL paper)
+GROUND_TRUTH_SEG = "ground_truth"  # pseudo-segmentador: usa as fronteiras do GT (teto do pipeline)
 
 
 def frame_labels(
@@ -61,9 +62,14 @@ def run_pipeline_benchmark(
 ) -> dict:
     """Combina seg_method + id_method e mede frame_accuracy vs. ground truth.
 
-    Usa sempre as fronteiras do segmentador (não do ground truth), de modo que
-    ambas as etapas — segmentação e identificação — contribuem para o erro.
-    O resultado é o único número que mede o pipeline end-to-end.
+    O identificador roda sobre as fronteiras produzidas por `seg_method`, de
+    modo que ambas as etapas — segmentação e identificação — contribuem para o
+    erro. É o único número que mede o pipeline end-to-end.
+
+    `seg_method="ground_truth"` usa as fronteiras do próprio ground truth como
+    entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline
+    para um `id_method`: o quanto a identificação erra quando a segmentação é
+    perfeita, na mesma métrica (frame_accuracy) do pipeline real.
 
     Cache incremental: um `results/bench_pipeline_{seg}_{id}.json` anterior é
     reaproveitado item a item. `force=True` recalcula tudo; `force_items` só
@@ -73,7 +79,7 @@ def run_pipeline_benchmark(
     from mirbench.benchmark.identification import identify_item
     from mirbench.benchmark.segmentation import segment_item
     from mirbench.dataset import load_dataset
-    from mirbench.schemas import LabeledSegment
+    from mirbench.schemas import LabeledSegment, Segment, SegmentationResult
 
     items = load_dataset(dataset_root, item_ids=item_ids)
     if not items:
@@ -93,11 +99,24 @@ def run_pipeline_benchmark(
         last_gt_end = max((s.end_time for s in gt_result.segments), default=0.0)
         effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
 
-        seg_result = segment_item(item, seg_method, limit=effective_limit)
-        id_result  = identify_item(
+        if seg_method == GROUND_TRUTH_SEG:
+            seg_result = SegmentationResult(
+                item_id=gt_result.item_id,
+                video_file=gt_result.video_file,
+                method=GROUND_TRUTH_SEG,
+                segments=[
+                    Segment(start_time=s.start_time, end_time=s.end_time)
+                    for s in gt_result.segments
+                ],
+            )
+        else:
+            seg_result = segment_item(item, seg_method, limit=effective_limit)
+
+        id_result = identify_item(
             item, id_method,
             limit=effective_limit,
             source_separation=source_separation,
+            segmentation=seg_result,
         )
 
         def _to_triples(segs: list[LabeledSegment]) -> list[tuple[float, float, str]]:
