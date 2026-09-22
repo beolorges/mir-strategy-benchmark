@@ -11,6 +11,8 @@ from mirbench.benchmark.pipeline import (
     NO_MUSIC,
     frame_accuracy,
     frame_labels,
+    majority_gt_label,
+    majority_vote_accuracy,
     run_pipeline_benchmark,
 )
 from mirbench.schemas import (
@@ -89,6 +91,60 @@ def test_frame_accuracy_partial():
 
 def test_frame_accuracy_empty():
     assert frame_accuracy([], []) == 0.0
+
+
+# ── majority_gt_label / majority_vote_accuracy ─────────────────────────────────
+
+def test_majority_gt_label_single_segment_covers_window():
+    gt = [(0.0, 20.0, "a")]
+    assert majority_gt_label(gt, 0.0, 10.0) == "a"
+
+
+def test_majority_gt_label_picks_larger_overlap():
+    gt = [(0.0, 3.0, "a"), (3.0, 10.0, "b")]  # a=3s, b=7s
+    assert majority_gt_label(gt, 0.0, 10.0) == "b"
+
+
+def test_majority_gt_label_sums_multiple_fragments_of_same_label():
+    # "a" aparece duas vezes dentro da janela, soma 6s; "b" aparece 1x, 4s.
+    gt = [(0.0, 3.0, "a"), (3.0, 7.0, "b"), (7.0, 10.0, "a")]
+    assert majority_gt_label(gt, 0.0, 10.0) == "a"
+
+
+def test_majority_gt_label_no_overlap_is_silence():
+    gt = [(20.0, 30.0, "a")]
+    assert majority_gt_label(gt, 0.0, 10.0) == NO_MUSIC
+
+
+def test_majority_gt_label_ignores_time_outside_the_window():
+    gt = [(0.0, 1.0, "a"), (1.0, 10.0, "b"), (10.0, 50.0, "c")]
+    assert majority_gt_label(gt, 0.0, 10.0) == "b"
+
+
+def test_majority_gt_label_prefers_time_over_center_point():
+    """O centro da janela (5s) cai em 'c' (3s-6s, só 3s de duração), mas a
+    maioria de tempo real é 'b' (6s-10s, 4s) -- prova que não é point-sampling
+    no centro (como `frame_labels` faz), e sim soma de sobreposição."""
+    gt = [(0.0, 3.0, "a"), (3.0, 6.0, "c"), (6.0, 10.0, "b")]
+    assert majority_gt_label(gt, 0.0, 10.0) == "b"
+
+
+def test_majority_vote_accuracy_all_correct():
+    gt = [(0.0, 10.0, "a"), (10.0, 20.0, "b")]
+    pred = [(0.0, 10.0, "a"), (10.0, 20.0, "b")]
+    assert majority_vote_accuracy(gt, pred) == 1.0
+
+
+def test_majority_vote_accuracy_counts_by_segment_not_time():
+    """2 trechos previstos, durações iguais: o primeiro acerta, o segundo erra
+    -> 0.5, independente de quanto tempo cada trecho ocupa."""
+    gt = [(0.0, 10.0, "a"), (10.0, 20.0, "b")]
+    pred = [(0.0, 10.0, "a"), (10.0, 20.0, "x")]
+    assert majority_vote_accuracy(gt, pred) == 0.5
+
+
+def test_majority_vote_accuracy_empty_pred_is_zero():
+    assert majority_vote_accuracy([(0.0, 10.0, "a")], []) == 0.0
 
 
 # ── run_pipeline_benchmark ────────────────────────────────────────────────────
@@ -299,6 +355,63 @@ def test_run_pipeline_benchmark_ground_truth_seg_method(dataset_root, monkeypatc
     assert result["mean_frame_accuracy"] == 1.0
 
 
+def test_run_pipeline_benchmark_majority_metric(dataset_root, monkeypatch):
+    """metric='majority' pontua por trecho previsto (não por frame de tempo)."""
+    def _seg(item, method, limit=None):
+        return SegmentationResult(
+            item_id=item.item_id, video_file="video.mp4", method=method,
+            segments=[Segment(start_time=0.0, end_time=4.0),
+                      Segment(start_time=4.0, end_time=10.0)],
+        )
+
+    def _id(item, method, limit=None, source_separation="none", segmentation=None):
+        segs = segmentation.segments
+        files = ["track_0001.wav", "track_0002.wav"]
+        return IdentificationResult(
+            item_id=item.item_id, video_file="video.mp4", method=method,
+            segments=[LabeledSegment(start_time=s.start_time, end_time=s.end_time, file=f)
+                      for s, f in zip(segs, files)],
+        )
+
+    monkeypatch.setattr(seg_bench, "segment_item", _seg)
+    monkeypatch.setattr(ident_bench, "identify_item", _id)
+
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma", metric="majority",
+    )
+    # GT do fixture: (0, 10, track_0001.wav) inteiro. Trecho [0,4) -> maioria
+    # de GT = track_0001.wav -> bate com o previsto -> correto. Trecho [4,10)
+    # -> maioria de GT também é track_0001.wav -> previsto é track_0002.wav
+    # -> errado. 1 de 2 -> 0.5.
+    assert result["metric"] == "majority"
+    assert result["items"]["item-a"]["majority_vote_accuracy"] == pytest.approx(0.5)
+    assert result["mean_majority_vote_accuracy"] == pytest.approx(0.5)
+
+
+def test_run_pipeline_benchmark_cache_is_metric_aware(dataset_root, tmp_path, monkeypatch):
+    """Um cache escrito com metric='frame' não é reaproveitado por metric='majority'."""
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    cache = tmp_path / "pipe.json"
+
+    run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma",
+        cache_path=cache, metric="frame",
+    )
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma",
+        cache_path=cache, metric="majority",
+    )
+    assert "majority_vote_accuracy" in result["items"]["item-a"]
+
+
+def test_run_pipeline_benchmark_invalid_metric_raises(dataset_root):
+    with pytest.raises(ValueError):
+        run_pipeline_benchmark(
+            dataset_root, seg_method="energy", id_method="chroma", metric="bogus",
+        )
+
+
 def test_cli_bench_pipeline_accepts_ground_truth_seg_method(dataset_root, tmp_path, monkeypatch):
     monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
     monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
@@ -348,3 +461,18 @@ def test_cli_bench_pipeline_without_output(dataset_root, monkeypatch, capsys):
     ])
     out = capsys.readouterr().out
     assert "frame_accuracy=1.0" in out
+
+
+def test_cli_bench_pipeline_majority_metric(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+
+    out = tmp_path / "pipe.json"
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "energy", "--id-method", "chroma",
+        "--metric", "majority", "-o", str(out),
+    ])
+    payload = json.loads(out.read_text())
+    assert payload["metric"] == "majority"
+    assert payload["mean_majority_vote_accuracy"] == 1.0

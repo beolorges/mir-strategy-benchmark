@@ -1,8 +1,15 @@
-"""Métrica frame-level para avaliação do pipeline end-to-end.
+"""Métricas de avaliação do pipeline end-to-end (segmentação + identificação).
 
 `run_pipeline_benchmark` combina qualquer segmentador × qualquer identificador
-e mede a fração de frames 1-segundo que o pipeline rotulou corretamente vs. o
-ground truth — a única métrica que avalia as duas etapas juntas numa só número.
+e mede o quanto o pipeline acerta vs. o ground truth — a única função que
+avalia as duas etapas juntas. Duas métricas disponíveis via `metric=`:
+
+- `"frame"` (default): `frame_accuracy` — fração de frames de 1s (grade fixa)
+  cujo rótulo bate com o do ground truth no ponto central do frame.
+- `"majority"`: `majority_vote_accuracy` — fração de trechos *previstos* (pelo
+  segmentador) cujo rótulo bate com o rótulo do ground truth que mais tempo
+  ocupa dentro daquele trecho (soma de sobreposição, não ponto central).
+
 Não está incluída no `bench-all` (métricas de segmentação e identificação são
 mantidas separadas lá para facilitar diagnóstico).
 """
@@ -48,6 +55,45 @@ def frame_accuracy(gt_labels: list[str], pred_labels: list[str]) -> float:
     return round(correct / len(gt_labels), 4)
 
 
+def majority_gt_label(
+    gt_triples: list[tuple[float, float, str]],
+    start: float,
+    end: float,
+) -> str:
+    """Rótulo de GT com mais tempo de sobreposição em [start, end).
+
+    Soma a duração de sobreposição de cada trecho de GT que intersecta a
+    janela, por rótulo (fragmentos do mesmo rótulo dentro da janela somam), e
+    devolve o rótulo de maior soma. Sem nenhuma sobreposição, devolve
+    `NO_MUSIC`. Em empate, devolve o rótulo cujo primeiro fragmento aparece
+    mais cedo em `gt_triples`.
+    """
+    overlap: dict[str, float] = {}
+    for gs, ge, label in gt_triples:
+        ov = min(end, ge) - max(start, gs)
+        if ov > 0:
+            overlap[label] = overlap.get(label, 0.0) + ov
+    if not overlap:
+        return NO_MUSIC
+    return max(overlap, key=overlap.get)
+
+
+def majority_vote_accuracy(
+    gt_triples: list[tuple[float, float, str]],
+    pred_triples: list[tuple[float, float, str]],
+) -> float:
+    """Fração de `pred_triples` cujo rótulo bate com `majority_gt_label` do
+    próprio intervalo previsto. Conta por trecho, não por tempo."""
+    if not pred_triples:
+        return 0.0
+    correct = sum(
+        1
+        for start, end, pred_label in pred_triples
+        if majority_gt_label(gt_triples, start, end) == pred_label
+    )
+    return round(correct / len(pred_triples), 4)
+
+
 def run_pipeline_benchmark(
     dataset_root: str | Path,
     seg_method: str,
@@ -59,22 +105,34 @@ def run_pipeline_benchmark(
     force_items: list[str] | None = None,
     source_separation: str = "none",
     resolution: float = RESOLUTION_SEC,
+    metric: str = "frame",
 ) -> dict:
-    """Combina seg_method + id_method e mede frame_accuracy vs. ground truth.
+    """Combina seg_method + id_method e mede o pipeline vs. ground truth.
 
     O identificador roda sobre as fronteiras produzidas por `seg_method`, de
     modo que ambas as etapas — segmentação e identificação — contribuem para o
-    erro. É o único número que mede o pipeline end-to-end.
+    erro. É a única função que mede o pipeline end-to-end.
+
+    `metric="frame"` (default) mede `frame_accuracy` (grade de `resolution`s,
+    ponto central). `metric="majority"` mede `majority_vote_accuracy`: por
+    trecho previsto, acerta se o rótulo bate com o do ground truth que mais
+    tempo ocupa dentro daquele trecho — ver `majority_gt_label`.
 
     `seg_method="ground_truth"` usa as fronteiras do próprio ground truth como
     entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline
     para um `id_method`: o quanto a identificação erra quando a segmentação é
-    perfeita, na mesma métrica (frame_accuracy) do pipeline real.
+    perfeita, na mesma métrica do pipeline real.
 
     Cache incremental: um `results/bench_pipeline_{seg}_{id}.json` anterior é
     reaproveitado item a item. `force=True` recalcula tudo; `force_items` só
-    os listados.
+    os listados. O cache é ciente da métrica: um item cujo registro não tem a
+    chave da métrica pedida é recalculado (evita reaproveitar `frame_accuracy`
+    quando se pede `majority`, ou vice-versa).
     """
+    if metric not in ("frame", "majority"):
+        raise ValueError(f"metric inválido: {metric!r} (use 'frame' ou 'majority')")
+    metric_key = "frame_accuracy" if metric == "frame" else "majority_vote_accuracy"
+
     from mirbench.benchmark import load_cached_items
     from mirbench.benchmark.identification import identify_item
     from mirbench.benchmark.segmentation import segment_item
@@ -91,7 +149,11 @@ def run_pipeline_benchmark(
     per_item: dict[str, dict] = {}
     for item in items:
         cached_entry = cached.get(item.item_id)
-        if item.item_id not in force_items_set and cached_entry is not None:
+        if (
+            item.item_id not in force_items_set
+            and cached_entry is not None
+            and metric_key in cached_entry
+        ):
             per_item[item.item_id] = cached_entry
             continue
 
@@ -129,20 +191,23 @@ def run_pipeline_benchmark(
         gt_triples   = _to_triples(gt_result.segments)
         pred_triples = _to_triples(id_result.segments)
 
-        gt_frames   = frame_labels(gt_triples,   resolution, effective_limit)
-        pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
-        fa = frame_accuracy(gt_frames, pred_frames)
+        if metric == "majority":
+            score = majority_vote_accuracy(gt_triples, pred_triples)
+        else:
+            gt_frames   = frame_labels(gt_triples,   resolution, effective_limit)
+            pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
+            score = frame_accuracy(gt_frames, pred_frames)
 
         per_item[item.item_id] = {
-            "frame_accuracy": fa,
+            metric_key: score,
             "effective_limit_sec": round(effective_limit, 1),
             "gt_segments": len(gt_result.segments),
             "pred_segments": len(seg_result.segments),
         }
 
     n = len(per_item)
-    mean_fa = (
-        round(sum(v["frame_accuracy"] for v in per_item.values()) / n, 4)
+    mean_score = (
+        round(sum(v[metric_key] for v in per_item.values()) / n, 4)
         if n else None
     )
 
@@ -150,7 +215,8 @@ def run_pipeline_benchmark(
         "seg_method": seg_method,
         "id_method": id_method,
         "source_separation": source_separation,
+        "metric": metric,
         "items_evaluated": n,
-        "mean_frame_accuracy": mean_fa,
+        f"mean_{metric_key}": mean_score,
         "items": per_item,
     }

@@ -161,8 +161,10 @@ def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
         force=args.force,
         force_items=args.force_items,
         source_separation=args.source_separation,
+        metric=args.metric,
     )
-    print(f"  frame_accuracy={result['mean_frame_accuracy']}  "
+    mean_key = "mean_frame_accuracy" if args.metric == "frame" else "mean_majority_vote_accuracy"
+    print(f"  {mean_key}={result[mean_key]}  "
           f"({result['items_evaluated']} item(s))")
     if args.output:
         out_path = save_benchmark(result, args.output)
@@ -372,6 +374,12 @@ def main() -> None:
     sp.add_argument(
         "--force-items", nargs="+",
         help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
+    )
+    sp.add_argument(
+        "--metric", choices=["frame", "majority"], default="frame",
+        help="frame: frame_accuracy por grade de 1s (default). majority: "
+             "por trecho previsto, acerta se bate com o rótulo do GT que mais "
+             "tempo ocupa dentro do trecho (majority_vote_accuracy)",
     )
     sp.add_argument(
         "--source-separation", choices=["none", "cinematic"], default="none",

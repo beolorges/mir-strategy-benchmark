@@ -107,12 +107,18 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   deve ser pré-baixado antes do primeiro import em Windows).
 - `bench-pipeline` (`benchmark/pipeline.py`): roda o segmentador `seg_method` e
   passa **as fronteiras dele** para `identify_item(..., segmentation=seg_result)` —
-  as duas etapas contribuem para o erro. Mede `frame_accuracy` (grade 1s).
-  `--seg-method ground_truth` é um pseudo-segmentador: usa as fronteiras do GT como
-  entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline para um
-  `id_method` na mesma métrica. **Não** faz parte do `bench-all` — requer escolha
-  explícita de par. O cache usa o mesmo mecanismo de `load_cached_items` dos outros
-  benchmarks. O marcador de pipeline no README é opcional; se ausente, `update_readme_tables`
+  as duas etapas contribuem para o erro. `--metric frame` (default): `frame_accuracy`,
+  grade de 1s, ponto central de cada frame. `--metric majority`: `majority_vote_accuracy`
+  — por trecho *previsto*, acerta se o rótulo bate com o do ground truth que **mais
+  tempo** ocupa dentro daquele trecho (soma de sobreposição via `majority_gt_label`,
+  não ponto central — divergem quando há 2+ fronteiras de GT dentro de um mesmo
+  trecho previsto). `--seg-method ground_truth` é um pseudo-segmentador: usa as
+  fronteiras do GT como entrada da identificação (nenhum segmentador roda) — dá o
+  teto do pipeline para um `id_method` na mesma métrica. **Não** faz parte do
+  `bench-all` — requer escolha explícita de par. O cache usa o mesmo mecanismo de
+  `load_cached_items` dos outros benchmarks e é ciente da métrica (um item cujo
+  registro não tem a chave da métrica pedida é recalculado, não reaproveitado errado).
+  O marcador de pipeline no README é opcional; se ausente, `update_readme_tables`
   ignora silenciosamente (não levanta `ValueError`).
 - `source_separation.py` (`preprocessing/`): invoca `inference.py` do MSST via
   subprocess (não importa o código de treino). Config BandIt Plus e checkpoint (~142MB)
