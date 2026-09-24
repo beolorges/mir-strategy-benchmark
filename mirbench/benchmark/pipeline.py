@@ -56,7 +56,7 @@ def frame_accuracy(gt_labels: list[str], pred_labels: list[str]) -> float:
 
 
 def majority_gt_label(
-    gt_triples: list[tuple[float, float, str]],
+    gt_triples: list[tuple[float, float, str, float]],
     start: float,
     end: float,
 ) -> str:
@@ -69,7 +69,7 @@ def majority_gt_label(
     mais cedo em `gt_triples`.
     """
     overlap: dict[str, float] = {}
-    for gs, ge, label in gt_triples:
+    for gs, ge, label, con in gt_triples:
         ov = min(end, ge) - max(start, gs)
         if ov > 0:
             overlap[label] = overlap.get(label, 0.0) + ov
@@ -77,21 +77,28 @@ def majority_gt_label(
         return NO_MUSIC
     return max(overlap, key=overlap.get)
 
+UNKNOWN_LABEL = "unknown"
 
 def majority_vote_accuracy(
-    gt_triples: list[tuple[float, float, str]],
-    pred_triples: list[tuple[float, float, str]],
+    gt_triples: list[tuple[float, float, str, float]],
+    pred_triples: list[tuple[float, float, str, float]],
 ) -> float:
     """Fração de `pred_triples` cujo rótulo bate com `majority_gt_label` do
     próprio intervalo previsto. Conta por trecho, não por tempo."""
     if not pred_triples:
         return 0.0
-    correct = sum(
-        1
-        for start, end, pred_label in pred_triples
-        if majority_gt_label(gt_triples, start, end) == pred_label
-    )
-    return round(correct / len(pred_triples), 4)
+
+    correct = 0
+    skipped = 0
+    for start, end, pred_label, confidence in pred_triples:
+        if confidence < 0.01 or pred_label == UNKNOWN_LABEL:
+            skipped += 1
+            continue
+
+        if majority_gt_label(gt_triples, start, end) == pred_label:
+            correct += 1
+
+    return round(correct / (len(pred_triples) - skipped), 4)
 
 
 def run_pipeline_benchmark(
@@ -181,9 +188,9 @@ def run_pipeline_benchmark(
             segmentation=seg_result,
         )
 
-        def _to_triples(segs: list[LabeledSegment]) -> list[tuple[float, float, str]]:
+        def _to_triples(segs: list[LabeledSegment]) -> list[tuple[float, float, str, float]]:
             return [
-                (s.start_time, s.end_time, s.file)
+                (s.start_time, s.end_time, s.file, s.confidence)
                 for s in segs
                 if s.end_time > s.start_time
             ]

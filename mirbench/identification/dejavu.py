@@ -175,16 +175,16 @@ def identify_dejavu(
             result = djv.recognize(FileRecognizer, str(clip_path))
             clip_path.unlink(missing_ok=True)  # já consumido; não acumular WAVs no scratch
             matches = result.get("results", [])
-            if not matches:
-                predictions.append((UNKNOWN_LABEL, 0.0))
-                continue
 
-            best = matches[0]
-            song_name = best["song_name"]
-            if isinstance(song_name, bytes):
-                song_name = song_name.decode("utf-8")
-            label = stems.get(song_name, song_name)
-            confidence = float(best.get("input_confidence", 0.0))
-            predictions.append((label, confidence))
+            if len(matches) > 0:
+                best = matches[0]
+                song_name = best["song_name"]
+                if isinstance(song_name, bytes):
+                    song_name = song_name.decode("utf-8")
+                label = stems.get(song_name, song_name)
+                confidence = float(best.get("fingerprinted_confidence", 0.0))
+                predictions.append((label, confidence))
+            else:
+                predictions.append((UNKNOWN_LABEL, 0.0))
 
     return predictions
