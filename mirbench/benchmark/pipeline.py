@@ -25,7 +25,7 @@ GROUND_TRUTH_SEG = "ground_truth"  # pseudo-segmentador: usa as fronteiras do GT
 
 
 def frame_labels(
-    segments: list[tuple[float, float, str]],
+    segments: list[tuple],
     resolution: float,
     limit: float,
 ) -> list[str]:
@@ -40,7 +40,7 @@ def frame_labels(
     labels = [NO_MUSIC] * n
     for i in range(n):
         center = (i + 0.5) * resolution
-        for start, end, label in segments:
+        for start, end, label, *_ in segments:
             if start <= center < end:
                 labels[i] = label
                 break
@@ -56,7 +56,7 @@ def frame_accuracy(gt_labels: list[str], pred_labels: list[str]) -> float:
 
 
 def majority_gt_label(
-    gt_triples: list[tuple[float, float, str, float]],
+    gt_triples: list[tuple],
     start: float,
     end: float,
 ) -> str:
@@ -69,7 +69,7 @@ def majority_gt_label(
     mais cedo em `gt_triples`.
     """
     overlap: dict[str, float] = {}
-    for gs, ge, label, con in gt_triples:
+    for gs, ge, label, *_ in gt_triples:
         ov = min(end, ge) - max(start, gs)
         if ov > 0:
             overlap[label] = overlap.get(label, 0.0) + ov
@@ -78,27 +78,32 @@ def majority_gt_label(
     return max(overlap, key=overlap.get)
 
 UNKNOWN_LABEL = "unknown"
+MIN_CONFIDENCE = 0.01
+
 
 def majority_vote_accuracy(
-    gt_triples: list[tuple[float, float, str, float]],
-    pred_triples: list[tuple[float, float, str, float]],
+    gt_triples: list[tuple],
+    pred_triples: list[tuple],
 ) -> float:
     """Fração de `pred_triples` cujo rótulo bate com `majority_gt_label` do
-    próprio intervalo previsto. Conta por trecho, não por tempo."""
-    if not pred_triples:
-        return 0.0
+    próprio intervalo previsto. Conta por trecho, não por tempo.
 
+    Cada tripla é `(start, end, rótulo[, confidence])`. Trechos previstos como
+    `unknown`, ou com `confidence < MIN_CONFIDENCE`, são descartados do
+    numerador e do denominador. `confidence` ausente/`None` (métodos sem medida de
+    confiança) não descarta o trecho. Se todos forem descartados, devolve 0.0."""
     correct = 0
-    skipped = 0
-    for start, end, pred_label, confidence in pred_triples:
-        if confidence < 0.01 or pred_label == UNKNOWN_LABEL:
-            skipped += 1
+    considered = 0
+    for start, end, pred_label, *rest in pred_triples:
+        confidence = rest[0] if rest else None
+        if pred_label == UNKNOWN_LABEL or (confidence is not None and confidence < MIN_CONFIDENCE):
             continue
-
+        considered += 1
         if majority_gt_label(gt_triples, start, end) == pred_label:
             correct += 1
-
-    return round(correct / (len(pred_triples) - skipped), 4)
+    if considered == 0:
+        return 0.0
+    return round(correct / considered, 4)
 
 
 def run_pipeline_benchmark(

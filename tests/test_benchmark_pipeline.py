@@ -147,6 +147,35 @@ def test_majority_vote_accuracy_empty_pred_is_zero():
     assert majority_vote_accuracy([(0.0, 10.0, "a")], []) == 0.0
 
 
+def test_frame_labels_accepts_four_tuples_with_confidence():
+    segs = [(0.0, 5.0, "a", 0.9), (5.0, 10.0, "b", 0.4)]
+    labels = frame_labels(segs, resolution=1.0, limit=10.0)
+    assert labels == ["a"] * 5 + ["b"] * 5
+
+
+def test_majority_vote_accuracy_skips_unknown_and_low_confidence():
+    gt = [(0.0, 30.0, "a")]
+    pred = [
+        (0.0, 10.0, "a", 0.9),        # correto
+        (10.0, 20.0, "b", 0.9),       # errado
+        (20.0, 25.0, "unknown", 0.9),  # descartado: unknown
+        (25.0, 30.0, "a", 0.0),       # descartado: confiança < 0.01
+    ]
+    assert majority_vote_accuracy(gt, pred) == 0.5
+
+
+def test_majority_vote_accuracy_none_confidence_is_not_skipped():
+    gt = [(0.0, 20.0, "a")]
+    pred = [(0.0, 10.0, "a", None), (10.0, 20.0, "b", None)]
+    assert majority_vote_accuracy(gt, pred) == 0.5
+
+
+def test_majority_vote_accuracy_all_skipped_is_zero_not_error():
+    gt = [(0.0, 10.0, "a")]
+    pred = [(0.0, 10.0, "unknown", 0.0)]
+    assert majority_vote_accuracy(gt, pred) == 0.0
+
+
 # ── run_pipeline_benchmark ────────────────────────────────────────────────────
 
 def _fake_segment_item(item, method, limit=None):
