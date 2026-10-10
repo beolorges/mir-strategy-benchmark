@@ -146,3 +146,44 @@ def test_update_readme_tables_raises_if_markers_missing(tmp_path):
 
     with pytest.raises(ValueError, match="marcador"):
         update_readme_tables(readme, results_dir=results_dir)
+
+
+# ── tabela de pipeline: frame_accuracy e majority_vote ───────────────────────
+
+def test_build_pipeline_table_frame_only_has_no_majority_section(tmp_path):
+    _write(tmp_path, "bench_pipeline_fixed_grid_dejavu_tuned.json", {
+        "seg_method": "fixed_grid", "id_method": "dejavu_tuned",
+        "source_separation": "none", "mean_frame_accuracy": 0.579,
+    })
+    table = build_pipeline_table(tmp_path)
+    assert "frame_accuracy" in table
+    assert "majority" not in table
+    assert table.count("`fixed_grid`") == 1
+
+
+def test_build_pipeline_table_majority_entry_gets_its_own_table_not_a_dash_row(tmp_path):
+    _write(tmp_path, "bench_pipeline_fixed_grid_dejavu_tuned.json", {
+        "seg_method": "fixed_grid", "id_method": "dejavu_tuned",
+        "source_separation": "none", "metric": "frame", "mean_frame_accuracy": 0.579,
+    })
+    _write(tmp_path, "bench_pipeline_fixed_grid_dejavu_tuned_majority.json", {
+        "seg_method": "fixed_grid", "id_method": "dejavu_tuned",
+        "source_separation": "none", "metric": "majority",
+        "min_confidence": 0.01, "mean_majority_vote_accuracy": 0.614, "mean_coverage": 0.8,
+    })
+    table = build_pipeline_table(tmp_path)
+    frame_part, majority_part = table.split("majority_vote_accuracy", 1)
+    assert "0.579" in frame_part
+    assert "| - |" not in frame_part.splitlines()[-1]  # nenhuma linha vazia na tabela de frame
+    assert "0.614" in majority_part and "0.800" in majority_part and "0.01" in majority_part
+
+
+def test_build_pipeline_table_majority_without_coverage_or_threshold_shows_dashes(tmp_path):
+    _write(tmp_path, "bench_pipeline_a_b_majority.json", {
+        "seg_method": "a", "id_method": "b", "source_separation": "none",
+        "metric": "majority", "mean_majority_vote_accuracy": 0.614,
+    })
+    table = build_pipeline_table(tmp_path)
+    assert "frame_accuracy" not in table
+    row = [l for l in table.splitlines() if "`a`" in l][0]
+    assert "0.614" in row and row.count("-") >= 2  # sem cobertura e sem limiar registrados

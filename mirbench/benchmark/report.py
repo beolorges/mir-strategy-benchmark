@@ -101,27 +101,69 @@ def build_identification_table(results_dir: str | Path) -> str:
 
 
 def build_pipeline_table(results_dir: str | Path) -> str:
-    """Tabela markdown de frame_accuracy por combinação seg×id, a partir de
-    `results/bench_pipeline_<seg>_<id>.json`, ordenada por frame_accuracy decrescente."""
+    """Tabelas markdown do pipeline, a partir de `results/bench_pipeline_<seg>_<id>*.json`.
+
+    Resultados de `frame_accuracy` (métrica padrão) e de `majority_vote_accuracy`
+    ficam em tabelas separadas — são métricas diferentes e não se comparam —,
+    cada uma ordenada pela pontuação decrescente. A tabela de majority traz a
+    cobertura (fração de trechos respondidos) e o limiar `min_confidence`
+    usado (`—` = sem abstenção)."""
     entries = _load_results(Path(results_dir), "bench_pipeline")
     if not entries:
         return "_Nenhum resultado de pipeline encontrado em `results/`._"
 
+    frame = [d for d in entries if d.get("metric", "frame") != "majority"]
+    majority = [d for d in entries if d.get("metric") == "majority"]
+
+    parts = []
+    if frame:
+        parts.append(_pipeline_frame_table(frame))
+    if majority:
+        parts.append(_pipeline_majority_table(majority))
+    return "\n\n".join(parts)
+
+
+def _sep_label(sep: str) -> str:
+    return sep if sep != "none" else "-"
+
+
+def _pipeline_frame_table(entries: list[dict]) -> str:
     rows = [
         (
-            data.get("seg_method", "?"),
-            data.get("id_method", "?"),
-            data.get("source_separation", "none"),
-            data.get("mean_frame_accuracy"),
+            d.get("seg_method", "?"), d.get("id_method", "?"),
+            d.get("source_separation", "none"), d.get("mean_frame_accuracy"),
         )
-        for data in entries
+        for d in entries
     ]
     rows.sort(key=lambda r: r[3] if r[3] is not None else -1.0, reverse=True)
-
     lines = ["| Segmentador | Identificador | Sep. fontes | frame_accuracy |", "|---|---|---|---|"]
     for seg, idn, sep, fa in rows:
-        sep_label = sep if sep != "none" else "-"
-        lines.append(f"| `{seg}` | `{idn}` | {sep_label} | {_fmt(fa)} |")
+        lines.append(f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {_fmt(fa)} |")
+    return "\n".join(lines)
+
+
+def _pipeline_majority_table(entries: list[dict]) -> str:
+    rows = [
+        (
+            d.get("seg_method", "?"), d.get("id_method", "?"),
+            d.get("source_separation", "none"), d.get("min_confidence"),
+            d.get("mean_majority_vote_accuracy"), d.get("mean_coverage"),
+        )
+        for d in entries
+    ]
+    rows.sort(key=lambda r: r[4] if r[4] is not None else -1.0, reverse=True)
+    lines = [
+        "**majority_vote_accuracy** (por trecho previsto; `cobertura` = fração de trechos "
+        "respondidos; `limiar` = `min_confidence`, `—` = sem abstenção)",
+        "",
+        "| Segmentador | Identificador | Sep. fontes | limiar | majority_vote_accuracy | cobertura |",
+        "|---|---|---|---|---|---|",
+    ]
+    for seg, idn, sep, thr, acc, cov in rows:
+        thr_label = "—" if thr is None else f"{thr:g}"
+        lines.append(
+            f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {thr_label} | {_fmt(acc)} | {_fmt(cov)} |"
+        )
     return "\n".join(lines)
 
 
