@@ -162,10 +162,13 @@ def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
         force_items=args.force_items,
         source_separation=args.source_separation,
         metric=args.metric,
+        min_confidence=args.min_confidence,
     )
     mean_key = "mean_frame_accuracy" if args.metric == "frame" else "mean_majority_vote_accuracy"
     print(f"  {mean_key}={result[mean_key]}  "
           f"({result['items_evaluated']} item(s))")
+    if args.metric == "majority":
+        print(f"  mean_coverage={result['mean_coverage']}  min_confidence={result['min_confidence']}")
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
@@ -350,7 +353,7 @@ def main() -> None:
 
     sp = subparsers.add_parser(
         "bench-pipeline",
-        help="Benchmark end-to-end: segmentador × identificador → frame accuracy.",
+        help="Benchmark end-to-end: segmentador × identificador → frame accuracy (ou majority vote).",
     )
     sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
     sp.add_argument(
@@ -380,6 +383,12 @@ def main() -> None:
         help="frame: frame_accuracy por grade de 1s (default). majority: "
              "por trecho previsto, acerta se bate com o rótulo do GT que mais "
              "tempo ocupa dentro do trecho (majority_vote_accuracy)",
+    )
+    sp.add_argument(
+        "--min-confidence", type=float, default=None, dest="min_confidence",
+        help="(só com --metric majority) trechos 'unknown' ou com confidence abaixo "
+             "do limiar são abstenções: saem do cálculo e baixam a cobertura. "
+             "Default: desligado (todo trecho conta). A escala varia por método.",
     )
     sp.add_argument(
         "--source-separation", choices=["none", "cinematic"], default="none",
@@ -414,6 +423,9 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+
+    if args.command == "bench-pipeline" and args.min_confidence is not None and args.metric != "majority":
+        parser.error("--min-confidence só se aplica a --metric majority")
 
     if args.command == "version":
         from mirbench import __version__

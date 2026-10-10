@@ -13,6 +13,7 @@ from mirbench.benchmark.pipeline import (
     frame_labels,
     majority_gt_label,
     majority_vote_accuracy,
+    majority_vote_stats,
     run_pipeline_benchmark,
 )
 from mirbench.schemas import (
@@ -153,27 +154,51 @@ def test_frame_labels_accepts_four_tuples_with_confidence():
     assert labels == ["a"] * 5 + ["b"] * 5
 
 
-def test_majority_vote_accuracy_skips_unknown_and_low_confidence():
-    gt = [(0.0, 30.0, "a")]
-    pred = [
-        (0.0, 10.0, "a", 0.9),        # correto
-        (10.0, 20.0, "b", 0.9),       # errado
-        (20.0, 25.0, "unknown", 0.9),  # descartado: unknown
-        (25.0, 30.0, "a", 0.0),       # descartado: confiança < 0.01
-    ]
-    assert majority_vote_accuracy(gt, pred) == 0.5
+MIN_CONF_GT = [(0.0, 40.0, "a")]
+MIN_CONF_PRED = [
+    (0.0, 10.0, "a", 0.9),         # correto
+    (10.0, 20.0, "b", 0.9),        # errado
+    (20.0, 30.0, "unknown", 0.9),  # abstenção (unknown)
+    (30.0, 40.0, "a", 0.0),        # abstenção se min_confidence > 0
+]
 
 
-def test_majority_vote_accuracy_none_confidence_is_not_skipped():
+def test_majority_vote_default_counts_every_segment_unknown_is_wrong():
+    # sem min_confidence não há abstenção: 2 certos de 4, cobertura total
+    acc, cov = majority_vote_stats(MIN_CONF_GT, MIN_CONF_PRED)
+    assert acc == pytest.approx(0.5)
+    assert cov == 1.0
+    assert majority_vote_accuracy(MIN_CONF_GT, MIN_CONF_PRED) == pytest.approx(0.5)
+
+
+def test_majority_vote_min_confidence_makes_low_confidence_and_unknown_abstain():
+    acc, cov = majority_vote_stats(MIN_CONF_GT, MIN_CONF_PRED, min_confidence=0.01)
+    # respondidos: os dois primeiros -> 1 certo de 2; cobertura 2 de 4
+    assert acc == pytest.approx(0.5)
+    assert cov == pytest.approx(0.5)
+
+
+def test_majority_vote_abstention_is_visible_in_coverage():
+    gt = [(0.0, 20.0, "a")]
+    pred = [(0.0, 10.0, "a", 0.9), (10.0, 20.0, "a", 0.001)]
+    acc, cov = majority_vote_stats(gt, pred, min_confidence=0.01)
+    assert acc == 1.0 and cov == pytest.approx(0.5)  # acerto perfeito, mas só metade respondida
+
+
+def test_majority_vote_none_confidence_never_abstains():
     gt = [(0.0, 20.0, "a")]
     pred = [(0.0, 10.0, "a", None), (10.0, 20.0, "b", None)]
-    assert majority_vote_accuracy(gt, pred) == 0.5
+    assert majority_vote_stats(gt, pred, min_confidence=0.5) == (0.5, 1.0)
 
 
-def test_majority_vote_accuracy_all_skipped_is_zero_not_error():
+def test_majority_vote_all_abstain_is_zero_not_error():
     gt = [(0.0, 10.0, "a")]
     pred = [(0.0, 10.0, "unknown", 0.0)]
-    assert majority_vote_accuracy(gt, pred) == 0.0
+    assert majority_vote_stats(gt, pred, min_confidence=0.01) == (0.0, 0.0)
+
+
+def test_majority_vote_stats_empty_pred():
+    assert majority_vote_stats([(0.0, 10.0, "a")], []) == (0.0, 0.0)
 
 
 # ── run_pipeline_benchmark ────────────────────────────────────────────────────
@@ -434,6 +459,72 @@ def test_run_pipeline_benchmark_cache_is_metric_aware(dataset_root, tmp_path, mo
     assert "majority_vote_accuracy" in result["items"]["item-a"]
 
 
+def test_run_pipeline_benchmark_majority_reports_coverage_and_threshold(dataset_root, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma", metric="majority",
+    )
+    entry = result["items"]["item-a"]
+    assert entry["coverage"] == 1.0 and entry["min_confidence"] is None
+    assert result["mean_coverage"] == 1.0 and result["min_confidence"] is None
+
+
+def test_run_pipeline_benchmark_min_confidence_requires_majority(dataset_root):
+    with pytest.raises(ValueError):
+        run_pipeline_benchmark(
+            dataset_root, seg_method="energy", id_method="chroma",
+            metric="frame", min_confidence=0.01,
+        )
+
+
+def test_run_pipeline_benchmark_cache_is_threshold_aware(dataset_root, tmp_path, monkeypatch):
+    """Item medido com outro min_confidence não é reaproveitado do cache."""
+    calls = []
+
+    def _id(item, method, limit=None, source_separation="none", segmentation=None):
+        calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit, source_separation, segmentation)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _id)
+    cache = tmp_path / "pipe.json"
+    kwargs = dict(seg_method="energy", id_method="chroma", cache_path=cache, metric="majority")
+
+    from mirbench.benchmark import save_benchmark
+
+    save_benchmark(run_pipeline_benchmark(dataset_root, **kwargs), cache)
+    n = len(calls)
+    run_pipeline_benchmark(dataset_root, **kwargs)  # mesmo limiar: cache
+    assert len(calls) == n
+    run_pipeline_benchmark(dataset_root, min_confidence=0.01, **kwargs)  # limiar novo: recalcula
+    assert len(calls) > n
+
+
+def test_run_pipeline_benchmark_legacy_majority_cache_is_reused_as_default(dataset_root, tmp_path, monkeypatch):
+    """Registros antigos (sem coverage/min_confidence) valem para o modo padrão."""
+    calls = []
+
+    def _id(*a, **k):
+        calls.append(1)
+        return _fake_identify_item(*a, **k)
+
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _id)
+    cache = tmp_path / "pipe.json"
+    cache.write_text(json.dumps({"items": {"item-a": {
+        "majority_vote_accuracy": 0.5, "effective_limit_sec": 10.0,
+        "gt_segments": 1, "pred_segments": 2,
+    }}}))
+    result = run_pipeline_benchmark(
+        dataset_root, seg_method="energy", id_method="chroma",
+        cache_path=cache, metric="majority", item_ids=["item-a"],
+    )
+    assert calls == []
+    assert result["mean_majority_vote_accuracy"] == 0.5
+    assert result["mean_coverage"] is None  # registro antigo não tem cobertura
+
+
 def test_run_pipeline_benchmark_invalid_metric_raises(dataset_root):
     with pytest.raises(ValueError):
         run_pipeline_benchmark(
@@ -490,6 +581,31 @@ def test_cli_bench_pipeline_without_output(dataset_root, monkeypatch, capsys):
     ])
     out = capsys.readouterr().out
     assert "frame_accuracy=1.0" in out
+
+
+def test_cli_bench_pipeline_min_confidence_flag(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    out = tmp_path / "pipe.json"
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "energy", "--id-method", "chroma",
+        "--metric", "majority", "--min-confidence", "0.01", "-o", str(out),
+    ])
+    payload = json.loads(out.read_text())
+    assert payload["min_confidence"] == 0.01
+    assert "mean_coverage" in payload
+
+
+def test_cli_bench_pipeline_min_confidence_rejected_with_frame_metric(dataset_root, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    with pytest.raises(SystemExit):
+        _run(monkeypatch, [
+            "bench-pipeline", "--dataset", str(dataset_root),
+            "--seg-method", "energy", "--id-method", "chroma",
+            "--metric", "frame", "--min-confidence", "0.01",
+        ])
 
 
 def test_cli_bench_pipeline_majority_metric(dataset_root, tmp_path, monkeypatch):

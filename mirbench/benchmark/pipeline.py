@@ -78,32 +78,53 @@ def majority_gt_label(
     return max(overlap, key=overlap.get)
 
 UNKNOWN_LABEL = "unknown"
-MIN_CONFIDENCE = 0.01
+
+
+def majority_vote_stats(
+    gt_triples: list[tuple],
+    pred_triples: list[tuple],
+    min_confidence: float | None = None,
+) -> tuple[float, float]:
+    """`(accuracy, coverage)` do majority-vote sobre os trechos previstos.
+
+    Cada tripla é `(start, end, rótulo[, confidence])`. Um trecho previsto é
+    correto se o rótulo bate com `majority_gt_label` do próprio intervalo.
+
+    Por padrão (`min_confidence=None`) todo trecho previsto conta — `unknown`
+    nunca bate com um rótulo de GT, logo conta como erro — e `coverage` é 1.0.
+
+    Com `min_confidence`, o método pode **se abster**: trechos `unknown` ou com
+    `confidence < min_confidence` saem do numerador e do denominador, e `coverage`
+    (respondidos / previstos) deixa a abstenção visível. Sem esse número, a
+    acurácia sozinha premia quem responde pouco. `confidence=None` (método sem
+    medida de confiança) nunca é abstenção. A escala de `confidence` varia por
+    método, então o limiar só é comparável dentro de um mesmo identificador.
+    """
+    if not pred_triples:
+        return 0.0, 0.0
+    answered = 0
+    correct = 0
+    for start, end, pred_label, *rest in pred_triples:
+        if min_confidence is not None:
+            confidence = rest[0] if rest else None
+            if pred_label == UNKNOWN_LABEL or (confidence is not None and confidence < min_confidence):
+                continue
+        answered += 1
+        if majority_gt_label(gt_triples, start, end) == pred_label:
+            correct += 1
+    coverage = round(answered / len(pred_triples), 4)
+    if answered == 0:
+        return 0.0, coverage
+    return round(correct / answered, 4), coverage
 
 
 def majority_vote_accuracy(
     gt_triples: list[tuple],
     pred_triples: list[tuple],
+    min_confidence: float | None = None,
 ) -> float:
-    """Fração de `pred_triples` cujo rótulo bate com `majority_gt_label` do
-    próprio intervalo previsto. Conta por trecho, não por tempo.
-
-    Cada tripla é `(start, end, rótulo[, confidence])`. Trechos previstos como
-    `unknown`, ou com `confidence < MIN_CONFIDENCE`, são descartados do
-    numerador e do denominador. `confidence` ausente/`None` (métodos sem medida de
-    confiança) não descarta o trecho. Se todos forem descartados, devolve 0.0."""
-    correct = 0
-    considered = 0
-    for start, end, pred_label, *rest in pred_triples:
-        confidence = rest[0] if rest else None
-        if pred_label == UNKNOWN_LABEL or (confidence is not None and confidence < MIN_CONFIDENCE):
-            continue
-        considered += 1
-        if majority_gt_label(gt_triples, start, end) == pred_label:
-            correct += 1
-    if considered == 0:
-        return 0.0
-    return round(correct / considered, 4)
+    """Só a acurácia de `majority_vote_stats` (ver lá o significado de `min_confidence`)."""
+    return majority_vote_stats(gt_triples, pred_triples, min_confidence)[0]
 
 
 def run_pipeline_benchmark(
@@ -118,6 +139,7 @@ def run_pipeline_benchmark(
     source_separation: str = "none",
     resolution: float = RESOLUTION_SEC,
     metric: str = "frame",
+    min_confidence: float | None = None,
 ) -> dict:
     """Combina seg_method + id_method e mede o pipeline vs. ground truth.
 
@@ -128,7 +150,10 @@ def run_pipeline_benchmark(
     `metric="frame"` (default) mede `frame_accuracy` (grade de `resolution`s,
     ponto central). `metric="majority"` mede `majority_vote_accuracy`: por
     trecho previsto, acerta se o rótulo bate com o do ground truth que mais
-    tempo ocupa dentro daquele trecho — ver `majority_gt_label`.
+    tempo ocupa dentro daquele trecho — ver `majority_gt_label`. Além da acurácia
+    registra `coverage` (fração de trechos previstos que contaram). Por padrão
+    todos contam; `min_confidence` (só com `metric="majority"`) permite abstenção
+    — ver `majority_vote_stats`.
 
     `seg_method="ground_truth"` usa as fronteiras do próprio ground truth como
     entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline
@@ -138,11 +163,14 @@ def run_pipeline_benchmark(
     Cache incremental: um `results/bench_pipeline_{seg}_{id}.json` anterior é
     reaproveitado item a item. `force=True` recalcula tudo; `force_items` só
     os listados. O cache é ciente da métrica: um item cujo registro não tem a
-    chave da métrica pedida é recalculado (evita reaproveitar `frame_accuracy`
-    quando se pede `majority`, ou vice-versa).
+    chave da métrica pedida, ou medido com outro `min_confidence`, é recalculado
+    (evita reaproveitar `frame_accuracy` quando se pede `majority`, ou um limiar
+    diferente). Registros antigos sem `min_confidence` valem como `None`.
     """
     if metric not in ("frame", "majority"):
         raise ValueError(f"metric inválido: {metric!r} (use 'frame' ou 'majority')")
+    if min_confidence is not None and metric != "majority":
+        raise ValueError("min_confidence só se aplica a metric='majority'")
     metric_key = "frame_accuracy" if metric == "frame" else "majority_vote_accuracy"
 
     from mirbench.benchmark import load_cached_items
@@ -165,6 +193,7 @@ def run_pipeline_benchmark(
             item.item_id not in force_items_set
             and cached_entry is not None
             and metric_key in cached_entry
+            and (metric == "frame" or cached_entry.get("min_confidence") == min_confidence)
         ):
             per_item[item.item_id] = cached_entry
             continue
@@ -203,8 +232,10 @@ def run_pipeline_benchmark(
         gt_triples   = _to_triples(gt_result.segments)
         pred_triples = _to_triples(id_result.segments)
 
+        extra: dict = {}
         if metric == "majority":
-            score = majority_vote_accuracy(gt_triples, pred_triples)
+            score, coverage = majority_vote_stats(gt_triples, pred_triples, min_confidence)
+            extra = {"coverage": coverage, "min_confidence": min_confidence}
         else:
             gt_frames   = frame_labels(gt_triples,   resolution, effective_limit)
             pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
@@ -215,6 +246,7 @@ def run_pipeline_benchmark(
             "effective_limit_sec": round(effective_limit, 1),
             "gt_segments": len(gt_result.segments),
             "pred_segments": len(seg_result.segments),
+            **extra,
         }
 
     n = len(per_item)
@@ -223,12 +255,18 @@ def run_pipeline_benchmark(
         if n else None
     )
 
-    return {
+    result = {
         "seg_method": seg_method,
         "id_method": id_method,
         "source_separation": source_separation,
         "metric": metric,
-        "items_evaluated": n,
-        f"mean_{metric_key}": mean_score,
-        "items": per_item,
     }
+    if metric == "majority":
+        result["min_confidence"] = min_confidence
+    result["items_evaluated"] = n
+    result[f"mean_{metric_key}"] = mean_score
+    if metric == "majority":
+        coverages = [v["coverage"] for v in per_item.values() if "coverage" in v]
+        result["mean_coverage"] = round(sum(coverages) / len(coverages), 4) if coverages else None
+    result["items"] = per_item
+    return result
