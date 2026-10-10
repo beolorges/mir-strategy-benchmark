@@ -115,10 +115,13 @@ O checkpoint BandIt Plus (~142 MB) e o CSV de labels do AudioSet são baixados a
 
 ---
 
-#### Extra NMPF
-Follow installation process from [the original repo](https://github.com/raraz15/neural-music-fp#installation) to create a specific conda environment for this method.
+#### Extra `nmfp` — fingerprint neural
 
-You may also want to install soundfile with conda
+O método `nmfp` ([Neural Audio Fingerprint](https://arxiv.org/pdf/2506.22661)) roda num ambiente Conda
+próprio (`afp`, com TensorFlow), separado do ambiente do `mirbench`, por conflito de dependências.
+Siga o [processo de instalação do repositório original](https://github.com/raraz15/neural-music-fp#installation)
+para criar esse ambiente e obter o modelo treinado, e ajuste as dependências dentro dele:
+
 ```
 conda activate afp
 
@@ -128,9 +131,20 @@ pip uninstall -y numpy tensorflow
 # 2. Instale as versões que têm compatibilidade binária perfeita para Python 3.11
 pip install tensorflow==2.15.0 numpy==1.26.4 pandas
 
-# 3. Install cudnn
+# 3. Instale o cudnn
 conda install -c conda-forge cudnn
 ```
+
+Depois aponte o `mirbench` para esse ambiente com três variáveis de ambiente (não há caminhos fixos no código):
+
+| Variável | O que é |
+|---|---|
+| `MIRBENCH_NMFP_PYTHON` | Python do ambiente `afp` (ex.: `~/anaconda3/envs/afp/bin/python`) |
+| `MIRBENCH_NMFP_CONFIG` | `config.yaml` do modelo treinado (`nmfp-triplet`) |
+| `MIRBENCH_NMFP_EXTRACTION` | `extraction.py` do clone de `neural-music-fp` |
+
+Sem elas, `--method nmfp` falha com uma mensagem listando as que faltam. Os embeddings das referências
+ficam em cache em `<references>/.nmfp_cache/`.
 
 ## Layout do dataset
 
@@ -235,6 +249,7 @@ mirbench bench-identification --dataset ./dataset --method chroma
 mirbench bench-identification --dataset ./dataset --method encodec
 mirbench bench-identification --dataset ./dataset --method imagebind
 mirbench bench-identification --dataset ./dataset --method dejavu       # requer MySQL
+mirbench bench-identification --dataset ./dataset --method nmfp         # requer o extra nmfp (variáveis MIRBENCH_NMFP_*)
 
 # Com separação de fontes (requer extra ossl + stems pré-computados)
 mirbench precompute-separation --dataset ./dataset
@@ -270,6 +285,7 @@ mirbench update-readme   # só regrava as tabelas a partir de results/*.json, se
 | `--force` | Ignora o cache e recalcula todos os itens |
 | `--force-items <id> [<id>...]` | Recalcula apenas os itens especificados, mantendo o restante do cache |
 | `--limit <segundos>` | Limita o áudio processado por item (padrão: 1800 s) |
+| `--runs-dir <dir>` | (`bench-identification`) Grava também o detalhe por segmento (`gt`, `pred`, `correct`, `confidence`) em `<dir>/bench_identification_<método>.json`; recalcula todos os itens |
 | `--source-separation cinematic` | Aplica separação de fontes BandIt Plus ao áudio de consulta antes da identificação |
 
 ---
@@ -296,6 +312,7 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 | `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos contra o catálogo inteiro, com suporte a loop (testa múltiplas fases da referência). | Coeficiente de Pearson do candidato selecionado. |
 | `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15 s do trecho, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
 | `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): 3 clipes de 2 s distribuídos ao longo do trecho (evita o colapso por embedding de segmentos longos que afeta o Encodec), comparados por cosseno. Requer o extra `imagebind`. | Similaridade de cosseno do candidato selecionado. |
+| `nmfp` | Fingerprint neural ([Neural Audio FP](https://arxiv.org/pdf/2506.22661)): embeddings do trecho consultado (até 60 s) e das referências (primeiros 60 s) extraídos pelo repositório original num ambiente Conda separado; o candidato é o de maior similaridade de cosseno média alinhada no tempo. Requer o extra `nmfp`. | Similaridade de cosseno do melhor candidato. |
 
 > `confidence` não é comparável entre métodos — cada um define sua própria escala.
 
@@ -329,6 +346,7 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 <!-- mirbench:results:identification -->
 | Método | Sep. fontes | segment_accuracy |
 |---|---|---|
+| `nmfp` | — | 0.820 |
 | `dejavu_tuned` | — | 0.731 |
 | `dejavu` | — | 0.710 |
 | `chroma` | `cinematic` | 0.630 |
@@ -340,11 +358,13 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 | `imagebind` | — | 0.328 |
 <!-- /mirbench:results:identification -->
 
-O fingerprinting exato (Dejavu) lidera (0,71 sem ajuste, 0,73 com o ajuste do dataset-v2m), com o croma logo atrás (0,61–0,63) e ambos bem à frente dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
+O fingerprint neural (`nmfp`, 0,82) lidera, seguido do fingerprinting exato (Dejavu: 0,71 sem ajuste, 0,73 com o ajuste do dataset-v2m) e do croma (0,61–0,63), todos bem à frente dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
 
 O ajuste `dejavu_tuned` (constantes de fingerprint do dataset-v2m) rende ~+2 pontos sobre o `dejavu` base — ganho pequeno neste dataset.
 
 A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho pequeno (+3,1%), mas piora encodec (−6,1%). Para o Dejavu a separação também não ajuda: fingerprinting por constellation map já é resistente a mistura de fundo por natureza (é assim que funciona sobre gravações de rádio/TV ruidosas no uso original), e o estágio de separação introduz artefatos próprios que custam mais do que ajudam. *(As linhas `cinematic` foram medidas antes da correção de retrieval top-1 do Dejavu; o delta exato de separação para o Dejavu será revisto num re-run.)*
+
+A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `confidence`) de rodadas do `bench-identification --runs-dir` para `chroma`, `dejavu` e `nmfp`. Os números de `results/` são o resumo que alimenta as tabelas; `runs/` serve para analisar erros (por exemplo, itens em que todos os métodos ficam abaixo de 0,2). As rodadas de `chroma` e `dejavu` em `runs/` foram feitas a 44,1 kHz com o código do commit `acb80a3` e dão 0,626 e 0,718 de média, próximas dos 0,611 e 0,710 de `results/`; a do `nmfp` (0,820) vem do código do commit `c088a81`.
 
 ### Pipeline end-to-end (`frame_accuracy`, resolução de 1 s)
 
@@ -353,6 +373,7 @@ A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho peq
 |---|---|---|---|
 | `ground_truth` | `dejavu_tuned` | - | 0.768 |
 | `fixed_grid` | `dejavu_tuned` | - | 0.579 |
+| `fixed_grid` | `dejavu_tuned` | - | - |
 <!-- /mirbench:results:pipeline -->
 
 Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), a acurácia cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy`.

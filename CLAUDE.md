@@ -62,7 +62,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 ## Dependências
 
-`pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval` (core). `mysql-connector-python`,
+`pydantic`, `librosa`, `scipy`, `numpy`, `mir_eval`, `tqdm` (core). `mysql-connector-python`,
 `pydub`, `matplotlib` + `dejavu` (git com `--no-deps`, não PyPI) no extra `dejavu`.
 `torch`, `transformers` no extra `encodec`. `imagebind` (git, CC-BY-NC 4.0) +
 `setuptools<81` no extra `imagebind`. `ml-collections`, `omegaconf`, `pytorch-lightning`,
@@ -75,11 +75,13 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 | Registro | Chave | Módulo |
 |---|---|---|
-| `SEGMENTERS` | `self_similarity`, `energy`, `music_events` | `segmentation/self_similarity.py`, `segmentation/energy.py`, `segmentation/music_events.py` |
-| `IDENTIFIERS` | `dejavu`, `chroma`, `encodec`, `imagebind` | `identification/dejavu.py`, `identification/chroma.py`, `identification/encodec.py`, `identification/imagebind.py` |
+| `SEGMENTERS` | `self_similarity`, `energy`, `music_events`, `fixed_grid` | `segmentation/self_similarity.py`, `segmentation/energy.py`, `segmentation/music_events.py`, `segmentation/fixed_grid.py` |
+| `IDENTIFIERS` | `dejavu`, `dejavu_tuned`, `chroma`, `encodec`, `imagebind`, `nmfp` | `identification/dejavu.py`, `identification/dejavu_tuned.py`, `identification/chroma.py`, `identification/encodec.py`, `identification/imagebind.py`, `identification/nmfp.py` |
 
 ## Notas de implementação por método
 
+- `nmfp.py`: ponte para um ambiente Conda separado (`afp`, TensorFlow). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. Embeddings das referências são cacheados em `<references>/.nmfp_cache/`.
+- `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir`; `results/` é o resumo que alimenta o README (não misturar os dois formatos).
 - `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (15s) antes da
   média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
   longos (dataset tem até ~370s) colapsam para um vetor quase constante e perdem todo
