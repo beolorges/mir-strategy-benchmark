@@ -269,6 +269,18 @@ mirbench bench-pipeline --dataset ./dataset \
 
 `--seg-method ground_truth` usa as fronteiras do próprio ground truth como entrada da identificação (nenhum segmentador roda): dá o **teto** do pipeline para um identificador — quanto ele erra quando a segmentação é perfeita, na mesma métrica. A diferença para o par real mede o custo da segmentação.
 
+Para a métrica por trecho, use `--metric majority` (opcionalmente com `--min-confidence`, que habilita a abstenção e é registrado no JSON junto com a cobertura):
+
+```bash
+mirbench bench-pipeline --dataset ./dataset --seg-method fixed_grid --id-method dejavu_tuned \
+                        --metric majority -o results/bench_pipeline_fixed_grid_dejavu_tuned_majority.json
+mirbench bench-pipeline --dataset ./dataset --seg-method fixed_grid --id-method dejavu_tuned \
+                        --metric majority --min-confidence 0.01 \
+                        -o results/bench_pipeline_fixed_grid_dejavu_tuned_majority_conf001.json
+```
+
+O cache é ciente da métrica e do limiar: um item medido com outro `--min-confidence` é recalculado.
+
 ### Todos os métodos de uma vez
 
 ```bash
@@ -323,6 +335,7 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 - **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerâncias de 0,5 s e 3,0 s (padrão MIREX).
 - **Identificação**: `segment_accuracy` — fração de trechos (por contagem) cujo rótulo previsto corresponde ao do ground truth. Medida sempre sobre as fronteiras do ground truth, isolando erros de classificação de erros de segmentação.
 - **Pipeline** (`bench-pipeline`): `frame_accuracy` — fração de frames de 1 s nos quais o rótulo previsto pelo pipeline (segmentador + identificador) corresponde ao do ground truth. Frames não cobertos por nenhum segmento recebem o rótulo sentinela `__silence__`.
+- **Pipeline, majority-vote** (`bench-pipeline --metric majority`): `majority_vote_accuracy` — por trecho **previsto**, acerta se o rótulo previsto é o do ground truth que mais tempo ocupa dentro do trecho (soma de sobreposição). Conta por trecho, não por tempo, e perdoa fronteiras imperfeitas; **não mede a cobertura** do que o pipeline deixou de prever. É complementar à `frame_accuracy`, não substituta, e os dois números não são comparáveis. Por padrão todo trecho conta (`unknown` conta como erro). Com `--min-confidence X`, trechos `unknown` ou com `confidence < X` viram abstenções (saem do cálculo) e o resultado traz `coverage`, a fração de trechos respondidos — sem olhar a cobertura, quem responde pouco pontua alto. A escala de `confidence` varia por método, então o limiar só vale dentro de um mesmo identificador.
 
 ---
 
@@ -373,12 +386,19 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 |---|---|---|---|
 | `ground_truth` | `dejavu_tuned` | - | 0.768 |
 | `fixed_grid` | `dejavu_tuned` | - | 0.579 |
-| `fixed_grid` | `dejavu_tuned` | - | - |
+
+**majority_vote_accuracy** (por trecho previsto; `cobertura` = fração de trechos respondidos; `limiar` = `min_confidence`, `—` = sem abstenção)
+
+| Segmentador | Identificador | Sep. fontes | limiar | majority_vote_accuracy | cobertura |
+|---|---|---|---|---|---|
+| `fixed_grid` | `dejavu_tuned` | - | — | 0.614 | - |
 <!-- /mirbench:results:pipeline -->
 
 Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), a acurácia cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy`.
 
 O custo não é uniforme. Ele se concentra em itens com muito silêncio ou trechos curtos: `clock-tower` (jogo de horror, música esparsa) despenca de 0,99 para 0,13, porque a grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música". Alguns itens até melhoram levemente com a grade (`f-zero`, `jurassic-park`, +0,08), onde o ground truth é esparso e a cobertura densa da grade acaba se alinhando melhor. Um segmentador que detecte silêncio (`self_similarity`, `music_events`) deve fechar boa parte dessa distância — comparação para um follow-up.
+
+Na métrica por trecho (`--metric majority`, sem limiar: todo trecho conta), `fixed_grid` × `dejavu_tuned` dá 0,614 contra 0,579 em `frame_accuracy`: cada janela de 10 s é julgada pelo rótulo dominante, então janelas que cruzam uma troca de faixa deixam de ser penalizadas pelo tempo da faixa minoritária. Os dois números respondem a perguntas diferentes (ver *Métricas*) e não devem ser lidos como um ganho do método. Esse arquivo foi gerado antes de o JSON registrar `coverage`; no modo padrão a cobertura é 1,0 por definição.
 
 ---
 

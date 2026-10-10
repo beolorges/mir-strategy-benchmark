@@ -114,7 +114,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   — por trecho *previsto*, acerta se o rótulo bate com o do ground truth que **mais
   tempo** ocupa dentro daquele trecho (soma de sobreposição via `majority_gt_label`,
   não ponto central — divergem quando há 2+ fronteiras de GT dentro de um mesmo
-  trecho previsto). `--seg-method ground_truth` é um pseudo-segmentador: usa as
+  trecho previsto). Por padrão todo trecho previsto conta (`unknown` = erro); `--min-confidence X` (só com `majority`) transforma `unknown` e `confidence < X` em abstenções e o JSON registra `coverage`, `min_confidence` e `mean_coverage` — sempre reportar a cobertura junto da acurácia. `majority` e `frame` vão para tabelas separadas no README (`build_pipeline_table`). `--seg-method ground_truth` é um pseudo-segmentador: usa as
   fronteiras do GT como entrada da identificação (nenhum segmentador roda) — dá o
   teto do pipeline para um `id_method` na mesma métrica. **Não** faz parte do
   `bench-all` — requer escolha explícita de par. O cache usa o mesmo mecanismo de
