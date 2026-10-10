@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-SR = 16000
+from mirbench.audio import SR  # noqa: E402  (fixtures acompanham o SR da biblioteca)
 
 
 def has_dejavu_db() -> bool:
