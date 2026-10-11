@@ -137,10 +137,9 @@ def identify_dejavu(
     esse catálogo. Devolve um par `(rótulo, confidence)` por trecho, na mesma
     ordem recebida — nunca reordena, nunca funde, nunca descarta um trecho.
 
-    `confidence` é o `input_confidence` do próprio Dejavu: a fração dos hashes
-    do trecho consultado que bateram com a faixa escolhida
-    (`hashes_matched_in_input / input_total_hashes`, em [0, 1]). Um trecho sem
-    nenhum hash casado devolve `("unknown", 0.0)`.
+    `confidence` é o `fingerprinted_confidence` do próprio Dejavu: a fração dos
+    hashes da faixa de referência escolhida que bateram com o trecho consultado,
+    em [0, 1]. Um trecho sem nenhum hash casado devolve `("unknown", 0.0)`.
 
     `settings_overrides`, se dado, ajusta as constantes de fingerprint do Dejavu
     (ex.: `DEFAULT_FAN_VALUE`, `DEFAULT_AMP_MIN`, `PEAK_NEIGHBORHOOD_SIZE`) antes

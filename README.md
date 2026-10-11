@@ -120,7 +120,7 @@ O checkpoint BandIt Plus (~142 MB) e o CSV de labels do AudioSet são baixados a
 O método `nmfp` ([Neural Audio Fingerprint](https://arxiv.org/pdf/2506.22661)) roda num ambiente Conda
 próprio (`afp`, com TensorFlow), separado do ambiente do `mirbench`, por conflito de dependências.
 Siga o [processo de instalação do repositório original](https://github.com/raraz15/neural-music-fp#installation)
-para criar esse ambiente e obter o modelo treinado, e ajuste as dependências dentro dele:
+para criar esse ambiente. O repositório distribui o `extraction.py` e o modelo pré-treinado `nmfp-triplet` (~200 MB, licença AGPLv3, `./download-models.sh`; o `config.yaml` fica em `pretrained_models/nmfp-triplet/config.yaml`). Ajuste as dependências dentro do ambiente:
 
 ```
 conda activate afp
@@ -140,7 +140,7 @@ Depois aponte o `mirbench` para esse ambiente com três variáveis de ambiente (
 | Variável | O que é |
 |---|---|
 | `MIRBENCH_NMFP_PYTHON` | Python do ambiente `afp` (ex.: `~/anaconda3/envs/afp/bin/python`) |
-| `MIRBENCH_NMFP_CONFIG` | `config.yaml` do modelo treinado (`nmfp-triplet`) |
+| `MIRBENCH_NMFP_CONFIG` | `config.yaml` do modelo `nmfp-triplet` (ex.: `pretrained_models/nmfp-triplet/config.yaml`) |
 | `MIRBENCH_NMFP_EXTRACTION` | `extraction.py` do clone de `neural-music-fp` |
 
 Sem elas, `--method nmfp` falha com uma mensagem listando as que faltam. Os embeddings das referências
@@ -319,12 +319,12 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 
 | Método | Descrição | `confidence` |
 |---|---|---|
-| `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — consulte `docker-compose.yml`. | Fração dos hashes do trecho que corresponderam à faixa identificada, em [0, 1]. |
+| `dejavu` | Fingerprinting acústico via [Dejavu](https://github.com/worldveil/dejavu) (constellation map + hashing). Requer MySQL — consulte `docker-compose.yml`. | `fingerprinted_confidence` do Dejavu: fração dos hashes da **faixa de referência** escolhida que casaram com o trecho, em [0, 1] (até 09/2026 usava-se o `input_confidence`, a fração dos hashes do trecho). |
 | `dejavu_tuned` | `dejavu` com três constantes de fingerprint ajustadas para trilhas de jogos ([dataset-v2m](https://github.com/FelipeMarra/dataset-v2m-4-gameplay-videos-v1#tuning-dejavu)): `DEFAULT_FAN_VALUE` 15→10, `DEFAULT_AMP_MIN`→7, `PEAK_NEIGHBORHOOD_SIZE` 20→7. Mesma seleção de match (`matches[0]`, alinhamento temporal). | Idem `dejavu`. |
 | `chroma` | Correlação de Pearson entre cromagramas CQT harmônicos contra o catálogo inteiro, com suporte a loop (testa múltiplas fases da referência). | Coeficiente de Pearson do candidato selecionado. |
-| `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 15 s do trecho, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
+| `encodec` | Embedding acústico via [Encodec](https://huggingface.co/facebook/encodec_32khz) (32 kHz): média temporal dos vetores contínuos do encoder (pré-quantização) dos primeiros 60 s do trecho e da referência, comparados por cosseno. Requer o extra `encodec`. | Similaridade de cosseno do candidato selecionado. |
 | `imagebind` | Embedding semântico via [ImageBind](https://github.com/facebookresearch/ImageBind) (`imagebind_huge`, CC-BY-NC 4.0): 3 clipes de 2 s distribuídos ao longo do trecho (evita o colapso por embedding de segmentos longos que afeta o Encodec), comparados por cosseno. Requer o extra `imagebind`. | Similaridade de cosseno do candidato selecionado. |
-| `nmfp` | Fingerprint neural ([Neural Audio FP](https://arxiv.org/pdf/2506.22661)): embeddings do trecho consultado (até 60 s) e das referências (primeiros 60 s) extraídos pelo repositório original num ambiente Conda separado; o candidato é o de maior similaridade de cosseno média alinhada no tempo. Requer o extra `nmfp`. | Similaridade de cosseno do melhor candidato. |
+| `nmfp` | Fingerprint neural ([Neural Audio FP](https://arxiv.org/pdf/2506.22661)), com o modelo `nmfp-triplet` (pré-treinado público dos autores, ~200 MB no [Zenodo](https://doi.org/10.5281/zenodo.15719945)): embeddings do trecho consultado (até 60 s) e das referências (primeiros 60 s) extraídos pelo repositório original num ambiente Conda separado; o candidato é o de maior similaridade de cosseno média alinhada no tempo. Requer o extra `nmfp`. | Similaridade de cosseno do melhor candidato. |
 
 > `confidence` não é comparável entre métodos — cada um define sua própria escala.
 
@@ -341,18 +341,19 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 
 ## Resultados
 
-Benchmark completo nos 20 itens validados do dataset (`results/bench_*.json`).
+Benchmark completo nos 20 itens validados do dataset (`results/bench_*.json`), regenerado em 10/2026 com o código desta versão (áudio a 44,1 kHz, primeiros 30 min de cada vídeo), exceto as linhas indicadas como desatualizadas na seção de identificação.
 
 ### Segmentação (boundary F-measure)
 
 <!-- mirbench:results:segmentation -->
 | Método | P@0.5s | R@0.5s | F1@0.5s | P@3s | R@3s | F1@3s |
 |---|---|---|---|---|---|---|
-| `self_similarity` | 0.205 | 0.432 | 0.253 | 0.317 | 0.614 | 0.379 |
-| `energy` | 0.125 | 0.293 | 0.140 | 0.228 | 0.443 | 0.225 |
+| `energy` | 0.412 | 0.312 | 0.312 | 0.632 | 0.461 | 0.466 |
+| `self_similarity` | 0.231 | 0.376 | 0.243 | 0.370 | 0.577 | 0.387 |
+| `fixed_grid` | 0.041 | 0.108 | 0.055 | 0.173 | 0.472 | 0.233 |
 <!-- /mirbench:results:segmentation -->
 
-A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro em relação ao gate de energia isolado.
+Ambos os métodos de segmentação superam com folga a grade cega (`fixed_grid`, F1@3 s 0,233): `energy` +0,23 (IC 95% da diferença pareada, por bootstrap sobre os itens: +0,10 a +0,37) e `self_similarity` +0,15 (+0,11 a +0,20). Entre os dois, o gate de energia isolado (`energy`, 0,466) não é pior que a segmentação completa por auto-similaridade (`self_similarity`, 0,387): a diferença (+0,08, IC 95% de −0,02 a +0,18; 12 itens a favor, 8 contra) é indistinguível de zero com 20 itens. A novidade de Foote sobre o croma **sobre-segmenta** (1.398 cortes contra 746 reais) e o `energy` sub-segmenta (409). A conclusão anterior deste README — de que a auto-similaridade dobrava o F1 do gate de energia — vinha de uma medição do `energy` sobre o vídeo inteiro, enquanto o ground truth cobre só os 30 primeiros minutos, o que inflava os falsos positivos; ela foi refeita com o protocolo atual.
 
 ### Identificação (`segment_accuracy`, sobre as fronteiras do ground truth)
 
@@ -363,19 +364,21 @@ A auto-similaridade contribui de forma significativa: F1 aproximadamente o dobro
 | `dejavu_tuned` | — | 0.731 |
 | `dejavu` | — | 0.710 |
 | `chroma` | `cinematic` | 0.630 |
-| `chroma` | — | 0.611 |
+| `chroma` | — | 0.626 |
 | `dejavu` | `cinematic` | 0.605 |
-| `encodec` | — | 0.378 |
+| `encodec` | — | 0.444 |
 | `imagebind` | `cinematic` | 0.369 |
 | `encodec` | `cinematic` | 0.355 |
 | `imagebind` | — | 0.328 |
 <!-- /mirbench:results:identification -->
 
-O fingerprint neural (`nmfp`, 0,82) lidera, seguido do fingerprinting exato (Dejavu: 0,71 sem ajuste, 0,73 com o ajuste do dataset-v2m) e do croma (0,61–0,63), todos bem à frente dos dois embeddings (encodec e imagebind, 0,33–0,38). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (15 s e três clipes de 2 s, respectivamente) — descartando a maior parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
+O fingerprint neural (`nmfp`, 0,82) lidera, seguido do fingerprinting exato (Dejavu: 0,71 sem ajuste, 0,73 com o ajuste do dataset-v2m) e do croma (0,63), todos bem à frente do Encodec (0,44) e do ImageBind (0,33). Essa distância reflete a diferença de estratégia: Dejavu e croma comparam o trecho consultado contra o catálogo inteiro, enquanto encodec e imagebind reduzem cada candidato a um único vetor por uma janela curta (60 s e três clipes de 2 s, respectivamente) — descartando parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa).
 
-O ajuste `dejavu_tuned` (constantes de fingerprint do dataset-v2m) rende ~+2 pontos sobre o `dejavu` base — ganho pequeno neste dataset.
+**Procedência das linhas.** Regeneradas em 10/2026 com o código atual: `chroma`, `dejavu`, `dejavu_tuned` e `encodec` (o `dejavu` e o `dejavu_tuned` reproduziram exatamente os valores anteriores). Desatualizadas, medidas com uma versão anterior do código (áudio a 16 kHz, trechos de 15 s no `chroma` e no `encodec`): `imagebind` e todas as linhas `cinematic`. O `nmfp` foi rodado por Felipe Marra em 04/09/2026 (commit `c088a81`) com o modelo `nmfp-triplet`, que corresponde ao modelo pré-treinado público dos autores (a confirmar com ele); não foi reproduzido com o código atual.
 
-A separação de fontes ajuda o imagebind (+12,5%) e leva o croma a um ganho pequeno (+3,1%), mas piora encodec (−6,1%). Para o Dejavu a separação também não ajuda: fingerprinting por constellation map já é resistente a mistura de fundo por natureza (é assim que funciona sobre gravações de rádio/TV ruidosas no uso original), e o estágio de separação introduz artefatos próprios que custam mais do que ajudam. *(As linhas `cinematic` foram medidas antes da correção de retrieval top-1 do Dejavu; o delta exato de separação para o Dejavu será revisto num re-run.)*
+O ajuste `dejavu_tuned` (constantes de fingerprint do dataset-v2m) rende ~+2 pontos sobre o `dejavu` base (0,731 contra 0,710) — ganho pequeno e, com 20 itens, indistinguível de zero (IC 95% da diferença pareada de −0,02 a +0,05). Já o `nmfp` supera o `dejavu_tuned` por +0,09 (IC 95% de +0,02 a +0,17; 13 itens a favor, 5 contra). O `dejavu` não supera o croma de forma conclusiva (+0,08, IC 95% de −0,03 a +0,18), mas o `dejavu_tuned` sim (+0,11, de +0,01 a +0,18); o croma supera o Encodec (+0,18, de +0,06 a +0,31).
+
+**Separação de fontes (linhas `cinematic`).** Essas linhas, e a linha `imagebind` sem separação, foram medidas com uma versão anterior do código (áudio a 16 kHz, stems a 16 kHz, `SNIPPET_SEC` de 15 s, antes da correção do top-1 do Dejavu) e **não são comparáveis** com as linhas regeneradas: comparar o `encodec` `cinematic` (0,355, antigo) com o `encodec` sem separação (0,444, atual) misturaria configurações. A conclusão qualitativa anterior (a separação ajuda o imagebind, ajuda pouco o croma e atrapalha o encodec e o Dejavu) está pendente de nova medição com os stems regenerados a 44,1 kHz.
 
 A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `confidence`) de rodadas do `bench-identification --runs-dir` para `chroma`, `dejavu` e `nmfp`. Os números de `results/` são o resumo que alimenta as tabelas; `runs/` serve para analisar erros (por exemplo, itens em que todos os métodos ficam abaixo de 0,2). As rodadas de `chroma` e `dejavu` em `runs/` foram feitas a 44,1 kHz com o código do commit `acb80a3` e dão 0,626 e 0,718 de média, próximas dos 0,611 e 0,710 de `results/`; a do `nmfp` (0,820) vem do código do commit `c088a81`.
 
@@ -385,20 +388,25 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 | Segmentador | Identificador | Sep. fontes | frame_accuracy |
 |---|---|---|---|
 | `ground_truth` | `dejavu_tuned` | - | 0.768 |
+| `ground_truth` | `chroma` | - | 0.682 |
 | `fixed_grid` | `dejavu_tuned` | - | 0.579 |
+| `energy` | `dejavu_tuned` | - | 0.480 |
+| `energy` | `chroma` | - | 0.388 |
+| `fixed_grid` | `chroma` | - | 0.185 |
 
 **majority_vote_accuracy** (por trecho previsto; `cobertura` = fração de trechos respondidos; `limiar` = `min_confidence`, `—` = sem abstenção)
 
 | Segmentador | Identificador | Sep. fontes | limiar | majority_vote_accuracy | cobertura |
 |---|---|---|---|---|---|
-| `fixed_grid` | `dejavu_tuned` | - | — | 0.614 | - |
+| `fixed_grid` | `dejavu_tuned` | - | — | 0.614 | 1.000 |
+| `energy` | `dejavu_tuned` | - | — | 0.547 | 1.000 |
 <!-- /mirbench:results:pipeline -->
 
-Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), a acurácia cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy`.
+Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo e o `chroma` em 68,2%. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), o `dejavu_tuned` cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy` — e o `chroma` desaba para 18,5%: a correlação cromática precisa de janelas longas, e 10 s não bastam.
 
-O custo não é uniforme. Ele se concentra em itens com muito silêncio ou trechos curtos: `clock-tower` (jogo de horror, música esparsa) despenca de 0,99 para 0,13, porque a grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música". Alguns itens até melhoram levemente com a grade (`f-zero`, `jurassic-park`, +0,08), onde o ground truth é esparso e a cobertura densa da grade acaba se alinhando melhor. Um segmentador que detecte silêncio (`self_similarity`, `music_events`) deve fechar boa parte dessa distância — comparação para um follow-up.
+O custo não é uniforme. Ele se concentra em itens com muito silêncio ou trechos curtos: `clock-tower` (jogo de horror, música esparsa) despenca de 0,99 para 0,13, porque a grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música". Alguns itens até melhoram levemente com a grade (`f-zero`, `jurassic-park`, +0,08), onde o ground truth é esparso e a cobertura densa da grade acaba se alinhando melhor. O segmentador por energia, que detecta silêncio, **não** fechou essa distância: `energy` × `dejavu_tuned` dá 48,0% (e `energy` × `chroma`, 38,8%), abaixo da grade cega. Ele ganha nos itens em que corta quase tantos segmentos quanto o ground truth (`clock-tower`, `bust-a-move`) e perde onde sub-segmenta (`simcity`, 1 segmento contra 21; `super-mario-kart`, 5 contra 76), porque o pipeline atribui **um rótulo por segmento** e um segmento longo que cobre várias faixas erra todas menos uma (correlação de 0,6 entre cortes previstos ÷ reais e a vantagem do `energy` sobre o `fixed_grid`). Ou seja, a F1 de fronteiras não prediz o desempenho de ponta a ponta. `self_similarity` e `music_events` ainda não foram medidos no pipeline.
 
-Na métrica por trecho (`--metric majority`, sem limiar: todo trecho conta), `fixed_grid` × `dejavu_tuned` dá 0,614 contra 0,579 em `frame_accuracy`: cada janela de 10 s é julgada pelo rótulo dominante, então janelas que cruzam uma troca de faixa deixam de ser penalizadas pelo tempo da faixa minoritária. Os dois números respondem a perguntas diferentes (ver *Métricas*) e não devem ser lidos como um ganho do método. Esse arquivo foi gerado antes de o JSON registrar `coverage`; no modo padrão a cobertura é 1,0 por definição.
+Na métrica por trecho (`--metric majority`, sem limiar: todo trecho conta), `fixed_grid` × `dejavu_tuned` dá 0,614 contra 0,579 em `frame_accuracy`: cada janela de 10 s é julgada pelo rótulo dominante, então janelas que cruzam uma troca de faixa deixam de ser penalizadas pelo tempo da faixa minoritária. Os dois números respondem a perguntas diferentes (ver *Métricas*) e não devem ser lidos como um ganho do método. Com `energy`, a métrica por trecho dá 0,547 contra 0,480. Em ambos a cobertura é 1,0 (sem limiar).
 
 ---
 

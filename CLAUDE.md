@@ -82,7 +82,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 - `nmfp.py`: ponte para um ambiente Conda separado (`afp`, TensorFlow). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. Embeddings das referências são cacheados em `<references>/.nmfp_cache/`.
 - `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir`; `results/` é o resumo que alimenta o README (não misturar os dois formatos).
-- `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (15s) antes da
+- `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (60 s; era 15 s até 09/2026) antes da
   média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
   longos (dataset tem até ~370s) colapsam para um vetor quase constante e perdem todo
   sinal discriminativo (verificado empiricamente, não é só teoria). Mesmo com a
