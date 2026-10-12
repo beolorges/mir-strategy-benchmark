@@ -284,8 +284,6 @@ mirbench bench-pipeline --dataset ./dataset \
 
 `bench-pipeline` mede `frame_accuracy` — o único número que avalia segmentação e identificação em conjunto. O identificador roda sobre as fronteiras produzidas pelo segmentador, então as duas etapas contribuem para o erro. Não é executado pelo `bench-all`; requer escolha explícita do par segmentador/identificador.
 
-`--seg-method ground_truth` usa as fronteiras do próprio ground truth como entrada da identificação (nenhum segmentador roda): dá o **teto** do pipeline para um identificador — quanto ele erra quando a segmentação é perfeita, na mesma métrica. A diferença para o par real mede o custo da segmentação.
-
 Para a métrica por trecho, use `--metric majority` (opcionalmente com `--min-confidence`, que habilita a abstenção e é registrado no JSON junto com a cobertura):
 
 ```bash
@@ -405,10 +403,10 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 <!-- mirbench:results:pipeline -->
 | Segmentador | Identificador | Sep. fontes | frame_accuracy |
 |---|---|---|---|
-| `ground_truth` | `dejavu_tuned` | - | 0.768 |
-| `ground_truth` | `chroma` | - | 0.682 |
+| `fixed_grid` | `nmfp` | - | 0.664 |
 | `self_similarity` | `dejavu_tuned` | - | 0.588 |
 | `fixed_grid` | `dejavu_tuned` | - | 0.579 |
+| `energy` | `nmfp` | - | 0.481 |
 | `energy` | `dejavu_tuned` | - | 0.480 |
 | `self_similarity` | `chroma` | - | 0.391 |
 | `energy` | `chroma` | - | 0.388 |
@@ -418,16 +416,18 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 
 | Segmentador | Identificador | Sep. fontes | limiar | majority_vote_accuracy | cobertura |
 |---|---|---|---|---|---|
+| `fixed_grid` | `nmfp` | - | — | 0.702 | 1.000 |
 | `self_similarity` | `dejavu_tuned` | - | — | 0.626 | 1.000 |
 | `fixed_grid` | `dejavu_tuned` | - | — | 0.614 | 1.000 |
+| `energy` | `nmfp` | - | — | 0.558 | 1.000 |
 | `energy` | `dejavu_tuned` | - | — | 0.547 | 1.000 |
 <!-- /mirbench:results:pipeline -->
 
-Com segmentação perfeita (`ground_truth`), o `dejavu_tuned` acerta o rótulo em 76,8% do tempo e o `chroma` em 68,2%. Trocando a segmentação-oráculo pela grade cega de 10 s (`fixed_grid`), o `dejavu_tuned` cai para 57,9% — a segmentação custa **~19 pontos** de `frame_accuracy` — e o `chroma` desaba para 18,5%: a correlação cromática precisa de janelas longas, e 10 s não bastam.
+O segmentador pesa mais que o identificador. Com a grade cega de 10 s (`fixed_grid`), o `nmfp` acerta o rótulo em **66,5%** do tempo (`frame_accuracy`) e **70,2%** dos trechos (`majority_vote_accuracy`); com o `energy`, em 48,1% e 55,8%. A grade supera o `energy` por +0,18 de `frame_accuracy` (IC 95% de +0,07 a +0,31; melhor em 14 dos 20 itens) e +0,14 de `majority_vote_accuracy` (+0,05 a +0,26). O `nmfp` supera o `dejavu_tuned` sobre a grade por +0,085 de `frame_accuracy` (IC 95% de +0,02 a +0,17; 13 itens a favor, 7 contra) e +0,088 de `majority_vote_accuracy` (+0,02 a +0,18), mas **não** sobre o `energy` (+0,001, de −0,07 a +0,07, em `frame_accuracy`; +0,010, de −0,12 a +0,10, em `majority_vote_accuracy`): quando a segmentação erra muito, o ganho do identificador desaparece. Sobre o `chroma`, o `nmfp` ganha +0,48 com a grade (nos 20 itens) e +0,09 com o `energy` (+0,03 a +0,16): a correlação cromática precisa de janelas longas e desaba com os 10 s da grade (18,5%). O `self_similarity` × `nmfp` não foi medido (é o segmentador mais caro, ~70 min só para cortar). As duas métricas do `nmfp` foram calculadas a partir de uma única identificação por item.
 
-O custo não é uniforme. Ele se concentra em itens com muito silêncio ou trechos curtos: `clock-tower` (jogo de horror, música esparsa) despenca de 0,99 para 0,13, porque a grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música". Alguns itens até melhoram levemente com a grade (`f-zero`, `jurassic-park`, +0,08), onde o ground truth é esparso e a cobertura densa da grade acaba se alinhando melhor. O segmentador por energia, que detecta silêncio, **não** fechou essa distância: `energy` × `dejavu_tuned` dá 48,0% (e `energy` × `chroma`, 38,8%), abaixo da grade cega. Ele ganha nos itens em que corta quase tantos segmentos quanto o ground truth (`clock-tower`, `bust-a-move`) e perde onde sub-segmenta (`simcity`, 1 segmento contra 21; `super-mario-kart`, 5 contra 76), porque o pipeline atribui **um rótulo por segmento** e um segmento longo que cobre várias faixas erra todas menos uma (correlação de 0,6 entre cortes previstos ÷ reais e a vantagem do `energy` sobre o `fixed_grid`). Ou seja, a F1 de fronteiras não prediz o desempenho de ponta a ponta. O `self_similarity`, que corta mais (1.398 segmentos), fica em 58,8% com o `dejavu_tuned` — indistinguível da grade cega (+0,009, IC 95% de −0,05 a +0,07) e **0,11 acima do `energy`** (IC 95% de +0,04 a +0,18) — e em 39,1% com o `chroma`, equivalente ao `energy` (+0,003) e **0,21 acima da grade** (+0,16 a +0,26). Ou seja: com o Dejavu, nenhum segmentador testado supera de forma conclusiva a grade cega de 10 s, enquanto com o croma qualquer segmentador que detecte regiões musicais ajuda muito. Em ambos, a segmentação perfeita continua bem acima (`ground_truth`: 76,8% e 68,2%; diferença para o melhor segmentador real de 0,18 a 0,29, significativa). O `music_events` ainda não foi medido no pipeline.
+O resultado não é uniforme entre os itens. A grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música": em `clock-tower` (jogo de horror, música esparsa; 9 trechos no ground truth) ela fica em 0,13 de `frame_accuracy` com o `nmfp`, contra 0,51 do `energy`, que detecta o silêncio. Já o `energy` sub-segmenta vários itens, e o pipeline atribui **um rótulo por segmento**, de modo que um segmento longo que cobre várias faixas erra todas menos uma: `simcity` (1 segmento contra 21 no ground truth) fica em 0,03 com o `energy` e 0,90 com a grade; `super-mario-kart` (5 contra 76), em 0,05 e 0,81. Por isso a F1 de fronteiras não prediz o desempenho de ponta a ponta. Com o `dejavu_tuned`, o `self_similarity` (1.398 segmentos) fica em 58,8% — indistinguível da grade cega (+0,009, IC 95% de −0,05 a +0,07) e 0,11 acima do `energy` (+0,04 a +0,18) — e, com o `chroma`, em 39,1%, equivalente ao `energy` (+0,003) e **0,21 acima da grade** (+0,16 a +0,26). O `music_events` ainda não foi medido no pipeline.
 
-Na métrica por trecho (`--metric majority`, sem limiar: todo trecho conta), `fixed_grid` × `dejavu_tuned` dá 0,614 contra 0,579 em `frame_accuracy`: cada janela de 10 s é julgada pelo rótulo dominante, então janelas que cruzam uma troca de faixa deixam de ser penalizadas pelo tempo da faixa minoritária. Os dois números respondem a perguntas diferentes (ver *Métricas*) e não devem ser lidos como um ganho do método. Com `energy`, a métrica por trecho dá 0,547 contra 0,480. Em ambos a cobertura é 1,0 (sem limiar).
+Na métrica por trecho (`--metric majority`, sem limiar: todo trecho conta), `fixed_grid` × `dejavu_tuned` dá 0,614 contra 0,579 em `frame_accuracy`: cada janela de 10 s é julgada pelo rótulo dominante, então janelas que cruzam uma troca de faixa deixam de ser penalizadas pelo tempo da faixa minoritária. Os dois números respondem a perguntas diferentes (ver *Métricas*) e não devem ser lidos como um ganho do método. O mesmo vale para o `nmfp` (0,702 contra 0,665 com a grade; 0,558 contra 0,481 com o `energy`). Em todos a cobertura é 1,0 (sem limiar).
 
 ---
 
@@ -472,6 +472,7 @@ Medido numa máquina com 20 threads de CPU, 15,7 GB de RAM e uma RTX 3060 de 6 G
 | Separação de fontes BandIt Plus (GPU), 20 itens | ~194 min (~10 min/item) | ~15 GB |
 | Pipeline `energy` × `dejavu_tuned` / × `chroma` | ~25 min / ~95 min | ~5 GB |
 | Pipeline `self_similarity` × `dejavu_tuned` / × `chroma` | ~81 min / ~161 min | ~10 GB |
+| Pipeline `fixed_grid` / `energy` × `nmfp` (duas métricas, uma identificação) | ~39 min / ~34 min | VM do WSL ≤ 7,6 GB |
 
 Espaço em disco: o cache de áudio a 44,1 kHz (`<item>/.mirbench_cache/`) ocupa ~1,2 GB por item (~28 GB para os 20 itens), além dos stems (~150 MB por item). **Memória no Windows:** o limite real é a memória *comprometida* (RAM + arquivo de paginação), não a RAM física; um processo CUDA como o `imagebind` compromete ~16 GB sozinho. Rode **uma etapa pesada por vez** e feche navegadores antes das etapas de GPU.
 
