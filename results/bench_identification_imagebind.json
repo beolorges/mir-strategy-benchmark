@@ -1,7 +1,8 @@
 {
   "method": "imagebind",
+  "source_separation": "none",
   "items_evaluated": 20,
-  "mean_segment_accuracy": 0.3277,
+  "mean_segment_accuracy": 0.3291,
   "items": {
     "bust-a-move": {
       "segment_accuracy": 0.0,
@@ -12,7 +13,7 @@
       "effective_limit_sec": 1800.0
     },
     "chrono-trigger": {
-      "segment_accuracy": 0.3077,
+      "segment_accuracy": 0.3462,
       "effective_limit_sec": 1763.8
     },
     "clock-tower": {
@@ -32,11 +33,11 @@
       "effective_limit_sec": 1800.0
     },
     "final-fantasy-iv": {
-      "segment_accuracy": 0.3095,
+      "segment_accuracy": 0.3333,
       "effective_limit_sec": 1800.0
     },
     "front-mission-gun-hazard": {
-      "segment_accuracy": 0.3448,
+      "segment_accuracy": 0.4138,
       "effective_limit_sec": 1800.0
     },
     "harvest-moon": {
@@ -44,7 +45,7 @@
       "effective_limit_sec": 1800.0
     },
     "jurassic-park": {
-      "segment_accuracy": 0.4444,
+      "segment_accuracy": 0.3333,
       "effective_limit_sec": 1800.0
     },
     "legend-of-zelda-the-a-link-to-the-past": {
@@ -52,7 +53,7 @@
       "effective_limit_sec": 1800.0
     },
     "mortal-kombat": {
-      "segment_accuracy": 0.2727,
+      "segment_accuracy": 0.2545,
       "effective_limit_sec": 1163.7
     },
     "simcity": {
@@ -68,7 +69,7 @@
       "effective_limit_sec": 973.7
     },
     "super-mario-kart": {
-      "segment_accuracy": 0.2763,
+      "segment_accuracy": 0.3026,
       "effective_limit_sec": 1800.0
     },
     "super-mario-world": {
