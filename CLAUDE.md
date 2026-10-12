@@ -80,7 +80,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 ## Notas de implementação por método
 
-- `nmfp.py`: ponte para um ambiente Conda separado (`afp`, TensorFlow). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. Embeddings das referências são cacheados em `<references>/.nmfp_cache/`.
+- `nmfp.py`: ponte para um ambiente separado (`afp`, TensorFlow; no Windows, dentro do WSL2 via `scripts/nmfp/`). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. O modelo é o `nmfp-triplet` público dos autores (Zenodo 10.5281/zenodo.15719945). Embeddings das referências são cacheados em `<references>/.nmfp_cache/`; o cache só vale se estiver **completo** (`_missing_embeddings`) e a ponte exige todos os `.npy` esperados (`_require_embeddings`) — o `extraction.py` termina com SIGTERM mesmo em sucesso, então não se valida pelo código de saída. Armadilhas já vistas: (1) oneDNN em CPU quebra o LayerNorm em float16 (use `TF_ENABLE_ONEDNN_OPTS=0`) e só o 1º arquivo de cada chamada era gravado; (2) com UM único arquivo o script grava `<saída>.npy` ao lado da pasta (`_collect_single_file_output`).
 - `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir`; `results/` é o resumo que alimenta o README (não misturar os dois formatos).
 - `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (60 s; era 15 s até 09/2026) antes da
   média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
@@ -94,7 +94,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   não é aceito). Como os arquivos passados são sempre WAVs simples gravados por nós
   (`write_wav`), ler via `soundfile` direto é mais simples e mais robusto do que tentar
   alinhar as bibliotecas nativas do FFmpeg. Ver `_patch_torchaudio_load` pro raciocínio
-  completo. **Cuidado**: não tente "consertar" isso trocando a versão do `torchaudio`
+  completo. `_load_model` constrói o modelo direto no dispositivo e lê o checkpoint com `mmap` (evita ~9 GB de cópias na RAM; o pico do processo cai de >20 GB para ~16 GB comprometidos). **Cuidado**: não tente "consertar" isso trocando a versão do `torchaudio`
   — já foi tentado (downgrade pra 2.4.0) e isso puxa uma versão de `torch` incompatível
   com o `numpy` já instalado, quebrando os outros métodos (`encodec` inclusive).
 - `music_events.py`: não usa `pyAudioAnalysis.audioSegmentation.silence_removal`
