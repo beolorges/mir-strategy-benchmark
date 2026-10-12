@@ -20,6 +20,7 @@ https://arxiv.org/pdf/2506.22661
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass
@@ -86,6 +87,46 @@ def _match_sequence(q: np.ndarray, r: np.ndarray, stride: int = 1) -> float:
     return float(max(0.0, best_score))
 
 
+def _audio_files(directory: Path) -> list[Path]:
+    """Arquivos de áudio de uma pasta de referências (ignora ocultos e .npy)."""
+    return [
+        p for p in sorted(directory.iterdir())
+        if p.is_file() and p.suffix != ".npy" and not p.name.startswith(".")
+    ]
+
+
+def _missing_embeddings(references_dir: Path, cache_dir: Path) -> list[str]:
+    """Faixas de `references_dir` sem `.npy` correspondente em `cache_dir`."""
+    return [
+        p.name for p in _audio_files(references_dir)
+        if not (cache_dir / p.with_suffix(".npy").name).exists()
+    ]
+
+
+def _collect_single_file_output(out_dir: Path, npy_name: str) -> None:
+    """O `extraction.py` dos autores, ao receber UM único arquivo, grava `<out_dir>.npy` ao lado da pasta
+    (o caminho de saída vira `out_dir / "." -> with_suffix(".npy")`). Move esse arquivo para dentro de `out_dir`."""
+    if list(out_dir.glob("*.npy")):
+        return
+    sibling = out_dir.with_suffix(".npy")
+    if sibling.exists():
+        sibling.replace(out_dir / npy_name)
+
+
+def _require_embeddings(out_dir: Path, expected: list[str], stderr: str) -> None:
+    """Levanta RuntimeError se faltar algum `.npy` esperado (o script dos autores sai com SIGTERM mesmo em
+    sucesso, então a validação é pelos arquivos). Falhas parciais já passaram despercebidas: o oneDNN do
+    TensorFlow em CPU quebra o LayerNorm em float16 e só o primeiro arquivo de cada chamada era gravado."""
+    present = {p.name for p in out_dir.glob("*.npy")}
+    missing = [n for n in expected if n not in present]
+    if missing:
+        raise RuntimeError(
+            f"nmfp: {len(expected) - len(missing)} de {len(expected)} embeddings gerados "
+            f"(faltam: {', '.join(missing[:5])}{'...' if len(missing) > 5 else ''}).\n"
+            f"--- stderr (fim) ---\n{stderr[-2500:]}"
+        )
+
+
 def _load_references(
     references_dir: Path,
     config_path: Path,
@@ -95,7 +136,8 @@ def _load_references(
     """Extrai referências delegando diretamente ao Python do env 'afp'."""
     cache_dir = references_dir / ".nmfp_cache"
 
-    if not cache_dir.exists() or not list(cache_dir.glob("*.npy")):
+    if not cache_dir.exists() or _missing_embeddings(references_dir, cache_dir):
+        shutil.rmtree(cache_dir, ignore_errors=True)  # cache incompleto/ausente: refaz do zero
         cache_dir.mkdir(parents=True, exist_ok=True)
         print(f"Extraindo referências para o cache usando '{python_exec}'...")
 
@@ -118,16 +160,11 @@ def _load_references(
 
             res = subprocess.run(cmd, check=False, capture_output=True, text=True, env=env)
 
-            # Valida por arquivos gerados em vez do código de saída da GPU
-            generated_npy = list(cache_dir.glob("*.npy"))
-            if not generated_npy:
-                error_msg = (
-                    f"Falha ao extrair referências (nenhum .npy gerado).\n"
-                    f"Comando: {' '.join(cmd)}\n\n"
-                    f"--- ERRO (stderr) ---\n{res.stderr}\n"
-                    f"--- SAÍDA (stdout) ---\n{res.stdout}"
-                )
-                raise RuntimeError(error_msg)
+            # Valida por arquivos gerados em vez do código de saída (o extraction.py termina com SIGTERM)
+            expected = [p.with_suffix(".npy").name for p in _audio_files(references_dir)]
+            if len(expected) == 1:
+                _collect_single_file_output(cache_dir, expected[0])
+            _require_embeddings(cache_dir, expected, res.stderr)
 
     refs: dict[str, np.ndarray] = {}
 
@@ -189,12 +226,10 @@ def identify_nmfp(
 
         res = subprocess.run(cmd, check=False, capture_output=True, text=True, env=env)
 
-        if not list(queries_out.glob("*.npy")):
-            print("--- ERRO REAL (STDOUT) ---")
-            print(res.stdout)
-            print("--- ERRO REAL (STDERR) ---")
-            print(res.stderr)
-            raise RuntimeError("Nenhum embedding de query foi gerado.")
+        expected_queries = [f"{idx}.npy" for idx in valid_segments]
+        if len(expected_queries) == 1:
+            _collect_single_file_output(queries_out, expected_queries[0])
+        _require_embeddings(queries_out, expected_queries, res.stderr)
 
         for idx in tqdm(range(len(segments)), desc="searching"):
             if idx not in valid_segments:
