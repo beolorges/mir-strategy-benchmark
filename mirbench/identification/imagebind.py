@@ -73,12 +73,27 @@ def _device():
 def _load_model():
     """Carrega (e cacheia) o modelo ImageBind (checkpoint único, `huge`)."""
     if "model" not in _model_cache:
+        import torch
         from imagebind.models import imagebind_model
 
-        model = imagebind_model.imagebind_huge(pretrained=True)
+        device = _device()
+        # Memória: o upstream constrói o modelo (~4,8 GB) na CPU e lê o checkpoint (~4,5 GB) para a CPU antes de
+        # copiar para a GPU — em máquinas com pouca RAM/paginação isso estoura a memória comprometida. Aqui o
+        # modelo nasce direto no dispositivo e o checkpoint é mapeado em disco (mmap), sem cópia inteira na RAM.
+        original_load = torch.load
+
+        def _mmap_load(*args, **kwargs):
+            kwargs.setdefault("mmap", True)
+            return original_load(*args, **kwargs)
+
+        torch.load = _mmap_load
+        try:
+            with torch.device(device):
+                model = imagebind_model.imagebind_huge(pretrained=True)
+        finally:
+            torch.load = original_load
         model.eval()
-        model.to(_device())
-        _model_cache["model"] = model
+        _model_cache["model"] = model.to(device)
     return _model_cache["model"]
 
 
