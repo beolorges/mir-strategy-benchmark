@@ -6,7 +6,7 @@ import pytest
 from scipy.ndimage import convolve as ndimage_convolve
 
 from experiments.segmentation_ablation.variants import (
-    BASELINE, GATES, SegConfig, complexity, gate_regions, grid, novelty_diag,
+    BASELINE, GATES, KERNEL_SEC, SegConfig, complexity, gate_regions, grid, grid_round2, novelty_diag,
 )
 from mirbench.audio import SR
 from mirbench.segmentation._common import silence_boundaries
@@ -24,6 +24,24 @@ def test_grid_has_the_1200_configurations_of_the_spec():
     configs = grid()
     assert len(configs) == 1200 and len(set(configs)) == 1200
     assert BASELINE in configs
+
+
+def test_grid_round2_has_216_unique_configurations_in_the_declared_order():
+    configs = grid_round2()
+    assert len(configs) == 216 and len(set(configs)) == 216
+    assert all(c.kernel in KERNEL_SEC for c in configs)
+    assert {c.kernel for c in configs} == {"16", "24", "32"}
+    assert {c.gate for c in configs} == {"G0", "G1", "G2"}
+    assert {c.peaks for c in configs} == {"P0", "P1"}
+    assert configs[0] == SegConfig("G0", "16", "none", "chroma", "beat", "P0")
+    assert configs[1] == SegConfig("G0", "16", "none", "chroma", "beat", "P1")   # peaks varia mais rápido
+    assert configs[-1] == SegConfig("G2", "32", "gauss", "both", "fixed", "P1")
+    assert BASELINE not in {c for c in configs if c.kernel != "4"}
+
+
+def test_round2_kernels_are_registered_and_round1_grid_is_unchanged():
+    assert KERNEL_SEC["24"] == 24.0 and KERNEL_SEC["32"] == 32.0
+    assert len(grid()) == 1200 and {c.kernel for c in grid()} == {"2", "4", "8", "16", "ms"}
 
 
 def test_complexity_counts_non_baseline_fields():

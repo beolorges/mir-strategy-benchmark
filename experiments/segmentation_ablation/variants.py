@@ -39,7 +39,7 @@ GATES: dict[str, GateSpec] = {
     "G3": GateSpec(0.5, True, 2.0),
     "G4": GateSpec(0.25, True, 6.0),
 }
-KERNEL_SEC: dict[str, float] = {"2": 2.0, "4": 4.0, "8": 8.0, "16": 16.0}
+KERNEL_SEC: dict[str, float] = {"2": 2.0, "4": 4.0, "8": 8.0, "16": 16.0, "24": 24.0, "32": 32.0}
 PEAKS: dict[str, tuple[str, float]] = {
     "P0": ("global", 6.0),    # baseline
     "P1": ("global", 3.0),
@@ -73,6 +73,17 @@ def grid() -> list[SegConfig]:
         for g, k, t, f, a, p in product(
             GATES, ("2", "4", "8", "16", "ms"), ("none", "gauss"),
             ("chroma", "mfcc", "both"), ("beat", "fixed"), PEAKS,
+        )
+    ]
+
+
+def grid_round2() -> list[SegConfig]:
+    """Grade exploratória da rodada 2 (3 x 3 x 2 x 3 x 2 x 2 = 216 configurações), escolhida depois da rodada 1."""
+    return [
+        SegConfig(g, k, t, f, a, p)
+        for g, k, t, f, a, p in product(
+            ("G0", "G1", "G2"), ("16", "24", "32"), ("none", "gauss"),
+            ("chroma", "mfcc", "both"), ("beat", "fixed"), ("P0", "P1"),
         )
     ]
 
