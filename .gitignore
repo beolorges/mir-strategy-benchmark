@@ -26,3 +26,7 @@ out/
 
 # Checkpoint do ImageBind (~4.5GB), baixado automaticamente no primeiro uso.
 .checkpoints/
+
+# Ablação do segmentador: cache de features (grande) e matriz de resultados (regenerável)
+experiments/segmentation_ablation/.feature_cache/
+experiments/segmentation_ablation/results/grid.npz
