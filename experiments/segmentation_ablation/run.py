@@ -128,6 +128,14 @@ def _describe(cfg: SegConfig) -> str:
     return " ".join(f"{f.name}={getattr(cfg, f.name)}" for f in fields(cfg))
 
 
+def verdict(loio_3: np.ndarray, loio_05: np.ndarray, f1_3_energy: np.ndarray,
+            f1_05_energy: np.ndarray) -> tuple[bool, tuple[float, float, float]]:
+    """Regra pré-declarada: melhoria se o IC 95% de F1@3 s contra `energy` fica acima de zero
+    e a média de F1@0,5 s (held-out) não cai abaixo de `energy`. Devolve `(melhoria, (média, inf, sup))`."""
+    mean, lo, hi = ev.paired_bootstrap_ci(loio_3, f1_3_energy)
+    return bool(lo > 0 and loio_05.mean() >= f1_05_energy.mean()), (mean, lo, hi)
+
+
 def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, np.ndarray]) -> str:
     f1_05, f1_3 = res["f1_05"], res["f1_3"]
     index = {cfg: i for i, cfg in enumerate(configs)}
@@ -154,12 +162,10 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
         lines.append(f"| {rank} | {f1_05[i].mean():.3f} | {f1_3[i].mean():.3f} | {_describe(configs[i])} |")
 
     lines += ["", "## Contra as referências (diferença pareada por item, IC 95% por bootstrap)", ""]
-    verdict_ok = False
+    verdict_ok, energy_ci = verdict(loio_3, loio_05, f1_3[e], f1_05[e])
     for name, i in (("energy", e), ("self_similarity", b)):
-        mean, lo, hi = ev.paired_bootstrap_ci(loio_3, f1_3[i])
+        mean, lo, hi = energy_ci if name == "energy" else ev.paired_bootstrap_ci(loio_3, f1_3[i])
         lines.append(f"- F1@3 s contra `{name}`: {mean:+.3f} (IC {lo:+.3f} a {hi:+.3f})")
-        if name == "energy":
-            verdict_ok = lo > 0 and loio_05.mean() >= f1_05[e].mean()
     lines += ["", f"**Veredito (regra da spec): {'MELHORIA' if verdict_ok else 'sem melhoria comprovada'}**"]
 
     lines += ["", "## Uma peça por vez a partir do baseline", "",
@@ -196,8 +202,9 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
 
 
 def _cmd_cache(args) -> int:
-    if args.mem_cap_gb and not apply_memory_cap(args.mem_cap_gb):
-        print("aviso: não foi possível aplicar o teto de memória", file=sys.stderr)
+    if args.mem_cap_gb is not None and not apply_memory_cap(args.mem_cap_gb):
+        print("erro: não foi possível aplicar o teto de memória pedido; nada foi calculado", file=sys.stderr)
+        return 2
     items = load_dataset(args.dataset, item_ids=args.items)
     for item in tqdm(items, desc="cache"):
         done = build_item_cache(item, args.cache_dir, tuple(args.parts), force=args.force)

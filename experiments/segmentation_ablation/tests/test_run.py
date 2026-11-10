@@ -9,7 +9,7 @@ from experiments.segmentation_ablation.features import (
     compute_foote_arrays, compute_gate_arrays, item_features_from_arrays,
 )
 from experiments.segmentation_ablation.run import (
-    ENERGY_ONLY, ItemData, build_report, check_baseline, diagnostics, run_grid,
+    ENERGY_ONLY, ItemData, build_report, check_baseline, diagnostics, main, run_grid, verdict,
 )
 from experiments.segmentation_ablation.variants import BASELINE, SegConfig
 from mirbench.audio import SR
@@ -92,3 +92,36 @@ def test_build_report_has_every_section_and_a_verdict(data):
         assert heading in report
     assert "taper" in report and "kernel" in report
     report.encode("cp1252")        # o console do Windows imprime em cp1252: nada fora dele no relatório
+
+
+def test_cache_stops_before_any_work_when_the_memory_cap_cannot_be_applied(monkeypatch, tmp_path):
+    monkeypatch.setattr("experiments.segmentation_ablation.run.apply_memory_cap", lambda gb: False)
+    cache = tmp_path / "cache"
+    rc = main(["cache", "--dataset", str(tmp_path / "nao_existe"), "--cache-dir", str(cache), "--mem-cap-gb", "4"])
+    assert rc == 2
+    assert not cache.exists()                               # nada foi calculado nem gravado sem o teto
+
+
+BASE_3 = np.linspace(0.2, 0.6, 20)                           # F1@3 s de energy, 20 itens
+BASE_05 = np.linspace(0.3, 0.5, 20)                          # F1@0,5 s de energy, 20 itens
+
+
+def test_verdict_true_when_ci_is_above_zero_and_held_out_f1_05_is_not_below_energy():
+    ok, (mean, lo, hi) = verdict(BASE_3 + 0.1, BASE_05 + 0.02, BASE_3, BASE_05)
+    assert ok is True and lo > 0 and mean == pytest.approx(0.1, abs=1e-9)
+
+
+def test_verdict_false_when_f1_05_held_out_is_below_energy_even_with_a_positive_ci():
+    ok, (_, lo, _) = verdict(BASE_3 + 0.1, BASE_05 - 0.02, BASE_3, BASE_05)
+    assert lo > 0 and ok is False
+
+
+def test_verdict_false_when_ci_includes_zero():
+    alternating = np.where(np.arange(20) % 2 == 0, 0.1, -0.1)  # média zero, IC cruza zero
+    ok, (_, lo, hi) = verdict(BASE_3 + alternating, BASE_05, BASE_3, BASE_05)
+    assert lo < 0 < hi and ok is False
+
+
+def test_verdict_true_at_the_boundary_when_f1_05_means_are_equal():
+    ok, (_, lo, _) = verdict(BASE_3 + 0.1, BASE_05.copy(), BASE_3, BASE_05)
+    assert lo > 0 and ok is True
