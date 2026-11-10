@@ -90,19 +90,34 @@ def oracle_ceiling(
     return frame_accuracy(frame_labels(gt_triples, 1.0, limit), frame_labels(pred_triples, 1.0, limit))
 
 
-def loio_select(f1_3: np.ndarray, f1_05: np.ndarray, complexity: np.ndarray) -> dict[str, np.ndarray]:
+def rank_order(m3: np.ndarray, m05: np.ndarray, complexity: np.ndarray, criterion: str = "f1_3") -> np.ndarray:
+    """Índices das configurações da melhor para a pior, dadas as médias de F1@3 s (`m3`) e F1@0,5 s (`m05`).
+
+    `criterion="f1_3"`: F1@3 s, depois F1@0,5 s, depois menor `complexity`.
+    `criterion="mean"`: média de F1@0,5 s e F1@3 s, depois F1@3 s, depois menor `complexity`.
+    As médias são arredondadas (9 casas) antes de comparar: empates reais.
+    """
+    if criterion not in ("f1_3", "mean"):
+        raise ValueError(f"critério desconhecido: {criterion!r} (use 'f1_3' ou 'mean')")
+    m3, m05 = np.round(m3, 9), np.round(m05, 9)
+    if criterion == "f1_3":
+        return np.lexsort((complexity, -m05, -m3))
+    return np.lexsort((complexity, -m3, -np.round((m3 + m05) / 2, 9)))
+
+
+def loio_select(f1_3: np.ndarray, f1_05: np.ndarray, complexity: np.ndarray,
+                criterion: str = "f1_3") -> dict[str, np.ndarray]:
     """Validação deixando um item de fora, sobre matrizes `[n_configs, n_items]`.
 
-    Para cada item `i`, escolhe a configuração de maior F1@3 s médio nos outros itens
-    (desempate: maior F1@0,5 s, depois menor `complexity`) e devolve o F1 dela no item `i`.
+    Para cada item `i`, escolhe a configuração melhor nos outros itens segundo `rank_order`
+    (padrão: maior F1@3 s médio; desempate: maior F1@0,5 s, depois menor `complexity`)
+    e devolve o F1 dela no item `i`.
     """
     n_items = f1_3.shape[1]
     chosen = np.empty(n_items, dtype=int)
     for i in range(n_items):
         keep = np.arange(n_items) != i
-        m3 = np.round(f1_3[:, keep].mean(axis=1), 9)
-        m05 = np.round(f1_05[:, keep].mean(axis=1), 9)
-        chosen[i] = np.lexsort((complexity, -m05, -m3))[0]
+        chosen[i] = rank_order(f1_3[:, keep].mean(axis=1), f1_05[:, keep].mean(axis=1), complexity, criterion)[0]
     cols = np.arange(n_items)
     return {"chosen": chosen, "f1_3": f1_3[chosen, cols], "f1_05": f1_05[chosen, cols]}
 

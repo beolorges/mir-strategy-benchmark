@@ -8,6 +8,7 @@ from experiments.segmentation_ablation.evaluate import (
     loio_select,
     oracle_ceiling,
     paired_bootstrap_ci,
+    rank_order,
     selection_stability,
     type_hits,
 )
@@ -82,6 +83,48 @@ def test_loio_select_tie_break_prefers_f1_05_then_simpler_config():
     f1_05 = np.array([[0.1, 0.1, 0.1], [0.3, 0.3, 0.3], [0.3, 0.3, 0.3]])
     out = loio_select(f1_3, f1_05, complexity=np.array([0, 5, 2]))
     assert out["chosen"].tolist() == [2, 2, 2]
+
+
+def test_rank_order_f1_3_is_primary_then_f1_05_then_complexity():
+    m3 = np.array([0.5, 0.5, 0.5, 0.6])
+    m05 = np.array([0.1, 0.3, 0.3, 0.0])
+    cx = np.array([0, 4, 1, 9])
+    assert rank_order(m3, m05, cx).tolist() == [3, 2, 1, 0]       # 3 vence em F1@3 s; 2 e 1 empatam e 2 é mais simples
+    assert rank_order(m3, m05, cx, criterion="f1_3").tolist() == [3, 2, 1, 0]
+
+
+def test_rank_order_mean_uses_the_average_then_f1_3_then_complexity():
+    m3 = np.array([0.6, 0.5, 0.5, 0.4])
+    m05 = np.array([0.0, 0.3, 0.3, 0.8])
+    cx = np.array([0, 4, 1, 0])
+    assert rank_order(m3, m05, cx)[0] == 0                         # por F1@3 s vence a config 0 (média 0,30)
+    assert rank_order(m3, m05, cx, criterion="mean").tolist() == [3, 2, 1, 0]   # média 0,60 / 0,40 / 0,40 / 0,30
+    tie = rank_order(np.array([0.4, 0.6]), np.array([0.6, 0.4]), np.array([0, 5]), criterion="mean")
+    assert tie.tolist() == [1, 0]                                  # médias iguais: maior F1@3 s antes da complexidade
+
+
+def test_rank_order_rounds_means_to_9_decimals_before_comparing():
+    m3 = np.array([0.5 + 1e-12, 0.5])
+    m05 = np.array([0.2, 0.2])
+    assert rank_order(m3, m05, np.array([3, 0])).tolist() == [1, 0]   # empate real: vence a menor complexidade
+
+
+def test_rank_order_rejects_an_unknown_criterion():
+    with pytest.raises(ValueError):
+        rank_order(np.zeros(2), np.zeros(2), np.zeros(2), criterion="f1_05")
+
+
+def test_loio_select_mean_criterion_picks_by_the_average_of_both_f1s_on_the_remaining_items():
+    f1_3 = np.array([[0.6, 0.6, 0.6, 0.6],       # config 0: melhor só em F1@3 s
+                     [0.4, 0.4, 0.4, 0.4]])      # config 1: melhor na média
+    f1_05 = np.array([[0.0, 0.0, 0.0, 0.0],
+                      [0.5, 0.5, 0.5, 0.1]])     # no item 3 a config 1 cai
+    cx = np.array([0, 1])
+    assert loio_select(f1_3, f1_05, cx)["chosen"].tolist() == [0, 0, 0, 0]
+    out = loio_select(f1_3, f1_05, cx, criterion="mean")
+    assert out["chosen"].tolist() == [1, 1, 1, 1]
+    assert out["f1_3"].tolist() == [0.4] * 4
+    assert out["f1_05"].tolist() == [0.5, 0.5, 0.5, 0.1]            # valores do item de fora
 
 
 def test_selection_stability():
