@@ -16,6 +16,7 @@ mantidas separadas lá para facilitar diagnóstico).
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -55,6 +56,16 @@ def frame_accuracy(gt_labels: list[str], pred_labels: list[str]) -> float:
     return round(correct / len(gt_labels), 4)
 
 
+def _gt_overlaps(gt_triples: list[tuple], start: float, end: float) -> dict[str, float]:
+    """Soma de sobreposição (s) de cada rótulo de GT com [start, end), na ordem do 1º fragmento."""
+    overlap: dict[str, float] = {}
+    for gs, ge, label, *_ in gt_triples:
+        ov = min(end, ge) - max(start, gs)
+        if ov > 0:
+            overlap[label] = overlap.get(label, 0.0) + ov
+    return overlap
+
+
 def majority_gt_label(
     gt_triples: list[tuple],
     start: float,
@@ -68,14 +79,43 @@ def majority_gt_label(
     `NO_MUSIC`. Em empate, devolve o rótulo cujo primeiro fragmento aparece
     mais cedo em `gt_triples`.
     """
-    overlap: dict[str, float] = {}
-    for gs, ge, label, *_ in gt_triples:
-        ov = min(end, ge) - max(start, gs)
-        if ov > 0:
-            overlap[label] = overlap.get(label, 0.0) + ov
+    overlap = _gt_overlaps(gt_triples, start, end)
     if not overlap:
         return NO_MUSIC
     return max(overlap, key=overlap.get)
+
+
+def segment_detail(
+    gt_triples: list[tuple],
+    start: float,
+    end: float,
+    pred: str,
+    confidence: float | None,
+) -> dict:
+    """Registro de um trecho previsto, para análise de erros (`--runs-dir`).
+
+    Os tempos, o rótulo e a confidence saem exatamente como vieram do
+    segmentador/identificador (sem arredondar). `gt` é o rótulo de GT majoritário
+    (`majority_gt_label`); `gt_purity` é a fração da duração do trecho ocupada
+    por esse rótulo (tempo sem GT conta como impuro; 0 se não há GT no intervalo
+    ou o trecho tem duração nula); `gt_labels` é o nº de rótulos de GT distintos
+    com sobreposição > 0.
+    """
+    overlap = _gt_overlaps(gt_triples, start, end)
+    gt_label = max(overlap, key=overlap.get) if overlap else NO_MUSIC
+    duration = end - start
+    purity = round(overlap[gt_label] / duration, 4) if overlap and duration > 0 else 0.0
+    return {
+        "start_time": start,
+        "end_time": end,
+        "pred": pred,
+        "confidence": confidence,
+        "gt": gt_label,
+        "correct": pred == gt_label,
+        "gt_purity": purity,
+        "gt_labels": len(overlap),
+    }
+
 
 UNKNOWN_LABEL = "unknown"
 
@@ -127,6 +167,27 @@ def majority_vote_accuracy(
     return majority_vote_stats(gt_triples, pred_triples, min_confidence)[0]
 
 
+def _detail_filename(seg_method: str, id_method: str, metric: str) -> str:
+    suffix = "_majority" if metric == "majority" else ""
+    return f"{seg_method}_{id_method}{suffix}.json"
+
+
+def _has_detail(entry: dict | None) -> bool:
+    return isinstance(entry, dict) and isinstance(entry.get("segments"), list)
+
+
+def _load_detail_items(path: Path, source_separation: str) -> dict[str, dict]:
+    """Itens de um arquivo de detalhe anterior; ilegível ou de outra separação = ausente."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict) or data.get("source_separation", "none") != source_separation:
+        return {}
+    items = data.get("items")
+    return items if isinstance(items, dict) else {}
+
+
 def run_pipeline_benchmark(
     dataset_root: str | Path,
     seg_method: str,
@@ -140,6 +201,7 @@ def run_pipeline_benchmark(
     resolution: float = RESOLUTION_SEC,
     metric: str = "frame",
     min_confidence: float | None = None,
+    runs_dir: str | Path | None = None,
 ) -> dict:
     """Combina seg_method + id_method e mede o pipeline vs. ground truth.
 
@@ -166,6 +228,15 @@ def run_pipeline_benchmark(
     chave da métrica pedida, ou medido com outro `min_confidence`, é recalculado
     (evita reaproveitar `frame_accuracy` quando se pede `majority`, ou um limiar
     diferente). Registros antigos sem `min_confidence` valem como `None`.
+
+    `runs_dir`: além do resumo, grava `<runs_dir>/<seg>_<id>[_majority].json` com
+    a predição de TODOS os trechos previstos de cada item (ver `segment_detail`).
+    O retorno e o formato de `results/` não mudam. O cache de `results/` não tem
+    detalhe por trecho, então com `runs_dir` um item só é reaproveitado se tiver
+    entrada válida no arquivo de detalhe E no cache de `results/`; caso contrário
+    é recalculado (e a entrada de `results/` vem do recálculo). Detalhes de itens
+    fora desta rodada são preservados; um detalhe de outra `source_separation` é
+    ignorado e substituído. `force`/`force_items` recalculam como de costume.
     """
     if metric not in ("frame", "majority"):
         raise ValueError(f"metric inválido: {metric!r} (use 'frame' ou 'majority')")
@@ -186,12 +257,20 @@ def run_pipeline_benchmark(
     cached = {} if force else load_cached_items(cache_path)
     force_items_set = set(force_items or [])
 
+    runs_path: Path | None = None
+    detail_items: dict[str, dict] = {}
+    if runs_dir is not None:
+        runs_path = Path(runs_dir) / _detail_filename(seg_method, id_method, metric)
+        if not force:
+            detail_items = _load_detail_items(runs_path, source_separation)
+
     per_item: dict[str, dict] = {}
     for item in items:
         cached_entry = cached.get(item.item_id)
         if (
             item.item_id not in force_items_set
             and cached_entry is not None
+            and (runs_path is None or _has_detail(detail_items.get(item.item_id)))
             and metric_key in cached_entry
             and (metric == "frame" or cached_entry.get("min_confidence") == min_confidence)
         ):
@@ -241,6 +320,15 @@ def run_pipeline_benchmark(
             pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
             score = frame_accuracy(gt_frames, pred_frames)
 
+        if runs_path is not None:
+            detail_items[item.item_id] = {
+                "effective_limit_sec": round(effective_limit, 1),
+                "segments": [
+                    segment_detail(gt_triples, seg.start_time, seg.end_time, seg.file, seg.confidence)
+                    for seg in id_result.segments
+                ],
+            }
+
         per_item[item.item_id] = {
             metric_key: score,
             "effective_limit_sec": round(effective_limit, 1),
@@ -248,6 +336,22 @@ def run_pipeline_benchmark(
             "pred_segments": len(seg_result.segments),
             **extra,
         }
+
+    if runs_path is not None:
+        runs_path.parent.mkdir(parents=True, exist_ok=True)
+        runs_path.write_text(
+            json.dumps(
+                {
+                    "seg_method": seg_method,
+                    "id_method": id_method,
+                    "source_separation": source_separation,
+                    "items": detail_items,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ) + "\n",
+            encoding="utf-8",
+        )
 
     n = len(per_item)
     mean_score = (
