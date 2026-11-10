@@ -2,7 +2,7 @@
 
     python -m experiments.segmentation_ablation.run cache --dataset D [--parts gate foote] [--items A B] [--mem-cap-gb 9]
     python -m experiments.segmentation_ablation.run check --dataset D [--gate-only]
-    python -m experiments.segmentation_ablation.run grid  --dataset D
+    python -m experiments.segmentation_ablation.run grid  --dataset D [--round {1,2}]
 """
 
 from __future__ import annotations
@@ -24,7 +24,9 @@ from experiments.segmentation_ablation.features import (
     PARTS, build_item_cache, cache_file, load_item_features,
 )
 from experiments.segmentation_ablation.memcap import apply_memory_cap
-from experiments.segmentation_ablation.variants import BASELINE, ItemFeatures, SegConfig, complexity, grid
+from experiments.segmentation_ablation.variants import (
+    BASELINE, ItemFeatures, SegConfig, complexity, grid, grid_round2,
+)
 from mirbench.dataset import load_dataset
 
 HERE = Path(__file__).resolve().parent
@@ -146,20 +148,39 @@ def verdict(loio_3: np.ndarray, loio_05: np.ndarray, f1_3_energy: np.ndarray,
     return bool(lo > 0 and loio_05.mean() >= f1_05_energy.mean()), (mean, lo, hi)
 
 
+CRITERION_LINES = {
+    "f1_3": "Criterio de selecao: F1@3 s",
+    "mean": "Criterio de selecao: media de F1@0,5 s e F1@3 s",
+}
+ROUND2_TITLE = "Relatório da ablação - rodada 2 (EXPLORATORIA)"
+ROUND2_NOTES = [
+    "Rodada exploratoria: a grade e o criterio de selecao foram escolhidos DEPOIS de ver os resultados da "
+    "rodada 1; serve para gerar hipoteses, nao para confirmar.",
+    "Selecao item a item pela media de F1@0,5 s e F1@3 s (na rodada 1 era so o F1@3 s).",
+]
+
+
 def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, np.ndarray],
-                 baseline_check: list[str] | None = None) -> str:
+                 baseline_check: list[str] | None = None, *, candidate_configs: list[SegConfig] | None = None,
+                 criterion: str = "f1_3", title: str = "Relatório da ablação",
+                 extra_notes: list[str] | None = None) -> str:
     f1_05, f1_3 = res["f1_05"], res["f1_3"]
     index = {cfg: i for i, cfg in enumerate(configs)}
     e, b = index[ENERGY_ONLY], index[BASELINE]
-    candidates = np.array([i for i, c in enumerate(configs) if c != ENERGY_ONLY])
+    if candidate_configs is None:
+        candidates = np.array([i for i, c in enumerate(configs) if c != ENERGY_ONLY])
+    else:
+        allowed = set(candidate_configs)
+        candidates = np.array([i for i, c in enumerate(configs) if c in allowed])
     cx = np.array([complexity(configs[i]) for i in candidates])
-    sel = ev.loio_select(f1_3[candidates], f1_05[candidates], cx)
+    sel = ev.loio_select(f1_3[candidates], f1_05[candidates], cx, criterion=criterion)
 
-    lines = ["# Relatório da ablação", ""]
+    lines = [f"# {title}", ""]
     lines += ["## Referências (reprodução do baseline)", "",
               "| Configuração | F1@0,5 s | F1@3 s | trechos |", "|---|---|---|---|"]
     for name, i in (("energy (gate sozinho)", e), ("self_similarity (baseline)", b)):
         lines.append(f"| {name} | {f1_05[i].mean():.3f} | {f1_3[i].mean():.3f} | {int(res['n_segments'][i].sum())} |")
+    lines += ["", CRITERION_LINES[criterion]]
     if baseline_check is None:
         lines += ["", "Reprodução do baseline publicado: NÃO VERIFICADA"]
     elif not baseline_check:
@@ -172,8 +193,8 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
     loio_3, loio_05 = sel["f1_3"], sel["f1_05"]
     lines.append(f"F1@3 s = {loio_3.mean():.3f} · F1@0,5 s = {loio_05.mean():.3f} "
                  f"· escolha mais estável em {ev.selection_stability(sel['chosen']):.0%} das rodadas")
-    # mesma ordenação da validação (LOIO): F1@3 s, depois F1@0,5 s, depois menor complexidade (arredondado: empates reais)
-    top = np.lexsort((cx, -np.round(f1_05[candidates].mean(axis=1), 9), -np.round(f1_3[candidates].mean(axis=1), 9)))[:10]
+    # mesma ordenação e critério da validação (LOIO)
+    top = ev.rank_order(f1_3[candidates].mean(axis=1), f1_05[candidates].mean(axis=1), cx, criterion)[:10]
     lines += ["", "Melhores configurações sobre todos os itens (otimista, sem validação):", "",
               "| # | F1@0,5 s | F1@3 s | configuração |", "|---|---|---|---|"]
     for rank, k in enumerate(top, 1):
@@ -223,6 +244,7 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
               "- Fronteira 'direta' = folga <= 1 s até o trecho vizinho; uma folga entre 0 e 1 s gera duas fronteiras 'diretas'.",
               "- O IC por bootstrap trata as validações item a item como independentes, mas cada escolha "
               "compartilha 18 itens com as outras; o IC é um pouco otimista."]
+    lines += [f"- {note}" for note in extra_notes or []]
     return "\n".join(lines) + "\n"
 
 
@@ -266,13 +288,21 @@ def _cmd_grid(args) -> int:
             print(f"baseline publicado NÃO reproduzido ({len(baseline_check)} divergência(s)); "
                   "a grade não roda (use --skip-check para ignorar)", file=sys.stderr)
             return 1
-    configs = [ENERGY_ONLY] + grid()
+    if args.round == 2:
+        configs = [ENERGY_ONLY, BASELINE] + grid_round2()
+        report_kwargs = dict(candidate_configs=grid_round2(), criterion="mean",
+                             title=ROUND2_TITLE, extra_notes=list(ROUND2_NOTES))
+        results_dir = args.results_dir if args.results_dir is not None else Path(DEFAULT_RESULTS) / "round2"
+    else:
+        configs = [ENERGY_ONLY] + grid()
+        report_kwargs = {}
+        results_dir = args.results_dir if args.results_dir is not None else DEFAULT_RESULTS
     res = run_grid(data, configs, show_progress=True)
-    out = Path(args.results_dir)
+    out = Path(results_dir)
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / "grid.npz", **res)
     (out / "grid_configs.json").write_text(json.dumps([asdict(c) for c in configs], indent=1), encoding="utf-8")
-    report = build_report(data, configs, res, baseline_check=baseline_check)
+    report = build_report(data, configs, res, baseline_check=baseline_check, **report_kwargs)
     (out / "report.md").write_text(report, encoding="utf-8")
     print(report)
     return 0
@@ -305,7 +335,10 @@ def main(argv: list[str] | None = None) -> int:
         if name == "check":
             p.add_argument("--gate-only", action="store_true", help="só `energy` (não precisa da parte foote)")
         if name == "grid":
-            p.add_argument("--results-dir", default=str(DEFAULT_RESULTS))
+            p.add_argument("--results-dir", default=None,
+                           help="padrão: results/ (rodada 1) ou results/round2/ (rodada 2)")
+            p.add_argument("--round", type=int, choices=(1, 2), default=1,
+                           help="1: grade completa (1.200); 2: rodada exploratória (216, critério pela média)")
             p.add_argument("--skip-check", action="store_true",
                            help="não exige a reprodução do baseline publicado antes da grade")
     args = parser.parse_args(argv)
