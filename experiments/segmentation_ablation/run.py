@@ -8,7 +8,9 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
+import math
 import sys
 from collections import Counter
 from dataclasses import asdict, fields, replace
@@ -19,7 +21,7 @@ from tqdm import tqdm
 
 from experiments.segmentation_ablation import evaluate as ev
 from experiments.segmentation_ablation.features import (
-    DEFAULT_LIMIT_SEC, PARTS, build_item_cache, cache_file, load_item_features,
+    PARTS, build_item_cache, cache_file, load_item_features,
 )
 from experiments.segmentation_ablation.memcap import apply_memory_cap
 from experiments.segmentation_ablation.variants import BASELINE, ItemFeatures, SegConfig, complexity, grid
@@ -75,12 +77,20 @@ def run_grid(data: list[ItemData], configs: list[SegConfig], show_progress: bool
 def check_baseline(data: list[ItemData], results_dir: str | Path = REPO / "results",
                    include_foote: bool = True, tol: float = 2e-4) -> list[str]:
     """Compara a configuração-baseline com os resultados publicados, item a item. Lista de divergências."""
+    if not data:
+        return ["data vazio: nenhum item para comparar com o publicado"]
     problems: list[str] = []
     for name, cfg, filename, uses_foote in PUBLISHED:
         if uses_foote and not include_foote:
             continue
         published = json.loads((Path(results_dir) / filename).read_text(encoding="utf-8"))["items"]
+        for item_id in sorted({d.item_id for d in data} - set(published)):
+            problems.append(f"{name}: item {item_id} ausente no publicado")
+        for item_id in sorted(set(published) - {d.item_id for d in data}):
+            problems.append(f"{name}: item {item_id} ausente em data")
         for d in data:
+            if d.item_id not in published:
+                continue
             pred = d.feats.segment(cfg)
             scores = ev.item_scores(d.gt_pairs, pred, d.limit, windows=(0.5, 3.0))
             ref = published[d.item_id]
@@ -136,7 +146,8 @@ def verdict(loio_3: np.ndarray, loio_05: np.ndarray, f1_3_energy: np.ndarray,
     return bool(lo > 0 and loio_05.mean() >= f1_05_energy.mean()), (mean, lo, hi)
 
 
-def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, np.ndarray]) -> str:
+def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, np.ndarray],
+                 baseline_check: list[str] | None = None) -> str:
     f1_05, f1_3 = res["f1_05"], res["f1_3"]
     index = {cfg: i for i, cfg in enumerate(configs)}
     e, b = index[ENERGY_ONLY], index[BASELINE]
@@ -149,12 +160,20 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
               "| Configuração | F1@0,5 s | F1@3 s | trechos |", "|---|---|---|---|"]
     for name, i in (("energy (gate sozinho)", e), ("self_similarity (baseline)", b)):
         lines.append(f"| {name} | {f1_05[i].mean():.3f} | {f1_3[i].mean():.3f} | {int(res['n_segments'][i].sum())} |")
+    if baseline_check is None:
+        lines += ["", "Reprodução do baseline publicado: NÃO VERIFICADA"]
+    elif not baseline_check:
+        lines += ["", f"Reprodução do baseline publicado: OK ({len(data)} itens)"]
+    else:
+        lines += ["", f"Reprodução do baseline publicado: DIVERGE ({len(baseline_check)} divergências)"]
+        lines += [f"- {p}" for p in baseline_check[:5]]
 
     lines += ["", "## Validação deixando um item de fora", ""]
     loio_3, loio_05 = sel["f1_3"], sel["f1_05"]
     lines.append(f"F1@3 s = {loio_3.mean():.3f} · F1@0,5 s = {loio_05.mean():.3f} "
                  f"· escolha mais estável em {ev.selection_stability(sel['chosen']):.0%} das rodadas")
-    top = np.argsort(-f1_3[candidates].mean(axis=1))[:10]
+    # mesma ordenação da validação (LOIO): F1@3 s, depois F1@0,5 s, depois menor complexidade (arredondado: empates reais)
+    top = np.lexsort((cx, -np.round(f1_05[candidates].mean(axis=1), 9), -np.round(f1_3[candidates].mean(axis=1), 9)))[:10]
     lines += ["", "Melhores configurações sobre todos os itens (otimista, sem validação):", "",
               "| # | F1@0,5 s | F1@3 s | configuração |", "|---|---|---|---|"]
     for rank, k in enumerate(top, 1):
@@ -178,6 +197,7 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
                 lines.append(f"| {f.name} | {value} | {f1_05[i].mean():.3f} | {f1_3[i].mean():.3f} "
                              f"| {int(res['n_segments'][i].sum())} |")
 
+    # `Counter.most_common` desempata pela ordem da primeira aparição em `chosen`
     most_chosen = configs[int(candidates[Counter(sel['chosen'].tolist()).most_common(1)[0][0]])]
     best_all = configs[int(candidates[top[0]])]
     lines += ["", "## Diagnóstico por tipo de fronteira (acerto a <= 3 s) e teto do pipeline", "",
@@ -198,6 +218,11 @@ def build_report(data: list[ItemData], configs: list[SegConfig], res: dict[str, 
         table = tolerance_table(data, cfg)
         cells = " | ".join("{:.2f} / {:.2f} / {:.2f}".format(*table[f"{w}s"]) for w in ev.WINDOWS)
         lines.append(f"| {name} | {cells} |")
+
+    lines += ["", "## Notas", "",
+              "- Fronteira 'direta' = folga <= 1 s até o trecho vizinho; uma folga entre 0 e 1 s gera duas fronteiras 'diretas'.",
+              "- O IC por bootstrap trata as validações item a item como independentes, mas cada escolha "
+              "compartilha 18 itens com as outras; o IC é um pouco otimista."]
     return "\n".join(lines) + "\n"
 
 
@@ -207,7 +232,12 @@ def _cmd_cache(args) -> int:
         return 2
     items = load_dataset(args.dataset, item_ids=args.items)
     for item in tqdm(items, desc="cache"):
-        done = build_item_cache(item, args.cache_dir, tuple(args.parts), force=args.force)
+        try:
+            done = build_item_cache(item, args.cache_dir, tuple(args.parts), force=args.force)
+        except MemoryError:
+            tqdm.write(f"{item.item_id}: MemoryError (teto de memória estourado); seguindo para o próximo item")
+            gc.collect()
+            continue
         tqdm.write(f"{item.item_id}: {', '.join(done) if done else 'já em cache'}")
     missing = [f"{i.item_id}.{p}" for i in items for p in args.parts if not cache_file(args.cache_dir, i.item_id, p).exists()]
     if missing:
@@ -227,16 +257,35 @@ def _cmd_check(args) -> int:
 
 def _cmd_grid(args) -> int:
     data = load_item_data(args.dataset, args.cache_dir)
+    baseline_check: list[str] | None = None
+    if not args.skip_check:
+        baseline_check = check_baseline(data)
+        if baseline_check:
+            for line in baseline_check:
+                print(line)
+            print(f"baseline publicado NÃO reproduzido ({len(baseline_check)} divergência(s)); "
+                  "a grade não roda (use --skip-check para ignorar)", file=sys.stderr)
+            return 1
     configs = [ENERGY_ONLY] + grid()
     res = run_grid(data, configs, show_progress=True)
     out = Path(args.results_dir)
     out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / "grid.npz", **res)
     (out / "grid_configs.json").write_text(json.dumps([asdict(c) for c in configs], indent=1), encoding="utf-8")
-    report = build_report(data, configs, res)
+    report = build_report(data, configs, res, baseline_check=baseline_check)
     (out / "report.md").write_text(report, encoding="utf-8")
     print(report)
     return 0
+
+
+def _positive_finite(text: str) -> float:
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"número inválido: {text!r}") from None
+    if not math.isfinite(value) or value <= 0:
+        raise argparse.ArgumentTypeError(f"precisa ser finito e > 0, recebido {text}")
+    return value
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -251,12 +300,14 @@ def main(argv: list[str] | None = None) -> int:
         if name == "cache":
             p.add_argument("--parts", nargs="+", choices=PARTS, default=list(PARTS))
             p.add_argument("--items", nargs="+")
-            p.add_argument("--mem-cap-gb", type=float)
+            p.add_argument("--mem-cap-gb", type=_positive_finite)
             p.add_argument("--force", action="store_true")
         if name == "check":
             p.add_argument("--gate-only", action="store_true", help="só `energy` (não precisa da parte foote)")
         if name == "grid":
             p.add_argument("--results-dir", default=str(DEFAULT_RESULTS))
+            p.add_argument("--skip-check", action="store_true",
+                           help="não exige a reprodução do baseline publicado antes da grade")
     args = parser.parse_args(argv)
     return {"cache": _cmd_cache, "check": _cmd_check, "grid": _cmd_grid}[args.command](args)
 

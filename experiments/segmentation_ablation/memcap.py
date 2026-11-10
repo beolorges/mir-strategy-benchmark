@@ -6,6 +6,7 @@ Com o teto, um estouro vira `MemoryError` no nosso processo em vez de derrubar o
 
 from __future__ import annotations
 
+import math
 import sys
 
 JOB_OBJECT_LIMIT_PROCESS_MEMORY = 0x00000100
@@ -14,6 +15,8 @@ JOB_OBJECT_EXTENDED_LIMIT_INFORMATION = 9
 
 def apply_memory_cap(gigabytes: float) -> bool:
     """Limita a memória comprometida do processo atual. `False` fora do Windows ou se falhar."""
+    if not math.isfinite(gigabytes) or gigabytes <= 0:
+        return False
     if sys.platform != "win32":
         return False
 

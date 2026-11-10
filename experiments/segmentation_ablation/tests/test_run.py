@@ -1,12 +1,14 @@
 import json
+from types import SimpleNamespace
 
 import librosa
 import numpy as np
 import pytest
 
 from experiments.segmentation_ablation import evaluate as ev
+from experiments.segmentation_ablation import run as run_module
 from experiments.segmentation_ablation.features import (
-    compute_foote_arrays, compute_gate_arrays, item_features_from_arrays,
+    cache_file, compute_foote_arrays, compute_gate_arrays, item_features_from_arrays, save_arrays,
 )
 from experiments.segmentation_ablation.run import (
     ENERGY_ONLY, ItemData, build_report, check_baseline, diagnostics, main, run_grid, verdict,
@@ -91,6 +93,9 @@ def test_build_report_has_every_section_and_a_verdict(data):
                     "Veredito"):
         assert heading in report
     assert "taper" in report and "kernel" in report
+    assert "Fronteira 'direta' = folga <= 1 s até o trecho vizinho; uma folga entre 0 e 1 s gera duas fronteiras 'diretas'." in report
+    assert ("O IC por bootstrap trata as validações item a item como independentes, mas cada escolha "
+            "compartilha 18 itens com as outras; o IC é um pouco otimista.") in report
     report.encode("cp1252")        # o console do Windows imprime em cp1252: nada fora dele no relatório
 
 
@@ -125,3 +130,141 @@ def test_verdict_false_when_ci_includes_zero():
 def test_verdict_true_at_the_boundary_when_f1_05_means_are_equal():
     ok, (_, lo, _) = verdict(BASE_3 + 0.1, BASE_05.copy(), BASE_3, BASE_05)
     assert lo > 0 and ok is True
+
+
+def _published_files(data, tmp_path):
+    for filename, cfg in (("bench_segmentation_energy.json", ENERGY_ONLY),
+                          ("bench_segmentation_self_similarity.json", BASELINE)):
+        items = {}
+        for d in data:
+            pred = d.feats.segment(cfg)
+            items[d.item_id] = {"pred_segments": len(pred),
+                                "windows": ev.item_scores(d.gt_pairs, pred, d.limit, windows=(0.5, 3.0))}
+        (tmp_path / filename).write_text(json.dumps({"items": items}))
+        for d in data:
+            d.feats.clear_similarity()
+
+
+def test_check_baseline_with_empty_data_is_a_problem(tmp_path):
+    assert check_baseline([], results_dir=tmp_path, include_foote=False)
+
+
+def test_check_baseline_flags_a_published_item_missing_from_data(data, tmp_path):
+    _published_files(data, tmp_path)
+    problems = check_baseline(data[:3], results_dir=tmp_path)
+    assert any("item3" in p and "ausente em data" in p for p in problems)
+
+
+def test_check_baseline_flags_a_data_item_missing_from_the_published_json(data, tmp_path):
+    _published_files(data[:3], tmp_path)
+    problems = check_baseline(data, results_dir=tmp_path)           # não levanta KeyError
+    assert any("item3" in p and "ausente no publicado" in p for p in problems)
+
+
+def _hand_made(best, n_items=4):
+    """`configs` e matrizes de F1 feitas à mão: `best` é o índice da configuração melhor."""
+    configs = [ENERGY_ONLY, BASELINE, SegConfig(taper="gauss"), SegConfig(gate="G1"), SegConfig(kernel="16")]
+    base = np.array([0.2, 0.3, 0.35, 0.3, 0.25])
+    f1_3 = np.tile(base[:, None], (1, n_items))
+    f1_3[best] = 0.9
+    return configs, {"f1_05": f1_3 * 0.5, "f1_3": f1_3, "n_segments": np.full((5, n_items), 5)}
+
+
+def test_build_report_names_the_known_best_configuration(data):
+    configs, res = _hand_made(3)                             # SegConfig(gate="G1") é a melhor, só ela
+    report = build_report(data, configs, res)
+    assert "Escolha mais frequente: `gate=G1 " in report
+    rank1 = next(line for line in report.splitlines() if line.startswith("| 1 |"))
+    assert "gate=G1 " in rank1 and "0.900" in rank1
+    rank2 = next(line for line in report.splitlines() if line.startswith("| 2 |"))
+    assert "gate=G1 " not in rank2
+
+
+def test_build_report_breaks_ties_by_complexity(data):
+    configs, res = _hand_made(1)
+    res["f1_3"][2] = 0.9                                     # empata com o baseline (complexidade 0 contra 1)
+    res["f1_05"][2] = res["f1_05"][1]
+    report = build_report(data, configs, res)
+    rank1 = next(line for line in report.splitlines() if line.startswith("| 1 |"))
+    assert "taper=none" in rank1
+
+
+def test_build_report_baseline_check_states(data):
+    res = run_grid(data, CONFIGS)
+    assert "Reprodução do baseline publicado: NÃO VERIFICADA" in build_report(data, CONFIGS, res)
+    ok = build_report(data, CONFIGS, res, baseline_check=[])
+    assert f"Reprodução do baseline publicado: OK ({len(data)} itens)" in ok
+    bad = build_report(data, CONFIGS, res, baseline_check=["energy/item0: 3 trechos, publicado 4", "outro"])
+    assert "Reprodução do baseline publicado: DIVERGE (2 divergências)" in bad
+    assert "energy/item0: 3 trechos, publicado 4" in bad
+    for report in (ok, bad):
+        report.encode("cp1252")
+
+
+def _grid_stubs(monkeypatch, problems):
+    calls = {"run_grid": 0, "baseline_check": []}
+    monkeypatch.setattr(run_module, "load_item_data", lambda *a, **k: [])
+    monkeypatch.setattr(run_module, "check_baseline", lambda d, **k: problems)
+
+    def fake_grid(data, configs, show_progress=False):
+        calls["run_grid"] += 1
+        return {"f1_05": np.zeros((1, 1)), "f1_3": np.zeros((1, 1)), "n_segments": np.zeros((1, 1), dtype=int)}
+
+    def fake_report(data, configs, res, baseline_check=None):
+        calls["baseline_check"].append(baseline_check)
+        return "REPORT\n"
+
+    monkeypatch.setattr(run_module, "run_grid", fake_grid)
+    monkeypatch.setattr(run_module, "build_report", fake_report)
+    monkeypatch.setattr(run_module, "grid", lambda: [])
+    return calls
+
+
+def test_grid_refuses_when_the_baseline_does_not_reproduce(monkeypatch, tmp_path, capsys):
+    calls = _grid_stubs(monkeypatch, ["energy/item0: 3 trechos, publicado 4"])
+    rc = main(["grid", "--dataset", "x", "--cache-dir", str(tmp_path), "--results-dir", str(tmp_path / "out")])
+    assert rc == 1 and calls["run_grid"] == 0
+    assert "energy/item0" in capsys.readouterr().out
+    assert not (tmp_path / "out" / "report.md").exists()
+
+
+def test_grid_skip_check_proceeds_and_marks_the_report_unverified(monkeypatch, tmp_path):
+    calls = _grid_stubs(monkeypatch, ["energy/item0: 3 trechos, publicado 4"])
+    rc = main(["grid", "--dataset", "x", "--cache-dir", str(tmp_path), "--results-dir", str(tmp_path / "out"),
+               "--skip-check"])
+    assert rc == 0 and calls["run_grid"] == 1 and calls["baseline_check"] == [None]
+
+
+def test_grid_passes_a_clean_check_into_the_report(monkeypatch, tmp_path):
+    calls = _grid_stubs(monkeypatch, [])
+    rc = main(["grid", "--dataset", "x", "--cache-dir", str(tmp_path), "--results-dir", str(tmp_path / "out")])
+    assert rc == 0 and calls["baseline_check"] == [[]]
+
+
+@pytest.mark.parametrize("bad", ["0", "-2", "nan", "inf", "-inf", "abc"])
+def test_mem_cap_gb_is_validated_by_argparse(bad, tmp_path):
+    with pytest.raises(SystemExit) as exc:
+        main(["cache", "--dataset", str(tmp_path), "--mem-cap-gb", bad])
+    assert exc.value.code == 2
+
+
+def test_cache_continues_after_a_memory_error_and_reports_what_is_missing(monkeypatch, tmp_path, capsys):
+    cache = tmp_path / "cache"
+    items = [SimpleNamespace(item_id="bad"), SimpleNamespace(item_id="good")]
+    processed = []
+
+    def fake_build(item, cache_dir, parts, force=False):
+        processed.append(item.item_id)
+        if item.item_id == "bad":
+            raise MemoryError
+        for part in parts:
+            save_arrays(cache_file(cache_dir, item.item_id, part), {"x": np.zeros(1)})
+        return list(parts)
+
+    monkeypatch.setattr(run_module, "load_dataset", lambda *a, **k: items)
+    monkeypatch.setattr(run_module, "build_item_cache", fake_build)
+    rc = main(["cache", "--dataset", "x", "--cache-dir", str(cache), "--parts", "gate"])
+    out = capsys.readouterr()
+    assert rc == 1 and processed == ["bad", "good"]
+    assert "bad.gate" in out.err and "good.gate" not in out.err
+    assert cache_file(cache, "good", "gate").exists()

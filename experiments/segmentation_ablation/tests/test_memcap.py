@@ -28,3 +28,8 @@ def test_cap_turns_overallocation_into_memory_error():
     """)
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
     assert out.stdout.strip() == "MemoryError", out.stderr
+
+
+@pytest.mark.parametrize("bad", [0, 0.0, -1.0, float("nan"), float("inf"), float("-inf")])
+def test_invalid_cap_returns_false_without_raising(bad):
+    assert apply_memory_cap(bad) is False
