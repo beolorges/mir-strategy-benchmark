@@ -163,6 +163,7 @@ def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
         source_separation=args.source_separation,
         metric=args.metric,
         min_confidence=args.min_confidence,
+        runs_dir=args.runs_dir,
     )
     mean_key = "mean_frame_accuracy" if args.metric == "frame" else "mean_majority_vote_accuracy"
     print(f"  {mean_key}={result[mean_key]}  "
@@ -394,6 +395,12 @@ def main() -> None:
         "--source-separation", choices=["none", "cinematic"], default="none",
         dest="source_separation",
         help="Separação de fontes antes da identificação (default: none)",
+    )
+    sp.add_argument(
+        "--runs-dir", default=None, dest="runs_dir",
+        help="Grava, nesta pasta, <seg>_<id>[_majority].json com a predição de cada "
+             "trecho previsto (gt majoritário, pureza, correto). Não altera -o. Itens "
+             "sem detalhe já gravado são recalculados mesmo que estejam no cache de -o.",
     )
 
     sp = subparsers.add_parser(

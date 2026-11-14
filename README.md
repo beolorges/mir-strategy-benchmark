@@ -296,6 +296,16 @@ mirbench bench-pipeline --dataset ./dataset --seg-method fixed_grid --id-method 
 
 O cache é ciente da métrica e do limiar: um item medido com outro `--min-confidence` é recalculado.
 
+Para analisar os erros do pipeline (hubs, janelas mistas, sobre-segmentação, voto entre janelas vizinhas), use `--runs-dir`, que grava a predição de **cada trecho previsto** além do resumo:
+
+```bash
+mirbench bench-pipeline --dataset ./dataset --seg-method fixed_grid --id-method nmfp \
+                        -o results/bench_pipeline_fixed_grid_nmfp.json --runs-dir runs
+# → runs/fixed_grid_nmfp.json  (com --metric majority: runs/fixed_grid_nmfp_majority.json)
+```
+
+O arquivo de detalhe traz, por item, `effective_limit_sec` e a lista `segments` com todos os trechos, inclusive `unknown`: `start_time`, `end_time`, `pred`, `confidence` (exatamente como saíram do segmentador e do identificador, sem arredondar nem mesclar), `gt` (rótulo de GT majoritário no intervalo, o mesmo de `--metric majority`), `correct` (`pred == gt`), `gt_purity` (fração da duração do trecho ocupada pelo `gt`; 0 se não há GT) e `gt_labels` (nº de rótulos de GT distintos que se sobrepõem ao trecho). O `-o` (resumo em `results/`, fonte das tabelas) não muda de formato nem de números. Como o cache de `-o` não guarda detalhe por trecho, com `--runs-dir` um item só é reaproveitado se já tiver detalhe gravado; os demais são recalculados. Detalhes de itens fora da rodada (`--items`) são preservados, e um detalhe gravado com outra `--source-separation` é descartado.
+
 ### Todos os métodos de uma vez
 
 ```bash
@@ -312,7 +322,7 @@ mirbench update-readme   # só regrava as tabelas a partir de results/*.json, se
 | `--force` | Ignora o cache e recalcula todos os itens |
 | `--force-items <id> [<id>...]` | Recalcula apenas os itens especificados, mantendo o restante do cache |
 | `--limit <segundos>` | Limita o áudio processado por item (padrão: 1800 s) |
-| `--runs-dir <dir>` | (`bench-identification`) Grava também o detalhe por segmento (`gt`, `pred`, `correct`, `confidence`) em `<dir>/bench_identification_<método>.json`; recalcula todos os itens |
+| `--runs-dir <dir>` | (`bench-identification`) Grava também o detalhe por segmento (`gt`, `pred`, `correct`, `confidence`) em `<dir>/bench_identification_<método>.json`; recalcula todos os itens. (`bench-pipeline`) Grava o detalhe de cada trecho previsto em `<dir>/<seg>_<id>[_majority].json`; recalcula só os itens sem detalhe (ver "Pipeline end-to-end") |
 | `--source-separation cinematic` | Aplica separação de fontes BandIt Plus ao áudio de consulta antes da identificação |
 
 ---

@@ -15,6 +15,7 @@ from mirbench.benchmark.pipeline import (
     majority_vote_accuracy,
     majority_vote_stats,
     run_pipeline_benchmark,
+    segment_detail,
 )
 from mirbench.schemas import (
     IdentificationResult,
@@ -621,3 +622,271 @@ def test_cli_bench_pipeline_majority_metric(dataset_root, tmp_path, monkeypatch)
     payload = json.loads(out.read_text())
     assert payload["metric"] == "majority"
     assert payload["mean_majority_vote_accuracy"] == 1.0
+
+
+# ── detalhe por trecho (--runs-dir) ───────────────────────────────────────────
+
+def test_segment_detail_segment_crossing_two_tracks():
+    """Trecho 0-10 cobre a (0-3) e b (3-10): maioria b, pureza 0.7, 2 rótulos de GT."""
+    gt = [(0.0, 3.0, "a"), (3.0, 10.0, "b")]
+    d = segment_detail(gt, 0.0, 10.0, "a", 0.5)
+    assert d == {
+        "start_time": 0.0, "end_time": 10.0, "pred": "a", "confidence": 0.5,
+        "gt": "b", "correct": False, "gt_purity": 0.7, "gt_labels": 2,
+    }
+
+
+def test_segment_detail_pure_segment_is_correct():
+    d = segment_detail([(0.0, 10.0, "a")], 2.0, 6.0, "a", None)
+    assert d["gt"] == "a" and d["correct"] is True
+    assert d["gt_purity"] == 1.0 and d["gt_labels"] == 1
+    assert d["confidence"] is None
+
+
+def test_segment_detail_purity_counts_time_outside_gt_as_impure():
+    """Só metade do trecho tem GT: pureza é sobre a duração do trecho inteiro."""
+    d = segment_detail([(0.0, 5.0, "a")], 0.0, 10.0, "a", 0.9)
+    assert d["gt"] == "a" and d["gt_purity"] == 0.5 and d["gt_labels"] == 1
+
+
+def test_segment_detail_no_gt_overlap():
+    d = segment_detail([(20.0, 30.0, "a")], 0.0, 10.0, "unknown", 0.1)
+    assert d["gt"] == NO_MUSIC and d["gt_purity"] == 0.0 and d["gt_labels"] == 0
+    assert d["correct"] is False
+
+
+def test_segment_detail_zero_duration_segment_has_zero_purity():
+    d = segment_detail([(0.0, 10.0, "a")], 5.0, 5.0, "a", 0.5)
+    assert d["gt_purity"] == 0.0 and d["gt_labels"] == 0
+
+
+def test_segment_detail_does_not_round_times():
+    d = segment_detail([(0.0, 10.0, "a")], 0.12345678, 7.87654321, "a", 0.5)
+    assert d["start_time"] == 0.12345678 and d["end_time"] == 7.87654321
+
+
+def _two_track_gt(dataset_root, item_id="item-a"):
+    path = dataset_root / "items" / item_id / "ground_truth.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["segments"] = [
+        {"start_time": 0.0, "end_time": 4.0, "duration": 4.0, "file": "track_0001.wav"},
+        {"start_time": 4.0, "end_time": 10.0, "duration": 6.0, "file": "track_0002.wav"},
+    ]
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def _fixed_boundaries_segment_item(bounds):
+    def _seg(item, method, limit=None):
+        gt = item.ground_truth()
+        return SegmentationResult(
+            item_id=gt.item_id, video_file=gt.video_file, method=method,
+            segments=[Segment(start_time=a, end_time=b) for a, b in bounds],
+        )
+    return _seg
+
+
+def _label_by_index(labels, confidences=None):
+    def _ident(item, method, limit=None, source_separation="none", segmentation=None):
+        gt = item.ground_truth()
+        segs = segmentation.segments
+        return IdentificationResult(
+            item_id=gt.item_id, video_file=gt.video_file, method=method,
+            segments=[
+                LabeledSegment(
+                    start_time=s.start_time, end_time=s.end_time, file=labels[i],
+                    confidence=None if confidences is None else confidences[i],
+                )
+                for i, s in enumerate(segs)
+            ],
+        )
+    return _ident
+
+
+def _counting_identify(calls):
+    def _spy(item, method, limit=None, source_separation="none", segmentation=None):
+        calls.append(item.item_id)
+        return _fake_identify_item(item, method, limit=limit, segmentation=segmentation)
+    return _spy
+
+
+def _read_detail(runs, name):
+    return json.loads((runs / name).read_text(encoding="utf-8"))
+
+
+def test_runs_dir_writes_every_predicted_segment_with_gt_info(dataset_root, tmp_path, monkeypatch):
+    _two_track_gt(dataset_root)
+    # trecho 0-6 cruza as duas faixas (4s de 0001, 2s de 0002); 6-8 é puro; 8-10 vira unknown
+    monkeypatch.setattr(seg_bench, "segment_item",
+                        _fixed_boundaries_segment_item([(0.0, 6.0), (6.0, 8.0), (8.0, 10.0)]))
+    monkeypatch.setattr(ident_bench, "identify_item", _label_by_index(
+        ["track_0001.wav", "track_0001.wav", "unknown"], [0.9, 0.4, 0.1]))
+    runs = tmp_path / "runs"
+
+    run_pipeline_benchmark(dataset_root, "grid", "nmfp", item_ids=["item-a"], runs_dir=runs)
+
+    payload = _read_detail(runs, "grid_nmfp.json")
+    assert payload["seg_method"] == "grid" and payload["id_method"] == "nmfp"
+    entry = payload["items"]["item-a"]
+    assert entry["effective_limit_sec"] == 10.0
+    s0, s1, s2 = entry["segments"]
+    assert s0 == {
+        "start_time": 0.0, "end_time": 6.0, "pred": "track_0001.wav", "confidence": 0.9,
+        "gt": "track_0001.wav", "correct": True, "gt_purity": round(4 / 6, 4), "gt_labels": 2,
+    }
+    assert s1["gt"] == "track_0002.wav" and s1["correct"] is False
+    assert s1["gt_purity"] == 1.0 and s1["gt_labels"] == 1
+    # abstenção/unknown também é gravada
+    assert s2["pred"] == "unknown" and s2["correct"] is False and s2["confidence"] == 0.1
+
+
+def test_runs_dir_filename_has_majority_suffix(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", metric="majority", runs_dir=runs)
+    assert (runs / "energy_chroma_majority.json").exists()
+    assert not (runs / "energy_chroma.json").exists()
+
+
+def test_runs_dir_does_not_change_results_numbers(dataset_root, tmp_path, monkeypatch):
+    _two_track_gt(dataset_root)
+    monkeypatch.setattr(seg_bench, "segment_item",
+                        _fixed_boundaries_segment_item([(0.0, 6.0), (6.0, 10.0)]))
+    monkeypatch.setattr(ident_bench, "identify_item", _label_by_index(
+        ["track_0001.wav", "track_0002.wav"], [0.9, 0.8]))
+    for metric in ("frame", "majority"):
+        base = run_pipeline_benchmark(dataset_root, "grid", "nmfp", metric=metric)
+        with_runs = run_pipeline_benchmark(
+            dataset_root, "grid", "nmfp", metric=metric, runs_dir=tmp_path / "runs")
+        assert with_runs == base
+        for entry in with_runs["items"].values():
+            assert "segments" not in entry
+
+
+def test_runs_dir_recomputes_cached_item_without_detail(dataset_root, tmp_path, monkeypatch):
+    cache = tmp_path / "pipe.json"
+    cache.write_text(json.dumps({"items": {
+        "item-a": {"frame_accuracy": 0.75, "effective_limit_sec": 10.0, "gt_segments": 1, "pred_segments": 1},
+        "item-b": {"frame_accuracy": 0.80, "effective_limit_sec": 10.0, "gt_segments": 1, "pred_segments": 1},
+    }}))
+    id_calls: list[str] = []
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _counting_identify(id_calls))
+    runs = tmp_path / "runs"
+
+    result = run_pipeline_benchmark(
+        dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs)
+    assert sorted(id_calls) == ["item-a", "item-b"]
+    assert result["items"]["item-a"]["frame_accuracy"] == 1.0
+    assert set(_read_detail(runs, "energy_chroma.json")["items"]) == {"item-a", "item-b"}
+
+
+def test_runs_dir_reuses_cache_only_for_items_with_detail(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    cache = tmp_path / "pipe.json"
+    # 1ª rodada: só item-a, com detalhe.
+    first = run_pipeline_benchmark(
+        dataset_root, "energy", "chroma", item_ids=["item-a"], runs_dir=runs)
+    # results/ passa a ter item-b sem detalhe (ex.: rodada antiga sem --runs-dir)
+    first["items"]["item-b"] = {"frame_accuracy": 0.5, "effective_limit_sec": 10.0,
+                                "gt_segments": 1, "pred_segments": 1}
+    cache.write_text(json.dumps(first))
+
+    id_calls: list[str] = []
+    monkeypatch.setattr(ident_bench, "identify_item", _counting_identify(id_calls))
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs)
+    assert id_calls == ["item-b"]   # item-a tem detalhe e cache; item-b não tem detalhe
+    assert set(_read_detail(runs, "energy_chroma.json")["items"]) == {"item-a", "item-b"}
+
+
+def test_runs_dir_detail_without_results_cache_is_not_enough(dataset_root, tmp_path, monkeypatch):
+    """Item com detalhe mas sem entrada no cache de results/ também é recalculado."""
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", runs_dir=runs)
+    id_calls: list[str] = []
+    monkeypatch.setattr(ident_bench, "identify_item", _counting_identify(id_calls))
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", runs_dir=runs)  # sem cache_path
+    assert sorted(id_calls) == ["item-a", "item-b"]
+
+
+def test_runs_dir_keeps_existing_detail_of_items_not_in_this_run(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", item_ids=["item-a"], runs_dir=runs)
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", item_ids=["item-b"], runs_dir=runs)
+    assert set(_read_detail(runs, "energy_chroma.json")["items"]) == {"item-a", "item-b"}
+
+
+def test_runs_dir_ignores_detail_from_other_source_separation(dataset_root, tmp_path, monkeypatch):
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    (runs / "energy_chroma.json").write_text(json.dumps({
+        "source_separation": "cinematic",
+        "items": {"item-a": {"effective_limit_sec": 10.0, "segments": []}},
+    }))
+    cache = tmp_path / "pipe.json"
+    cache.write_text(json.dumps({"items": {"item-a": {
+        "frame_accuracy": 0.7, "effective_limit_sec": 10.0, "gt_segments": 1, "pred_segments": 1}}}))
+    id_calls: list[str] = []
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _counting_identify(id_calls))
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache,
+                           item_ids=["item-a"], runs_dir=runs)
+    assert id_calls == ["item-a"]
+    detail = _read_detail(runs, "energy_chroma.json")
+    assert detail["source_separation"] == "none"
+    assert detail["items"]["item-a"]["segments"]
+
+
+def test_runs_dir_force_and_force_items_recompute(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    cache = tmp_path / "pipe.json"
+    first = run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs)
+    cache.write_text(json.dumps(first))
+    id_calls: list[str] = []
+    monkeypatch.setattr(ident_bench, "identify_item", _counting_identify(id_calls))
+
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs)
+    assert id_calls == []   # tudo com detalhe e cache: nada recalculado
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs,
+                           force_items=["item-b"])
+    assert id_calls == ["item-b"]
+    id_calls.clear()
+    run_pipeline_benchmark(dataset_root, "energy", "chroma", cache_path=cache, runs_dir=runs, force=True)
+    assert sorted(id_calls) == ["item-a", "item-b"]
+
+
+def test_runs_dir_does_not_alter_segment_times_or_labels(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item",
+                        _fixed_boundaries_segment_item([(0.123456789, 3.987654321), (3.987654321, 10.0)]))
+    monkeypatch.setattr(ident_bench, "identify_item", _label_by_index(
+        ["track_0001.wav", "track_0002.wav"], [0.123456789, None]))
+    runs = tmp_path / "runs"
+    run_pipeline_benchmark(dataset_root, "grid", "nmfp", item_ids=["item-a"], runs_dir=runs)
+    segs = _read_detail(runs, "grid_nmfp.json")["items"]["item-a"]["segments"]
+    assert [(s["start_time"], s["end_time"], s["pred"], s["confidence"]) for s in segs] == [
+        (0.123456789, 3.987654321, "track_0001.wav", 0.123456789),
+        (3.987654321, 10.0, "track_0002.wav", None),
+    ]
+
+
+def test_cli_bench_pipeline_runs_dir(dataset_root, tmp_path, monkeypatch):
+    monkeypatch.setattr(seg_bench, "segment_item", _fake_segment_item)
+    monkeypatch.setattr(ident_bench, "identify_item", _fake_identify_item)
+    runs = tmp_path / "runs"
+    out = tmp_path / "pipe.json"
+    _run(monkeypatch, [
+        "bench-pipeline", "--dataset", str(dataset_root),
+        "--seg-method", "energy", "--id-method", "chroma",
+        "-o", str(out), "--runs-dir", str(runs),
+    ])
+    assert "segments" not in json.loads(out.read_text())["items"]["item-a"]
+    detail = _read_detail(runs, "energy_chroma.json")
+    assert detail["items"]["item-a"]["segments"][0]["gt"] == "track_0001.wav"
