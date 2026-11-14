@@ -16,6 +16,7 @@ mirbench/
 ├── preprocessing/       source_separation.py (BandIt Plus via MSST subprocess)
 ├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), report.py (tabelas do README)
 └── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-pipeline, bench-all, update-readme
+experiments/             pesquisa fora do pacote (não registra métodos, não alimenta o README); hoje só segmentation_ablation/ (ver README, seção "Experimentos")
 ```
 
 ## Cache incremental e tabelas do README

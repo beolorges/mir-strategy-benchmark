@@ -30,3 +30,6 @@ out/
 # Ablação do segmentador: cache de features (grande) e matriz de resultados (regenerável)
 experiments/segmentation_ablation/.feature_cache/
 experiments/segmentation_ablation/results/grid.npz
+experiments/segmentation_ablation/results/grid_configs.json
+experiments/segmentation_ablation/results/round2/grid.npz
+experiments/segmentation_ablation/results/round2/grid_configs.json
