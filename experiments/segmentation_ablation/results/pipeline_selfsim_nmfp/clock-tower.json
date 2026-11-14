@@ -1,0 +1,945 @@
+{
+ "effective_limit_sec": 1798.0,
+ "segments": [
+  {
+   "start_time": 5.5,
+   "end_time": 17.87936507936508,
+   "pred": "clock-tower_audio_0001.mp3",
+   "confidence": 0.9214659929275513,
+   "gt": "clock-tower_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 17.87936507936508,
+   "end_time": 48.01886621315193,
+   "pred": "clock-tower_audio_0001.mp3",
+   "confidence": 0.9575747847557068,
+   "gt": "clock-tower_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 55.0,
+   "end_time": 61.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3729327321052551,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 64.75,
+   "end_time": 80.75,
+   "pred": "clock-tower_audio_0003.mp3",
+   "confidence": 0.9475552439689636,
+   "gt": "clock-tower_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 89.90766439909297,
+   "end_time": 143.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.8719809651374817,
+   "gt": "clock-tower_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 157.5,
+   "end_time": 163.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4600057303905487,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 188.25,
+   "end_time": 192.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4833848476409912,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 222.25,
+   "end_time": 226.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4433613717556,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 240.0,
+   "end_time": 245.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4420901834964752,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 258.0,
+   "end_time": 262.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4458814859390259,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 274.5,
+   "end_time": 285.0,
+   "pred": "clock-tower_audio_0005.mp3",
+   "confidence": 0.6034690737724304,
+   "gt": "clock-tower_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 292.0,
+   "end_time": 295.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.5302678942680359,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 306.75,
+   "end_time": 317.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.43088531494140625,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 320.5,
+   "end_time": 370.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.2844204008579254,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 374.75,
+   "end_time": 420.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3198222517967224,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 421.75,
+   "end_time": 429.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.44420427083969116,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 432.5,
+   "end_time": 437.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4815422594547272,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 441.0,
+   "end_time": 452.75,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.37895461916923523,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 458.0,
+   "end_time": 461.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.42724448442459106,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 469.75,
+   "end_time": 476.61278911564625,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4593232572078705,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 476.61278911564625,
+   "end_time": 501.1330612244898,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.21452665328979492,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 505.5,
+   "end_time": 544.5543764172336,
+   "pred": "clock-tower_audio_0019.mp3",
+   "confidence": 0.3608757257461548,
+   "gt": "clock-tower_audio_0008.mp3",
+   "correct": false,
+   "gt_purity": 0.14036839153270866,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 550.75,
+   "end_time": 555.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.47896331548690796,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 557.5,
+   "end_time": 563.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.42734500765800476,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 565.5,
+   "end_time": 570.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4030314087867737,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 576.25,
+   "end_time": 579.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4647621810436249,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 585.0,
+   "end_time": 589.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4382159113883972,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 591.75,
+   "end_time": 599.2141496598639,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4151758849620819,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 599.2141496598639,
+   "end_time": 626.2886167800453,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.20110681653022766,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 626.2886167800453,
+   "end_time": 632.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4130258560180664,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 634.5,
+   "end_time": 638.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4603211581707001,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 641.25,
+   "end_time": 646.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4383414089679718,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 650.75,
+   "end_time": 658.5,
+   "pred": "clock-tower_audio_0002.mp3",
+   "confidence": 0.36870092153549194,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 659.5,
+   "end_time": 666.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3565124273300171,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 683.0,
+   "end_time": 687.25,
+   "pred": "clock-tower_audio_0007.mp3",
+   "confidence": 0.9559394121170044,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 697.75,
+   "end_time": 708.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.40262722969055176,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 709.25,
+   "end_time": 715.1746031746031,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4449097216129303,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 715.1746031746031,
+   "end_time": 755.0200453514739,
+   "pred": "clock-tower_audio_0021.mp3",
+   "confidence": 0.16215601563453674,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 755.0200453514739,
+   "end_time": 758.5,
+   "pred": "clock-tower_audio_0002.mp3",
+   "confidence": 0.3663410544395447,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 761.5,
+   "end_time": 769.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.39974191784858704,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 774.0,
+   "end_time": 800.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3232789933681488,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 802.75,
+   "end_time": 807.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.45224517583847046,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 810.75,
+   "end_time": 829.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3286002278327942,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 830.5,
+   "end_time": 840.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.36723920702934265,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 842.25,
+   "end_time": 848.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3972427546977997,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 850.0,
+   "end_time": 890.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3482895791530609,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 891.75,
+   "end_time": 896.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3628048002719879,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 905.0,
+   "end_time": 910.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4581433832645416,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 913.75,
+   "end_time": 918.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.45589321851730347,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 935.25,
+   "end_time": 938.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.532407283782959,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 945.75,
+   "end_time": 952.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.37529757618904114,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 960.5,
+   "end_time": 963.5,
+   "pred": "clock-tower_audio_0018.mp3",
+   "confidence": 0.47960060834884644,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 978.75,
+   "end_time": 982.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.49414291977882385,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 983.5,
+   "end_time": 987.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.5095739960670471,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 989.75,
+   "end_time": 993.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4855998158454895,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 995.5,
+   "end_time": 1011.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3427564203739166,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1022.0,
+   "end_time": 1029.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.428833544254303,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1031.0,
+   "end_time": 1082.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.2905055582523346,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1084.5,
+   "end_time": 1092.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.43733298778533936,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1095.25,
+   "end_time": 1106.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.41241469979286194,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1112.25,
+   "end_time": 1128.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3293759822845459,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1132.75,
+   "end_time": 1135.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.40579089522361755,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1137.0,
+   "end_time": 1145.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.33674272894859314,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1147.0,
+   "end_time": 1159.0,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.37157103419303894,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1160.25,
+   "end_time": 1165.75,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.376298725605011,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1169.5,
+   "end_time": 1175.5,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.39072009921073914,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1179.01641723356,
+   "end_time": 1205.580045351474,
+   "pred": "clock-tower_audio_0007.mp3",
+   "confidence": 0.7735194563865662,
+   "gt": "clock-tower_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1205.580045351474,
+   "end_time": 1209.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.36490416526794434,
+   "gt": "clock-tower_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.10454661627560939,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1218.5,
+   "end_time": 1233.75,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.27382412552833557,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1248.5,
+   "end_time": 1265.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3048529028892517,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1267.25,
+   "end_time": 1279.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.38145017623901367,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1282.0,
+   "end_time": 1291.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.40561938285827637,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1295.0,
+   "end_time": 1303.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.43977564573287964,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1305.0,
+   "end_time": 1308.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.5580618977546692,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1311.0,
+   "end_time": 1319.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.41148048639297485,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1384.5,
+   "end_time": 1396.25,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.41065654158592224,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1402.75,
+   "end_time": 1410.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4381818473339081,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1414.0,
+   "end_time": 1423.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3948949873447418,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1428.25,
+   "end_time": 1435.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.38482266664505005,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1438.25,
+   "end_time": 1455.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.37586158514022827,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1456.0,
+   "end_time": 1472.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.35378432273864746,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1475.0,
+   "end_time": 1478.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.50941002368927,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1479.25,
+   "end_time": 1501.25,
+   "pred": "clock-tower_audio_0007.mp3",
+   "confidence": 0.3904606103897095,
+   "gt": "clock-tower_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.5603636363636352,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1504.0,
+   "end_time": 1510.5,
+   "pred": "clock-tower_audio_0020.mp3",
+   "confidence": 0.3898552358150482,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1514.75,
+   "end_time": 1530.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3371094763278961,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1531.0,
+   "end_time": 1539.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4137316346168518,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1548.0,
+   "end_time": 1556.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.44650405645370483,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1559.5,
+   "end_time": 1571.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3859623968601227,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1574.5,
+   "end_time": 1593.0,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.29835304617881775,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1594.0,
+   "end_time": 1603.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3922470808029175,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1606.25,
+   "end_time": 1609.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.46721968054771423,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1702.75,
+   "end_time": 1709.5,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.3589746654033661,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1712.25,
+   "end_time": 1718.75,
+   "pred": "clock-tower_audio_0004.mp3",
+   "confidence": 0.4202975928783417,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1731.25,
+   "end_time": 1797.1316099773242,
+   "pred": "clock-tower_audio_0012.mp3",
+   "confidence": 0.8502593636512756,
+   "gt": "clock-tower_audio_0012.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}

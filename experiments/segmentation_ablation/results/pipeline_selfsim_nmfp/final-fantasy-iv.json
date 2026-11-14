@@ -1,0 +1,265 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 3.25,
+   "end_time": 6.640907029478458,
+   "pred": "final-fantasy-iv_audio_0044.mp3",
+   "confidence": 0.19309881329536438,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 6.640907029478458,
+   "end_time": 40.867120181405895,
+   "pred": "final-fantasy-iv_audio_0065.mp3",
+   "confidence": 0.1670139878988266,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 52.0,
+   "end_time": 68.96326530612245,
+   "pred": "final-fantasy-iv_audio_0001.mp3",
+   "confidence": 0.8786907196044922,
+   "gt": "final-fantasy-iv_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 0.9866025024061599,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 68.96326530612245,
+   "end_time": 237.0292970521542,
+   "pred": "final-fantasy-iv_audio_0002.mp3",
+   "confidence": 0.6261064410209656,
+   "gt": "final-fantasy-iv_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 237.0292970521542,
+   "end_time": 241.0,
+   "pred": "final-fantasy-iv_audio_0002.mp3",
+   "confidence": 0.6364277005195618,
+   "gt": "final-fantasy-iv_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 0.07119720401124252,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 243.75,
+   "end_time": 304.9708843537415,
+   "pred": "final-fantasy-iv_audio_0003.mp3",
+   "confidence": 0.7181504368782043,
+   "gt": "final-fantasy-iv_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.965944883420912,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 348.0,
+   "end_time": 506.2414512471655,
+   "pred": "final-fantasy-iv_audio_0025.mp3",
+   "confidence": 0.8826256394386292,
+   "gt": "final-fantasy-iv_audio_0025.mp3",
+   "correct": true,
+   "gt_purity": 0.9821067664328805,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 506.2414512471655,
+   "end_time": 773.4102494331066,
+   "pred": "final-fantasy-iv_audio_0003.mp3",
+   "confidence": 0.34919115900993347,
+   "gt": "final-fantasy-iv_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9993691301005996,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 773.4102494331066,
+   "end_time": 801.75,
+   "pred": "final-fantasy-iv_audio_0065.mp3",
+   "confidence": 0.158800408244133,
+   "gt": "final-fantasy-iv_audio_0004.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 819.8965986394558,
+   "end_time": 872.5130158730159,
+   "pred": "final-fantasy-iv_audio_0004.mp3",
+   "confidence": 0.7657479643821716,
+   "gt": "final-fantasy-iv_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 872.5130158730159,
+   "end_time": 878.1322448979591,
+   "pred": "final-fantasy-iv_audio_0004.mp3",
+   "confidence": 0.806968092918396,
+   "gt": "final-fantasy-iv_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 893.968253968254,
+   "end_time": 1023.75,
+   "pred": "final-fantasy-iv_audio_0005.mp3",
+   "confidence": 0.7590776681900024,
+   "gt": "final-fantasy-iv_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1027.0,
+   "end_time": 1060.25,
+   "pred": "final-fantasy-iv_audio_0007.mp3",
+   "confidence": 0.3506682515144348,
+   "gt": "final-fantasy-iv_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 0.42857142857142855,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1061.25,
+   "end_time": 1092.25,
+   "pred": "final-fantasy-iv_audio_0007.mp3",
+   "confidence": 0.28579702973365784,
+   "gt": "final-fantasy-iv_audio_0009.mp3",
+   "correct": false,
+   "gt_purity": 0.4730322580645157,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1093.75,
+   "end_time": 1224.9919274376418,
+   "pred": "final-fantasy-iv_audio_0013.mp3",
+   "confidence": 0.3071165978908539,
+   "gt": "final-fantasy-iv_audio_0009.mp3",
+   "correct": false,
+   "gt_purity": 0.8741103523654803,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1224.9919274376418,
+   "end_time": 1254.1097505668934,
+   "pred": "final-fantasy-iv_audio_0013.mp3",
+   "confidence": 0.7952262759208679,
+   "gt": "final-fantasy-iv_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.5585582386363713,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1254.1097505668934,
+   "end_time": 1465.0862585034013,
+   "pred": "final-fantasy-iv_audio_0009.mp3",
+   "confidence": 0.2228059321641922,
+   "gt": "final-fantasy-iv_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.5046652301617867,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1465.0862585034013,
+   "end_time": 1575.4274829931974,
+   "pred": "final-fantasy-iv_audio_0014.mp3",
+   "confidence": 0.19351570308208466,
+   "gt": "final-fantasy-iv_audio_0009.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1575.4274829931974,
+   "end_time": 1581.0467120181406,
+   "pred": "final-fantasy-iv_audio_0044.mp3",
+   "confidence": 0.30529019236564636,
+   "gt": "final-fantasy-iv_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.932283057851257,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1585.75,
+   "end_time": 1589.5,
+   "pred": "final-fantasy-iv_audio_0007.mp3",
+   "confidence": 0.8106710314750671,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1598.5,
+   "end_time": 1605.5669841269842,
+   "pred": "final-fantasy-iv_audio_0062.mp3",
+   "confidence": 0.8478256464004517,
+   "gt": "final-fantasy-iv_audio_0015.mp3",
+   "correct": false,
+   "gt_purity": 0.13400116796192507,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1605.5669841269842,
+   "end_time": 1715.3973696145124,
+   "pred": "final-fantasy-iv_audio_0015.mp3",
+   "confidence": 0.6149227023124695,
+   "gt": "final-fantasy-iv_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1717.25,
+   "end_time": 1724.5924716553288,
+   "pred": "final-fantasy-iv_audio_0049.mp3",
+   "confidence": 0.12114903330802917,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1755.5,
+   "end_time": 1762.9053968253968,
+   "pred": "final-fantasy-iv_audio_0007.mp3",
+   "confidence": 0.7191444635391235,
+   "gt": "final-fantasy-iv_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.8982638144639358,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1762.9053968253968,
+   "end_time": 1788.958185941043,
+   "pred": "final-fantasy-iv_audio_0009.mp3",
+   "confidence": 0.6781362891197205,
+   "gt": "final-fantasy-iv_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1788.958185941043,
+   "end_time": 1800.25,
+   "pred": "final-fantasy-iv_audio_0007.mp3",
+   "confidence": 0.28782784938812256,
+   "gt": "final-fantasy-iv_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.7171566904767063,
+   "gt_labels": 3
+  }
+ ]
+}

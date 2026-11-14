@@ -1,0 +1,635 @@
+{
+ "effective_limit_sec": 1163.707,
+ "segments": [
+  {
+   "start_time": 23.5,
+   "end_time": 32.0,
+   "pred": "mortal-kombat_audio_0001.mp3",
+   "confidence": 0.4689890146255493,
+   "gt": "mortal-kombat_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 0.7808235294117648,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 37.5,
+   "end_time": 41.5,
+   "pred": "mortal-kombat_audio_0001.mp3",
+   "confidence": 0.6706264615058899,
+   "gt": "mortal-kombat_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 0.9585000000000008,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 45.97551020408163,
+   "end_time": 55.5,
+   "pred": "mortal-kombat_audio_0003.mp3",
+   "confidence": 0.6309605836868286,
+   "gt": "mortal-kombat_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9774266123848293,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 58.0,
+   "end_time": 70.25,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.8041507601737976,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9785306122448976,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 71.5,
+   "end_time": 95.25,
+   "pred": "mortal-kombat_audio_0018.mp3",
+   "confidence": 0.43442368507385254,
+   "gt": "mortal-kombat_audio_0018.mp3",
+   "correct": true,
+   "gt_purity": 0.9132631578947368,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 96.25,
+   "end_time": 119.02548752834467,
+   "pred": "mortal-kombat_audio_0018.mp3",
+   "confidence": 0.40592053532600403,
+   "gt": "mortal-kombat_audio_0018.mp3",
+   "correct": true,
+   "gt_purity": 0.8225949050128485,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 119.02548752834467,
+   "end_time": 126.0,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.5951972603797913,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 0.9493871433401834,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 132.75,
+   "end_time": 138.25,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7503276467323303,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9547272727272736,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 139.5,
+   "end_time": 157.75,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.5537280440330505,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 160.25,
+   "end_time": 170.6202267573696,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6748287081718445,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 170.6202267573696,
+   "end_time": 179.30448979591836,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.4100770354270935,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.6681940904913114,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 179.30448979591836,
+   "end_time": 187.25,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6358762979507446,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 194.0,
+   "end_time": 199.5,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.718908429145813,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9461818181818196,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 200.75972789115647,
+   "end_time": 220.75,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.5285172462463379,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 222.75,
+   "end_time": 238.05097505668934,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.5728609561920166,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.9630105235390283,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 238.05097505668934,
+   "end_time": 248.5,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6484357714653015,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 0.9753087009170958,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 254.0,
+   "end_time": 268.75,
+   "pred": "mortal-kombat_audio_0026.mp3",
+   "confidence": 0.32744526863098145,
+   "gt": "mortal-kombat_audio_0025.mp3",
+   "correct": false,
+   "gt_purity": 0.9821016949152536,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 271.25,
+   "end_time": 276.75,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7616627216339111,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.966363636363636,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 278.25,
+   "end_time": 323.36108843537414,
+   "pred": "mortal-kombat_audio_0012.mp3",
+   "confidence": 0.3347557485103607,
+   "gt": "mortal-kombat_audio_0012.mp3",
+   "correct": true,
+   "gt_purity": 0.8945472476863614,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 323.36108843537414,
+   "end_time": 330.25,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6012150645256042,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 340.21877551020407,
+   "end_time": 360.5,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.5248499512672424,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 362.75,
+   "end_time": 381.08589569161,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.5723105669021606,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.9815173636832445,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 381.08589569161,
+   "end_time": 391.75,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6469262838363647,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 0.9988747296863404,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 398.5,
+   "end_time": 404.0,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7594412565231323,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9740000000000051,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 406.1170068027211,
+   "end_time": 449.53832199546486,
+   "pred": "mortal-kombat_audio_0015.mp3",
+   "confidence": 0.4222879707813263,
+   "gt": "mortal-kombat_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 0.9820981471423802,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 449.53832199546486,
+   "end_time": 460.25,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6324846744537354,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 0.9929982958815383,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 467.0,
+   "end_time": 472.5,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7571281790733337,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9540000000000025,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 473.75,
+   "end_time": 496.25,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.5974724292755127,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 498.5,
+   "end_time": 513.9040362811792,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.5891307592391968,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 513.9040362811792,
+   "end_time": 522.0774603174603,
+   "pred": "mortal-kombat_audio_0007.mp3",
+   "confidence": 0.3347332179546356,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": false,
+   "gt_purity": 0.5696466619318074,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 522.0774603174603,
+   "end_time": 529.5,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.5970898866653442,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 536.25,
+   "end_time": 541.75,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7644023299217224,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9683636363636403,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 543.25,
+   "end_time": 564.25,
+   "pred": "mortal-kombat_audio_0018.mp3",
+   "confidence": 0.38943448662757874,
+   "gt": "mortal-kombat_audio_0018.mp3",
+   "correct": true,
+   "gt_purity": 0.9089047619047614,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 565.5,
+   "end_time": 585.4214965986395,
+   "pred": "mortal-kombat_audio_0018.mp3",
+   "confidence": 0.3924544155597687,
+   "gt": "mortal-kombat_audio_0018.mp3",
+   "correct": true,
+   "gt_purity": 0.7961249257288817,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 585.4214965986395,
+   "end_time": 592.25,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6019557118415833,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 599.0,
+   "end_time": 605.0,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7677013874053955,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9551666666666657,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 606.3658956916099,
+   "end_time": 636.25,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6015917658805847,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.999063047039621,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 638.5,
+   "end_time": 653.3630839002268,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6176098585128784,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 653.3630839002268,
+   "end_time": 669.1990929705215,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6375184655189514,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9730934120692843,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 669.1990929705215,
+   "end_time": 679.75,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.6079055666923523,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 685.25,
+   "end_time": 691.1651700680272,
+   "pred": "mortal-kombat_audio_0025.mp3",
+   "confidence": 0.5076680183410645,
+   "gt": "mortal-kombat_audio_0025.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 691.1651700680272,
+   "end_time": 697.25,
+   "pred": "mortal-kombat_audio_0026.mp3",
+   "confidence": 0.8117406368255615,
+   "gt": "mortal-kombat_audio_0025.mp3",
+   "correct": false,
+   "gt_purity": 0.9748555010229487,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 699.75,
+   "end_time": 705.25,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7519343495368958,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9609090909090852,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 707.001179138322,
+   "end_time": 741.75,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.5291176438331604,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.9964027556360091,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 743.75,
+   "end_time": 756.5525623582766,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.7167879939079285,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 756.5525623582766,
+   "end_time": 762.6826303854875,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.6003703474998474,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 762.6826303854875,
+   "end_time": 781.0728344671202,
+   "pred": "mortal-kombat_audio_0009.mp3",
+   "confidence": 0.31737813353538513,
+   "gt": "mortal-kombat_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.760370551215281,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 781.0728344671202,
+   "end_time": 787.75,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.5959435701370239,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 794.5,
+   "end_time": 800.0,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.755605936050415,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9676363636363642,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 801.5063945578231,
+   "end_time": 838.0,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6317423582077026,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9925466394261585,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 840.25,
+   "end_time": 873.0238548752834,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.47727811336517334,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.8990398020655554,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 873.0238548752834,
+   "end_time": 880.75,
+   "pred": "mortal-kombat_audio_0024.mp3",
+   "confidence": 0.590087354183197,
+   "gt": "mortal-kombat_audio_0024.mp3",
+   "correct": true,
+   "gt_purity": 0.9761847600543592,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 883.75,
+   "end_time": 887.8381859410431,
+   "pred": "mortal-kombat_audio_0025.mp3",
+   "confidence": 0.3455738425254822,
+   "gt": "mortal-kombat_audio_0021.mp3",
+   "correct": false,
+   "gt_purity": 0.05557133269362433,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 887.8381859410431,
+   "end_time": 916.25,
+   "pred": "mortal-kombat_audio_0021.mp3",
+   "confidence": 0.5723317265510559,
+   "gt": "mortal-kombat_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 0.997184269901456,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 918.0,
+   "end_time": 955.7797732426304,
+   "pred": "mortal-kombat_audio_0021.mp3",
+   "confidence": 0.6063039898872375,
+   "gt": "mortal-kombat_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 960.75,
+   "end_time": 972.0,
+   "pred": "mortal-kombat_audio_0026.mp3",
+   "confidence": 0.4085403084754944,
+   "gt": "mortal-kombat_audio_0025.mp3",
+   "correct": false,
+   "gt_purity": 0.9807111111111125,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 974.75,
+   "end_time": 980.75,
+   "pred": "mortal-kombat_audio_0004.mp3",
+   "confidence": 0.7681851983070374,
+   "gt": "mortal-kombat_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9616666666666637,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 981.8325623582766,
+   "end_time": 1002.0,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.5287842750549316,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.98765336457593,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1004.0,
+   "end_time": 1018.6129705215419,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.6653293967247009,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9996578382203246,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1018.6129705215419,
+   "end_time": 1027.2972335600907,
+   "pred": "mortal-kombat_audio_0006.mp3",
+   "confidence": 0.4942418932914734,
+   "gt": "mortal-kombat_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.8384165065173796,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1027.2972335600907,
+   "end_time": 1038.5356916099772,
+   "pred": "mortal-kombat_audio_0031.mp3",
+   "confidence": 0.20490863919258118,
+   "gt": "mortal-kombat_audio_0028.mp3",
+   "correct": false,
+   "gt_purity": 0.01732369415031027,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1038.5356916099772,
+   "end_time": 1048.2416326530613,
+   "pred": "mortal-kombat_audio_0028.mp3",
+   "confidence": 0.7913509607315063,
+   "gt": "mortal-kombat_audio_0028.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1048.2416326530613,
+   "end_time": 1163.6912471655328,
+   "pred": "mortal-kombat_audio_0028.mp3",
+   "confidence": 0.3709462881088257,
+   "gt": "mortal-kombat_audio_0028.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}

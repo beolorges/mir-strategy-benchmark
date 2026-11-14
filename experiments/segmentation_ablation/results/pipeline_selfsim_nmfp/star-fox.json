@@ -1,0 +1,455 @@
+{
+ "effective_limit_sec": 1787.88,
+ "segments": [
+  {
+   "start_time": 3.75,
+   "end_time": 8.684263038548753,
+   "pred": "star-fox_audio_0001.mp3",
+   "confidence": 0.7641797065734863,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 8.684263038548753,
+   "end_time": 19.4118820861678,
+   "pred": "star-fox_audio_0001.mp3",
+   "confidence": 0.9224254488945007,
+   "gt": "star-fox_audio_0044.mp3",
+   "correct": false,
+   "gt_purity": 0.9742965367965367,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 19.4118820861678,
+   "end_time": 38.31292517006803,
+   "pred": "star-fox_audio_0001.mp3",
+   "confidence": 0.7798968553543091,
+   "gt": "star-fox_audio_0044.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 40.0,
+   "end_time": 49.75,
+   "pred": "star-fox_audio_0002.mp3",
+   "confidence": 0.9574258327484131,
+   "gt": "star-fox_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 53.0,
+   "end_time": 84.0,
+   "pred": "star-fox_audio_0002.mp3",
+   "confidence": 0.9565764665603638,
+   "gt": "star-fox_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 85.75,
+   "end_time": 114.75,
+   "pred": "star-fox_audio_0003.mp3",
+   "confidence": 0.7360975742340088,
+   "gt": "star-fox_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 115.75,
+   "end_time": 131.79646258503402,
+   "pred": "star-fox_audio_0004.mp3",
+   "confidence": 0.9073994755744934,
+   "gt": "star-fox_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9887537465607954,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 131.79646258503402,
+   "end_time": 136.75,
+   "pred": "star-fox_audio_0049.mp3",
+   "confidence": 0.637361466884613,
+   "gt": "star-fox_audio_0049.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 147.25,
+   "end_time": 166.25,
+   "pred": "star-fox_audio_0005.mp3",
+   "confidence": 0.6001622080802917,
+   "gt": "star-fox_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 168.06603174603174,
+   "end_time": 176.23945578231292,
+   "pred": "star-fox_audio_0006.mp3",
+   "confidence": 0.7420272827148438,
+   "gt": "star-fox_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 176.23945578231292,
+   "end_time": 330.0019954648526,
+   "pred": "star-fox_audio_0034.mp3",
+   "confidence": 0.15547454357147217,
+   "gt": "star-fox_audio_0006.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 330.0019954648526,
+   "end_time": 389.77015873015876,
+   "pred": "star-fox_audio_0034.mp3",
+   "confidence": 0.1603735387325287,
+   "gt": "star-fox_audio_0017.mp3",
+   "correct": false,
+   "gt_purity": 0.5666896579982516,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 389.77015873015876,
+   "end_time": 396.9219047619048,
+   "pred": "star-fox_audio_0034.mp3",
+   "confidence": 0.5679849982261658,
+   "gt": "star-fox_audio_0034.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 398.5,
+   "end_time": 403.25,
+   "pred": "star-fox_audio_0004.mp3",
+   "confidence": 0.8724161386489868,
+   "gt": "star-fox_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 404.25,
+   "end_time": 408.25,
+   "pred": "star-fox_audio_0048.mp3",
+   "confidence": 0.6407248377799988,
+   "gt": "star-fox_audio_0048.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 416.3337868480726,
+   "end_time": 434.21315192743765,
+   "pred": "star-fox_audio_0011.mp3",
+   "confidence": 0.4695841670036316,
+   "gt": "star-fox_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 434.21315192743765,
+   "end_time": 574.6938775510204,
+   "pred": "star-fox_audio_0011.mp3",
+   "confidence": 0.1722467988729477,
+   "gt": "star-fox_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 574.6938775510204,
+   "end_time": 583.3781405895692,
+   "pred": "star-fox_audio_0011.mp3",
+   "confidence": 0.26867935061454773,
+   "gt": "star-fox_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.8781542446524119,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 583.3781405895692,
+   "end_time": 610.9634467120181,
+   "pred": "star-fox_audio_0022.mp3",
+   "confidence": 0.49934881925582886,
+   "gt": "star-fox_audio_0022.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 610.9634467120181,
+   "end_time": 650.8088888888889,
+   "pred": "star-fox_audio_0033.mp3",
+   "confidence": 0.5091794729232788,
+   "gt": "star-fox_audio_0033.mp3",
+   "correct": true,
+   "gt_purity": 0.6799272017045453,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 650.8088888888889,
+   "end_time": 654.0,
+   "pred": "star-fox_audio_0010.mp3",
+   "confidence": 0.3120270073413849,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 655.75,
+   "end_time": 660.5,
+   "pred": "star-fox_audio_0004.mp3",
+   "confidence": 0.8977127075195312,
+   "gt": "star-fox_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 661.5,
+   "end_time": 666.0,
+   "pred": "star-fox_audio_0048.mp3",
+   "confidence": 0.5505465269088745,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 672.5,
+   "end_time": 677.8833560090703,
+   "pred": "star-fox_audio_0051.mp3",
+   "confidence": 0.27938854694366455,
+   "gt": "star-fox_audio_0012.mp3",
+   "correct": false,
+   "gt_purity": 0.8328180416670229,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 677.8833560090703,
+   "end_time": 738.6731972789115,
+   "pred": "star-fox_audio_0012.mp3",
+   "confidence": 0.3793103098869324,
+   "gt": "star-fox_audio_0012.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 738.6731972789115,
+   "end_time": 813.7665306122449,
+   "pred": "star-fox_audio_0022.mp3",
+   "confidence": 0.2234848439693451,
+   "gt": "star-fox_audio_0012.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 813.7665306122449,
+   "end_time": 853.1011337868481,
+   "pred": "star-fox_audio_0012.mp3",
+   "confidence": 0.5112641453742981,
+   "gt": "star-fox_audio_0012.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 853.1011337868481,
+   "end_time": 913.8909750566894,
+   "pred": "star-fox_audio_0044.mp3",
+   "confidence": 0.23065166175365448,
+   "gt": "star-fox_audio_0012.mp3",
+   "correct": false,
+   "gt_purity": 0.7396444088999222,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 913.8909750566894,
+   "end_time": 919.5102040816327,
+   "pred": "star-fox_audio_0044.mp3",
+   "confidence": 0.7178272008895874,
+   "gt": "star-fox_audio_0044.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 919.5102040816327,
+   "end_time": 991.5385034013606,
+   "pred": "star-fox_audio_0001.mp3",
+   "confidence": 0.38763171434402466,
+   "gt": "star-fox_audio_0044.mp3",
+   "correct": false,
+   "gt_purity": 0.7264060988878139,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 991.5385034013606,
+   "end_time": 1021.5,
+   "pred": "star-fox_audio_0033.mp3",
+   "confidence": 0.7648666501045227,
+   "gt": "star-fox_audio_0033.mp3",
+   "correct": true,
+   "gt_purity": 0.9902042076678923,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1023.75,
+   "end_time": 1032.25,
+   "pred": "star-fox_audio_0004.mp3",
+   "confidence": 0.4847593903541565,
+   "gt": "star-fox_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.5882352941176471,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1041.6007256235828,
+   "end_time": 1276.5866666666666,
+   "pred": "star-fox_audio_0007.mp3",
+   "confidence": 0.3592017590999603,
+   "gt": "star-fox_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.6453546697443184,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1276.5866666666666,
+   "end_time": 1283.227573696145,
+   "pred": "star-fox_audio_0034.mp3",
+   "confidence": 0.5501522421836853,
+   "gt": "star-fox_audio_0034.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1285.5,
+   "end_time": 1290.0,
+   "pred": "star-fox_audio_0004.mp3",
+   "confidence": 0.8804420232772827,
+   "gt": "star-fox_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1291.0,
+   "end_time": 1297.25,
+   "pred": "star-fox_audio_0049.mp3",
+   "confidence": 0.676587700843811,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1305.1936507936507,
+   "end_time": 1417.0673922902495,
+   "pred": "star-fox_audio_0011.mp3",
+   "confidence": 0.3882948160171509,
+   "gt": "star-fox_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.9993976040369444,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1417.0673922902495,
+   "end_time": 1447.7177324263039,
+   "pred": "star-fox_audio_0027.mp3",
+   "confidence": 0.4843648374080658,
+   "gt": "star-fox_audio_0027.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1447.7177324263039,
+   "end_time": 1467.1296145124716,
+   "pred": "star-fox_audio_0033.mp3",
+   "confidence": 0.4502803087234497,
+   "gt": "star-fox_audio_0033.mp3",
+   "correct": true,
+   "gt_purity": 0.8309145110645937,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1467.1296145124716,
+   "end_time": 1613.7404081632653,
+   "pred": "star-fox_audio_0016.mp3",
+   "confidence": 0.5579810738563538,
+   "gt": "star-fox_audio_0016.mp3",
+   "correct": true,
+   "gt_purity": 0.9696693978658528,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1613.7404081632653,
+   "end_time": 1636.7281632653062,
+   "pred": "star-fox_audio_0025.mp3",
+   "confidence": 0.24858921766281128,
+   "gt": "star-fox_audio_0027.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1636.7281632653062,
+   "end_time": 1684.747029478458,
+   "pred": "star-fox_audio_0025.mp3",
+   "confidence": 0.44616830348968506,
+   "gt": "star-fox_audio_0027.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1684.747029478458,
+   "end_time": 1706.2022675736962,
+   "pred": "star-fox_audio_0044.mp3",
+   "confidence": 0.3776710331439972,
+   "gt": "star-fox_audio_0026.mp3",
+   "correct": false,
+   "gt_purity": 0.5784260010822543,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1706.2022675736962,
+   "end_time": 1746.0477097505668,
+   "pred": "star-fox_audio_0044.mp3",
+   "confidence": 0.3967110812664032,
+   "gt": "star-fox_audio_0026.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1746.0477097505668,
+   "end_time": 1788.0,
+   "pred": "star-fox_audio_0028.mp3",
+   "confidence": 0.47479572892189026,
+   "gt": "star-fox_audio_0026.mp3",
+   "correct": false,
+   "gt_purity": 0.9971396078906202,
+   "gt_labels": 1
+  }
+ ]
+}

@@ -1,0 +1,755 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 2.5,
+   "end_time": 5.61922902494331,
+   "pred": "02 Title.mp3",
+   "confidence": 0.9101659059524536,
+   "gt": "02 Title.mp3",
+   "correct": true,
+   "gt_purity": 0.911516596635601,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 5.61922902494331,
+   "end_time": 30.139501133786847,
+   "pred": "02 Title.mp3",
+   "confidence": 0.6871601939201355,
+   "gt": "02 Title.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 30.139501133786847,
+   "end_time": 47.50802721088435,
+   "pred": "23 World Clear.mp3",
+   "confidence": 0.7145122289657593,
+   "gt": "23 World Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.44954879679144394,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 51.75,
+   "end_time": 57.213968253968254,
+   "pred": "03 Yoshi's Island.mp3",
+   "confidence": 0.7889154553413391,
+   "gt": "11a Overworld.mp3",
+   "correct": false,
+   "gt_purity": 0.37444731720070895,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 57.213968253968254,
+   "end_time": 128.73142857142858,
+   "pred": "11c Overworld (Hurry).mp3",
+   "confidence": 0.31221142411231995,
+   "gt": "11a Overworld.mp3",
+   "correct": false,
+   "gt_purity": 0.7450772372159091,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 135.8831746031746,
+   "end_time": 144.05659863945579,
+   "pred": "03 Yoshi's Island.mp3",
+   "confidence": 0.5347022414207458,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": true,
+   "gt_purity": 0.9147727272727285,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 144.05659863945579,
+   "end_time": 161.42512471655328,
+   "pred": "17b P-Switch (Cave).mp3",
+   "confidence": 0.29893016815185547,
+   "gt": "19a Bonus Game.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 161.42512471655328,
+   "end_time": 168.5768707482993,
+   "pred": "19a Bonus Game.mp3",
+   "confidence": 0.9055522680282593,
+   "gt": "19a Bonus Game.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 168.5768707482993,
+   "end_time": 175.72861678004534,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.9150818586349487,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.8904981737012959,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 181.5,
+   "end_time": 198.2055328798186,
+   "pred": "03 Yoshi's Island.mp3",
+   "confidence": 0.4330468773841858,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": true,
+   "gt_purity": 0.916642414831263,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 198.2055328798186,
+   "end_time": 257.46285714285716,
+   "pred": "11b Overworld (Yoshi).mp3",
+   "confidence": 0.5779463648796082,
+   "gt": "11a Overworld.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 257.46285714285716,
+   "end_time": 275.34222222222223,
+   "pred": "13b Underground (Yoshi).mp3",
+   "confidence": 0.23377841711044312,
+   "gt": "13a Underground.mp3",
+   "correct": false,
+   "gt_purity": 0.917761896306818,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 275.34222222222223,
+   "end_time": 281.4722902494331,
+   "pred": "17b P-Switch (Cave).mp3",
+   "confidence": 0.48749902844429016,
+   "gt": "11a Overworld.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 281.4722902494331,
+   "end_time": 291.0,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.7683937549591064,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.8825835610178688,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 292.5,
+   "end_time": 297.3082993197279,
+   "pred": "03 Yoshi's Island.mp3",
+   "confidence": 0.7486928701400757,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": true,
+   "gt_purity": 0.727908095413259,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 297.3082993197279,
+   "end_time": 368.8257596371882,
+   "pred": "12b Athletic (Yoshi).mp3",
+   "confidence": 0.5278938412666321,
+   "gt": "12a Athletic.mp3",
+   "correct": false,
+   "gt_purity": 0.8964029208096592,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 368.8257596371882,
+   "end_time": 378.25,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.8026437759399414,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.8126914960936813,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 380.0,
+   "end_time": 424.50721088435375,
+   "pred": "11d Overworld (Hurry Yoshi).mp3",
+   "confidence": 0.3254711925983429,
+   "gt": "11b Overworld (Yoshi).mp3",
+   "correct": false,
+   "gt_purity": 0.544343498569368,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 424.50721088435375,
+   "end_time": 460.7767800453515,
+   "pred": "18a Invincible.mp3",
+   "confidence": 0.25325435400009155,
+   "gt": "12b Athletic (Yoshi).mp3",
+   "correct": false,
+   "gt_purity": 0.39063050176056213,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 464.25,
+   "end_time": 536.3809523809524,
+   "pred": "17d P-Switch (Cave Hurry).mp3",
+   "confidence": 0.17299269139766693,
+   "gt": "16a Fortress.mp3",
+   "correct": false,
+   "gt_purity": 0.7668961874896854,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 536.3809523809524,
+   "end_time": 555.75,
+   "pred": "27 Fortress Clear.mp3",
+   "confidence": 0.41810208559036255,
+   "gt": "21a Boss Battle.mp3",
+   "correct": false,
+   "gt_purity": 0.5063749231714816,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 559.5,
+   "end_time": 578.5,
+   "pred": "23 World Clear.mp3",
+   "confidence": 0.6409109234809875,
+   "gt": "23 World Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.6710526315789473,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 585.0,
+   "end_time": 591.0407256235827,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.5910788774490356,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.6621721046862621,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 591.0407256235827,
+   "end_time": 658.4714739229025,
+   "pred": "11d Overworld (Hurry Yoshi).mp3",
+   "confidence": 0.3872721493244171,
+   "gt": "11b Overworld (Yoshi).mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 658.4714739229025,
+   "end_time": 667.6665759637189,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.774562656879425,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.9303405145202098,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 669.5,
+   "end_time": 676.3508390022675,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.6570557951927185,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 1.6056427535896154,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 676.3508390022675,
+   "end_time": 773.4102494331066,
+   "pred": "13b Underground (Yoshi).mp3",
+   "confidence": 0.5438272356987,
+   "gt": "13b Underground (Yoshi).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 775.75,
+   "end_time": 779.5403174603175,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.6325473189353943,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.8574479668327707,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 779.5403174603175,
+   "end_time": 797.4196825396825,
+   "pred": "17b P-Switch (Cave).mp3",
+   "confidence": 0.2715836763381958,
+   "gt": "17a P-Switch.mp3",
+   "correct": false,
+   "gt_purity": 0.6006747159090887,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 797.4196825396825,
+   "end_time": 804.5714285714286,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.9426844120025635,
+   "gt": "20 Bonus Game Clear.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 811.2123356009071,
+   "end_time": 819.8965986394558,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.44852501153945923,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.6664542947860965,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 819.8965986394558,
+   "end_time": 881.7081179138322,
+   "pred": "13a Underground.mp3",
+   "confidence": 0.1866304725408554,
+   "gt": "13a Underground.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 881.7081179138322,
+   "end_time": 894.9899319727891,
+   "pred": "13a Underground.mp3",
+   "confidence": 0.4221549332141876,
+   "gt": "13a Underground.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 894.9899319727891,
+   "end_time": 907.25,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.627205491065979,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.7088052024436441,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 908.5,
+   "end_time": 930.0,
+   "pred": "19a Bonus Game.mp3",
+   "confidence": 0.674000084400177,
+   "gt": "19a Bonus Game.mp3",
+   "correct": true,
+   "gt_purity": 0.8255813953488372,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 932.75,
+   "end_time": 946.0738321995465,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.4492914080619812,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.5441377444131112,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 946.0738321995465,
+   "end_time": 975.1916553287982,
+   "pred": "11a Overworld.mp3",
+   "confidence": 0.6162253022193909,
+   "gt": "11a Overworld.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 975.1916553287982,
+   "end_time": 980.25,
+   "pred": "11a Overworld.mp3",
+   "confidence": 0.5794956684112549,
+   "gt": "11a Overworld.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 983.3650793650794,
+   "end_time": 1063.0,
+   "pred": "14c Swimming (Hurry).mp3",
+   "confidence": 0.2360382080078125,
+   "gt": "14a Swimming.mp3",
+   "correct": false,
+   "gt_purity": 0.8455587004185773,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1064.25,
+   "end_time": 1118.7374149659863,
+   "pred": "14a Swimming.mp3",
+   "confidence": 0.18930992484092712,
+   "gt": "14a Swimming.mp3",
+   "correct": true,
+   "gt_purity": 0.550318178696947,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1118.7374149659863,
+   "end_time": 1151.431111111111,
+   "pred": "14a Swimming.mp3",
+   "confidence": 0.6139947175979614,
+   "gt": "14a Swimming.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1151.431111111111,
+   "end_time": 1157.0503401360545,
+   "pred": "14a Swimming.mp3",
+   "confidence": 0.6945169568061829,
+   "gt": "14a Swimming.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1157.0503401360545,
+   "end_time": 1164.2020861678004,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.7868224382400513,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.882873376623397,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1168.25,
+   "end_time": 1175.5,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.6971913576126099,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.9310344827586207,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1177.25,
+   "end_time": 1182.0814512471654,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.8071556091308594,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1182.0814512471654,
+   "end_time": 1226.5244444444445,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.253375768661499,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 0.6730993256922696,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1226.5244444444445,
+   "end_time": 1232.1436734693877,
+   "pred": "17a P-Switch.mp3",
+   "confidence": 0.569989800453186,
+   "gt": "17a P-Switch.mp3",
+   "correct": true,
+   "gt_purity": 0.7082031249999811,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1232.1436734693877,
+   "end_time": 1252.5772335600907,
+   "pred": "21a Boss Battle.mp3",
+   "confidence": 0.6924277544021606,
+   "gt": "21a Boss Battle.mp3",
+   "correct": true,
+   "gt_purity": 0.886107288707387,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1252.5772335600907,
+   "end_time": 1260.2398185941042,
+   "pred": "27 Fortress Clear.mp3",
+   "confidence": 0.8362104296684265,
+   "gt": "27 Fortress Clear.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1265.0,
+   "end_time": 1270.4565986394557,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.6695429086685181,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.9541839126315258,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1272.5,
+   "end_time": 1276.0758276643992,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.9096079468727112,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1276.0758276643992,
+   "end_time": 1286.2926077097507,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.5987862944602966,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1286.2926077097507,
+   "end_time": 1295.4877097505669,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.5733023881912231,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1295.4877097505669,
+   "end_time": 1334.75,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.2343902587890625,
+   "gt": "15a Haunted House.mp3",
+   "correct": false,
+   "gt_purity": 0.5959991152011542,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1336.25,
+   "end_time": 1340.4415419501133,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.5888437032699585,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.9543027476778196,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1340.4415419501133,
+   "end_time": 1346.5716099773242,
+   "pred": "08 Valley of Bowser.mp3",
+   "confidence": 0.34253600239753723,
+   "gt": "13a Underground.mp3",
+   "correct": false,
+   "gt_purity": 0.1748120857007498,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1346.5716099773242,
+   "end_time": 1402.2530612244898,
+   "pred": "25 Fade Out!.mp3",
+   "confidence": 0.16959257423877716,
+   "gt": "13a Underground.mp3",
+   "correct": false,
+   "gt_purity": 0.730555492207048,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1402.2530612244898,
+   "end_time": 1408.8939682539683,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.7886257171630859,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1413.0,
+   "end_time": 1423.1974603174604,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.3988828659057617,
+   "gt": "08 Valley of Bowser.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1425.5,
+   "end_time": 1430.3492063492063,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.8059555292129517,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1430.3492063492063,
+   "end_time": 1476.0,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.4072280526161194,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 0.7110236439499308,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1477.5,
+   "end_time": 1485.0089795918368,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.5300228595733643,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 0.9732347665380123,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1485.0089795918368,
+   "end_time": 1569.2974149659865,
+   "pred": "12a Athletic.mp3",
+   "confidence": 0.5850192308425903,
+   "gt": "12a Athletic.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1569.2974149659865,
+   "end_time": 1576.96,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.7749406695365906,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.9197940340909165,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1580.5,
+   "end_time": 1587.6876190476191,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.6638873219490051,
+   "gt": "03 Yoshi's Island.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1589.25,
+   "end_time": 1593.81768707483,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.8106857538223267,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1593.81768707483,
+   "end_time": 1603.5236281179139,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.8256732225418091,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1603.5236281179139,
+   "end_time": 1612.71873015873,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.578565776348114,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1612.71873015873,
+   "end_time": 1623.9571882086168,
+   "pred": "15a Haunted House.mp3",
+   "confidence": 0.6122134327888489,
+   "gt": "15a Haunted House.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1623.9571882086168,
+   "end_time": 1634.0,
+   "pred": "24 Course Clear.mp3",
+   "confidence": 0.7069209218025208,
+   "gt": "24 Course Clear.mp3",
+   "correct": true,
+   "gt_purity": 0.9152815158685742,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1635.5,
+   "end_time": 1702.6263945578232,
+   "pred": "04 Wandering the Plains.mp3",
+   "confidence": 0.2058810442686081,
+   "gt": "11a Overworld.mp3",
+   "correct": false,
+   "gt_purity": 0.582340148243034,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1702.6263945578232,
+   "end_time": 1711.8214965986394,
+   "pred": "11b Overworld (Yoshi).mp3",
+   "confidence": 0.7791154384613037,
+   "gt": "11b Overworld (Yoshi).mp3",
+   "correct": true,
+   "gt_purity": 0.9010771780303066,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1711.8214965986394,
+   "end_time": 1734.2984126984127,
+   "pred": "18a Invincible.mp3",
+   "confidence": 0.44602903723716736,
+   "gt": "11b Overworld (Yoshi).mp3",
+   "correct": false,
+   "gt_purity": 0.6991396565082679,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1739.917641723356,
+   "end_time": 1748.6019047619047,
+   "pred": "16a Fortress.mp3",
+   "confidence": 0.573661744594574,
+   "gt": "16a Fortress.mp3",
+   "correct": true,
+   "gt_purity": 0.9260319184491952,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1748.6019047619047,
+   "end_time": 1800.25,
+   "pred": "16a Fortress.mp3",
+   "confidence": 0.5714173913002014,
+   "gt": "16a Fortress.mp3",
+   "correct": true,
+   "gt_purity": 0.9970957302624889,
+   "gt_labels": 1
+  }
+ ]
+}

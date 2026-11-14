@@ -1,0 +1,635 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 7.25,
+   "end_time": 44.44299319727891,
+   "pred": "front-mission-gun-hazard_audio_0001.mp3",
+   "confidence": 0.9042320847511292,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 44.44299319727891,
+   "end_time": 88.37514739229024,
+   "pred": "front-mission-gun-hazard_audio_0053.mp3",
+   "confidence": 0.23462601006031036,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 88.37514739229024,
+   "end_time": 94.50521541950113,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.31823307275772095,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 94.50521541950113,
+   "end_time": 100.63528344671202,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.35213395953178406,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 100.63528344671202,
+   "end_time": 106.25451247165533,
+   "pred": "front-mission-gun-hazard_audio_0049.mp3",
+   "confidence": 0.20264725387096405,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 106.25451247165533,
+   "end_time": 130.77478458049887,
+   "pred": "front-mission-gun-hazard_audio_0049.mp3",
+   "confidence": 0.16271567344665527,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 130.77478458049887,
+   "end_time": 137.9265306122449,
+   "pred": "front-mission-gun-hazard_audio_0062.mp3",
+   "confidence": 0.3406577408313751,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 137.9265306122449,
+   "end_time": 182.5,
+   "pred": "front-mission-gun-hazard_audio_0053.mp3",
+   "confidence": 0.21518804132938385,
+   "gt": "front-mission-gun-hazard_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 203.75,
+   "end_time": 212.0,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.16009147465229034,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 213.0,
+   "end_time": 217.0,
+   "pred": "front-mission-gun-hazard_audio_0009.mp3",
+   "confidence": 0.15810270607471466,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 223.0,
+   "end_time": 227.0,
+   "pred": "front-mission-gun-hazard_audio_0001.mp3",
+   "confidence": 0.15016117691993713,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 229.75,
+   "end_time": 236.0,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.2258213609457016,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 240.25,
+   "end_time": 268.5,
+   "pred": "front-mission-gun-hazard_audio_0001.mp3",
+   "confidence": 0.1422998309135437,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 269.75,
+   "end_time": 273.5,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.2019103765487671,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 278.5,
+   "end_time": 286.75,
+   "pred": "front-mission-gun-hazard_audio_0001.mp3",
+   "confidence": 0.15909737348556519,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 287.75,
+   "end_time": 298.32997732426304,
+   "pred": "front-mission-gun-hazard_audio_0001.mp3",
+   "confidence": 0.15860392153263092,
+   "gt": "front-mission-gun-hazard_audio_0002.mp3",
+   "correct": false,
+   "gt_purity": 0.0075593096102038885,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 298.32997732426304,
+   "end_time": 323.8719274376417,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.9460689425468445,
+   "gt": "front-mission-gun-hazard_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 323.8719274376417,
+   "end_time": 357.58730158730157,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.6749026775360107,
+   "gt": "front-mission-gun-hazard_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 357.58730158730157,
+   "end_time": 403.56281179138324,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.7303627729415894,
+   "gt": "front-mission-gun-hazard_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 403.56281179138324,
+   "end_time": 416.3337868480726,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.7869105935096741,
+   "gt": "front-mission-gun-hazard_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 416.3337868480726,
+   "end_time": 449.5,
+   "pred": "front-mission-gun-hazard_audio_0003.mp3",
+   "confidence": 0.43436822295188904,
+   "gt": "front-mission-gun-hazard_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.645114348810021,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 451.58167800453515,
+   "end_time": 459.24426303854875,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9326019287109375,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 459.24426303854875,
+   "end_time": 504.75,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.8991562128067017,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 506.25,
+   "end_time": 516.0,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.8377442955970764,
+   "gt": "front-mission-gun-hazard_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.979692307692304,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 517.5,
+   "end_time": 544.0,
+   "pred": "front-mission-gun-hazard_audio_0010.mp3",
+   "confidence": 0.8630673289299011,
+   "gt": "front-mission-gun-hazard_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 545.75,
+   "end_time": 579.2914285714286,
+   "pred": "front-mission-gun-hazard_audio_0009.mp3",
+   "confidence": 0.5044124126434326,
+   "gt": "front-mission-gun-hazard_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 579.2914285714286,
+   "end_time": 589.0,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.8374091982841492,
+   "gt": "front-mission-gun-hazard_audio_0009.mp3",
+   "correct": false,
+   "gt_purity": 0.4388463802236625,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 590.75,
+   "end_time": 607.0,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9119378924369812,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 608.25,
+   "end_time": 640.5,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.9294781684875488,
+   "gt": "front-mission-gun-hazard_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.9973953488372109,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 643.5,
+   "end_time": 648.7655328798186,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8403747081756592,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 648.7655328798186,
+   "end_time": 698.8277551020408,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8411386013031006,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 698.8277551020408,
+   "end_time": 705.4686621315193,
+   "pred": "front-mission-gun-hazard_audio_0002.mp3",
+   "confidence": 0.3667602837085724,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 705.4686621315193,
+   "end_time": 714.152925170068,
+   "pred": "front-mission-gun-hazard_audio_0051.mp3",
+   "confidence": 0.2815950810909271,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.86263368983958,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 714.152925170068,
+   "end_time": 841.3518367346938,
+   "pred": "front-mission-gun-hazard_audio_0021.mp3",
+   "confidence": 0.40628328919410706,
+   "gt": "front-mission-gun-hazard_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 841.3518367346938,
+   "end_time": 863.25,
+   "pred": "front-mission-gun-hazard_audio_0003.mp3",
+   "confidence": 0.6841400265693665,
+   "gt": "front-mission-gun-hazard_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9722276586425074,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 865.0,
+   "end_time": 906.75,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9295546412467957,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 908.5,
+   "end_time": 942.5,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.9037985801696777,
+   "gt": "front-mission-gun-hazard_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 945.75,
+   "end_time": 951.6930612244898,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.9293957948684692,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 951.6930612244898,
+   "end_time": 1001.2444444444444,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8822603821754456,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1001.2444444444444,
+   "end_time": 1074.805260770975,
+   "pred": "front-mission-gun-hazard_audio_0061.mp3",
+   "confidence": 0.1325429528951645,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1074.805260770975,
+   "end_time": 1082.4678458049887,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8561214804649353,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1082.4678458049887,
+   "end_time": 1126.9108390022675,
+   "pred": "front-mission-gun-hazard_audio_0011.mp3",
+   "confidence": 0.5544686317443848,
+   "gt": "front-mission-gun-hazard_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 0.9907262277951907,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1126.9108390022675,
+   "end_time": 1177.9947392290248,
+   "pred": "front-mission-gun-hazard_audio_0012.mp3",
+   "confidence": 0.8261727690696716,
+   "gt": "front-mission-gun-hazard_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1177.9947392290248,
+   "end_time": 1206.5,
+   "pred": "front-mission-gun-hazard_audio_0003.mp3",
+   "confidence": 0.7518733143806458,
+   "gt": "front-mission-gun-hazard_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1208.1342403628119,
+   "end_time": 1226.0,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9518200159072876,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1227.5,
+   "end_time": 1231.6328344671201,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.8076461553573608,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1237.2520634920636,
+   "end_time": 1278.5,
+   "pred": "front-mission-gun-hazard_audio_0010.mp3",
+   "confidence": 0.8499034643173218,
+   "gt": "front-mission-gun-hazard_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1280.25,
+   "end_time": 1299.0,
+   "pred": "front-mission-gun-hazard_audio_0009.mp3",
+   "confidence": 0.6186732053756714,
+   "gt": "front-mission-gun-hazard_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1301.1069387755101,
+   "end_time": 1308.5,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.7804406881332397,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1309.75,
+   "end_time": 1329.0,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.8356708288192749,
+   "gt": "front-mission-gun-hazard_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.7833766233766196,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1332.2681179138322,
+   "end_time": 1387.43873015873,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8659020662307739,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1387.43873015873,
+   "end_time": 1483.9873015873015,
+   "pred": "front-mission-gun-hazard_audio_0061.mp3",
+   "confidence": 0.12522108852863312,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1483.9873015873015,
+   "end_time": 1530.0,
+   "pred": "front-mission-gun-hazard_audio_0003.mp3",
+   "confidence": 0.31278708577156067,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.594546708983029,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1531.5,
+   "end_time": 1555.0,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9262203574180603,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1556.75,
+   "end_time": 1574.75,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.86031174659729,
+   "gt": "front-mission-gun-hazard_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.9989999999999983,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1578.0,
+   "end_time": 1583.6009070294785,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8033320307731628,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1583.6009070294785,
+   "end_time": 1633.152290249433,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.8356256484985352,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1633.152290249433,
+   "end_time": 1660.737596371882,
+   "pred": "front-mission-gun-hazard_audio_0051.mp3",
+   "confidence": 0.17441023886203766,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1660.737596371882,
+   "end_time": 1707.2239455782312,
+   "pred": "front-mission-gun-hazard_audio_0007.mp3",
+   "confidence": 0.30217379331588745,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1707.2239455782312,
+   "end_time": 1719.75,
+   "pred": "front-mission-gun-hazard_audio_0003.mp3",
+   "confidence": 0.8617250323295593,
+   "gt": "front-mission-gun-hazard_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1721.25,
+   "end_time": 1737.5,
+   "pred": "front-mission-gun-hazard_audio_0006.mp3",
+   "confidence": 0.9106649160385132,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9863384615384627,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1739.0,
+   "end_time": 1744.75,
+   "pred": "front-mission-gun-hazard_audio_0008.mp3",
+   "confidence": 0.7315831184387207,
+   "gt": "front-mission-gun-hazard_audio_0006.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1748.091065759637,
+   "end_time": 1800.25,
+   "pred": "front-mission-gun-hazard_audio_0010.mp3",
+   "confidence": 0.8286314010620117,
+   "gt": "front-mission-gun-hazard_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 5.75,
+   "end_time": 13.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.25828272104263306,
+   "gt": "bust_a_move_001.mp3",
+   "correct": false,
+   "gt_purity": 0.9707586206896552,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 24.52027210884354,
+   "end_time": 51.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16567927598953247,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9965581392981394,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 52.5,
+   "end_time": 75.60417233560091,
+   "pred": "bust_a_move_005.mp3",
+   "confidence": 0.104776531457901,
+   "gt": "bust_a_move_008.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 75.60417233560091,
+   "end_time": 87.86430839002267,
+   "pred": "bust_a_move_005.mp3",
+   "confidence": 0.1224062517285347,
+   "gt": "bust_a_move_008.mp3",
+   "correct": false,
+   "gt_purity": 0.9928786769057769,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 102.5,
+   "end_time": 109.83038548752835,
+   "pred": "bust_a_move_010.mp3",
+   "confidence": 0.12988829612731934,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.02283447273177287,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 109.83038548752835,
+   "end_time": 126.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.19741258025169373,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9819735845769306,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 129.0,
+   "end_time": 143.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.1825045794248581,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9914285714285711,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 145.25,
+   "end_time": 155.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.24015580117702484,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9744615384615389,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 157.25,
+   "end_time": 174.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.20401379466056824,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.992914285714286,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 177.0,
+   "end_time": 193.5,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.19729286432266235,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9843030303030295,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 195.75,
+   "end_time": 243.25,
+   "pred": "bust_a_move_004.mp3",
+   "confidence": 0.14105652272701263,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9929263157894734,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 245.5,
+   "end_time": 258.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.20597828924655914,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9841600000000017,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 260.5,
+   "end_time": 278.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.22502219676971436,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9873239436619705,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 280.5,
+   "end_time": 373.25,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11353019624948502,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 375.5,
+   "end_time": 388.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.197167307138443,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 391.0,
+   "end_time": 467.0,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.1142471581697464,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9977368421052636,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 469.25,
+   "end_time": 489.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.18472807109355927,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9882531645569607,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 491.25,
+   "end_time": 542.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.1384219229221344,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9968823529411767,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 544.5,
+   "end_time": 556.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.18371805548667908,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9909565217391268,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 558.25,
+   "end_time": 582.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.15807120501995087,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9894583333333316,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 584.25,
+   "end_time": 606.5,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16463181376457214,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9936179775280876,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 608.75,
+   "end_time": 629.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16590158641338348,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.994619047619045,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 632.0,
+   "end_time": 653.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.17030444741249084,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9922857142857127,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 655.25,
+   "end_time": 682.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.15502887964248657,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9895925925925945,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 684.5,
+   "end_time": 707.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16326534748077393,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9865376344086026,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 710.0,
+   "end_time": 745.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.1486821174621582,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9980419580419566,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 748.0,
+   "end_time": 832.75,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11478346586227417,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9969321533923305,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 835.0,
+   "end_time": 939.0,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11768724024295807,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9994711538461544,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 941.25,
+   "end_time": 990.5,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.1479952335357666,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9987005076142139,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 993.0,
+   "end_time": 1108.25,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11934220045804977,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9971800433839475,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1110.5,
+   "end_time": 1156.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.1356154829263687,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9963736263736271,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1158.25,
+   "end_time": 1279.25,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11300532519817352,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1281.5,
+   "end_time": 1348.5,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11592883616685867,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1350.75,
+   "end_time": 1448.25,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.11341437697410583,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9983692307692297,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1450.5,
+   "end_time": 1478.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16447041928768158,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9894545454545468,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1480.25,
+   "end_time": 1529.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.14026719331741333,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9957128205128193,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1531.25,
+   "end_time": 1540.0,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.24597197771072388,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9828571428571324,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1542.25,
+   "end_time": 1596.0,
+   "pred": "bust_a_move_004.mp3",
+   "confidence": 0.12643249332904816,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9985116279069781,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1598.5,
+   "end_time": 1641.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.12651653587818146,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9908670520231218,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1644.0,
+   "end_time": 1678.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.14333121478557587,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9921151079136723,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1681.0,
+   "end_time": 1706.75,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.16002245247364044,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9967378640776676,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1709.0,
+   "end_time": 1775.75,
+   "pred": "bust_a_move_002.mp3",
+   "confidence": 0.1062103807926178,
+   "gt": "bust_a_move_007.mp3",
+   "correct": false,
+   "gt_purity": 0.9967640449438218,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1778.25,
+   "end_time": 1800.25,
+   "pred": "bust_a_move_007.mp3",
+   "confidence": 0.17250359058380127,
+   "gt": "bust_a_move_007.mp3",
+   "correct": true,
+   "gt_purity": 0.9886363636363636,
+   "gt_labels": 1
+  }
+ ]
+}

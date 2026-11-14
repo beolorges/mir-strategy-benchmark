@@ -1,0 +1,245 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 4.0,
+   "end_time": 8.75,
+   "pred": "jurassic-park_audio_0002.mp3",
+   "confidence": 0.8393086194992065,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 14.814331065759637,
+   "end_time": 41.88879818594104,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.7279906272888184,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9987564322469984,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 48.0,
+   "end_time": 54.25,
+   "pred": "jurassic-park_audio_0002.mp3",
+   "confidence": 0.2109374850988388,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 56.0,
+   "end_time": 59.25732426303855,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.2222764790058136,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 0.06671864557807979,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 59.25732426303855,
+   "end_time": 178.79365079365078,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.7680301666259766,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 185.0,
+   "end_time": 421.25,
+   "pred": "jurassic-park_audio_0004.mp3",
+   "confidence": 0.8075136542320251,
+   "gt": "jurassic-park_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.9990857142857142,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 423.75,
+   "end_time": 500.25,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.691509485244751,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9782222222222222,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 502.75,
+   "end_time": 802.5280725623583,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.748633623123169,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 802.5280725623583,
+   "end_time": 1040.25,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.24517212808132172,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9994867953439757,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1045.5,
+   "end_time": 1053.5,
+   "pred": "jurassic-park_audio_0008.mp3",
+   "confidence": 0.6533277630805969,
+   "gt": "jurassic-park_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.873500000000007,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1054.5,
+   "end_time": 1089.5,
+   "pred": "jurassic-park_audio_0008.mp3",
+   "confidence": 0.660335898399353,
+   "gt": "jurassic-park_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1093.0,
+   "end_time": 1139.1709750566893,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.6930179595947266,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 0.9875246299370373,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1139.1709750566893,
+   "end_time": 1163.1804081632654,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.39629465341567993,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1163.1804081632654,
+   "end_time": 1169.8213151927437,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.47002995014190674,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1169.8213151927437,
+   "end_time": 1296.5093877551021,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.6882755756378174,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1296.5093877551021,
+   "end_time": 1327.1597278911565,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.31970155239105225,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1327.1597278911565,
+   "end_time": 1388.971247165533,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.7125157713890076,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1388.971247165533,
+   "end_time": 1395.1013151927439,
+   "pred": "jurassic-park_audio_0005.mp3",
+   "confidence": 0.48642948269844055,
+   "gt": "jurassic-park_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1399.25,
+   "end_time": 1486.0306575963718,
+   "pred": "jurassic-park_audio_0010.mp3",
+   "confidence": 0.13640712201595306,
+   "gt": "jurassic-park_audio_0006.mp3",
+   "correct": false,
+   "gt_purity": 0.02339988717090267,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1486.0306575963718,
+   "end_time": 1617.827120181406,
+   "pred": "jurassic-park_audio_0006.mp3",
+   "confidence": 0.7496228218078613,
+   "gt": "jurassic-park_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1621.0,
+   "end_time": 1699.5613605442177,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.6173763275146484,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9904533221572981,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1705.5,
+   "end_time": 1711.5,
+   "pred": "jurassic-park_audio_0002.mp3",
+   "confidence": 0.20381301641464233,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1713.0,
+   "end_time": 1716.25,
+   "pred": "jurassic-park_audio_0002.mp3",
+   "confidence": 0.2501780688762665,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1722.5491156462585,
+   "end_time": 1800.25,
+   "pred": "jurassic-park_audio_0003.mp3",
+   "confidence": 0.7492177486419678,
+   "gt": "jurassic-park_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}

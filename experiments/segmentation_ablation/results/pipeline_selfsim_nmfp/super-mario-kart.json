@@ -1,0 +1,485 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 3.0,
+   "end_time": 11.5,
+   "pred": "03 Choose Your Driver.mp3",
+   "confidence": 0.4907185435295105,
+   "gt": "03 Choose Your Driver.mp3",
+   "correct": true,
+   "gt_purity": 0.5796470588235294,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 12.75,
+   "end_time": 16.857687074829933,
+   "pred": "04 Race Fanfare.mp3",
+   "confidence": 0.5909051895141602,
+   "gt": "04 Race Fanfare.mp3",
+   "correct": true,
+   "gt_purity": 0.6762929963731513,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 16.857687074829933,
+   "end_time": 22.47691609977324,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.6993466019630432,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 22.47691609977324,
+   "end_time": 59.25732426303855,
+   "pred": "07 Mario Circuit.mp3",
+   "confidence": 0.5267417430877686,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": true,
+   "gt_purity": 0.9986111111111111,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 59.25732426303855,
+   "end_time": 89.90766439909297,
+   "pred": "07 Mario Circuit.mp3",
+   "confidence": 0.28899452090263367,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": true,
+   "gt_purity": 0.978216737689394,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 89.90766439909297,
+   "end_time": 113.40625850340136,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.6396776437759399,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.7660032732213437,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 113.40625850340136,
+   "end_time": 120.55800453514739,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.32339996099472046,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 120.55800453514739,
+   "end_time": 159.89260770975056,
+   "pred": "09 Donut Plains.mp3",
+   "confidence": 0.23531289398670197,
+   "gt": "09 Donut Plains.mp3",
+   "correct": true,
+   "gt_purity": 0.9702553128689493,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 159.89260770975056,
+   "end_time": 206.88979591836735,
+   "pred": "09 Donut Plains.mp3",
+   "confidence": 0.34161874651908875,
+   "gt": "09 Donut Plains.mp3",
+   "correct": true,
+   "gt_purity": 0.6809639791254937,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 206.88979591836735,
+   "end_time": 231.41006802721088,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.6032346487045288,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.7340864701704548,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 231.41006802721088,
+   "end_time": 238.05097505668934,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.37999701499938965,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 238.05097505668934,
+   "end_time": 250.3111111111111,
+   "pred": "11 Ghost Valley.mp3",
+   "confidence": 0.295841783285141,
+   "gt": "11 Ghost Valley.mp3",
+   "correct": true,
+   "gt_purity": 0.8423325047348474,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 250.3111111111111,
+   "end_time": 303.94920634920635,
+   "pred": "12 Ghost Valley (Final Lap).mp3",
+   "confidence": 0.13072213530540466,
+   "gt": "11 Ghost Valley.mp3",
+   "correct": false,
+   "gt_purity": 0.8611209753787878,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 303.94920634920635,
+   "end_time": 311.1009523809524,
+   "pred": "12 Ghost Valley (Final Lap).mp3",
+   "confidence": 0.37897583842277527,
+   "gt": "12 Ghost Valley (Final Lap).mp3",
+   "correct": true,
+   "gt_purity": 0.7341974431818168,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 311.1009523809524,
+   "end_time": 318.2526984126984,
+   "pred": "25 New Record.mp3",
+   "confidence": 0.6359267830848694,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": false,
+   "gt_purity": 0.5666725852272738,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 318.2526984126984,
+   "end_time": 336.1320634920635,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.716110110282898,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.8467471590909095,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 336.1320634920635,
+   "end_time": 341.7512925170068,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.6492480039596558,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 341.7512925170068,
+   "end_time": 379.5533786848072,
+   "pred": "13 Bowser's Castle.mp3",
+   "confidence": 0.11667396873235703,
+   "gt": "13 Bowser's Castle.mp3",
+   "correct": true,
+   "gt_purity": 0.9830510019963142,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 379.5533786848072,
+   "end_time": 442.3865759637188,
+   "pred": "13 Bowser's Castle.mp3",
+   "confidence": 0.07788664847612381,
+   "gt": "13 Bowser's Castle.mp3",
+   "correct": true,
+   "gt_purity": 0.64473276977088,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 442.3865759637188,
+   "end_time": 467.4176870748299,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.6202113032341003,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.759055397727273,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 467.4176870748299,
+   "end_time": 474.0585941043084,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.49235403537750244,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 474.0585941043084,
+   "end_time": 497.0463492063492,
+   "pred": "07 Mario Circuit.mp3",
+   "confidence": 0.3835560977458954,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": true,
+   "gt_purity": 0.9517392676767671,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 497.0463492063492,
+   "end_time": 562.9445804988662,
+   "pred": "08 Mario Circuit (Final Lap).mp3",
+   "confidence": 0.3132486641407013,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": false,
+   "gt_purity": 0.6998920894996477,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 562.9445804988662,
+   "end_time": 586.9540136054421,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.6162912845611572,
+   "gt": "28 Mario's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.749705331237913,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 586.9540136054421,
+   "end_time": 616.75,
+   "pred": "36 Tournament Win.mp3",
+   "confidence": 0.6047487854957581,
+   "gt": "36 Tournament Win.mp3",
+   "correct": true,
+   "gt_purity": 0.8145387795918293,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 618.0,
+   "end_time": 696.7843990929705,
+   "pred": "16 Choco Island (Final Lap).mp3",
+   "confidence": 0.090365469455719,
+   "gt": "15 Choco Island.mp3",
+   "correct": false,
+   "gt_purity": 0.7184163444999865,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 696.7843990929705,
+   "end_time": 725.3913832199546,
+   "pred": "31 Toad's Ranks.mp3",
+   "confidence": 0.5565550923347473,
+   "gt": "31 Toad's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.6253018465909105,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 725.3913832199546,
+   "end_time": 732.0322902494331,
+   "pred": "06 Race Start.mp3",
+   "confidence": 0.4128469228744507,
+   "gt": "11 Ghost Valley.mp3",
+   "correct": false,
+   "gt_purity": 0.4228775131118793,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 732.0322902494331,
+   "end_time": 749.4008163265306,
+   "pred": "11 Ghost Valley.mp3",
+   "confidence": 0.4191230535507202,
+   "gt": "11 Ghost Valley.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 749.4008163265306,
+   "end_time": 785.6703854875284,
+   "pred": "11 Ghost Valley.mp3",
+   "confidence": 0.48149362206459045,
+   "gt": "11 Ghost Valley.mp3",
+   "correct": true,
+   "gt_purity": 0.8939500640204842,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 785.6703854875284,
+   "end_time": 795.8871655328799,
+   "pred": "12 Ghost Valley (Final Lap).mp3",
+   "confidence": 0.33382448554039,
+   "gt": "12 Ghost Valley (Final Lap).mp3",
+   "correct": true,
+   "gt_purity": 0.889675071022722,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 795.8871655328799,
+   "end_time": 928.1944671201815,
+   "pred": "31 Toad's Ranks.mp3",
+   "confidence": 0.2570417523384094,
+   "gt": "09 Donut Plains.mp3",
+   "correct": false,
+   "gt_purity": 0.5885994126228499,
+   "gt_labels": 5
+  },
+  {
+   "start_time": 928.1944671201815,
+   "end_time": 1082.4678458049887,
+   "pred": "31 Toad's Ranks.mp3",
+   "confidence": 0.287253737449646,
+   "gt": "13 Bowser's Castle.mp3",
+   "correct": false,
+   "gt_purity": 0.6279502064832926,
+   "gt_labels": 5
+  },
+  {
+   "start_time": 1082.4678458049887,
+   "end_time": 1115.1615419501134,
+   "pred": "31 Toad's Ranks.mp3",
+   "confidence": 0.509003221988678,
+   "gt": "31 Toad's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.5471391157670502,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1115.1615419501134,
+   "end_time": 1214.2643083900227,
+   "pred": "08 Mario Circuit (Final Lap).mp3",
+   "confidence": 0.2642851769924164,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": false,
+   "gt_purity": 0.7959010916998586,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1214.2643083900227,
+   "end_time": 1262.7940136054422,
+   "pred": "36 Tournament Win.mp3",
+   "confidence": 0.3936031758785248,
+   "gt": "36 Tournament Win.mp3",
+   "correct": true,
+   "gt_purity": 0.4838273773923456,
+   "gt_labels": 5
+  },
+  {
+   "start_time": 1262.7940136054422,
+   "end_time": 1269.25,
+   "pred": "03 Choose Your Driver.mp3",
+   "confidence": 0.7296018004417419,
+   "gt": "03 Choose Your Driver.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1270.5,
+   "end_time": 1274.5433106575963,
+   "pred": "04 Race Fanfare.mp3",
+   "confidence": 0.5859748721122742,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1274.5433106575963,
+   "end_time": 1352.1908390022675,
+   "pred": "28 Mario's Ranks.mp3",
+   "confidence": 0.18441912531852722,
+   "gt": "17 Koopa Beach.mp3",
+   "correct": false,
+   "gt_purity": 0.7324895101300837,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1352.1908390022675,
+   "end_time": 1378.7544671201815,
+   "pred": "32 Yoshi's Ranks.mp3",
+   "confidence": 0.6475167870521545,
+   "gt": "32 Yoshi's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.6734019886363637,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1378.7544671201815,
+   "end_time": 1468.1512925170068,
+   "pred": "91 Item Box.mp3",
+   "confidence": 0.15178577601909637,
+   "gt": "15 Choco Island.mp3",
+   "correct": false,
+   "gt_purity": 0.7592663352272733,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1468.1512925170068,
+   "end_time": 1497.779954648526,
+   "pred": "32 Yoshi's Ranks.mp3",
+   "confidence": 0.5771746039390564,
+   "gt": "32 Yoshi's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.6037397139498508,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1497.779954648526,
+   "end_time": 1568.2757369614512,
+   "pred": "20 Vanilla Lake (Final Lap).mp3",
+   "confidence": 0.27153876423835754,
+   "gt": "19 Vanilla Lake.mp3",
+   "correct": false,
+   "gt_purity": 0.7784295485424888,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 1568.2757369614512,
+   "end_time": 1590.25,
+   "pred": "32 Yoshi's Ranks.mp3",
+   "confidence": 0.7294753193855286,
+   "gt": "32 Yoshi's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.8140432272345053,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1591.25,
+   "end_time": 1599.4369160997733,
+   "pred": "04 Race Fanfare.mp3",
+   "confidence": 0.30495813488960266,
+   "gt": "13 Bowser's Castle.mp3",
+   "correct": false,
+   "gt_purity": 0.026006874527422414,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1599.4369160997733,
+   "end_time": 1710.7998185941044,
+   "pred": "13 Bowser's Castle.mp3",
+   "confidence": 0.12217303365468979,
+   "gt": "13 Bowser's Castle.mp3",
+   "correct": true,
+   "gt_purity": 0.7782042489835264,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1710.7998185941044,
+   "end_time": 1739.917641723356,
+   "pred": "32 Yoshi's Ranks.mp3",
+   "confidence": 0.5625044107437134,
+   "gt": "32 Yoshi's Ranks.mp3",
+   "correct": true,
+   "gt_purity": 0.5799884120813484,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1739.917641723356,
+   "end_time": 1800.25,
+   "pred": "08 Mario Circuit (Final Lap).mp3",
+   "confidence": 0.3161243796348572,
+   "gt": "07 Mario Circuit.mp3",
+   "correct": false,
+   "gt_purity": 0.9678056961119005,
+   "gt_labels": 1
+  }
+ ]
+}

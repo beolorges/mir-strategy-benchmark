@@ -1,0 +1,265 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 3.75,
+   "end_time": 7.5,
+   "pred": "capcoms-soccer-shootout_audio_0041.mp3",
+   "confidence": 0.9769057631492615,
+   "gt": "capcoms-soccer-shootout_audio_0041.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 11.23845804988662,
+   "end_time": 122.09052154195011,
+   "pred": "capcoms-soccer-shootout_audio_0002.mp3",
+   "confidence": 0.37580737471580505,
+   "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+   "correct": false,
+   "gt_purity": 0.431521060529692,
+   "gt_labels": 6
+  },
+  {
+   "start_time": 122.09052154195011,
+   "end_time": 452.0,
+   "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+   "confidence": 0.4961681067943573,
+   "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 0.8875600659508883,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 453.75,
+   "end_time": 463.8418140589569,
+   "pred": "capcoms-soccer-shootout_audio_0002.mp3",
+   "confidence": 0.7205034494400024,
+   "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+   "correct": false,
+   "gt_purity": 0.281001417821411,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 463.8418140589569,
+   "end_time": 497.75,
+   "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+   "confidence": 0.3403834104537964,
+   "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.7818815783050262,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 499.0,
+   "end_time": 802.0172335600907,
+   "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+   "confidence": 0.2683238089084625,
+   "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.9187867973353411,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 802.0172335600907,
+   "end_time": 827.5591836734694,
+   "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+   "confidence": 0.5971922278404236,
+   "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 827.5591836734694,
+   "end_time": 833.1784126984127,
+   "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+   "confidence": 0.5334344506263733,
+   "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 833.1784126984127,
+   "end_time": 895.5007709750566,
+   "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+   "confidence": 0.3135294020175934,
+   "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+   "correct": true,
+   "gt_purity": 0.513523571395306,
+   "gt_labels": 6
+  },
+  {
+   "start_time": 895.5007709750566,
+   "end_time": 901.12,
+   "pred": "capcoms-soccer-shootout_audio_0009.mp3",
+   "confidence": 0.7317680716514587,
+   "gt": "capcoms-soccer-shootout_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.6467486925361581,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 901.12,
+   "end_time": 908.271746031746,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5685256719589233,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 908.271746031746,
+   "end_time": 968.5507482993197,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.21336334943771362,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 968.5507482993197,
+   "end_time": 1058.4584126984128,
+   "pred": "capcoms-soccer-shootout_audio_0013.mp3",
+   "confidence": 0.21248936653137207,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.9113312524212284,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1058.4584126984128,
+   "end_time": 1096.260498866213,
+   "pred": "capcoms-soccer-shootout_audio_0013.mp3",
+   "confidence": 0.28559741377830505,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.7860435542076168,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1096.260498866213,
+   "end_time": 1110.0531519274377,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5957942008972168,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1110.0531519274377,
+   "end_time": 1136.105941043084,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5393985509872437,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1136.105941043084,
+   "end_time": 1176.4622222222222,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5493679046630859,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1176.4622222222222,
+   "end_time": 1211.0,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5083824992179871,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.8655674945309477,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1212.75,
+   "end_time": 1219.3726984126984,
+   "pred": "capcoms-soccer-shootout_audio_0002.mp3",
+   "confidence": 0.844109058380127,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.06367471178964897,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1219.3726984126984,
+   "end_time": 1300.5960997732427,
+   "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+   "confidence": 0.4527512490749359,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.9004350979577591,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1300.5960997732427,
+   "end_time": 1349.6366439909298,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5682058930397034,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1349.6366439909298,
+   "end_time": 1363.4292970521542,
+   "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+   "confidence": 0.5650962591171265,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1363.4292970521542,
+   "end_time": 1532.0061678004536,
+   "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+   "confidence": 0.17757870256900787,
+   "gt": "capcoms-soccer-shootout_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.900969998278236,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1532.0061678004536,
+   "end_time": 1617.3162811791383,
+   "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+   "confidence": 0.3275921046733856,
+   "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+   "correct": true,
+   "gt_purity": 0.5783018923091328,
+   "gt_labels": 4
+  },
+  {
+   "start_time": 1617.3162811791383,
+   "end_time": 1622.9355102040815,
+   "pred": "capcoms-soccer-shootout_audio_0009.mp3",
+   "confidence": 0.7181839942932129,
+   "gt": "capcoms-soccer-shootout_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.661250645661157,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1622.9355102040815,
+   "end_time": 1800.25,
+   "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+   "confidence": 0.3990039527416229,
+   "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 0.9360571151683669,
+   "gt_labels": 2
+  }
+ ]
+}

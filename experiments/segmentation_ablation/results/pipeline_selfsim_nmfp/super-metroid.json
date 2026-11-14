@@ -1,0 +1,695 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 7.151746031746032,
+   "end_time": 23.49859410430839,
+   "pred": "super-metroid_audio_0001.mp3",
+   "confidence": 0.6926437020301819,
+   "gt": "super-metroid_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 25.25,
+   "end_time": 31.75,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.3170527219772339,
+   "gt": "super-metroid_audio_0001.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 36.26956916099773,
+   "end_time": 58.2356462585034,
+   "pred": "super-metroid_audio_0002.mp3",
+   "confidence": 0.666832447052002,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 58.2356462585034,
+   "end_time": 77.13668934240363,
+   "pred": "super-metroid_audio_0002.mp3",
+   "confidence": 0.7007718682289124,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 77.13668934240363,
+   "end_time": 106.25451247165533,
+   "pred": "super-metroid_audio_0002.mp3",
+   "confidence": 0.29197221994400024,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 106.25451247165533,
+   "end_time": 125.66639455782312,
+   "pred": "super-metroid_audio_0002.mp3",
+   "confidence": 0.7118272185325623,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 125.66639455782312,
+   "end_time": 144.05659863945579,
+   "pred": "super-metroid_audio_0002.mp3",
+   "confidence": 0.31692108511924744,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 147.75,
+   "end_time": 159.25,
+   "pred": "super-metroid_audio_0028.mp3",
+   "confidence": 0.8958336114883423,
+   "gt": "super-metroid_audio_0002.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 163.97931972789115,
+   "end_time": 195.14049886621316,
+   "pred": "super-metroid_audio_0029.mp3",
+   "confidence": 0.9091457724571228,
+   "gt": "super-metroid_audio_0029.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 205.8681179138322,
+   "end_time": 284.026485260771,
+   "pred": "super-metroid_audio_0014.mp3",
+   "confidence": 0.24789175391197205,
+   "gt": "super-metroid_audio_0014.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 284.026485260771,
+   "end_time": 333.06702947845804,
+   "pred": "super-metroid_audio_0022.mp3",
+   "confidence": 0.5100687742233276,
+   "gt": "super-metroid_audio_0022.mp3",
+   "correct": true,
+   "gt_purity": 0.9379993785511367,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 335.25,
+   "end_time": 342.26213151927436,
+   "pred": "super-metroid_audio_0030.mp3",
+   "confidence": 0.6828032732009888,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 344.75,
+   "end_time": 360.5,
+   "pred": "super-metroid_audio_0030.mp3",
+   "confidence": 0.9592636227607727,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 367.5,
+   "end_time": 386.19428571428574,
+   "pred": "super-metroid_audio_0003.mp3",
+   "confidence": 0.629960834980011,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 386.19428571428574,
+   "end_time": 413.26875283446714,
+   "pred": "super-metroid_audio_0003.mp3",
+   "confidence": 0.7765291333198547,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 413.26875283446714,
+   "end_time": 419.9096598639456,
+   "pred": "super-metroid_audio_0003.mp3",
+   "confidence": 0.6374123096466064,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 419.9096598639456,
+   "end_time": 437.2781859410431,
+   "pred": "super-metroid_audio_0003.mp3",
+   "confidence": 0.29453667998313904,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 437.2781859410431,
+   "end_time": 448.0,
+   "pred": "super-metroid_audio_0017.mp3",
+   "confidence": 0.4246266782283783,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 449.0,
+   "end_time": 477.0,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.40069398283958435,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 478.0,
+   "end_time": 482.75,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.46975111961364746,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 485.25,
+   "end_time": 506.75,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.41940662264823914,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 507.75,
+   "end_time": 513.25,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.37112849950790405,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 515.5,
+   "end_time": 523.0991383219955,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.5746437311172485,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 523.0991383219955,
+   "end_time": 539.9568253968254,
+   "pred": "super-metroid_audio_0025.mp3",
+   "confidence": 0.34760481119155884,
+   "gt": "super-metroid_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 0.953681344696974,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 539.9568253968254,
+   "end_time": 559.8795464852608,
+   "pred": "super-metroid_audio_0004.mp3",
+   "confidence": 0.7590187191963196,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 559.8795464852608,
+   "end_time": 633.75,
+   "pred": "super-metroid_audio_0031.mp3",
+   "confidence": 0.1870567798614502,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": false,
+   "gt_purity": 0.9947204872659653,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 635.25,
+   "end_time": 642.25,
+   "pred": "super-metroid_audio_0017.mp3",
+   "confidence": 0.34995925426483154,
+   "gt": "super-metroid_audio_0017.mp3",
+   "correct": true,
+   "gt_purity": 0.8334285714285637,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 643.25,
+   "end_time": 654.8956009070295,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.4638385474681854,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 654.8956009070295,
+   "end_time": 686.0567800453515,
+   "pred": "super-metroid_audio_0014.mp3",
+   "confidence": 0.4449308216571808,
+   "gt": "super-metroid_audio_0014.mp3",
+   "correct": true,
+   "gt_purity": 0.9054856324515638,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 686.0567800453515,
+   "end_time": 691.6760090702948,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.7564643621444702,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": false,
+   "gt_purity": 0.5915418388429803,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 691.6760090702948,
+   "end_time": 712.1095691609977,
+   "pred": "super-metroid_audio_0004.mp3",
+   "confidence": 0.892858624458313,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 712.1095691609977,
+   "end_time": 756.5525623582766,
+   "pred": "super-metroid_audio_0004.mp3",
+   "confidence": 0.17691892385482788,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 756.5525623582766,
+   "end_time": 766.7693424036281,
+   "pred": "super-metroid_audio_0004.mp3",
+   "confidence": 0.9077664613723755,
+   "gt": "super-metroid_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 766.7693424036281,
+   "end_time": 781.0728344671202,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.34611356258392334,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 0.3473861099837629,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 781.0728344671202,
+   "end_time": 835.7326077097506,
+   "pred": "super-metroid_audio_0005.mp3",
+   "confidence": 0.44114062190055847,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 835.7326077097506,
+   "end_time": 887.8381859410431,
+   "pred": "super-metroid_audio_0035.mp3",
+   "confidence": 0.12589702010154724,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 889.75,
+   "end_time": 901.6308390022675,
+   "pred": "super-metroid_audio_0013.mp3",
+   "confidence": 0.4141331911087036,
+   "gt": "super-metroid_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 901.6308390022675,
+   "end_time": 956.75,
+   "pred": "super-metroid_audio_0013.mp3",
+   "confidence": 0.38302356004714966,
+   "gt": "super-metroid_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 958.0,
+   "end_time": 968.0399092970522,
+   "pred": "super-metroid_audio_0013.mp3",
+   "confidence": 0.8639960885047913,
+   "gt": "super-metroid_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 968.0399092970522,
+   "end_time": 985.9192743764172,
+   "pred": "super-metroid_audio_0013.mp3",
+   "confidence": 0.7019712924957275,
+   "gt": "super-metroid_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.9964610389610402,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 985.9192743764172,
+   "end_time": 996.1360544217687,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.8212368488311768,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 996.1360544217687,
+   "end_time": 1004.0,
+   "pred": "super-metroid_audio_0017.mp3",
+   "confidence": 0.20916534960269928,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1005.0,
+   "end_time": 1009.9287074829932,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.7255733013153076,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1011.0,
+   "end_time": 1044.25,
+   "pred": "super-metroid_audio_0005.mp3",
+   "confidence": 0.5012536644935608,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1047.0,
+   "end_time": 1057.25,
+   "pred": "super-metroid_audio_0017.mp3",
+   "confidence": 0.5002481341362,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1058.25,
+   "end_time": 1090.5,
+   "pred": "super-metroid_audio_0005.mp3",
+   "confidence": 0.6080484986305237,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1093.0,
+   "end_time": 1131.0,
+   "pred": "super-metroid_audio_0005.mp3",
+   "confidence": 0.5641321539878845,
+   "gt": "super-metroid_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1132.0,
+   "end_time": 1137.127619047619,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.3566206991672516,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1137.127619047619,
+   "end_time": 1181.0597732426304,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.7395192980766296,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1181.0597732426304,
+   "end_time": 1227.5461224489795,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.3877197504043579,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.991177572427573,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1227.5461224489795,
+   "end_time": 1253.0880725623583,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.43072888255119324,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.7858473011363591,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1253.0880725623583,
+   "end_time": 1300.085260770975,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.3270987272262573,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1300.085260770975,
+   "end_time": 1331.7572789115645,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.5925498008728027,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1331.7572789115645,
+   "end_time": 1362.407619047619,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.5244895219802856,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.1441654829545465,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1362.407619047619,
+   "end_time": 1390.5037641723357,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.505742609500885,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1390.5037641723357,
+   "end_time": 1397.1446712018142,
+   "pred": "super-metroid_audio_0033.mp3",
+   "confidence": 0.2957726716995239,
+   "gt": "super-metroid_audio_0015.mp3",
+   "correct": false,
+   "gt_purity": 0.662661166958065,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1397.1446712018142,
+   "end_time": 1406.850612244898,
+   "pred": "super-metroid_audio_0033.mp3",
+   "confidence": 0.426489919424057,
+   "gt": "super-metroid_audio_0015.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1406.850612244898,
+   "end_time": 1428.8166893424036,
+   "pred": "super-metroid_audio_0033.mp3",
+   "confidence": 0.6887904405593872,
+   "gt": "super-metroid_audio_0015.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1428.8166893424036,
+   "end_time": 1467.6404535147392,
+   "pred": "super-metroid_audio_0015.mp3",
+   "confidence": 0.550032913684845,
+   "gt": "super-metroid_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1467.6404535147392,
+   "end_time": 1481.5,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.4258940517902374,
+   "gt": "super-metroid_audio_0015.mp3",
+   "correct": false,
+   "gt_purity": 0.0005444972726015081,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1482.5,
+   "end_time": 1523.75,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.5636025071144104,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1524.75,
+   "end_time": 1532.5170068027212,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.24620305001735687,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1532.5170068027212,
+   "end_time": 1564.5,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.5492497086524963,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1565.5,
+   "end_time": 1577.4708390022677,
+   "pred": "super-metroid_audio_0006.mp3",
+   "confidence": 0.5941658616065979,
+   "gt": "super-metroid_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9680190334031575,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1577.4708390022677,
+   "end_time": 1584.6225850340136,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.7058175206184387,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.6340528612013105,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1584.6225850340136,
+   "end_time": 1600.4585941043083,
+   "pred": "super-metroid_audio_0032.mp3",
+   "confidence": 0.43330711126327515,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1600.4585941043083,
+   "end_time": 1606.0778231292518,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.6865712404251099,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1606.0778231292518,
+   "end_time": 1718.9732426303856,
+   "pred": "super-metroid_audio_0007.mp3",
+   "confidence": 0.2601768374443054,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1718.9732426303856,
+   "end_time": 1800.25,
+   "pred": "super-metroid_audio_0035.mp3",
+   "confidence": 0.275753915309906,
+   "gt": "super-metroid_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.9984005267408871,
+   "gt_labels": 1
+  }
+ ]
+}

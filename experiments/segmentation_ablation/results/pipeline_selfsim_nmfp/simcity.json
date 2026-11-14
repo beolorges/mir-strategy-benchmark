@@ -1,0 +1,125 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 5.5,
+   "end_time": 15.836009070294784,
+   "pred": "simcity_audio_0001.mp3",
+   "confidence": 0.9613627195358276,
+   "gt": "simcity_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 15.836009070294784,
+   "end_time": 55.17061224489796,
+   "pred": "simcity_audio_0001.mp3",
+   "confidence": 0.7699474692344666,
+   "gt": "simcity_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 0.9771546635182998,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 55.17061224489796,
+   "end_time": 109.83038548752835,
+   "pred": "simcity_audio_0002.mp3",
+   "confidence": 0.8328571915626526,
+   "gt": "simcity_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 0.9826127070943075,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 109.83038548752835,
+   "end_time": 419.398820861678,
+   "pred": "simcity_audio_0008.mp3",
+   "confidence": 0.9058226346969604,
+   "gt": "simcity_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.9982206814431444,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 419.398820861678,
+   "end_time": 721.8155102040816,
+   "pred": "simcity_audio_0007.mp3",
+   "confidence": 0.4974120259284973,
+   "gt": "simcity_audio_0009.mp3",
+   "correct": false,
+   "gt_purity": 0.9315078172988329,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 721.8155102040816,
+   "end_time": 1675.0410884353741,
+   "pred": "simcity_audio_0007.mp3",
+   "confidence": 0.4331027567386627,
+   "gt": "simcity_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.9518040857479538,
+   "gt_labels": 6
+  },
+  {
+   "start_time": 1675.0410884353741,
+   "end_time": 1692.9204535147392,
+   "pred": "simcity_audio_0007.mp3",
+   "confidence": 0.9156537055969238,
+   "gt": "simcity_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.9789448051948141,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1692.9204535147392,
+   "end_time": 1699.5613605442177,
+   "pred": "simcity_audio_0011.mp3",
+   "confidence": 0.6191770434379578,
+   "gt": "simcity_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.5697333916083892,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1699.5613605442177,
+   "end_time": 1709.7781405895691,
+   "pred": "simcity_audio_0003.mp3",
+   "confidence": 0.5219705700874329,
+   "gt": "simcity_audio_0004.mp3",
+   "correct": false,
+   "gt_purity": 0.503352272727269,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1709.7781405895691,
+   "end_time": 1738.3851247165533,
+   "pred": "simcity_audio_0011.mp3",
+   "confidence": 0.9399028420448303,
+   "gt": "simcity_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1738.3851247165533,
+   "end_time": 1770.057142857143,
+   "pred": "simcity_audio_0011.mp3",
+   "confidence": 0.39146894216537476,
+   "gt": "simcity_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1770.057142857143,
+   "end_time": 1800.25,
+   "pred": "simcity_audio_0011.mp3",
+   "confidence": 0.45719796419143677,
+   "gt": "simcity_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.9966879583629081,
+   "gt_labels": 1
+  }
+ ]
+}

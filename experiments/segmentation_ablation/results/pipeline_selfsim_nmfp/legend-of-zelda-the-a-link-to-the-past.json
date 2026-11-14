@@ -1,0 +1,265 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 6.5,
+   "end_time": 22.25,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0001.mp3",
+   "confidence": 0.8921202421188354,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 25.541950113378686,
+   "end_time": 156.82757369614512,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0003.mp3",
+   "confidence": 0.6995195746421814,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0003.mp3",
+   "correct": true,
+   "gt_purity": 0.9954635269278387,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 156.82757369614512,
+   "end_time": 166.02267573696145,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0002.mp3",
+   "confidence": 0.800018310546875,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 166.02267573696145,
+   "end_time": 198.2055328798186,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0020.mp3",
+   "confidence": 0.13155589997768402,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 0.02900714736652297,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 198.2055328798186,
+   "end_time": 300.8841723356009,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+   "confidence": 0.6193975210189819,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+   "correct": false,
+   "gt_purity": 0.6060719131614652,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 300.8841723356009,
+   "end_time": 454.135873015873,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+   "confidence": 0.693673312664032,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.8493731060606059,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 454.135873015873,
+   "end_time": 824.0,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+   "confidence": 0.3809707462787628,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+   "correct": false,
+   "gt_purity": 0.791837071013637,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 825.5158276643991,
+   "end_time": 878.0,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.8419703245162964,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 0.9893301165841175,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 879.25,
+   "end_time": 894.5,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+   "confidence": 0.4611022174358368,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0012.mp3",
+   "correct": false,
+   "gt_purity": 0.43645901639344675,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 895.75,
+   "end_time": 912.0,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+   "confidence": 0.8158574104309082,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 913.25,
+   "end_time": 923.5,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "confidence": 0.7509942054748535,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 0.9845853658536571,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 924.5,
+   "end_time": 964.75,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+   "confidence": 0.9190115332603455,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 0.9879254658385096,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 966.25,
+   "end_time": 990.0059863945578,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.47785162925720215,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 0.8953532657718931,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 990.0059863945578,
+   "end_time": 1023.25,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "confidence": 0.4499480128288269,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1024.75,
+   "end_time": 1349.5,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+   "confidence": 0.6405209302902222,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 0.976535796766744,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1350.5,
+   "end_time": 1359.25,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+   "confidence": 0.3351624310016632,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1361.5,
+   "end_time": 1367.0051700680272,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0009.mp3",
+   "confidence": 0.7081297636032104,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 1367.0051700680272,
+   "end_time": 1390.5,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.8616082668304443,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 0.8926219113193204,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1391.75,
+   "end_time": 1411.25,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0029.mp3",
+   "confidence": 0.7933309078216553,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1412.5,
+   "end_time": 1461.5,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.7350109219551086,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1462.5,
+   "end_time": 1503.9100226757369,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.4039827883243561,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1503.9100226757369,
+   "end_time": 1534.0,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "confidence": 0.6371963024139404,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+   "correct": true,
+   "gt_purity": 0.9587245510065002,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1535.5820408163265,
+   "end_time": 1565.0,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "confidence": 0.8128566145896912,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1566.232380952381,
+   "end_time": 1598.415238095238,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+   "confidence": 0.6230812072753906,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1598.415238095238,
+   "end_time": 1787.936507936508,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+   "confidence": 0.28051987290382385,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1787.936507936508,
+   "end_time": 1800.25,
+   "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+   "confidence": 0.35302677750587463,
+   "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+   "correct": true,
+   "gt_purity": 0.9918788269416767,
+   "gt_labels": 1
+  }
+ ]
+}

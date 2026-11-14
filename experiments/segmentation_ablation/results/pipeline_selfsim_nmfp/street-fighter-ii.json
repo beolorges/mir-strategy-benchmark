@@ -1,0 +1,425 @@
+{
+ "effective_limit_sec": 973.659,
+ "segments": [
+  {
+   "start_time": 3.75,
+   "end_time": 7.0,
+   "pred": "street-fighter-ii_audio_0001.mp3",
+   "confidence": 0.9336915016174316,
+   "gt": "street-fighter-ii_audio_0001.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 9.5,
+   "end_time": 22.75,
+   "pred": "street-fighter-ii_audio_0002.mp3",
+   "confidence": 0.8872622847557068,
+   "gt": "street-fighter-ii_audio_0002.mp3",
+   "correct": true,
+   "gt_purity": 0.9882264150943397,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 26.25,
+   "end_time": 30.139501133786847,
+   "pred": "street-fighter-ii_audio_0002.mp3",
+   "confidence": 0.3847198188304901,
+   "gt": "street-fighter-ii_audio_0003.mp3",
+   "correct": false,
+   "gt_purity": 0.9256974120692365,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 30.139501133786847,
+   "end_time": 36.26956916099773,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.6186031103134155,
+   "gt": "street-fighter-ii_audio_0004.mp3",
+   "correct": true,
+   "gt_purity": 0.5918368252840908,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 36.26956916099773,
+   "end_time": 92.46185941043083,
+   "pred": "street-fighter-ii_audio_0007.mp3",
+   "confidence": 0.3933614194393158,
+   "gt": "street-fighter-ii_audio_0007.mp3",
+   "correct": true,
+   "gt_purity": 0.9616164530604341,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 92.46185941043083,
+   "end_time": 98.25,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.2864845395088196,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.8025029675973612,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 99.25,
+   "end_time": 145.0,
+   "pred": "street-fighter-ii_audio_0008.mp3",
+   "confidence": 0.24269244074821472,
+   "gt": "street-fighter-ii_audio_0008.mp3",
+   "correct": true,
+   "gt_purity": 0.86472131147541,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 146.0,
+   "end_time": 151.7191836734694,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.3064510226249695,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.830395375392521,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 152.75,
+   "end_time": 156.25,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.9744042754173279,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 159.381768707483,
+   "end_time": 202.80308390022677,
+   "pred": "street-fighter-ii_audio_0006.mp3",
+   "confidence": 0.5040829181671143,
+   "gt": "street-fighter-ii_audio_0006.mp3",
+   "correct": true,
+   "gt_purity": 0.9183791673629674,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 202.80308390022677,
+   "end_time": 207.25,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.9495224356651306,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.9613215099765953,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 208.25,
+   "end_time": 271.25551020408165,
+   "pred": "street-fighter-ii_audio_0009.mp3",
+   "confidence": 0.17275099456310272,
+   "gt": "street-fighter-ii_audio_0009.mp3",
+   "correct": true,
+   "gt_purity": 0.7718531259008762,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 271.25551020408165,
+   "end_time": 286.58068027210885,
+   "pred": "street-fighter-ii_audio_0018.mp3",
+   "confidence": 0.4512259364128113,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 286.58068027210885,
+   "end_time": 293.25,
+   "pred": "street-fighter-ii_audio_0030.mp3",
+   "confidence": 0.25389212369918823,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 294.75,
+   "end_time": 298.5,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.9335975646972656,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 299.86249433106576,
+   "end_time": 342.77297052154194,
+   "pred": "street-fighter-ii_audio_0005.mp3",
+   "confidence": 0.36465150117874146,
+   "gt": "street-fighter-ii_audio_0005.mp3",
+   "correct": true,
+   "gt_purity": 0.9532049005681809,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 342.77297052154194,
+   "end_time": 355.5439455782313,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.4118483066558838,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.36504651988636205,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 355.5439455782313,
+   "end_time": 402.5411337868481,
+   "pred": "street-fighter-ii_audio_0011.mp3",
+   "confidence": 0.35677316784858704,
+   "gt": "street-fighter-ii_audio_0011.mp3",
+   "correct": true,
+   "gt_purity": 0.9465925495615121,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 402.5411337868481,
+   "end_time": 411.75,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.45165422558784485,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.48290418136913443,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 412.75,
+   "end_time": 416.5,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.9382929801940918,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 417.5,
+   "end_time": 471.5043990929705,
+   "pred": "street-fighter-ii_audio_0010.mp3",
+   "confidence": 0.35324782133102417,
+   "gt": "street-fighter-ii_audio_0010.mp3",
+   "correct": true,
+   "gt_purity": 0.9156105952567914,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 471.5043990929705,
+   "end_time": 476.0,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.9284641146659851,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.9646320918408541,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 477.0,
+   "end_time": 481.721179138322,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.9647255539894104,
+   "gt": "street-fighter-ii_audio_0012.mp3",
+   "correct": false,
+   "gt_purity": 0.09090507386986228,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 481.721179138322,
+   "end_time": 527.6966893424036,
+   "pred": "street-fighter-ii_audio_0012.mp3",
+   "confidence": 0.382302463054657,
+   "gt": "street-fighter-ii_audio_0012.mp3",
+   "correct": true,
+   "gt_purity": 0.9454777264835864,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 527.6966893424036,
+   "end_time": 536.8917913832199,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.5075487494468689,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.49439364346591463,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 536.8917913832199,
+   "end_time": 542.5110204081633,
+   "pred": "street-fighter-ii_audio_0018.mp3",
+   "confidence": 0.5686901807785034,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 542.5110204081633,
+   "end_time": 558.347029478458,
+   "pred": "street-fighter-ii_audio_0018.mp3",
+   "confidence": 0.43249067664146423,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 558.347029478458,
+   "end_time": 562.5,
+   "pred": "street-fighter-ii_audio_0030.mp3",
+   "confidence": 0.32395118474960327,
+   "gt": "__silence__",
+   "correct": false,
+   "gt_purity": 0.0,
+   "gt_labels": 0
+  },
+  {
+   "start_time": 564.0,
+   "end_time": 634.9728798185942,
+   "pred": "street-fighter-ii_audio_0019.mp3",
+   "confidence": 0.16948087513446808,
+   "gt": "street-fighter-ii_audio_0019.mp3",
+   "correct": true,
+   "gt_purity": 0.7317020266436272,
+   "gt_labels": 3
+  },
+  {
+   "start_time": 634.9728798185942,
+   "end_time": 682.9917460317461,
+   "pred": "street-fighter-ii_audio_0020.mp3",
+   "confidence": 0.4368284046649933,
+   "gt": "street-fighter-ii_audio_0020.mp3",
+   "correct": true,
+   "gt_purity": 0.9686165018284585,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 682.9917460317461,
+   "end_time": 690.1434920634921,
+   "pred": "street-fighter-ii_audio_0020.mp3",
+   "confidence": 0.6444588899612427,
+   "gt": "street-fighter-ii_audio_0020.mp3",
+   "correct": true,
+   "gt_purity": 0.711889648437492,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 690.1434920634921,
+   "end_time": 694.5,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.9469433426856995,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.9924251257013736,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 695.5,
+   "end_time": 699.8494331065759,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.946618914604187,
+   "gt": "street-fighter-ii_audio_0021.mp3",
+   "correct": false,
+   "gt_purity": 0.03366717063760844,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 699.8494331065759,
+   "end_time": 721.5,
+   "pred": "street-fighter-ii_audio_0021.mp3",
+   "confidence": 0.5720116496086121,
+   "gt": "street-fighter-ii_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 722.5,
+   "end_time": 742.75,
+   "pred": "street-fighter-ii_audio_0021.mp3",
+   "confidence": 0.46958643198013306,
+   "gt": "street-fighter-ii_audio_0021.mp3",
+   "correct": true,
+   "gt_purity": 0.9214814814814799,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 743.75,
+   "end_time": 749.5,
+   "pred": "street-fighter-ii_audio_0013.mp3",
+   "confidence": 0.2875097990036011,
+   "gt": "street-fighter-ii_audio_0013.mp3",
+   "correct": true,
+   "gt_purity": 0.8015652173913108,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 750.5,
+   "end_time": 755.0200453514739,
+   "pred": "street-fighter-ii_audio_0004.mp3",
+   "confidence": 0.9257791638374329,
+   "gt": "street-fighter-ii_audio_0022.mp3",
+   "correct": false,
+   "gt_purity": 0.0827525660449278,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 755.0200453514739,
+   "end_time": 805.0822675736962,
+   "pred": "street-fighter-ii_audio_0022.mp3",
+   "confidence": 0.2924618124961853,
+   "gt": "street-fighter-ii_audio_0022.mp3",
+   "correct": true,
+   "gt_purity": 0.961083078472866,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 805.0822675736962,
+   "end_time": 813.7665306122449,
+   "pred": "street-fighter-ii_audio_0023.mp3",
+   "confidence": 0.34327811002731323,
+   "gt": "street-fighter-ii_audio_0023.mp3",
+   "correct": true,
+   "gt_purity": 0.8278803371490678,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 813.7665306122449,
+   "end_time": 839.3084807256236,
+   "pred": "street-fighter-ii_audio_0023.mp3",
+   "confidence": 0.9202865362167358,
+   "gt": "street-fighter-ii_audio_0023.mp3",
+   "correct": true,
+   "gt_purity": 0.9850253906250028,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 839.3084807256236,
+   "end_time": 851.0577777777778,
+   "pred": "street-fighter-ii_audio_0033.mp3",
+   "confidence": 0.9674682021141052,
+   "gt": "street-fighter-ii_audio_0033.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 851.0577777777778,
+   "end_time": 969.5724263038549,
+   "pred": "street-fighter-ii_audio_0033.mp3",
+   "confidence": 0.27559804916381836,
+   "gt": "street-fighter-ii_audio_0033.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}

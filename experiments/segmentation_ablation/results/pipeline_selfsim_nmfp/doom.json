@@ -1,0 +1,415 @@
+{
+ "effective_limit_sec": 1800.0,
+ "segments": [
+  {
+   "start_time": 6.75,
+   "end_time": 18.5,
+   "pred": "01 Title.mp3",
+   "confidence": 0.5271095633506775,
+   "gt": "01 Title.mp3",
+   "correct": true,
+   "gt_purity": 0.5940425531914894,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 28.096145124716553,
+   "end_time": 39.84544217687075,
+   "pred": "02 At Doom's Gate.mp3",
+   "confidence": 0.5341506600379944,
+   "gt": "02 At Doom's Gate.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 39.84544217687075,
+   "end_time": 45.464671201814056,
+   "pred": "02 At Doom's Gate.mp3",
+   "confidence": 0.7494930624961853,
+   "gt": "02 At Doom's Gate.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 45.464671201814056,
+   "end_time": 156.31673469387755,
+   "pred": "02 At Doom's Gate.mp3",
+   "confidence": 0.279304563999176,
+   "gt": "02 At Doom's Gate.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 156.31673469387755,
+   "end_time": 196.0,
+   "pred": "02 At Doom's Gate.mp3",
+   "confidence": 0.2912205457687378,
+   "gt": "02 At Doom's Gate.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 197.18385487528346,
+   "end_time": 208.0,
+   "pred": "19 Intermission from Doom.mp3",
+   "confidence": 0.9244173169136047,
+   "gt": "19 Intermission from Doom.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 209.75,
+   "end_time": 372.9124716553288,
+   "pred": "03 The Imp's Song.mp3",
+   "confidence": 0.4785635471343994,
+   "gt": "03 The Imp's Song.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 372.9124716553288,
+   "end_time": 378.5317006802721,
+   "pred": "03 The Imp's Song.mp3",
+   "confidence": 0.557674765586853,
+   "gt": "03 The Imp's Song.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 378.5317006802721,
+   "end_time": 562.4337414965986,
+   "pred": "03 The Imp's Song.mp3",
+   "confidence": 0.31437674164772034,
+   "gt": "03 The Imp's Song.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 562.4337414965986,
+   "end_time": 625.25,
+   "pred": "03 The Imp's Song.mp3",
+   "confidence": 0.21033695340156555,
+   "gt": "03 The Imp's Song.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 626.25,
+   "end_time": 633.0,
+   "pred": "19 Intermission from Doom.mp3",
+   "confidence": 0.9433737397193909,
+   "gt": "19 Intermission from Doom.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 634.5,
+   "end_time": 642.1246258503402,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.78725665807724,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 642.1246258503402,
+   "end_time": 673.2858049886621,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.5455495119094849,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 673.2858049886621,
+   "end_time": 689.1218140589569,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.8246830701828003,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 689.1218140589569,
+   "end_time": 750.9333333333333,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.33283790946006775,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 750.9333333333333,
+   "end_time": 758.5959183673469,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.5889425277709961,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 758.5959183673469,
+   "end_time": 779.0294784580499,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.70801842212677,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 779.0294784580499,
+   "end_time": 842.373514739229,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.20989595353603363,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 842.373514739229,
+   "end_time": 860.2528798185941,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.639468252658844,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 860.2528798185941,
+   "end_time": 875.5780498866213,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.8011870980262756,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 875.5780498866213,
+   "end_time": 898.5658049886621,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.34527787566185,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 898.5658049886621,
+   "end_time": 906.7392290249433,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.6260566115379333,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 906.7392290249433,
+   "end_time": 931.2595011337869,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.8393614888191223,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 931.2595011337869,
+   "end_time": 959.3556462585034,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.5973465442657471,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 959.3556462585034,
+   "end_time": 1022.6996825396825,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.31380322575569153,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1022.6996825396825,
+   "end_time": 1040.06820861678,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.7127248048782349,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1040.06820861678,
+   "end_time": 1054.3717006802722,
+   "pred": "04 Dark Halls.mp3",
+   "confidence": 0.7630616426467896,
+   "gt": "04 Dark Halls.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1054.3717006802722,
+   "end_time": 1063.75,
+   "pred": "19 Intermission from Doom.mp3",
+   "confidence": 0.331133633852005,
+   "gt": "04 Dark Halls.mp3",
+   "correct": false,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1065.6101587301587,
+   "end_time": 1071.2293877551022,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.6914703249931335,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1071.2293877551022,
+   "end_time": 1174.418866213152,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.5397748947143555,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1174.418866213152,
+   "end_time": 1192.8090702947845,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.4409831166267395,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1192.8090702947845,
+   "end_time": 1199.449977324263,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.293563574552536,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1199.449977324263,
+   "end_time": 1333.2897959183674,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.7157649397850037,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1333.2897959183674,
+   "end_time": 1467.1296145124716,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.7404544353485107,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1467.1296145124716,
+   "end_time": 1546.3096598639456,
+   "pred": "09 Hiding the Secrets.mp3",
+   "confidence": 0.8072452545166016,
+   "gt": "09 Hiding the Secrets.mp3",
+   "correct": true,
+   "gt_purity": 0.9845711143695004,
+   "gt_labels": 2
+  },
+  {
+   "start_time": 1546.3096598639456,
+   "end_time": 1557.0,
+   "pred": "19 Intermission from Doom.mp3",
+   "confidence": 0.6988656520843506,
+   "gt": "19 Intermission from Doom.mp3",
+   "correct": true,
+   "gt_purity": 0.9633313818820424,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1558.5,
+   "end_time": 1642.3473922902494,
+   "pred": "05 Kitchen Ace (and Taking Names).mp3",
+   "confidence": 0.4698013961315155,
+   "gt": "05 Kitchen Ace (and Taking Names).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1642.3473922902494,
+   "end_time": 1725.6141496598639,
+   "pred": "05 Kitchen Ace (and Taking Names).mp3",
+   "confidence": 0.567234456539154,
+   "gt": "05 Kitchen Ace (and Taking Names).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1725.6141496598639,
+   "end_time": 1784.8714739229024,
+   "pred": "05 Kitchen Ace (and Taking Names).mp3",
+   "confidence": 0.7170643210411072,
+   "gt": "05 Kitchen Ace (and Taking Names).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1784.8714739229024,
+   "end_time": 1793.0448979591836,
+   "pred": "05 Kitchen Ace (and Taking Names).mp3",
+   "confidence": 0.25485488772392273,
+   "gt": "05 Kitchen Ace (and Taking Names).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  },
+  {
+   "start_time": 1793.0448979591836,
+   "end_time": 1800.25,
+   "pred": "05 Kitchen Ace (and Taking Names).mp3",
+   "confidence": 0.3410162627696991,
+   "gt": "05 Kitchen Ace (and Taking Names).mp3",
+   "correct": true,
+   "gt_purity": 1.0,
+   "gt_labels": 1
+  }
+ ]
+}
