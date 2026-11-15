@@ -80,6 +80,30 @@ def auc(score: np.ndarray, positive: np.ndarray) -> float:
     return float((ranks[positive].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)) if n1 and n0 else float("nan")
 
 
+SELECTIVE_THRESHOLDS = (None, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60)
+
+
+def selective_sweep(gt_by_item: dict[str, list], detail: dict[str, dict], thresholds=SELECTIVE_THRESHOLDS) -> list[dict]:
+    """A métrica seletiva do pipeline (`selective_stats`) a cada limiar, sobre o detalhe gravado.
+
+    Usa a mesma função do `bench-pipeline --metric selective`, então os números batem com os de uma
+    rodada de pipeline com `--min-confidence` igual (sem reexecutar o identificador).
+    """
+    from mirbench.benchmark.pipeline import _selective_summary, selective_stats
+
+    out = []
+    for t in thresholds:
+        per_item = {}
+        for item_id, gt in gt_by_item.items():
+            segs = detail[item_id]["segments"]
+            triples = [(s["start_time"], s["end_time"], s["pred"], s["confidence"]) for s in segs]
+            per_item[item_id] = selective_stats(gt, triples, 1.0, detail[item_id]["effective_limit_sec"], t)
+        accs = [v["selective_accuracy"] for v in per_item.values() if v["selective_accuracy"] is not None]
+        out.append({"threshold": t, "mean_selective_accuracy": float(np.mean(accs)) if accs else None,
+                    "items_without_answer": len(per_item) - len(accs), **_selective_summary(per_item)})
+    return out
+
+
 def run_simulation(gt_by_item: dict[str, list], detail: dict[str, dict]) -> dict:
     ids = sorted(gt_by_item)
     segs = {i: detail[i]["segments"] for i in ids}
@@ -120,6 +144,7 @@ def run_simulation(gt_by_item: dict[str, list], detail: dict[str, dict]) -> dict
     out["relative"] = [{"fraction": q, **summarize(rows(lambda i, q=q: threshold_for_fraction(segs[i], q)))} for q in DISCARD_FRACTIONS]
     perfect = [evaluate_keep(gt_by_item[i], segs[i], np.array([s["gt_labels"] > 0 for s in segs[i]]), limit[i]) for i in ids]
     out["perfect_detector"] = summarize(perfect)
+    out["selective"] = selective_sweep(gt_by_item, detail)
     return out
 
 
@@ -146,6 +171,21 @@ def build_report(name: str, res: dict) -> str:
               "| q | frame_accuracy | precisão | cobre a música | silêncio descartado |", "|---|---|---|---|---|"]
     lines += [f"| {r['fraction']:.2f} | {r['frame_accuracy']:.3f} | {r['precision']:.3f} | {r['music_coverage']:.3f} | "
               f"{r['silence_discarded']:.3f} |" for r in res["relative"]]
+    lines += ["", "## Métrica seletiva (`bench-pipeline --metric selective`)", "",
+              "Grade de 1 s só sobre o tempo mantido. `acerto` = `selective_accuracy`, `perda` = fração do tempo descartada, "
+              "`confiança média` = confidence média do que ficou. Colunas `mean_*`: média dos itens; `por tempo`: agregado de "
+              "todos os frames. `frame_accuracy` é a métrica padrão com o descarte (o descartado vira sem música) e "
+              "`música coberta` a fração da música do GT que ainda tem resposta.", "",
+              "| limiar | acerto (itens) | perda (itens) | confiança média (itens) | acerto (por tempo) | perda (por tempo) | "
+              "confiança média (por tempo) | frame_accuracy | música coberta |", "|---|---|---|---|---|---|---|---|---|"]
+
+    def f(v):
+        return "—" if v is None else f"{v:.3f}"
+
+    lines += [f"| {'—' if r['threshold'] is None else format(r['threshold'], 'g')} | {f(r['mean_selective_accuracy'])} | "
+              f"{f(r['mean_loss_rate'])} | {f(r['mean_confidence'])} | {f(r['pooled_selective_accuracy'])} | "
+              f"{f(r['pooled_loss_rate'])} | {f(r['pooled_mean_confidence'])} | {f(r['mean_frame_accuracy'])} | "
+              f"{f(r['mean_music_coverage'])} |" for r in res["selective"]]
     p = res["perfect_detector"]
     lines += ["", f"Referência: descartar exatamente as janelas sem música: frame_accuracy {p['frame_accuracy']:.3f}, precisão {p['precision']:.3f}."]
     return "\n".join(lines) + "\n"

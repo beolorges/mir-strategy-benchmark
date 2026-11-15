@@ -38,4 +38,21 @@ Validação deixando um item de fora: frame_accuracy 0.701 contra 0.717 sem desc
 | 0.40 | 0.558 | 0.800 | 0.620 | 0.792 |
 | 0.50 | 0.493 | 0.810 | 0.520 | 0.845 |
 
+## Métrica seletiva (`bench-pipeline --metric selective`)
+
+Grade de 1 s só sobre o tempo mantido. `acerto` = `selective_accuracy`, `perda` = fração do tempo descartada, `confiança média` = confidence média do que ficou. Colunas `mean_*`: média dos itens; `por tempo`: agregado de todos os frames. `frame_accuracy` é a métrica padrão com o descarte (o descartado vira sem música) e `música coberta` a fração da música do GT que ainda tem resposta.
+
+| limiar | acerto (itens) | perda (itens) | confiança média (itens) | acerto (por tempo) | perda (por tempo) | confiança média (por tempo) | frame_accuracy | música coberta |
+|---|---|---|---|---|---|---|---|---|
+| — | 0.700 | 0.055 | 0.580 | 0.705 | 0.055 | 0.582 | 0.717 | 0.989 |
+| 0.2 | 0.713 | 0.083 | 0.588 | 0.714 | 0.083 | 0.595 | 0.712 | 0.966 |
+| 0.25 | 0.730 | 0.135 | 0.601 | 0.721 | 0.137 | 0.618 | 0.690 | 0.919 |
+| 0.3 | 0.744 | 0.175 | 0.615 | 0.729 | 0.177 | 0.634 | 0.674 | 0.882 |
+| 0.35 | 0.756 | 0.219 | 0.630 | 0.740 | 0.223 | 0.652 | 0.657 | 0.840 |
+| 0.4 | 0.760 | 0.280 | 0.665 | 0.758 | 0.283 | 0.675 | 0.639 | 0.790 |
+| 0.45 | 0.803 | 0.350 | 0.695 | 0.783 | 0.352 | 0.702 | 0.617 | 0.729 |
+| 0.5 | 0.814 | 0.402 | 0.711 | 0.794 | 0.404 | 0.722 | 0.586 | 0.675 |
+| 0.55 | 0.826 | 0.468 | 0.733 | 0.802 | 0.469 | 0.746 | 0.540 | 0.604 |
+| 0.6 | 0.833 | 0.541 | 0.758 | 0.807 | 0.540 | 0.772 | 0.487 | 0.528 |
+
 Referência: descartar exatamente as janelas sem música: frame_accuracy 0.764, precisão 0.742.

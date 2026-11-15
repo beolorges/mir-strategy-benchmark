@@ -60,6 +60,29 @@ def test_auc_perfect_and_inverted():
     assert cd.auc(-score, pos) == pytest.approx(0.0)
 
 
+def test_selective_sweep_matches_the_pipeline_metric():
+    from mirbench.benchmark.pipeline import selective_stats
+
+    gt = {f"i{k}": GT for k in range(2)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGMENTS} for k in range(2)}
+    rows = cd.selective_sweep(gt, detail, (None, 0.2, 0.5))
+    assert [r["threshold"] for r in rows] == [None, 0.2, 0.5]
+    triples = [(s["start_time"], s["end_time"], s["pred"], s["confidence"]) for s in SEGMENTS]
+    for r in rows:
+        ref = selective_stats(GT, triples, 1.0, LIMIT, r["threshold"])
+        assert r["mean_selective_accuracy"] == pytest.approx(ref["selective_accuracy"], abs=1e-3)
+        assert r["mean_loss_rate"] == pytest.approx(ref["loss_rate"], abs=1e-3)
+        assert r["mean_confidence"] == pytest.approx(ref["mean_confidence"], abs=1e-3)
+    assert rows[2]["pooled_selective_accuracy"] == pytest.approx(1.0)
+
+
+def test_report_has_selective_section():
+    gt = {f"i{k}": GT for k in range(4)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGMENTS} for k in range(4)}
+    text = cd.build_report("toy", cd.run_simulation(gt, detail))
+    assert "Métrica seletiva" in text and "confiança média" in text
+
+
 def test_run_simulation_and_report_on_a_toy_dataset():
     gt = {f"i{k}": GT for k in range(4)}
     detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGMENTS} for k in range(4)}
