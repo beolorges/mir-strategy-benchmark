@@ -35,7 +35,8 @@ from mirbench.dataset import load_dataset
 MODES = ("raw", "minmax", "robust", "rank")
 THRESHOLDS = tuple(np.round(np.arange(0.0, 1.0001, 0.01), 2))
 HEADLINE_THRESHOLD = 0.30
-MATCHED_LOSSES = (0.10, 0.15, 0.20, 0.30, 0.40)
+MATCHED_LOSSES = (0.10, 0.15, 0.20, 0.30, 0.40, 0.50, 0.60)
+TARGET_ACCURACIES = (0.80, 0.85, 0.90, 0.95)
 ROBUST_PERCENTILES = (5, 95)
 
 
@@ -116,6 +117,24 @@ def accuracy_at_loss(retained: np.ndarray, hits: np.ndarray, frames: float, thre
     return float(np.interp(target, loss[ok], acc[ok]))
 
 
+def loss_at_accuracy(retained: np.ndarray, hits: np.ndarray, frames: float, thresholds: np.ndarray, target: float) -> float | None:
+    """Menor perda total em que o acerto por tempo chega a `target`, por interpolação linear (`None` se nunca chega)."""
+    loss = 1 - np.asarray(retained, dtype=float) / frames
+    with np.errstate(invalid="ignore", divide="ignore"):
+        acc = np.asarray(hits, dtype=float) / np.asarray(retained, dtype=float)
+    prev = None
+    for i in range(len(thresholds)):
+        if np.isnan(acc[i]):
+            continue
+        if acc[i] >= target:
+            if prev is None or acc[i] == acc[prev]:
+                return float(loss[i])
+            frac = (target - acc[prev]) / (acc[i] - acc[prev])
+            return float(loss[prev] + frac * (loss[i] - loss[prev]))
+        prev = i
+    return None
+
+
 def build_curves(gt_by_item: dict, detail: dict, thresholds=THRESHOLDS) -> dict:
     """Por modo e limiar: contagens por item (itens x limiares) e perda por item."""
     ids = sorted(gt_by_item)
@@ -186,6 +205,12 @@ def run_ablation(gt_by_item: dict, detail: dict, n_boot: int = 2000, seed: int =
                       "ci": (float(lo), float(hi))}
         matched[target] = out
     res["matched"] = matched
+    total_frames = float(curves["raw"]["frames"].sum())
+    res["total_hours"] = total_frames / 3600.0
+    res["loss_for_accuracy"] = {
+        m: {a: loss_at_accuracy(curves[m]["retained"].sum(0), curves[m]["hits"].sum(0), total_frames, thr, a) for a in TARGET_ACCURACIES}
+        for m in MODES
+    }
     # a normalização só realoca a perda entre itens: quantos itens ganham acerto no limiar do cabeçalho?
     raw_item = curves["raw"]
     def item_accuracy(curve: dict, b: int) -> list:
@@ -232,6 +257,16 @@ def build_report(name: str, res: dict) -> str:
             d = per_mode[m]
             cells.append(f"{d['accuracy']:.3f}" if m == "raw" else f"{d['accuracy']:.3f} ({d['diff_vs_raw']:+.3f}; {d['ci'][0]:+.3f} a {d['ci'][1]:+.3f})")
         lines.append(f"| {target:.2f} | " + " | ".join(cells) + " |")
+    lines += ["", "## Quanto descartar para chegar a um acerto-alvo", "",
+              f"Perda total (fração do tempo sem resposta) em que o acerto por tempo chega ao alvo, e as horas que sobram "
+              f"(de {res['total_hours']:.2f} h no total; a perda inclui o tempo que o gate já deixa sem cobertura). `—`: o alvo nunca é atingido.", "",
+              "| acerto-alvo | " + " | ".join(names[m] for m in MODES) + " |", "|---|" + "---|" * len(MODES)]
+    for a in TARGET_ACCURACIES:
+        cells = []
+        for m in MODES:
+            v = res["loss_for_accuracy"][m][a]
+            cells.append("—" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.2f} h)")
+        lines.append(f"| {a:.2f} | " + " | ".join(cells) + " |")
     lines += ["", "## Perda por item no limiar do cabeçalho", "",
               "| item | " + " | ".join(names[m] for m in MODES) + " |", "|---|" + "---|" * len(MODES)]
     for item in sorted(res["items_at_headline"]["raw"]["per_item_loss"]):
@@ -248,6 +283,23 @@ def build_report(name: str, res: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _jsonable(x):
+    if isinstance(x, dict):
+        return {str(k): _jsonable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_jsonable(v) for v in x]
+    if isinstance(x, np.ndarray):
+        return [_jsonable(v) for v in x.tolist()]
+    if isinstance(x, (np.floating, np.integer)):
+        return x.item()
+    return x
+
+
+def dump_json(res: dict, path: str | Path) -> None:
+    """Grava o resultado da ablation (sem as amostras de bootstrap) para alimentar as tabelas do paper e do README."""
+    Path(path).write_text(json.dumps(_jsonable(res), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="confidence_normalization")
     parser.add_argument("--dataset", required=True)
@@ -260,10 +312,12 @@ def main(argv: list[str] | None = None) -> int:
     detail = raw.get("items", raw)
     gt = {i.item_id: [(s.start_time, s.end_time, s.file) for s in i.ground_truth().segments if s.end_time > s.start_time]
           for i in load_dataset(args.dataset) if i.item_id in detail}
-    text = build_report(path.stem, run_ablation(gt, detail, n_boot=args.boot))
+    res = run_ablation(gt, detail, n_boot=args.boot)
+    text = build_report(path.stem, res)
     out = Path(args.out) if args.out else Path(__file__).resolve().parent / "results" / f"confidence_normalization_{path.stem}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
+    dump_json(res, out.with_suffix(".json"))
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print(text)
     return 0

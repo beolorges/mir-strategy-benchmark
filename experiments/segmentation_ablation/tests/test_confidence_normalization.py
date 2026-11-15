@@ -91,3 +91,35 @@ def test_report_is_built_and_encodable():
     assert "Acerto por item" in text and "| i0 |" in text
     assert res["items_at_headline"]["minmax"]["per_item_accuracy_unfiltered"]["i0"] == pytest.approx(10 / 30)
     text.encode("utf-8")
+
+
+def test_loss_at_accuracy_interpolates_the_first_crossing():
+    thresholds = np.array([0.0, 0.5, 1.0])
+    retained = np.array([100.0, 60.0, 20.0])
+    hits = np.array([50.0, 36.0, 16.0])  # acerto 0,5 -> 0,6 -> 0,8 ; perda 0 -> 0,4 -> 0,8
+    assert cn.loss_at_accuracy(retained, hits, 100.0, thresholds, 0.7) == pytest.approx(0.4 + 0.4 * (0.1 / 0.2))
+    assert cn.loss_at_accuracy(retained, hits, 100.0, thresholds, 0.5) == pytest.approx(0.0)
+    assert cn.loss_at_accuracy(retained, hits, 100.0, thresholds, 0.95) is None
+
+
+def test_ablation_reports_the_loss_needed_for_a_target_accuracy_and_the_hours_left():
+    gt = {f"i{k}": GT for k in range(4)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGS} for k in range(4)}
+    res = cn.run_ablation(gt, detail, n_boot=20, seed=0)
+    need = res["loss_for_accuracy"]
+    assert set(need) == set(cn.MODES)
+    assert need["raw"][0.95] is None or 0.0 <= need["raw"][0.95] <= 1.0
+    assert res["total_hours"] == pytest.approx(4 * 30 / 3600)
+    text = cn.build_report("toy", res)
+    assert "acerto-alvo" in text
+
+
+def test_result_dumps_to_json_and_back(tmp_path):
+    gt = {f"i{k}": GT for k in range(3)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGS} for k in range(3)}
+    res = cn.run_ablation(gt, detail, n_boot=10, seed=0)
+    path = tmp_path / "res.json"
+    cn.dump_json(res, path)
+    back = __import__("json").loads(path.read_text(encoding="utf-8"))
+    assert back["n_items"] == 3 and set(back["headline"]) == set(cn.MODES)
+    assert "0.2" in back["matched"] and back["loss_for_accuracy"]["raw"]["0.9"] is None or isinstance(back["loss_for_accuracy"]["raw"]["0.9"], float)

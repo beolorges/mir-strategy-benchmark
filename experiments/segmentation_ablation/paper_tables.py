@@ -1,0 +1,256 @@
+"""Tabelas do paper (LaTeX, em inglês) e blocos extras do README, geradas dos mesmos `results/*.json`.
+
+As três tabelas do README geradas por `mirbench update-readme` (segmentação, identificação, pipeline) continuam lá; este script
+gera a versão LaTeX delas e as tabelas novas (tetos de oráculo, descarte por confiança), que ficam entre marcadores
+`<!-- mirbench:paper:... -->` no README. Tudo sai dos mesmos arquivos, então README e paper têm os mesmos números.
+
+    python -m experiments.segmentation_ablation.paper_tables --tex-dir ../overleaf-fdg2027/tables --readme README.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+
+from experiments.segmentation_ablation.ceiling_table import _ci
+from mirbench.benchmark.report import _load_results
+
+REPO = Path(__file__).resolve().parents[2]
+EXP_RESULTS = Path(__file__).resolve().parent / "results"
+MODE_NAMES = {"raw": "raw confidence", "minmax": "per-game min-max", "robust": "robust min-max (p5--p95)", "rank": "per-game rank"}
+CEILING_SEGMENTERS = ("fixed_grid", "gated_grid", "energy", "self_similarity")
+THRESHOLD_ROWS = (0.20, 0.30, 0.40, 0.50, 0.60)
+PIPELINE_KEY = "mean_frame_accuracy"
+
+
+def tt(name: str) -> str:
+    return r"\texttt{" + name.replace("_", r"\_") + "}"
+
+
+def f3(v) -> str:
+    return "--" if v is None else f"{v:.3f}"
+
+
+def _table(caption: str, label: str, spec: str, header: str, rows: list[str], small: bool = False) -> str:
+    body = "\n".join(f"    {r}\\\\" for r in rows)
+    pre = "  \\small\n" if small else ""
+    return (f"\\begin{{table}}[!htbp]\n  \\caption{{{caption}}}\n  \\label{{{label}}}\n{pre}  \\begin{{tabular}}{{{spec}}}\n    \\toprule\n"
+            f"    {header}\\\\\n    \\midrule\n{body}\n  \\bottomrule\n\\end{{tabular}}\n\\end{{table}}\n")
+
+
+def _md(header: list[str], rows: list[list[str]]) -> str:
+    return "\n".join(["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(r) + " |" for r in rows])
+
+
+# ── carga ─────────────────────────────────────────────────────────────────────
+
+def load_core(results_dir: Path) -> dict:
+    seg = _load_results(results_dir, "bench_segmentation")
+    ident = [d for d in _load_results(results_dir, "bench_identification") if d.get("source_separation", "none") == "none"]
+    pipe = [d for d in _load_results(results_dir, "bench_pipeline") if d.get("source_separation", "none") == "none"]
+    return {
+        "segmentation": sorted(seg, key=lambda d: -d["mean"]["3.0s"]["f1"]),
+        "identification": sorted(ident, key=lambda d: -d["mean_segment_accuracy"]),
+        "frame": sorted([d for d in pipe if d.get("metric", "frame") == "frame"], key=lambda d: -d["mean_frame_accuracy"]),
+        "majority": sorted([d for d in pipe if d.get("metric") == "majority"], key=lambda d: -d["mean_majority_vote_accuracy"]),
+    }
+
+
+def ceiling_summary(path: Path) -> dict[str, dict]:
+    """Médias por segmentador (IC 95% sobre os itens) a partir de `ceiling_table.json`."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for name, items in raw.items():
+        comps = [v["comp"] for v in items.values()]
+        tot = {k: sum(c[k] for c in comps) for k in ("music_time", "music_covered", "majority_time", "covered", "n_segments", "limit", "silence_covered")}
+        out[name] = {
+            "a_empty": _ci([v["a_empty"] for v in items.values()]), "a_track": _ci([v["a_track"] for v in items.values()]),
+            "music_covered": tot["music_covered"] / max(tot["music_time"], 1e-9), "silence_covered": tot["silence_covered"] / max(tot["limit"], 1e-9),
+            "purity": tot["majority_time"] / max(tot["music_covered"], 1e-9), "segments_per_item": tot["n_segments"] / len(items), "n_items": len(items),
+        }
+    return out
+
+
+# ── LaTeX ─────────────────────────────────────────────────────────────────────
+
+def tex_segmentation(d: dict) -> str:
+    n = d["segmentation"][0]["items_evaluated"]
+    rows = []
+    for e in d["segmentation"]:
+        m05, m3 = e["mean"]["0.5s"], e["mean"]["3.0s"]
+        rows.append(f"{tt(e['method'])} & {m05['precision']:.3f} & {m05['recall']:.3f} & {m05['f1']:.3f} & {m3['precision']:.3f} & {m3['recall']:.3f} & {m3['f1']:.3f}")
+    return _table(f"Boundary detection of the segmentation methods on the {n} validated items (precision, recall and F1 with 0.5\\,s and 3\\,s tolerance windows).",
+                  "tab:segmentation", "lcccccc", "Method & P@0.5s & R@0.5s & F1@0.5s & P@3s & R@3s & F1@3s", rows)
+
+
+def tex_identification(d: dict) -> str:
+    n = d["identification"][0]["items_evaluated"]
+    rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f}" for e in d["identification"]]
+    return _table(f"Identification accuracy (\\texttt{{segment\\_accuracy}}) on the ground-truth boundaries, over {n} items.",
+                  "tab:identification", "lc", "Method & segment\\_accuracy", rows)
+
+
+def tex_pipeline_frame(d: dict, ceilings: dict) -> str:
+    n = d["frame"][0]["items_evaluated"]
+    rows = []
+    for e in d["frame"]:
+        c = ceilings.get(e["seg_method"])
+        a_c = c["a_track"][0] if c else None
+        rows.append(f"{tt(e['seg_method'])} & {tt(e['id_method'])} & {e['mean_frame_accuracy']:.3f} & {f3(a_c)} & {f3(e['mean_frame_accuracy'] / a_c if a_c else None)}")
+    return _table(f"End-to-end pipeline (segmenter followed by identifier) measured by frame accuracy at 1\\,s resolution over {n} items. "
+                  "The last two columns give the ceiling $A^{*}_{C}$ of the segmenter with a perfect classifier (Table~\\ref{tab:ceiling}) and the ratio of the measured accuracy to it.",
+                  "tab:pipeline-frame", "llccc", "Segmenter & Identifier & frame\\_accuracy & Ceiling $A^{*}_{C}$ & Ratio", rows)
+
+
+def tex_pipeline_majority(d: dict) -> str:
+    rows = [f"{tt(e['seg_method'])} & {tt(e['id_method'])} & {e['mean_majority_vote_accuracy']:.3f} & {f3(e.get('mean_coverage'))}" for e in d["majority"]]
+    return _table("End-to-end pipeline measured by majority-vote accuracy (per predicted segment); coverage is 1.0 in all rows, i.e., no segment was discarded.",
+                  "tab:pipeline-majority", "llcc", "Segmenter & Identifier & majority\\_vote\\_accuracy & Coverage", rows)
+
+
+def tex_ceiling(ceilings: dict) -> str:
+    n = next(iter(ceilings.values()))["n_items"]
+    rows = []
+    for name in CEILING_SEGMENTERS:
+        if name in ceilings:
+            c = ceilings[name]
+            rows.append(f"{tt(name)} & {c['a_empty'][0]:.3f} & {c['a_track'][0]:.3f} & {c['music_covered']:.3f} & {c['silence_covered']:.3f} & {c['purity']:.3f} & {c['segments_per_item']:.1f}")
+    return _table(f"Frame-accuracy ceilings of each segmenter with a perfect classifier, mean over {n} items. $A^{{*}}_{{\\emptyset}}$: the oracle may answer ``no music'' for a segment without music; "
+                  "$A^{*}_{C}$: the oracle must name a track, as a closed-set identifier does. Music covered: share of ground-truth music inside predicted segments; silence covered: "
+                  "share of the item duration that is covered without music; purity: share of the music time inside a segment that belongs to the segment's majority track.",
+                  "tab:ceiling", "lcccccc", "Segmenter & $A^{*}_{\\emptyset}$ & $A^{*}_{C}$ & Music cov. & Silence cov. & Purity & Seg./item", rows, small=True)
+
+
+def _row_at(res: dict, mode: str, threshold: float) -> dict:
+    return res["curves"][mode][int(np.argmin(np.abs(np.array(res["thresholds"]) - threshold)))]
+
+
+def tex_min_confidence(res: dict, pipeline_name: str) -> str:
+    n = res["n_items"]
+    rows = []
+    none = res["curves"]["raw"][0]
+    rows.append(f"no filter & -- & {none['pooled_accuracy']:.3f} & {none['pooled_loss']:.3f} & {none['mean_confidence']:.3f} & {none['frame_accuracy']:.3f}")
+    for mode in ("raw", "minmax"):
+        for t in THRESHOLD_ROWS:
+            r = _row_at(res, mode, t)
+            rows.append(f"{MODE_NAMES[mode]} & {t:.2f} & {r['pooled_accuracy']:.3f} & {r['pooled_loss']:.3f} & {r['mean_confidence']:.3f} & {r['frame_accuracy']:.3f}")
+    return _table(f"Discarding low-confidence segments in the {pipeline_name} pipeline ({n} items). Accuracy is the share of correctly labeled 1\\,s frames among the frames that were kept; "
+                  "loss is the share of the item duration left without an answer (it includes the time the segmenter already leaves uncovered); confidence is the mean of the kept frames "
+                  "(raw scale); frame accuracy is the usual metric over all frames, where a discarded frame counts as no music. Accuracy and loss are pooled over time.",
+                  "tab:min-confidence", "llcccc", "Confidence & Threshold & Accuracy & Loss & Mean conf. & Frame acc.", rows, small=True)
+
+
+def tex_matched_loss(res: dict) -> str:
+    rows = []
+    for target, per_mode in res["matched"].items():
+        raw, mm = per_mode["raw"]["accuracy"], per_mode["minmax"]
+        rows.append(f"{float(target):.2f} & {raw:.3f} & {mm['accuracy']:.3f} & {mm['diff_vs_raw']:+.3f} [{mm['ci'][0]:+.3f}, {mm['ci'][1]:+.3f}]")
+    return _table("Accuracy of the kept frames at the same total loss, with the raw confidence and with the confidence rescaled per game (smallest value of the game $\\mapsto$ 0, largest $\\mapsto$ 1) "
+                  "before the cut. The last column is the difference with a 95\\% bootstrap interval over items.",
+                  "tab:matched-loss", "lccc", "Loss & Raw & Min-max & Difference [95\\% CI]", rows)
+
+
+def tex_loss_for_accuracy(res: dict) -> str:
+    rows = []
+    for a, _ in sorted(((float(k), k) for k in next(iter(res["loss_for_accuracy"].values())))):
+        cells = []
+        for mode in ("raw", "minmax", "robust"):
+            v = res["loss_for_accuracy"][mode][str(a)] if str(a) in res["loss_for_accuracy"][mode] else res["loss_for_accuracy"][mode][f"{a:g}"]
+            cells.append("--" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.1f}\\,h)")
+        rows.append(f"{a:.2f} & " + " & ".join(cells))
+    return _table(f"Share of the duration that must be discarded to reach a target accuracy on the kept frames, and the hours left (of {res['total_hours']:.1f}\\,h in total).",
+                  "tab:loss-for-accuracy", "lccc", "Target accuracy & Raw & Min-max & Robust min-max", rows)
+
+
+# ── README ────────────────────────────────────────────────────────────────────
+
+def md_ceiling(ceilings: dict) -> str:
+    rows = [[f"`{n}`", f"{c['a_empty'][0]:.3f} ({c['a_empty'][1]:.3f}-{c['a_empty'][2]:.3f})", f"{c['a_track'][0]:.3f} ({c['a_track'][1]:.3f}-{c['a_track'][2]:.3f})",
+             f"{c['music_covered']:.3f}", f"{c['silence_covered']:.3f}", f"{c['purity']:.3f}", f"{c['segments_per_item']:.1f}"] for n, c in ceilings.items()]
+    return ("**Tetos com classificador perfeito** (`frame_accuracy`, média dos itens, IC 95% por bootstrap; `A*_∅` deixa o oráculo responder \"sem música\", `A*_C` obriga a nomear uma faixa)\n\n"
+            + _md(["Segmentador", "A*_∅", "A*_C", "cobre a música", "silêncio coberto", "pureza", "trechos/item"], rows))
+
+
+def md_min_confidence(res: dict, pipeline_name: str) -> str:
+    n = res["n_items"]
+    none = res["curves"]["raw"][0]
+    rows = [["sem filtro", "—", f"{none['pooled_accuracy']:.3f}", f"{none['pooled_loss']:.3f}", f"{none['mean_confidence']:.3f}", f"{none['frame_accuracy']:.3f}"]]
+    for mode in ("raw", "minmax"):
+        for t in THRESHOLD_ROWS:
+            r = _row_at(res, mode, t)
+            rows.append([MODE_NAMES[mode].replace("--", "–"), f"{t:.2f}", f"{r['pooled_accuracy']:.3f}", f"{r['pooled_loss']:.3f}", f"{r['mean_confidence']:.3f}", f"{r['frame_accuracy']:.3f}"])
+    parts = [f"**Descarte por confiança no pipeline {pipeline_name}** ({n} itens; acerto e perda por tempo; a perda inclui o que o segmentador já deixa sem cobertura; confiança média na escala crua)\n",
+             _md(["confiança", "limiar", "acerto", "perda", "confiança média", "frame_accuracy"], rows), "",
+             "**Acerto à mesma perda total** (diferença da min-max por jogo contra a confiança crua, IC 95% por bootstrap sobre os itens)\n"]
+    mrows = []
+    for target, per_mode in res["matched"].items():
+        mm = per_mode["minmax"]
+        mrows.append([f"{float(target):.2f}", f"{per_mode['raw']['accuracy']:.3f}", f"{mm['accuracy']:.3f}", f"{mm['diff_vs_raw']:+.3f} ({mm['ci'][0]:+.3f} a {mm['ci'][1]:+.3f})"])
+    parts += [_md(["perda", "crua", "min-max", "diferença"], mrows), "",
+              f"**Quanto descartar para chegar a um acerto-alvo** (perda total e horas que sobram, de {res['total_hours']:.1f} h)\n"]
+    lrows = []
+    for a in sorted(float(k) for k in res["loss_for_accuracy"]["raw"]):
+        cells = []
+        for mode in ("raw", "minmax", "robust"):
+            v = res["loss_for_accuracy"][mode].get(str(a), res["loss_for_accuracy"][mode].get(f"{a:g}"))
+            cells.append("—" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.1f} h)")
+        lrows.append([f"{a:.2f}"] + cells)
+    parts.append(_md(["acerto-alvo", "crua", "min-max", "min-max robusta"], lrows))
+    return "\n".join(parts)
+
+
+def replace_block(text: str, name: str, content: str) -> str:
+    start, end = f"<!-- mirbench:paper:{name} -->", f"<!-- /mirbench:paper:{name} -->"
+    pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
+    if not pattern.search(text):
+        raise ValueError(f"marcador não encontrado no README: {start}")
+    return pattern.sub(lambda _m: f"{start}\n{content}\n{end}", text, count=1)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="paper_tables")
+    parser.add_argument("--results-dir", default=str(REPO / "results"))
+    parser.add_argument("--exp-results", default=str(EXP_RESULTS))
+    parser.add_argument("--normalization", default="confidence_normalization_gated_grid_nmfp.json", help="JSON da ablation em --exp-results")
+    parser.add_argument("--pipeline-name", default="`gated_grid` × `nmfp`")
+    parser.add_argument("--tex-dir", default=None, help="Pasta de saída dos .tex (ex.: ../overleaf-fdg2027/tables)")
+    parser.add_argument("--readme", default=None, help="README cujos blocos `mirbench:paper:*` serão regravados")
+    args = parser.parse_args(argv)
+
+    core = load_core(Path(args.results_dir))
+    exp = Path(args.exp_results)
+    ceilings = ceiling_summary(exp / "ceiling_table.json")
+    res = json.loads((exp / args.normalization).read_text(encoding="utf-8"))
+    pipeline_tex = args.pipeline_name.replace("`", "").replace(" × ", " $\\times$ ").replace("_", "\\_")
+
+    tables = {
+        "tab_segmentation": tex_segmentation(core), "tab_identification": tex_identification(core),
+        "tab_pipeline_frame": tex_pipeline_frame(core, ceilings), "tab_pipeline_majority": tex_pipeline_majority(core),
+        "tab_ceiling": tex_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
+        "tab_min_confidence": tex_min_confidence(res, pipeline_tex), "tab_matched_loss": tex_matched_loss(res),
+        "tab_loss_for_accuracy": tex_loss_for_accuracy(res),
+    }
+    if args.tex_dir:
+        out = Path(args.tex_dir)
+        out.mkdir(parents=True, exist_ok=True)
+        for name, text in tables.items():
+            (out / f"{name}.tex").write_text(text, encoding="utf-8")
+            print(f"  {out / (name + '.tex')}")
+    if args.readme:
+        path = Path(args.readme)
+        text = path.read_text(encoding="utf-8")
+        text = replace_block(text, "ceiling", md_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}))
+        text = replace_block(text, "min-confidence", md_min_confidence(res, args.pipeline_name))
+        path.write_text(text, encoding="utf-8")
+        print(f"  {path}")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
