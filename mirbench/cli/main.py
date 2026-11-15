@@ -10,6 +10,7 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
   bench-pipeline        Benchmark end-to-end: segmentador × identificador → frame accuracy.
   bench-all             Roda todos os métodos + atualiza as tabelas do README.
   update-readme         Só regrava as tabelas do README a partir de results/*.json.
+  rescore               Repontua runs/ e results/ contra o GT atual, sem reclassificar.
 """
 
 import argparse
@@ -178,6 +179,21 @@ def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
+
+
+def _cmd_rescore(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
+    from mirbench.benchmark.rescore import StaleDetailError, rescore_all
+    from mirbench.dataset import load_dataset
+
+    gt = {item.item_id: item.ground_truth().segments for item in load_dataset(args.dataset)}
+    try:
+        written = rescore_all(gt, args.runs_dir, args.results_dir, limit=args.limit,
+                              source_separation=None if args.source_separation == "all" else args.source_separation)
+    except StaleDetailError as exc:
+        parser.error(f"{exc} (nada foi gravado)")
+    for path in written:
+        print(f"  {path}")
+    print(f"{len(written)} arquivo(s) repontuado(s) contra o GT de {args.dataset} ({len(gt)} item(s))")
 
 
 def _cmd_update_readme(args: argparse.Namespace) -> None:
@@ -411,6 +427,21 @@ def main() -> None:
     )
 
     sp = subparsers.add_parser(
+        "rescore",
+        help="Repontua runs/ e results/ contra o GT atual usando as predições já gravadas (sem reclassificar). "
+             "Itens fora do dataset são descartados; falha sem gravar nada se algum item estiver obsoleto "
+             "(fronteiras do GT ou limite de áudio mudaram).",
+    )
+    sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
+    sp.add_argument("--runs-dir", default="runs", dest="runs_dir", help="Pasta com o detalhe por trecho (default: runs)")
+    sp.add_argument("--results-dir", default="results", dest="results_dir", help="Pasta com os bench_*.json (default: results)")
+    sp.add_argument("--limit", type=float, default=1800.0, help="Limite de tempo em segundos por item (default: 1800.0)")
+    sp.add_argument(
+        "--source-separation", choices=["none", "cinematic", "all"], default="none", dest="source_separation",
+        help="Só repontua os detalhes feitos com esta separação de fontes (default: none; os demais ficam intocados)",
+    )
+
+    sp = subparsers.add_parser(
         "update-readme",
         help="Regrava as tabelas de resultados do README a partir de results/*.json.",
     )
@@ -458,6 +489,8 @@ def main() -> None:
         _cmd_bench_pipeline(args)
     elif args.command == "update-readme":
         _cmd_update_readme(args)
+    elif args.command == "rescore":
+        _cmd_rescore(args, parser)
     elif args.command == "bench-all":
         _cmd_bench_all(args)
 

@@ -376,8 +376,7 @@ def run_pipeline_benchmark(
             continue
 
         gt_result = item.ground_truth()
-        last_gt_end = max((s.end_time for s in gt_result.segments), default=0.0)
-        effective_limit = min(limit, last_gt_end) if last_gt_end > 0 else limit
+        effective_limit = effective_limit_for(gt_result.segments, limit)
 
         if seg_method == GROUND_TRUTH_SEG:
             seg_result = SegmentationResult(
@@ -409,18 +408,7 @@ def run_pipeline_benchmark(
         gt_triples   = _to_triples(gt_result.segments)
         pred_triples = _to_triples(id_result.segments)
 
-        extra: dict = {}
-        if metric == "majority":
-            score, coverage = majority_vote_stats(gt_triples, pred_triples, min_confidence)
-            extra = {"coverage": coverage, "min_confidence": min_confidence}
-        elif metric == "selective":
-            stats = selective_stats(gt_triples, pred_triples, resolution, effective_limit, min_confidence)
-            score = stats["selective_accuracy"]
-            extra = {"min_confidence": min_confidence, **{k: v for k, v in stats.items() if k != "selective_accuracy"}}
-        else:
-            gt_frames   = frame_labels(gt_triples,   resolution, effective_limit)
-            pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
-            score = frame_accuracy(gt_frames, pred_frames)
+        score, extra = score_item(metric, gt_triples, pred_triples, resolution, effective_limit, min_confidence)
 
         if runs_path is not None:
             detail_items[item.item_id] = {
@@ -455,6 +443,46 @@ def run_pipeline_benchmark(
             encoding="utf-8",
         )
 
+    return summarize_pipeline(seg_method, id_method, source_separation, metric, min_confidence, per_item)
+
+
+def score_item(
+    metric: str,
+    gt_triples: list[tuple],
+    pred_triples: list[tuple],
+    resolution: float,
+    effective_limit: float,
+    min_confidence: float | None,
+) -> tuple[float | None, dict]:
+    """Nota de um item para `metric` e os campos extras que entram no registro do item."""
+    if metric == "majority":
+        score, coverage = majority_vote_stats(gt_triples, pred_triples, min_confidence)
+        return score, {"coverage": coverage, "min_confidence": min_confidence}
+    if metric == "selective":
+        stats = selective_stats(gt_triples, pred_triples, resolution, effective_limit, min_confidence)
+        extra = {"min_confidence": min_confidence, **{k: v for k, v in stats.items() if k != "selective_accuracy"}}
+        return stats["selective_accuracy"], extra
+    gt_frames = frame_labels(gt_triples, resolution, effective_limit)
+    pred_frames = frame_labels(pred_triples, resolution, effective_limit)
+    return frame_accuracy(gt_frames, pred_frames), {}
+
+
+def effective_limit_for(gt_segments, limit: float) -> float:
+    """Limite de áudio de um item: o menor entre `limit` e o fim do último trecho do GT."""
+    last_gt_end = max((s.end_time for s in gt_segments), default=0.0)
+    return min(limit, last_gt_end) if last_gt_end > 0 else limit
+
+
+def summarize_pipeline(
+    seg_method: str,
+    id_method: str,
+    source_separation: str,
+    metric: str,
+    min_confidence: float | None,
+    per_item: dict[str, dict],
+) -> dict:
+    """Resumo (média dos itens e campos da métrica) de `run_pipeline_benchmark`, a partir dos registros por item."""
+    metric_key = METRIC_KEYS[metric]
     n = len(per_item)
     scores = [v[metric_key] for v in per_item.values() if v[metric_key] is not None]  # seletiva: item sem nada mantido não tem acerto
     mean_score = round(sum(scores) / len(scores), 4) if scores else None
