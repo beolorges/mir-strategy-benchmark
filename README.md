@@ -339,6 +339,7 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 | `energy` | Ablação de `self_similarity`: apenas o gate de energia/planaridade espectral, sem a etapa de novidade. Quantifica a contribuição isolada da auto-similaridade. | Baixo — apenas RMS e planaridade |
 | `music_events` | Pipeline OSSL (arXiv:2506.12573, §3.1): separação de fontes BandIt Plus → detecção de silêncio por energia de frame (janela 20 ms, passo 20 ms) → mesclagem de gaps ≤ 1 s → filtro de duração ≥ 10 s → filtro PANNs Cnn14 (P(Music) ≥ 0,3). Requer o extra `ossl` e `MIRBENCH_MSS_DIR`. | Muito alto — separação de fontes + PANNs |
 | `fixed_grid` | Grade fixa: janelas de 10 s a partir de 0, sem análise de conteúdo (nenhuma detecção de silêncio, nenhum filtro de duração). Último trecho parcial mantido. Linha de base — não decide nada, só recorta. | Nenhum |
+| `gated_grid` | Grade com lacuna nos silêncios: o gate de energia/planaridade do `energy` acha as regiões de música e, dentro de cada uma, cortam-se janelas de 10 s a partir do início da região; onde não há música não há trecho. Sobra da região: janela própria se ≥ 5 s, senão absorvida pela última. Sem análise de troca de faixa. Com classificador perfeito o teto de `frame_accuracy` sobe de 0,841 (`fixed_grid`) para 0,889 (`experiments/segmentation_ablation/results/ceiling_table.md`). | Nenhum |
 
 ### Identificação
 
@@ -511,7 +512,9 @@ python -m experiments.segmentation_ablation.run cache --dataset ./dataset --mem-
 python -m experiments.segmentation_ablation.run check --dataset ./dataset
 # 3. Grade pré-declarada (rodada 1: 1.200 configurações; --round 2: rodada exploratória de 216)
 python -m experiments.segmentation_ablation.run grid --dataset ./dataset [--round 2]
-# 4. Pipeline ponta a ponta com a melhor configuração da rodada 2 (precisa das variáveis MIRBENCH_NMFP_*)
+# 4. Tetos com classificador perfeito por segmentador (A*_∅ e A*_C), composição dos trechos e razão pipeline/teto
+python -m experiments.segmentation_ablation.ceiling_table --dataset ./dataset [--include-round2]
+# 5. Pipeline ponta a ponta com a melhor configuração da rodada 2 (precisa das variáveis MIRBENCH_NMFP_*)
 python -m experiments.segmentation_ablation.pipeline_check run --dataset ./dataset
 python -m experiments.segmentation_ablation.pipeline_check report --dataset ./dataset
 ```

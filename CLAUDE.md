@@ -76,7 +76,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 | Registro | Chave | Módulo |
 |---|---|---|
-| `SEGMENTERS` | `self_similarity`, `energy`, `music_events`, `fixed_grid` | `segmentation/self_similarity.py`, `segmentation/energy.py`, `segmentation/music_events.py`, `segmentation/fixed_grid.py` |
+| `SEGMENTERS` | `self_similarity`, `energy`, `music_events`, `fixed_grid`, `gated_grid` | `segmentation/self_similarity.py`, `segmentation/energy.py`, `segmentation/music_events.py`, `segmentation/fixed_grid.py`, `segmentation/gated_grid.py` |
 | `IDENTIFIERS` | `dejavu`, `dejavu_tuned`, `chroma`, `encodec`, `imagebind`, `nmfp` | `identification/dejavu.py`, `identification/dejavu_tuned.py`, `identification/chroma.py`, `identification/encodec.py`, `identification/imagebind.py`, `identification/nmfp.py` |
 
 ## Notas de implementação por método
