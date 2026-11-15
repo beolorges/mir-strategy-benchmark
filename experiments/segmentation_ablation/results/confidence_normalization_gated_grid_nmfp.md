@@ -49,3 +49,30 @@ Para cada perda alvo, o acerto por tempo de cada normalização (interpolado ao 
 | super-mario-world | 0.114 | 0.286 | 0.236 | 0.320 |
 | super-metroid | 0.086 | 0.213 | 0.322 | 0.327 |
 | tetris-attack | 0.177 | 0.304 | 0.327 | 0.339 |
+
+## Acerto por item no limiar 0.3 (do que ficou)
+
+Ordenado pelo acerto com min-max. `sem filtro` = acerto sobre o tempo que o gate cobre; `mantido` = fração dos frames do item que sobrou.
+
+| item | sem filtro | confiança crua | min-max | mantido (min-max) |
+|---|---|---|---|---|
+| doom | 0.980 | 0.990 | 0.996 | 0.76 |
+| jurassic-park | 0.936 | 0.992 | 0.992 | 0.80 |
+| f-zero | 0.936 | 0.967 | 0.979 | 0.89 |
+| simcity | 0.900 | 0.900 | 0.945 | 0.94 |
+| bust-a-move | 0.913 | 1.000 | 0.936 | 0.88 |
+| street-fighter-ii | 0.776 | 0.790 | 0.927 | 0.69 |
+| super-mario-kart | 0.809 | 0.903 | 0.909 | 0.73 |
+| front-mission-gun-hazard | 0.793 | 0.876 | 0.903 | 0.81 |
+| tetris-attack | 0.800 | 0.861 | 0.897 | 0.70 |
+| mortal-kombat | 0.842 | 0.864 | 0.883 | 0.80 |
+| chrono-trigger | 0.665 | 0.815 | 0.845 | 0.63 |
+| final-fantasy-iv | 0.741 | 0.783 | 0.811 | 0.82 |
+| donkey-kong-country | 0.676 | 0.730 | 0.808 | 0.74 |
+| star-fox | 0.704 | 0.800 | 0.789 | 0.60 |
+| super-mario-world | 0.633 | 0.664 | 0.737 | 0.71 |
+| super-metroid | 0.710 | 0.714 | 0.718 | 0.79 |
+| legend-of-zelda-the-a-link-to-the-past | 0.496 | 0.513 | 0.550 | 0.85 |
+| clock-tower | 0.212 | 0.228 | 0.393 | 0.33 |
+| capcoms-soccer-shootout | 0.398 | 0.399 | 0.382 | 0.66 |
+| harvest-moon | 0.088 | 0.088 | 0.076 | 0.76 |

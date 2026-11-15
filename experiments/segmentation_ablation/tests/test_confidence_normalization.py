@@ -88,4 +88,6 @@ def test_report_is_built_and_encodable():
     res = cn.run_ablation(gt, detail, n_boot=50, seed=0)
     text = cn.build_report("toy", res)
     assert "min-max" in text and "mesma perda" in text
+    assert "Acerto por item" in text and "| i0 |" in text
+    assert res["items_at_headline"]["minmax"]["per_item_accuracy_unfiltered"]["i0"] == pytest.approx(10 / 30)
     text.encode("utf-8")

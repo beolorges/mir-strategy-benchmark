@@ -188,9 +188,15 @@ def run_ablation(gt_by_item: dict, detail: dict, n_boot: int = 2000, seed: int =
     res["matched"] = matched
     # a normalização só realoca a perda entre itens: quantos itens ganham acerto no limiar do cabeçalho?
     raw_item = curves["raw"]
+    def item_accuracy(curve: dict, b: int) -> list:
+        r, h = curve["retained"][:, b], curve["hits"][:, b]
+        return [None if x == 0 else float(y / x) for x, y in zip(r, h)]
+
     res["items_at_headline"] = {
         m: {"better_loss_than_raw": int((curves[m]["per_item_loss"][:, head] < raw_item["per_item_loss"][:, head] - 1e-9).sum()),
-            "per_item_loss": dict(zip(curves[m]["ids"], curves[m]["per_item_loss"][:, head].round(3).tolist()))}
+            "per_item_loss": dict(zip(curves[m]["ids"], curves[m]["per_item_loss"][:, head].round(3).tolist())),
+            "per_item_accuracy": dict(zip(curves[m]["ids"], item_accuracy(curves[m], head))),
+            "per_item_accuracy_unfiltered": dict(zip(curves[m]["ids"], item_accuracy(curves[m], 0)))}
         for m in MODES
     }
     return res
@@ -230,6 +236,15 @@ def build_report(name: str, res: dict) -> str:
               "| item | " + " | ".join(names[m] for m in MODES) + " |", "|---|" + "---|" * len(MODES)]
     for item in sorted(res["items_at_headline"]["raw"]["per_item_loss"]):
         lines.append(f"| {item} | " + " | ".join(f"{res['items_at_headline'][m]['per_item_loss'][item]:.3f}" for m in MODES) + " |")
+    items = res["items_at_headline"]
+    order = sorted(items["raw"]["per_item_loss"], key=lambda i: -(items["minmax"]["per_item_accuracy"][i] or 0.0))
+    lines += ["", f"## Acerto por item no limiar {t:g} (do que ficou)", "",
+              "Ordenado pelo acerto com min-max. `sem filtro` = acerto sobre o tempo que o gate cobre; `mantido` = fração dos frames do item que sobrou.", "",
+              "| item | sem filtro | confiança crua | min-max | mantido (min-max) |", "|---|---|---|---|---|"]
+    for item in order:
+        kept = 1 - items["minmax"]["per_item_loss"][item]
+        lines.append(f"| {item} | {_f(items['raw']['per_item_accuracy_unfiltered'][item])} | {_f(items['raw']['per_item_accuracy'][item])} | "
+                     f"{_f(items['minmax']['per_item_accuracy'][item])} | {kept:.2f} |")
     return "\n".join(lines) + "\n"
 
 
