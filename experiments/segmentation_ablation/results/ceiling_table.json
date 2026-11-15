@@ -1,0 +1,2578 @@
+{
+ "fixed_grid": {
+  "bust-a-move": {
+   "a_empty": 0.9378,
+   "a_track": 0.9322,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 126.67600000000039,
+    "majority_time": 1672.1659999999997,
+    "multi_track_time": 10.0,
+    "n_multi_track": 1.0,
+    "n_short": 0.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.9033,
+   "a_track": 0.8978,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1752.7159999999997,
+    "silence_covered": 47.28400000000033,
+    "majority_time": 1611.8899999999999,
+    "multi_track_time": 450.0,
+    "n_multi_track": 45.0,
+    "n_short": 0.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.9274,
+   "a_track": 0.7687,
+   "comp": {
+    "n_segments": 177.0,
+    "limit": 1763.804,
+    "covered": 1763.804,
+    "music_time": 1385.823,
+    "music_covered": 1385.823,
+    "silence_covered": 377.981,
+    "majority_time": 1355.508,
+    "multi_track_time": 120.0,
+    "n_multi_track": 12.0,
+    "n_short": 1.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9605,
+   "a_track": 0.1374,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1798.0,
+    "covered": 1798.0,
+    "music_time": 251.0970000000001,
+    "music_covered": 251.0970000000001,
+    "silence_covered": 1546.9029999999998,
+    "majority_time": 246.5650000000001,
+    "multi_track_time": 20.0,
+    "n_multi_track": 2.0,
+    "n_short": 1.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.8661,
+   "a_track": 0.7828,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1462.6620000000003,
+    "silence_covered": 337.33799999999974,
+    "majority_time": 1410.0370000000005,
+    "multi_track_time": 160.0,
+    "n_multi_track": 16.0,
+    "n_short": 0.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.98,
+   "a_track": 0.9744,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1777.154,
+    "music_covered": 1777.154,
+    "silence_covered": 22.846000000000004,
+    "majority_time": 1754.242,
+    "multi_track_time": 60.0,
+    "n_multi_track": 6.0,
+    "n_short": 0.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9517,
+   "a_track": 0.9517,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1797.566,
+    "music_covered": 1797.566,
+    "silence_covered": 2.433999999999969,
+    "majority_time": 1724.6019999999999,
+    "multi_track_time": 170.0,
+    "n_multi_track": 17.0,
+    "n_short": 0.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.9144,
+   "a_track": 0.8422,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1666.446,
+    "music_covered": 1666.446,
+    "silence_covered": 133.5540000000001,
+    "majority_time": 1522.3579999999997,
+    "multi_track_time": 310.0,
+    "n_multi_track": 31.0,
+    "n_short": 0.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.9406,
+   "a_track": 0.885,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1642.4519999999998,
+    "silence_covered": 157.54800000000023,
+    "majority_time": 1592.9459999999997,
+    "multi_track_time": 170.0,
+    "n_multi_track": 17.0,
+    "n_short": 0.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.9439,
+   "a_track": 0.8828,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1618.3549999999998,
+    "silence_covered": 181.6450000000002,
+    "majority_time": 1585.605,
+    "multi_track_time": 110.0,
+    "n_multi_track": 11.0,
+    "n_short": 0.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9656,
+   "a_track": 0.91,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1641.972,
+    "music_covered": 1641.972,
+    "silence_covered": 158.02800000000002,
+    "majority_time": 1637.404,
+    "multi_track_time": 20.0,
+    "n_multi_track": 2.0,
+    "n_short": 0.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.9439,
+   "a_track": 0.9217,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1714.99,
+    "music_covered": 1714.9900000000002,
+    "silence_covered": 85.00999999999976,
+    "majority_time": 1658.26,
+    "multi_track_time": 170.0,
+    "n_multi_track": 17.0,
+    "n_short": 0.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.8299,
+   "a_track": 0.8127,
+   "comp": {
+    "n_segments": 117.0,
+    "limit": 1163.707,
+    "covered": 1163.707,
+    "music_time": 990.6300000000001,
+    "music_covered": 990.6300000000001,
+    "silence_covered": 173.077,
+    "majority_time": 942.6309999999999,
+    "multi_track_time": 170.0,
+    "n_multi_track": 17.0,
+    "n_short": 1.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9672,
+   "a_track": 0.9672,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1794.822,
+    "music_covered": 1794.822,
+    "silence_covered": 5.178000000000111,
+    "majority_time": 1740.7299999999998,
+    "multi_track_time": 150.0,
+    "n_multi_track": 15.0,
+    "n_short": 0.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.9167,
+   "a_track": 0.9055,
+   "comp": {
+    "n_segments": 179.0,
+    "limit": 1787.88,
+    "covered": 1787.88,
+    "music_time": 1666.394,
+    "music_covered": 1666.394,
+    "silence_covered": 121.4860000000001,
+    "majority_time": 1619.1560000000002,
+    "multi_track_time": 150.0,
+    "n_multi_track": 15.0,
+    "n_short": 1.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.8285,
+   "a_track": 0.7875,
+   "comp": {
+    "n_segments": 98.0,
+    "limit": 973.659,
+    "covered": 973.659,
+    "music_time": 807.6450000000001,
+    "music_covered": 807.645,
+    "silence_covered": 166.014,
+    "majority_time": 768.455,
+    "multi_track_time": 130.0,
+    "n_multi_track": 13.0,
+    "n_short": 1.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.8378,
+   "a_track": 0.8378,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1659.0280000000005,
+    "silence_covered": 140.97199999999953,
+    "majority_time": 1517.333,
+    "multi_track_time": 390.0,
+    "n_multi_track": 39.0,
+    "n_short": 0.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.86,
+   "a_track": 0.86,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1773.318,
+    "silence_covered": 26.682000000000016,
+    "majority_time": 1554.7690000000005,
+    "multi_track_time": 640.0,
+    "n_multi_track": 64.0,
+    "n_short": 0.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9456,
+   "a_track": 0.9178,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1676.0559999999998,
+    "silence_covered": 123.94400000000019,
+    "majority_time": 1650.6,
+    "multi_track_time": 80.0,
+    "n_multi_track": 8.0,
+    "n_short": 0.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.8639,
+   "a_track": 0.8467,
+   "comp": {
+    "n_segments": 175.0,
+    "limit": 1741.936,
+    "covered": 1741.936,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1536.7839999999999,
+    "silence_covered": 205.15200000000004,
+    "majority_time": 1472.8279999999997,
+    "multi_track_time": 210.0,
+    "n_multi_track": 21.0,
+    "n_short": 1.0
+   }
+  }
+ },
+ "fixed_grid_5s": {
+  "bust-a-move": {
+   "a_empty": 0.9461,
+   "a_track": 0.9322,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 126.67600000000039,
+    "majority_time": 1672.1659999999997,
+    "multi_track_time": 5.0,
+    "n_multi_track": 1.0,
+    "n_short": 360.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.9339,
+   "a_track": 0.9256,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1752.7159999999997,
+    "silence_covered": 47.28400000000033,
+    "majority_time": 1664.5200000000002,
+    "multi_track_time": 215.0,
+    "n_multi_track": 43.0,
+    "n_short": 360.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.9535,
+   "a_track": 0.7778,
+   "comp": {
+    "n_segments": 353.0,
+    "limit": 1763.804,
+    "covered": 1763.804,
+    "music_time": 1385.823,
+    "music_covered": 1385.823,
+    "silence_covered": 377.981,
+    "majority_time": 1372.0,
+    "multi_track_time": 30.0,
+    "n_multi_track": 6.0,
+    "n_short": 353.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9805,
+   "a_track": 0.1379,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1798.0,
+    "covered": 1798.0,
+    "music_time": 251.0970000000001,
+    "music_covered": 251.0970000000001,
+    "silence_covered": 1546.9029999999998,
+    "majority_time": 247.0650000000001,
+    "multi_track_time": 10.0,
+    "n_multi_track": 2.0,
+    "n_short": 360.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.9156,
+   "a_track": 0.7989,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1462.6620000000003,
+    "silence_covered": 337.33799999999974,
+    "majority_time": 1440.1610000000003,
+    "multi_track_time": 45.0,
+    "n_multi_track": 9.0,
+    "n_short": 360.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9922,
+   "a_track": 0.9839,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1777.154,
+    "music_covered": 1777.154,
+    "silence_covered": 22.846000000000004,
+    "majority_time": 1771.958,
+    "multi_track_time": 10.0,
+    "n_multi_track": 2.0,
+    "n_short": 360.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9722,
+   "a_track": 0.9722,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1797.566,
+    "music_covered": 1797.566,
+    "silence_covered": 2.433999999999969,
+    "majority_time": 1754.9099999999999,
+    "multi_track_time": 85.0,
+    "n_multi_track": 17.0,
+    "n_short": 360.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.955,
+   "a_track": 0.8689,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1666.446,
+    "music_covered": 1666.446,
+    "silence_covered": 133.5540000000001,
+    "majority_time": 1566.056,
+    "multi_track_time": 155.0,
+    "n_multi_track": 31.0,
+    "n_short": 360.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.9689,
+   "a_track": 0.9022,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1642.4519999999998,
+    "silence_covered": 157.54800000000023,
+    "majority_time": 1622.302,
+    "multi_track_time": 45.0,
+    "n_multi_track": 9.0,
+    "n_short": 360.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.9678,
+   "a_track": 0.8983,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1618.3549999999998,
+    "silence_covered": 181.6450000000002,
+    "majority_time": 1614.6369999999997,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 360.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9761,
+   "a_track": 0.9122,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1641.972,
+    "music_covered": 1641.972,
+    "silence_covered": 158.02800000000002,
+    "majority_time": 1641.396,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 360.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.975,
+   "a_track": 0.9444,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1714.99,
+    "music_covered": 1714.9900000000002,
+    "silence_covered": 85.00999999999976,
+    "majority_time": 1698.61,
+    "multi_track_time": 35.0,
+    "n_multi_track": 7.0,
+    "n_short": 360.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.8668,
+   "a_track": 0.8368,
+   "comp": {
+    "n_segments": 233.0,
+    "limit": 1163.707,
+    "covered": 1163.707,
+    "music_time": 990.6300000000001,
+    "music_covered": 990.6300000000001,
+    "silence_covered": 173.077,
+    "majority_time": 970.038,
+    "multi_track_time": 50.0,
+    "n_multi_track": 10.0,
+    "n_short": 233.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9811,
+   "a_track": 0.9811,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1794.822,
+    "music_covered": 1794.822,
+    "silence_covered": 5.178000000000111,
+    "majority_time": 1764.682,
+    "multi_track_time": 80.0,
+    "n_multi_track": 16.0,
+    "n_short": 360.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.953,
+   "a_track": 0.9195,
+   "comp": {
+    "n_segments": 358.0,
+    "limit": 1787.88,
+    "covered": 1787.88,
+    "music_time": 1666.394,
+    "music_covered": 1666.394,
+    "silence_covered": 121.4860000000001,
+    "majority_time": 1644.8360000000002,
+    "multi_track_time": 50.0,
+    "n_multi_track": 10.0,
+    "n_short": 358.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.8799,
+   "a_track": 0.8183,
+   "comp": {
+    "n_segments": 195.0,
+    "limit": 973.659,
+    "covered": 973.659,
+    "music_time": 807.6450000000001,
+    "music_covered": 807.645,
+    "silence_covered": 166.014,
+    "majority_time": 797.581,
+    "multi_track_time": 15.0,
+    "n_multi_track": 3.0,
+    "n_short": 195.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.9111,
+   "a_track": 0.8778,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1659.0280000000005,
+    "silence_covered": 140.97199999999953,
+    "majority_time": 1581.4370000000008,
+    "multi_track_time": 170.0,
+    "n_multi_track": 34.0,
+    "n_short": 360.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.9311,
+   "a_track": 0.9228,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1773.318,
+    "silence_covered": 26.682000000000016,
+    "majority_time": 1664.583,
+    "multi_track_time": 270.0,
+    "n_multi_track": 54.0,
+    "n_short": 360.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9672,
+   "a_track": 0.9256,
+   "comp": {
+    "n_segments": 360.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1676.0559999999998,
+    "silence_covered": 123.94400000000019,
+    "majority_time": 1664.056,
+    "multi_track_time": 25.0,
+    "n_multi_track": 5.0,
+    "n_short": 360.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.9288,
+   "a_track": 0.8685,
+   "comp": {
+    "n_segments": 349.0,
+    "limit": 1741.936,
+    "covered": 1741.936,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1536.7839999999999,
+    "silence_covered": 205.15200000000004,
+    "majority_time": 1506.793,
+    "multi_track_time": 70.0,
+    "n_multi_track": 14.0,
+    "n_short": 349.0
+   }
+  }
+ },
+ "fixed_grid_20s": {
+  "bust-a-move": {
+   "a_empty": 0.9283,
+   "a_track": 0.9283,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 126.67600000000039,
+    "majority_time": 1665.7579999999998,
+    "multi_track_time": 20.0,
+    "n_multi_track": 1.0,
+    "n_short": 0.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.8578,
+   "a_track": 0.8578,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1752.7159999999997,
+    "silence_covered": 47.28400000000033,
+    "majority_time": 1544.4349999999997,
+    "multi_track_time": 700.0,
+    "n_multi_track": 35.0,
+    "n_short": 0.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.8821,
+   "a_track": 0.746,
+   "comp": {
+    "n_segments": 89.0,
+    "limit": 1763.804,
+    "covered": 1763.804,
+    "music_time": 1385.823,
+    "music_covered": 1385.823,
+    "silence_covered": 377.981,
+    "majority_time": 1315.405,
+    "multi_track_time": 300.0,
+    "n_multi_track": 15.0,
+    "n_short": 1.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9266,
+   "a_track": 0.1368,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1798.0,
+    "covered": 1798.0,
+    "music_time": 251.0970000000001,
+    "music_covered": 251.0970000000001,
+    "silence_covered": 1546.9029999999998,
+    "majority_time": 245.6780000000001,
+    "multi_track_time": 40.0,
+    "n_multi_track": 2.0,
+    "n_short": 0.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.7967,
+   "a_track": 0.73,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1462.6620000000003,
+    "silence_covered": 337.33799999999974,
+    "majority_time": 1314.4610000000002,
+    "multi_track_time": 640.0,
+    "n_multi_track": 32.0,
+    "n_short": 0.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9678,
+   "a_track": 0.9678,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1777.154,
+    "music_covered": 1777.154,
+    "silence_covered": 22.846000000000004,
+    "majority_time": 1742.066,
+    "multi_track_time": 100.0,
+    "n_multi_track": 5.0,
+    "n_short": 0.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9317,
+   "a_track": 0.9317,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1797.566,
+    "music_covered": 1797.566,
+    "silence_covered": 2.433999999999969,
+    "majority_time": 1686.57,
+    "multi_track_time": 300.0,
+    "n_multi_track": 15.0,
+    "n_short": 0.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.8533,
+   "a_track": 0.8089,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1666.446,
+    "music_covered": 1666.446,
+    "silence_covered": 133.5540000000001,
+    "majority_time": 1471.616,
+    "multi_track_time": 500.0,
+    "n_multi_track": 25.0,
+    "n_short": 0.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.8894,
+   "a_track": 0.845,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1642.4519999999998,
+    "silence_covered": 157.54800000000023,
+    "majority_time": 1520.1839999999997,
+    "multi_track_time": 420.0,
+    "n_multi_track": 21.0,
+    "n_short": 0.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.9228,
+   "a_track": 0.8783,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1618.3549999999998,
+    "silence_covered": 181.6450000000002,
+    "majority_time": 1579.029,
+    "multi_track_time": 180.0,
+    "n_multi_track": 9.0,
+    "n_short": 0.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9517,
+   "a_track": 0.9072,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1641.972,
+    "music_covered": 1641.972,
+    "silence_covered": 158.02800000000002,
+    "majority_time": 1631.556,
+    "multi_track_time": 60.0,
+    "n_multi_track": 3.0,
+    "n_short": 0.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.9139,
+   "a_track": 0.9028,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1714.99,
+    "music_covered": 1714.9900000000002,
+    "silence_covered": 85.00999999999976,
+    "majority_time": 1626.3319999999999,
+    "multi_track_time": 360.0,
+    "n_multi_track": 18.0,
+    "n_short": 0.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.7612,
+   "a_track": 0.744,
+   "comp": {
+    "n_segments": 59.0,
+    "limit": 1163.707,
+    "covered": 1163.707,
+    "music_time": 990.6300000000001,
+    "music_covered": 990.6300000000001,
+    "silence_covered": 173.077,
+    "majority_time": 865.2439999999999,
+    "multi_track_time": 500.0,
+    "n_multi_track": 25.0,
+    "n_short": 1.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9539,
+   "a_track": 0.9539,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1794.822,
+    "music_covered": 1794.822,
+    "silence_covered": 5.178000000000111,
+    "majority_time": 1716.5780000000002,
+    "multi_track_time": 260.0,
+    "n_multi_track": 13.0,
+    "n_short": 0.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.8764,
+   "a_track": 0.8764,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1787.88,
+    "covered": 1787.88,
+    "music_time": 1666.394,
+    "music_covered": 1666.394,
+    "silence_covered": 121.4860000000001,
+    "majority_time": 1564.382,
+    "multi_track_time": 400.0,
+    "n_multi_track": 20.0,
+    "n_short": 1.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.7598,
+   "a_track": 0.7392,
+   "comp": {
+    "n_segments": 49.0,
+    "limit": 973.659,
+    "covered": 973.659,
+    "music_time": 807.6450000000001,
+    "music_covered": 807.645,
+    "silence_covered": 166.014,
+    "majority_time": 722.516,
+    "multi_track_time": 280.0,
+    "n_multi_track": 14.0,
+    "n_short": 0.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.7856,
+   "a_track": 0.7856,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1659.0280000000005,
+    "silence_covered": 140.97199999999953,
+    "majority_time": 1423.785,
+    "multi_track_time": 660.0,
+    "n_multi_track": 33.0,
+    "n_short": 0.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.7556,
+   "a_track": 0.7556,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1773.318,
+    "silence_covered": 26.682000000000016,
+    "majority_time": 1370.3509999999997,
+    "multi_track_time": 1140.0,
+    "n_multi_track": 57.0,
+    "n_short": 0.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9044,
+   "a_track": 0.8933,
+   "comp": {
+    "n_segments": 90.0,
+    "limit": 1800.0,
+    "covered": 1800.0,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1676.0559999999998,
+    "silence_covered": 123.94400000000019,
+    "majority_time": 1604.9139999999998,
+    "multi_track_time": 220.0,
+    "n_multi_track": 11.0,
+    "n_short": 0.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.8192,
+   "a_track": 0.8192,
+   "comp": {
+    "n_segments": 88.0,
+    "limit": 1741.936,
+    "covered": 1741.936,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1536.7839999999999,
+    "silence_covered": 205.15200000000004,
+    "majority_time": 1427.132,
+    "multi_track_time": 460.0,
+    "n_multi_track": 23.0,
+    "n_short": 1.0
+   }
+  }
+ },
+ "gated_grid": {
+  "bust-a-move": {
+   "a_empty": 0.9839,
+   "a_track": 0.9839,
+   "comp": {
+    "n_segments": 172.0,
+    "limit": 1800.0,
+    "covered": 1713.5,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 40.176000000000386,
+    "majority_time": 1673.3239999999996,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 22.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.8961,
+   "a_track": 0.8961,
+   "comp": {
+    "n_segments": 178.0,
+    "limit": 1800.0,
+    "covered": 1788.0,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1747.4529999999995,
+    "silence_covered": 40.54700000000048,
+    "majority_time": 1604.5030000000002,
+    "multi_track_time": 462.25,
+    "n_multi_track": 46.0,
+    "n_short": 1.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.9637,
+   "a_track": 0.8906,
+   "comp": {
+    "n_segments": 150.0,
+    "limit": 1763.804,
+    "covered": 1493.054,
+    "music_time": 1385.823,
+    "music_covered": 1351.766,
+    "silence_covered": 141.288,
+    "majority_time": 1333.6439999999998,
+    "multi_track_time": 54.75,
+    "n_multi_track": 5.0,
+    "n_short": 11.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9816,
+   "a_track": 0.5078,
+   "comp": {
+    "n_segments": 116.0,
+    "limit": 1798.0,
+    "covered": 1110.5,
+    "music_time": 251.0970000000001,
+    "music_covered": 238.7100000000001,
+    "silence_covered": 871.79,
+    "majority_time": 238.7100000000001,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 37.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.8744,
+   "a_track": 0.7856,
+   "comp": {
+    "n_segments": 179.0,
+    "limit": 1800.0,
+    "covered": 1791.75,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1461.2100000000003,
+    "silence_covered": 330.53999999999974,
+    "majority_time": 1407.3900000000006,
+    "multi_track_time": 173.5,
+    "n_multi_track": 17.0,
+    "n_short": 6.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9961,
+   "a_track": 0.9961,
+   "comp": {
+    "n_segments": 178.0,
+    "limit": 1800.0,
+    "covered": 1782.5,
+    "music_time": 1777.154,
+    "music_covered": 1776.404,
+    "silence_covered": 6.096000000000004,
+    "majority_time": 1776.316,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9567,
+   "a_track": 0.9567,
+   "comp": {
+    "n_segments": 179.0,
+    "limit": 1800.0,
+    "covered": 1772.25,
+    "music_time": 1797.566,
+    "music_covered": 1765.906,
+    "silence_covered": 6.344000000000051,
+    "majority_time": 1725.184,
+    "multi_track_time": 111.25,
+    "n_multi_track": 11.0,
+    "n_short": 7.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.9311,
+   "a_track": 0.905,
+   "comp": {
+    "n_segments": 166.0,
+    "limit": 1800.0,
+    "covered": 1663.75,
+    "music_time": 1666.446,
+    "music_covered": 1646.6299999999999,
+    "silence_covered": 17.12000000000012,
+    "majority_time": 1521.4620000000004,
+    "multi_track_time": 256.75,
+    "n_multi_track": 25.0,
+    "n_short": 5.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.9878,
+   "a_track": 0.9522,
+   "comp": {
+    "n_segments": 171.0,
+    "limit": 1800.0,
+    "covered": 1716.5,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1638.936,
+    "silence_covered": 77.56400000000008,
+    "majority_time": 1632.776,
+    "multi_track_time": 30.0,
+    "n_multi_track": 3.0,
+    "n_short": 15.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.9383,
+   "a_track": 0.8733,
+   "comp": {
+    "n_segments": 172.0,
+    "limit": 1800.0,
+    "covered": 1753.25,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1578.2369999999999,
+    "silence_covered": 175.01300000000015,
+    "majority_time": 1564.5659999999998,
+    "multi_track_time": 54.75,
+    "n_multi_track": 5.0,
+    "n_short": 11.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9889,
+   "a_track": 0.9367,
+   "comp": {
+    "n_segments": 178.0,
+    "limit": 1800.0,
+    "covered": 1751.0,
+    "music_time": 1641.972,
+    "music_covered": 1639.282,
+    "silence_covered": 111.71800000000007,
+    "majority_time": 1639.282,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 11.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.9689,
+   "a_track": 0.9467,
+   "comp": {
+    "n_segments": 179.0,
+    "limit": 1800.0,
+    "covered": 1784.75,
+    "music_time": 1714.99,
+    "music_covered": 1712.4560000000001,
+    "silence_covered": 72.29399999999987,
+    "majority_time": 1691.2340000000002,
+    "multi_track_time": 70.0,
+    "n_multi_track": 7.0,
+    "n_short": 8.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.9313,
+   "a_track": 0.9313,
+   "comp": {
+    "n_segments": 106.0,
+    "limit": 1163.707,
+    "covered": 1037.957,
+    "music_time": 990.6300000000001,
+    "music_covered": 986.5960000000002,
+    "silence_covered": 51.360999999999876,
+    "majority_time": 961.3790000000001,
+    "multi_track_time": 87.5,
+    "n_multi_track": 8.0,
+    "n_short": 21.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9744,
+   "a_track": 0.9744,
+   "comp": {
+    "n_segments": 180.0,
+    "limit": 1800.0,
+    "covered": 1794.75,
+    "music_time": 1794.822,
+    "music_covered": 1793.822,
+    "silence_covered": 0.928000000000111,
+    "majority_time": 1748.7959999999998,
+    "multi_track_time": 150.0,
+    "n_multi_track": 15.0,
+    "n_short": 1.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.9279,
+   "a_track": 0.9172,
+   "comp": {
+    "n_segments": 172.0,
+    "limit": 1787.88,
+    "covered": 1714.38,
+    "music_time": 1666.394,
+    "music_covered": 1631.0520000000001,
+    "silence_covered": 83.32799999999997,
+    "majority_time": 1602.6260000000002,
+    "multi_track_time": 81.75,
+    "n_multi_track": 8.0,
+    "n_short": 8.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.8511,
+   "a_track": 0.808,
+   "comp": {
+    "n_segments": 95.0,
+    "limit": 973.659,
+    "covered": 940.5,
+    "music_time": 807.6450000000001,
+    "music_covered": 799.048,
+    "silence_covered": 141.452,
+    "majority_time": 762.5000000000001,
+    "multi_track_time": 107.0,
+    "n_multi_track": 10.0,
+    "n_short": 7.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.8444,
+   "a_track": 0.8444,
+   "comp": {
+    "n_segments": 179.0,
+    "limit": 1800.0,
+    "covered": 1795.5,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1659.0280000000005,
+    "silence_covered": 136.47199999999953,
+    "majority_time": 1516.709,
+    "multi_track_time": 406.0,
+    "n_multi_track": 40.0,
+    "n_short": 2.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.8622,
+   "a_track": 0.8622,
+   "comp": {
+    "n_segments": 175.0,
+    "limit": 1800.0,
+    "covered": 1756.75,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1744.5520000000001,
+    "silence_covered": 12.197999999999865,
+    "majority_time": 1540.0250000000003,
+    "multi_track_time": 622.25,
+    "n_multi_track": 59.0,
+    "n_short": 11.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9506,
+   "a_track": 0.915,
+   "comp": {
+    "n_segments": 176.0,
+    "limit": 1800.0,
+    "covered": 1742.75,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1639.646,
+    "silence_covered": 103.10400000000004,
+    "majority_time": 1624.9399999999996,
+    "multi_track_time": 50.0,
+    "n_multi_track": 5.0,
+    "n_short": 14.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.9173,
+   "a_track": 0.9024,
+   "comp": {
+    "n_segments": 167.0,
+    "limit": 1741.936,
+    "covered": 1644.436,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1533.0509999999997,
+    "silence_covered": 111.38500000000022,
+    "majority_time": 1473.8749999999998,
+    "multi_track_time": 202.0,
+    "n_multi_track": 20.0,
+    "n_short": 15.0
+   }
+  }
+ },
+ "energy": {
+  "bust-a-move": {
+   "a_empty": 0.9839,
+   "a_track": 0.9839,
+   "comp": {
+    "n_segments": 41.0,
+    "limit": 1800.0,
+    "covered": 1713.5,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 40.176000000000386,
+    "majority_time": 1673.3239999999996,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.5133,
+   "a_track": 0.5133,
+   "comp": {
+    "n_segments": 4.0,
+    "limit": 1800.0,
+    "covered": 1788.0,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1747.4529999999997,
+    "silence_covered": 40.54700000000025,
+    "majority_time": 920.6649999999997,
+    "multi_track_time": 1788.0,
+    "n_multi_track": 4.0,
+    "n_short": 0.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.9405,
+   "a_track": 0.8673,
+   "comp": {
+    "n_segments": 22.0,
+    "limit": 1763.804,
+    "covered": 1493.054,
+    "music_time": 1385.823,
+    "music_covered": 1351.766,
+    "silence_covered": 141.288,
+    "majority_time": 1293.2640000000001,
+    "multi_track_time": 589.75,
+    "n_multi_track": 5.0,
+    "n_short": 1.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9638,
+   "a_track": 0.5078,
+   "comp": {
+    "n_segments": 60.0,
+    "limit": 1798.0,
+    "covered": 1110.5,
+    "music_time": 251.0970000000001,
+    "music_covered": 238.7100000000001,
+    "silence_covered": 871.79,
+    "majority_time": 238.7100000000001,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 23.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.4533,
+   "a_track": 0.4178,
+   "comp": {
+    "n_segments": 12.0,
+    "limit": 1800.0,
+    "covered": 1791.75,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1461.2100000000003,
+    "silence_covered": 330.53999999999974,
+    "majority_time": 743.027,
+    "multi_track_time": 1699.0,
+    "n_multi_track": 9.0,
+    "n_short": 1.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9894,
+   "a_track": 0.9894,
+   "comp": {
+    "n_segments": 8.0,
+    "limit": 1800.0,
+    "covered": 1782.5,
+    "music_time": 1777.154,
+    "music_covered": 1776.404,
+    "silence_covered": 6.096000000000004,
+    "majority_time": 1764.884,
+    "multi_track_time": 492.5,
+    "n_multi_track": 1.0,
+    "n_short": 1.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.87,
+   "a_track": 0.87,
+   "comp": {
+    "n_segments": 12.0,
+    "limit": 1800.0,
+    "covered": 1772.25,
+    "music_time": 1797.566,
+    "music_covered": 1765.906,
+    "silence_covered": 6.344000000000051,
+    "majority_time": 1563.54,
+    "multi_track_time": 1240.0,
+    "n_multi_track": 7.0,
+    "n_short": 2.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.7539,
+   "a_track": 0.7278,
+   "comp": {
+    "n_segments": 12.0,
+    "limit": 1800.0,
+    "covered": 1663.75,
+    "music_time": 1666.446,
+    "music_covered": 1646.6299999999999,
+    "silence_covered": 17.12000000000012,
+    "majority_time": 1193.984,
+    "multi_track_time": 1245.75,
+    "n_multi_track": 6.0,
+    "n_short": 1.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.8422,
+   "a_track": 0.8122,
+   "comp": {
+    "n_segments": 29.0,
+    "limit": 1800.0,
+    "covered": 1716.5,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1638.936,
+    "silence_covered": 77.56400000000008,
+    "majority_time": 1381.564,
+    "multi_track_time": 843.0,
+    "n_multi_track": 4.0,
+    "n_short": 6.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.7533,
+   "a_track": 0.7533,
+   "comp": {
+    "n_segments": 33.0,
+    "limit": 1800.0,
+    "covered": 1753.25,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1578.2369999999999,
+    "silence_covered": 175.01300000000015,
+    "majority_time": 1350.2140000000002,
+    "multi_track_time": 1044.5,
+    "n_multi_track": 5.0,
+    "n_short": 2.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9444,
+   "a_track": 0.9367,
+   "comp": {
+    "n_segments": 13.0,
+    "limit": 1800.0,
+    "covered": 1751.0,
+    "music_time": 1641.972,
+    "music_covered": 1639.282,
+    "silence_covered": 111.71800000000007,
+    "majority_time": 1639.282,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 3.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.7456,
+   "a_track": 0.74,
+   "comp": {
+    "n_segments": 16.0,
+    "limit": 1800.0,
+    "covered": 1784.75,
+    "music_time": 1714.99,
+    "music_covered": 1712.4560000000001,
+    "silence_covered": 72.29399999999987,
+    "majority_time": 1318.4680000000005,
+    "multi_track_time": 1255.5,
+    "n_multi_track": 4.0,
+    "n_short": 1.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.8308,
+   "a_track": 0.8308,
+   "comp": {
+    "n_segments": 40.0,
+    "limit": 1163.707,
+    "covered": 1037.957,
+    "music_time": 990.6300000000001,
+    "music_covered": 986.5960000000002,
+    "silence_covered": 51.360999999999876,
+    "majority_time": 843.5690000000001,
+    "multi_track_time": 569.9570000000001,
+    "n_multi_track": 12.0,
+    "n_short": 11.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.5067,
+   "a_track": 0.5067,
+   "comp": {
+    "n_segments": 1.0,
+    "limit": 1800.0,
+    "covered": 1794.75,
+    "music_time": 1794.822,
+    "music_covered": 1793.822,
+    "silence_covered": 0.928000000000111,
+    "majority_time": 907.284,
+    "multi_track_time": 1794.75,
+    "n_multi_track": 1.0,
+    "n_short": 0.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.5772,
+   "a_track": 0.5772,
+   "comp": {
+    "n_segments": 13.0,
+    "limit": 1787.88,
+    "covered": 1714.38,
+    "music_time": 1666.394,
+    "music_covered": 1631.0520000000001,
+    "silence_covered": 83.32799999999997,
+    "majority_time": 995.4080000000001,
+    "multi_track_time": 1570.63,
+    "n_multi_track": 6.0,
+    "n_short": 2.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.6129,
+   "a_track": 0.6129,
+   "comp": {
+    "n_segments": 14.0,
+    "limit": 973.659,
+    "covered": 940.5,
+    "music_time": 807.6450000000001,
+    "music_covered": 799.0480000000001,
+    "silence_covered": 141.45199999999988,
+    "majority_time": 573.8600000000001,
+    "multi_track_time": 819.25,
+    "n_multi_track": 8.0,
+    "n_short": 2.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.2194,
+   "a_track": 0.2194,
+   "comp": {
+    "n_segments": 5.0,
+    "limit": 1800.0,
+    "covered": 1795.5,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1659.0280000000005,
+    "silence_covered": 136.47199999999953,
+    "majority_time": 391.7669999999998,
+    "multi_track_time": 1795.5,
+    "n_multi_track": 5.0,
+    "n_short": 1.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.6861,
+   "a_track": 0.6861,
+   "comp": {
+    "n_segments": 28.0,
+    "limit": 1800.0,
+    "covered": 1756.75,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1744.552,
+    "silence_covered": 12.198000000000093,
+    "majority_time": 1221.6889999999999,
+    "multi_track_time": 1731.0,
+    "n_multi_track": 25.0,
+    "n_short": 3.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.7206,
+   "a_track": 0.7161,
+   "comp": {
+    "n_segments": 25.0,
+    "limit": 1800.0,
+    "covered": 1742.75,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1639.6459999999997,
+    "silence_covered": 103.10400000000027,
+    "majority_time": 1267.1379999999997,
+    "multi_track_time": 1078.75,
+    "n_multi_track": 5.0,
+    "n_short": 4.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.7847,
+   "a_track": 0.7813,
+   "comp": {
+    "n_segments": 21.0,
+    "limit": 1741.936,
+    "covered": 1644.436,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1533.051,
+    "silence_covered": 111.38499999999999,
+    "majority_time": 1263.7440000000001,
+    "multi_track_time": 929.5,
+    "n_multi_track": 9.0,
+    "n_short": 2.0
+   }
+  }
+ },
+ "self_similarity": {
+  "bust-a-move": {
+   "a_empty": 0.9494,
+   "a_track": 0.9456,
+   "comp": {
+    "n_segments": 96.0,
+    "limit": 1800.0,
+    "covered": 1621.9868253968255,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1598.8138253968255,
+    "silence_covered": 23.173000000000002,
+    "majority_time": 1598.8138253968255,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 32.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.8339,
+   "a_track": 0.8294,
+   "comp": {
+    "n_segments": 28.0,
+    "limit": 1800.0,
+    "covered": 1781.2093197278912,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1745.0033174603172,
+    "silence_covered": 36.20600226757392,
+    "majority_time": 1484.022333333333,
+    "multi_track_time": 1330.4456689342403,
+    "n_multi_track": 20.0,
+    "n_short": 6.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.932,
+   "a_track": 0.8634,
+   "comp": {
+    "n_segments": 91.0,
+    "limit": 1763.804,
+    "covered": 1423.1689795918371,
+    "music_time": 1385.823,
+    "music_covered": 1293.48358276644,
+    "silence_covered": 129.68539682539722,
+    "majority_time": 1279.0245419501136,
+    "multi_track_time": 72.81777777777782,
+    "n_multi_track": 3.0,
+    "n_short": 46.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9816,
+   "a_track": 0.5089,
+   "comp": {
+    "n_segments": 63.0,
+    "limit": 1798.0,
+    "covered": 1086.8755555555556,
+    "music_time": 251.0970000000001,
+    "music_covered": 226.40611337868478,
+    "silence_covered": 860.4694421768709,
+    "majority_time": 226.40611337868478,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 23.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.7544,
+   "a_track": 0.6872,
+   "comp": {
+    "n_segments": 61.0,
+    "limit": 1800.0,
+    "covered": 1788.048367346939,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1459.1277210884357,
+    "silence_covered": 328.9206462585032,
+    "majority_time": 1227.9034784580501,
+    "multi_track_time": 993.3236281179138,
+    "n_multi_track": 14.0,
+    "n_short": 24.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9833,
+   "a_track": 0.9833,
+   "comp": {
+    "n_segments": 58.0,
+    "limit": 1800.0,
+    "covered": 1770.7115873015873,
+    "music_time": 1777.154,
+    "music_covered": 1764.7995873015873,
+    "silence_covered": 5.912000000000035,
+    "majority_time": 1753.2795873015873,
+    "multi_track_time": 492.5,
+    "n_multi_track": 1.0,
+    "n_short": 24.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9194,
+   "a_track": 0.9194,
+   "comp": {
+    "n_segments": 35.0,
+    "limit": 1800.0,
+    "covered": 1707.6773922902491,
+    "music_time": 1797.566,
+    "music_covered": 1706.3312698412694,
+    "silence_covered": 1.3461224489797132,
+    "majority_time": 1650.2604671201814,
+    "multi_track_time": 728.325736961451,
+    "n_multi_track": 7.0,
+    "n_short": 11.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.8767,
+   "a_track": 0.8506,
+   "comp": {
+    "n_segments": 81.0,
+    "limit": 1800.0,
+    "covered": 1642.342290249433,
+    "music_time": 1666.446,
+    "music_covered": 1633.7602222222222,
+    "silence_covered": 8.58206802721088,
+    "majority_time": 1406.2990566893427,
+    "multi_track_time": 615.9581859410431,
+    "n_multi_track": 18.0,
+    "n_short": 28.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.9456,
+   "a_track": 0.9156,
+   "comp": {
+    "n_segments": 80.0,
+    "limit": 1800.0,
+    "covered": 1688.992448979592,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1619.0164489795918,
+    "silence_covered": 69.97600000000011,
+    "majority_time": 1561.5169342403626,
+    "multi_track_time": 332.0835147392291,
+    "n_multi_track": 4.0,
+    "n_short": 34.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.84,
+   "a_track": 0.7972,
+   "comp": {
+    "n_segments": 72.0,
+    "limit": 1800.0,
+    "covered": 1688.6684580498866,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1518.7514580498867,
+    "silence_covered": 169.91699999999992,
+    "majority_time": 1423.58616553288,
+    "multi_track_time": 298.712925170068,
+    "n_multi_track": 6.0,
+    "n_short": 11.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.8733,
+   "a_track": 0.85,
+   "comp": {
+    "n_segments": 67.0,
+    "limit": 1800.0,
+    "covered": 1589.188775510204,
+    "music_time": 1641.972,
+    "music_covered": 1480.976879818594,
+    "silence_covered": 108.21189569161015,
+    "majority_time": 1480.976879818594,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 34.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.9261,
+   "a_track": 0.9261,
+   "comp": {
+    "n_segments": 123.0,
+    "limit": 1800.0,
+    "covered": 1703.6477777777775,
+    "music_time": 1714.99,
+    "music_covered": 1657.1502721088432,
+    "silence_covered": 46.49750566893431,
+    "majority_time": 1627.8544444444444,
+    "multi_track_time": 84.89215419501141,
+    "n_multi_track": 3.0,
+    "n_short": 59.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.8711,
+   "a_track": 0.8711,
+   "comp": {
+    "n_segments": 80.0,
+    "limit": 1163.707,
+    "covered": 958.3494489795922,
+    "music_time": 990.6300000000001,
+    "music_covered": 921.4348684807263,
+    "silence_covered": 36.91458049886592,
+    "majority_time": 876.1773764172342,
+    "multi_track_time": 210.14707482993208,
+    "n_multi_track": 11.0,
+    "n_short": 48.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9256,
+   "a_track": 0.9256,
+   "comp": {
+    "n_segments": 99.0,
+    "limit": 1800.0,
+    "covered": 1788.9450113378687,
+    "music_time": 1794.822,
+    "music_covered": 1788.0170113378686,
+    "silence_covered": 0.928000000000111,
+    "majority_time": 1662.360113378685,
+    "multi_track_time": 487.9441269841271,
+    "n_multi_track": 8.0,
+    "n_short": 39.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.693,
+   "a_track": 0.693,
+   "comp": {
+    "n_segments": 22.0,
+    "limit": 1787.88,
+    "covered": 1697.1563038548754,
+    "music_time": 1666.394,
+    "music_covered": 1621.6189160997733,
+    "silence_covered": 75.53738775510215,
+    "majority_time": 1194.3784308390025,
+    "multi_track_time": 1307.2665986394557,
+    "n_multi_track": 7.0,
+    "n_short": 7.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.7854,
+   "a_track": 0.7854,
+   "comp": {
+    "n_segments": 20.0,
+    "limit": 973.659,
+    "covered": 931.1126757369615,
+    "music_time": 807.6450000000001,
+    "music_covered": 799.0480000000001,
+    "silence_covered": 132.06467573696136,
+    "majority_time": 732.7967369614514,
+    "multi_track_time": 685.4090022675736,
+    "n_multi_track": 10.0,
+    "n_short": 2.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.7456,
+   "a_track": 0.7378,
+   "comp": {
+    "n_segments": 76.0,
+    "limit": 1800.0,
+    "covered": 1764.02462585034,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1628.598848072563,
+    "silence_covered": 135.42577777777706,
+    "majority_time": 1323.0786507936518,
+    "multi_track_time": 989.322358276644,
+    "n_multi_track": 32.0,
+    "n_short": 26.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.7483,
+   "a_track": 0.7483,
+   "comp": {
+    "n_segments": 77.0,
+    "limit": 1800.0,
+    "covered": 1627.3969387755103,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1626.343351473923,
+    "silence_covered": 1.053587301587413,
+    "majority_time": 1320.0990861678006,
+    "multi_track_time": 1093.9503854875286,
+    "n_multi_track": 27.0,
+    "n_short": 39.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9122,
+   "a_track": 0.9006,
+   "comp": {
+    "n_segments": 86.0,
+    "limit": 1800.0,
+    "covered": 1715.9224716553288,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1618.9838684807255,
+    "silence_covered": 96.93860317460326,
+    "majority_time": 1591.2460907029474,
+    "multi_track_time": 78.62276643990947,
+    "n_multi_track": 3.0,
+    "n_short": 32.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.9145,
+   "a_track": 0.9145,
+   "comp": {
+    "n_segments": 83.0,
+    "limit": 1741.936,
+    "covered": 1564.6545487528344,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1504.1832108843537,
+    "silence_covered": 60.47133786848076,
+    "majority_time": 1452.9572131519278,
+    "multi_track_time": 292.98253968253994,
+    "n_multi_track": 9.0,
+    "n_short": 39.0
+   }
+  }
+ },
+ "self_similarity_round2_best": {
+  "bust-a-move": {
+   "a_empty": 0.9922,
+   "a_track": 0.9922,
+   "comp": {
+    "n_segments": 43.0,
+    "limit": 1800.0,
+    "covered": 1682.8440362811791,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1668.7467278911563,
+    "silence_covered": 14.097308390022818,
+    "majority_time": 1668.7467278911563,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 4.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 0.845,
+   "a_track": 0.845,
+   "comp": {
+    "n_segments": 26.0,
+    "limit": 1800.0,
+    "covered": 1787.7615419501135,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1749.214541950113,
+    "silence_covered": 38.54700000000048,
+    "majority_time": 1515.4333287981856,
+    "multi_track_time": 1485.5131746031748,
+    "n_multi_track": 12.0,
+    "n_short": 6.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 0.9632,
+   "a_track": 0.8889,
+   "comp": {
+    "n_segments": 57.0,
+    "limit": 1763.804,
+    "covered": 1485.176970521542,
+    "music_time": 1385.823,
+    "music_covered": 1350.7693628117916,
+    "silence_covered": 134.40760770975044,
+    "majority_time": 1325.914575963719,
+    "multi_track_time": 156.88503401360526,
+    "n_multi_track": 4.0,
+    "n_short": 13.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 0.9633,
+   "a_track": 0.4683,
+   "comp": {
+    "n_segments": 94.0,
+    "limit": 1798.0,
+    "covered": 1170.1638321995463,
+    "music_time": 251.0970000000001,
+    "music_covered": 233.0523945578231,
+    "silence_covered": 937.1114376417231,
+    "majority_time": 233.0523945578231,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 60.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 0.8233,
+   "a_track": 0.7489,
+   "comp": {
+    "n_segments": 55.0,
+    "limit": 1800.0,
+    "covered": 1779.4474603174604,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1456.2790748299321,
+    "silence_covered": 323.1683854875282,
+    "majority_time": 1333.7040589569162,
+    "multi_track_time": 653.2207482993196,
+    "n_multi_track": 13.0,
+    "n_short": 17.0
+   }
+  },
+  "doom": {
+   "a_empty": 0.9928,
+   "a_track": 0.9928,
+   "comp": {
+    "n_segments": 41.0,
+    "limit": 1800.0,
+    "covered": 1774.8598412698414,
+    "music_time": 1777.154,
+    "music_covered": 1769.697841269841,
+    "silence_covered": 5.162000000000262,
+    "majority_time": 1768.4761814058954,
+    "multi_track_time": 79.18004535147406,
+    "n_multi_track": 1.0,
+    "n_short": 11.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 0.9689,
+   "a_track": 0.9661,
+   "comp": {
+    "n_segments": 47.0,
+    "limit": 1800.0,
+    "covered": 1781.728843537415,
+    "music_time": 1797.566,
+    "music_covered": 1780.9988435374148,
+    "silence_covered": 0.7300000000002456,
+    "majority_time": 1737.9979365079366,
+    "multi_track_time": 207.7087981859409,
+    "n_multi_track": 10.0,
+    "n_short": 30.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 0.8783,
+   "a_track": 0.8511,
+   "comp": {
+    "n_segments": 26.0,
+    "limit": 1800.0,
+    "covered": 1653.6419501133787,
+    "music_time": 1666.446,
+    "music_covered": 1639.8814739229024,
+    "silence_covered": 13.76047619047631,
+    "majority_time": 1416.2686575963723,
+    "multi_track_time": 713.7968707482994,
+    "n_multi_track": 7.0,
+    "n_short": 8.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 0.9578,
+   "a_track": 0.9233,
+   "comp": {
+    "n_segments": 63.0,
+    "limit": 1800.0,
+    "covered": 1700.69873015873,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1617.7587301587303,
+    "silence_covered": 82.93999999999983,
+    "majority_time": 1584.6692743764172,
+    "multi_track_time": 87.86317460317457,
+    "n_multi_track": 3.0,
+    "n_short": 22.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 0.8178,
+   "a_track": 0.7817,
+   "comp": {
+    "n_segments": 76.0,
+    "limit": 1800.0,
+    "covered": 1725.6790702947847,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1552.8651995464852,
+    "silence_covered": 172.81387074829945,
+    "majority_time": 1394.2200430839005,
+    "multi_track_time": 562.0711337868481,
+    "n_multi_track": 9.0,
+    "n_short": 25.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 0.9389,
+   "a_track": 0.9278,
+   "comp": {
+    "n_segments": 24.0,
+    "limit": 1800.0,
+    "covered": 1740.058798185941,
+    "music_time": 1641.972,
+    "music_covered": 1627.6431292517007,
+    "silence_covered": 112.41566893424033,
+    "majority_time": 1627.6431292517007,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 8.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 0.8844,
+   "a_track": 0.8711,
+   "comp": {
+    "n_segments": 26.0,
+    "limit": 1800.0,
+    "covered": 1771.3778004535147,
+    "music_time": 1714.99,
+    "music_covered": 1702.869800453515,
+    "silence_covered": 68.50799999999981,
+    "majority_time": 1551.8900090702948,
+    "multi_track_time": 1004.3904308390023,
+    "n_multi_track": 6.0,
+    "n_short": 3.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 0.9459,
+   "a_track": 0.9459,
+   "comp": {
+    "n_segments": 63.0,
+    "limit": 1163.707,
+    "covered": 1006.4439682539684,
+    "music_time": 990.6300000000001,
+    "music_covered": 978.5309682539686,
+    "silence_covered": 27.912999999999784,
+    "majority_time": 950.1069705215422,
+    "multi_track_time": 155.82981859410427,
+    "n_multi_track": 7.0,
+    "n_short": 28.0
+   }
+  },
+  "simcity": {
+   "a_empty": 0.9572,
+   "a_track": 0.9572,
+   "comp": {
+    "n_segments": 12.0,
+    "limit": 1800.0,
+    "covered": 1794.5,
+    "music_time": 1794.822,
+    "music_covered": 1793.572,
+    "silence_covered": 0.928000000000111,
+    "majority_time": 1717.1374693877551,
+    "multi_track_time": 1272.4999546485262,
+    "n_multi_track": 4.0,
+    "n_short": 1.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 0.8826,
+   "a_track": 0.8719,
+   "comp": {
+    "n_segments": 45.0,
+    "limit": 1787.88,
+    "covered": 1721.3982086167803,
+    "music_time": 1666.394,
+    "music_covered": 1637.7362086167802,
+    "silence_covered": 83.66200000000003,
+    "majority_time": 1521.9518231292518,
+    "multi_track_time": 543.0218594104309,
+    "n_multi_track": 6.0,
+    "n_short": 17.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 0.8768,
+   "a_track": 0.8193,
+   "comp": {
+    "n_segments": 42.0,
+    "limit": 973.659,
+    "covered": 941.2973469387755,
+    "music_time": 807.6450000000001,
+    "music_covered": 796.8463469387757,
+    "silence_covered": 144.4509999999998,
+    "majority_time": 780.0971020408164,
+    "multi_track_time": 149.31732426303859,
+    "n_multi_track": 4.0,
+    "n_short": 22.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 0.7467,
+   "a_track": 0.7256,
+   "comp": {
+    "n_segments": 48.0,
+    "limit": 1800.0,
+    "covered": 1792.25,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1657.5280000000007,
+    "silence_covered": 134.7219999999993,
+    "majority_time": 1301.4113809523815,
+    "multi_track_time": 1445.7808163265306,
+    "n_multi_track": 28.0,
+    "n_short": 13.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 0.7967,
+   "a_track": 0.7967,
+   "comp": {
+    "n_segments": 75.0,
+    "limit": 1800.0,
+    "covered": 1709.9508390022677,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1700.9948117913834,
+    "silence_covered": 8.956027210884258,
+    "majority_time": 1420.8040566893428,
+    "multi_track_time": 931.3804308390022,
+    "n_multi_track": 30.0,
+    "n_short": 37.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 0.9322,
+   "a_track": 0.9089,
+   "comp": {
+    "n_segments": 69.0,
+    "limit": 1800.0,
+    "covered": 1730.022993197279,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1626.5051247165532,
+    "silence_covered": 103.51786848072584,
+    "majority_time": 1617.1362721088435,
+    "multi_track_time": 74.58249433106585,
+    "n_multi_track": 2.0,
+    "n_short": 16.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 0.8967,
+   "a_track": 0.872,
+   "comp": {
+    "n_segments": 72.0,
+    "limit": 1741.936,
+    "covered": 1646.0453197278912,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1517.7209750566892,
+    "silence_covered": 128.32434467120197,
+    "majority_time": 1444.2975691609981,
+    "multi_track_time": 292.71074829931956,
+    "n_multi_track": 6.0,
+    "n_short": 39.0
+   }
+  }
+ },
+ "ground_truth": {
+  "bust-a-move": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 41.0,
+    "limit": 1800.0,
+    "covered": 1673.3239999999996,
+    "music_time": 1673.3239999999996,
+    "music_covered": 1673.3239999999996,
+    "silence_covered": 0.0,
+    "majority_time": 1673.3239999999996,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 3.0
+   }
+  },
+  "capcoms-soccer-shootout": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 77.0,
+    "limit": 1800.0,
+    "covered": 1752.7159999999997,
+    "music_time": 1752.7159999999997,
+    "music_covered": 1755.9559999999997,
+    "silence_covered": -3.240000000000009,
+    "majority_time": 1752.7159999999997,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 52.0
+   }
+  },
+  "chrono-trigger": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 26.0,
+    "limit": 1763.804,
+    "covered": 1385.823,
+    "music_time": 1385.823,
+    "music_covered": 1386.6270000000002,
+    "silence_covered": -0.8040000000000873,
+    "majority_time": 1385.823,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 9.0
+   }
+  },
+  "clock-tower": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 9.0,
+    "limit": 1798.0,
+    "covered": 251.0970000000001,
+    "music_time": 251.0970000000001,
+    "music_covered": 251.0970000000001,
+    "silence_covered": 0.0,
+    "majority_time": 251.0970000000001,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "donkey-kong-country": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 47.0,
+    "limit": 1800.0,
+    "covered": 1462.6620000000003,
+    "music_time": 1462.6620000000003,
+    "music_covered": 1462.6620000000003,
+    "silence_covered": 0.0,
+    "majority_time": 1462.6620000000003,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 13.0
+   }
+  },
+  "doom": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 9.0,
+    "limit": 1800.0,
+    "covered": 1777.154,
+    "music_time": 1777.154,
+    "music_covered": 1777.154,
+    "silence_covered": 0.0,
+    "majority_time": 1777.154,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "f-zero": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 28.0,
+    "limit": 1800.0,
+    "covered": 1797.566,
+    "music_time": 1797.566,
+    "music_covered": 1830.426,
+    "silence_covered": -32.8599999999999,
+    "majority_time": 1797.566,
+    "multi_track_time": 338.88,
+    "n_multi_track": 3.0,
+    "n_short": 15.0
+   }
+  },
+  "final-fantasy-iv": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 42.0,
+    "limit": 1800.0,
+    "covered": 1666.446,
+    "music_time": 1666.446,
+    "music_covered": 1775.1859999999997,
+    "silence_covered": -108.73999999999978,
+    "majority_time": 1666.446,
+    "multi_track_time": 426.694,
+    "n_multi_track": 2.0,
+    "n_short": 17.0
+   }
+  },
+  "front-mission-gun-hazard": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 29.0,
+    "limit": 1800.0,
+    "covered": 1642.4519999999998,
+    "music_time": 1642.4519999999998,
+    "music_covered": 1643.3159999999998,
+    "silence_covered": -0.8640000000000327,
+    "majority_time": 1642.4519999999998,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "harvest-moon": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 20.0,
+    "limit": 1800.0,
+    "covered": 1618.3549999999998,
+    "music_time": 1618.3549999999998,
+    "music_covered": 1618.3549999999998,
+    "silence_covered": 0.0,
+    "majority_time": 1618.3549999999998,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 6.0
+   }
+  },
+  "jurassic-park": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 9.0,
+    "limit": 1800.0,
+    "covered": 1641.972,
+    "music_time": 1641.972,
+    "music_covered": 1641.972,
+    "silence_covered": 0.0,
+    "majority_time": 1641.972,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 0.0
+   }
+  },
+  "legend-of-zelda-the-a-link-to-the-past": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 22.0,
+    "limit": 1800.0,
+    "covered": 1714.99,
+    "music_time": 1714.99,
+    "music_covered": 1714.99,
+    "silence_covered": 0.0,
+    "majority_time": 1714.99,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "mortal-kombat": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 55.0,
+    "limit": 1163.707,
+    "covered": 990.6300000000001,
+    "music_time": 990.6300000000001,
+    "music_covered": 992.0400000000004,
+    "silence_covered": -1.4100000000003092,
+    "majority_time": 990.6300000000001,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 12.0
+   }
+  },
+  "simcity": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 21.0,
+    "limit": 1800.0,
+    "covered": 1794.822,
+    "music_time": 1794.822,
+    "music_covered": 1794.822,
+    "silence_covered": 0.0,
+    "majority_time": 1794.822,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 9.0
+   }
+  },
+  "star-fox": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 29.0,
+    "limit": 1787.88,
+    "covered": 1666.394,
+    "music_time": 1666.394,
+    "music_covered": 1666.394,
+    "silence_covered": 0.0,
+    "majority_time": 1666.394,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 5.0
+   }
+  },
+  "street-fighter-ii": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 41.0,
+    "limit": 973.659,
+    "covered": 807.6450000000001,
+    "music_time": 807.6450000000001,
+    "music_covered": 807.6550000000001,
+    "silence_covered": -0.009999999999990905,
+    "majority_time": 807.6450000000001,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 14.0
+   }
+  },
+  "super-mario-kart": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 76.0,
+    "limit": 1800.0,
+    "covered": 1659.0280000000005,
+    "music_time": 1659.0280000000005,
+    "music_covered": 1680.2920000000006,
+    "silence_covered": -21.264000000000124,
+    "majority_time": 1659.0280000000005,
+    "multi_track_time": 114.02400000000002,
+    "n_multi_track": 6.0,
+    "n_short": 32.0
+   }
+  },
+  "super-mario-world": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 97.0,
+    "limit": 1800.0,
+    "covered": 1773.3179999999998,
+    "music_time": 1773.3179999999998,
+    "music_covered": 1788.8899999999996,
+    "silence_covered": -15.571999999999889,
+    "majority_time": 1785.3179999999998,
+    "multi_track_time": 94.95199999999988,
+    "n_multi_track": 2.0,
+    "n_short": 40.0
+   }
+  },
+  "super-metroid": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 21.0,
+    "limit": 1800.0,
+    "covered": 1676.0559999999998,
+    "music_time": 1676.0559999999998,
+    "music_covered": 1676.0559999999998,
+    "silence_covered": 0.0,
+    "majority_time": 1676.0559999999998,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 2.0
+   }
+  },
+  "tetris-attack": {
+   "a_empty": 1.0,
+   "a_track": 1.0,
+   "comp": {
+    "n_segments": 46.0,
+    "limit": 1741.936,
+    "covered": 1536.7839999999999,
+    "music_time": 1536.7839999999999,
+    "music_covered": 1538.6840000000004,
+    "silence_covered": -1.9000000000005457,
+    "majority_time": 1536.7839999999999,
+    "multi_track_time": 0.0,
+    "n_multi_track": 0.0,
+    "n_short": 11.0
+   }
+  }
+ }
+}
