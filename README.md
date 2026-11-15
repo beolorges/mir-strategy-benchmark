@@ -414,6 +414,7 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 <!-- mirbench:results:pipeline -->
 | Segmentador | Identificador | Sep. fontes | frame_accuracy |
 |---|---|---|---|
+| `gated_grid` | `nmfp` | - | 0.717 |
 | `fixed_grid` | `nmfp` | - | 0.664 |
 | `self_similarity` | `nmfp` | - | 0.656 |
 | `self_similarity` | `dejavu_tuned` | - | 0.588 |
@@ -437,6 +438,8 @@ A pasta `runs/` guarda o **detalhe por segmento** (`gt`, `pred`, `correct`, `con
 <!-- /mirbench:results:pipeline -->
 
 O segmentador pesa mais que o identificador. Com a grade cega de 10 s (`fixed_grid`), o `nmfp` acerta o rótulo em **66,5%** do tempo (`frame_accuracy`) e **70,2%** dos trechos (`majority_vote_accuracy`); com o `self_similarity`, em **65,7%** e **72,3%**; com o `energy`, em 48,1% e 55,8%. O `self_similarity` e a grade são equivalentes (−0,008 de `frame_accuracy`, IC 95% de −0,07 a +0,06; +0,021 de `majority_vote_accuracy`, de −0,007 a +0,049), e ambos superam o `energy` (+0,18 de `frame_accuracy` nos dois casos; IC 95% de +0,10 a +0,26 para o `self_similarity`). A grade supera o `energy` por +0,18 de `frame_accuracy` (IC 95% de +0,07 a +0,31; melhor em 14 dos 20 itens) e +0,14 de `majority_vote_accuracy` (+0,05 a +0,26). Sobre o `self_similarity`, o `nmfp` supera o `dejavu_tuned` por +0,069 de `frame_accuracy` (IC 95% de −0,005 a +0,15, no limite) e +0,097 de `majority_vote_accuracy` (+0,02 a +0,19). O `nmfp` supera o `dejavu_tuned` sobre a grade por +0,085 de `frame_accuracy` (IC 95% de +0,02 a +0,17; 13 itens a favor, 7 contra) e +0,088 de `majority_vote_accuracy` (+0,02 a +0,18), mas **não** sobre o `energy` (+0,001, de −0,07 a +0,07, em `frame_accuracy`; +0,010, de −0,12 a +0,10, em `majority_vote_accuracy`): quando a segmentação erra muito, o ganho do identificador desaparece. Sobre o `chroma`, o `nmfp` ganha +0,48 com a grade (nos 20 itens), +0,27 com o `self_similarity` (+0,20 a +0,34) e +0,09 com o `energy` (+0,03 a +0,16): a correlação cromática precisa de janelas longas e desaba com os 10 s da grade (18,5%). As duas métricas do `nmfp` foram calculadas a partir de uma única identificação por item.
+
+**`gated_grid` (grade só dentro das regiões de música).** Com o `nmfp`, `frame_accuracy` de 0,717 contra 0,664 da `fixed_grid` (+0,053, IC 95% da diferença pareada de +0,020 a +0,097; melhor em 14 dos 20 itens, pior em 5) e 0,656 do `self_similarity` (+0,061, de +0,027 a +0,099). O ganho vem de não rotular o tempo sem música: o teto com classificador perfeito sobe de 0,841 para 0,889 (`experiments/segmentation_ablation/results/ceiling_table.md`). O `clock-tower`, em que 86% do tempo não tem música anotada, contribui com +0,374; sem ele a diferença média é ≈ +0,037. Descartar janelas de baixa confiança **não** melhora a `frame_accuracy` (validação deixando um item de fora: −0,016, IC 95% de −0,048 a +0,000): a confiança do `nmfp` separa mal as janelas sem música (AUC 0,76) e só aumenta a precisão do que sobra (0,705 → 0,746 ao descartar 10% do tempo, com 91% da música retida; ver `experiments/segmentation_ablation/results/confidence_discard_gated_grid_nmfp.md`).
 
 O resultado não é uniforme entre os itens. A grade rotula **toda** janela de 10 s com alguma faixa e não tem como dizer "aqui não há música": em `clock-tower` (jogo de horror, música esparsa; 9 trechos no ground truth) ela fica em 0,13 de `frame_accuracy` com o `nmfp`, contra 0,51 do `energy`, que detecta o silêncio. Já o `energy` sub-segmenta vários itens, e o pipeline atribui **um rótulo por segmento**, de modo que um segmento longo que cobre várias faixas erra todas menos uma: `simcity` (1 segmento contra 21 no ground truth) fica em 0,03 com o `energy` e 0,90 com a grade; `super-mario-kart` (5 contra 76), em 0,05 e 0,81. Por isso a F1 de fronteiras não prediz o desempenho de ponta a ponta. Com o `dejavu_tuned`, o `self_similarity` (1.398 segmentos) fica em 58,8% — indistinguível da grade cega (+0,009, IC 95% de −0,05 a +0,07) e 0,11 acima do `energy` (+0,04 a +0,18) — e, com o `chroma`, em 39,1%, equivalente ao `energy` (+0,003) e **0,21 acima da grade** (+0,16 a +0,26). O `music_events` ainda não foi medido no pipeline.
 
@@ -514,7 +517,9 @@ python -m experiments.segmentation_ablation.run check --dataset ./dataset
 python -m experiments.segmentation_ablation.run grid --dataset ./dataset [--round 2]
 # 4. Tetos com classificador perfeito por segmentador (A*_∅ e A*_C), composição dos trechos e razão pipeline/teto
 python -m experiments.segmentation_ablation.ceiling_table --dataset ./dataset [--include-round2]
-# 5. Pipeline ponta a ponta com a melhor configuração da rodada 2 (precisa das variáveis MIRBENCH_NMFP_*)
+# 5. Simula o descarte de janelas de baixa confiança sobre o detalhe por trecho de um pipeline (runs/<seg>_<id>.json)
+python -m experiments.segmentation_ablation.confidence_discard --dataset ./dataset --detail runs/gated_grid_nmfp.json
+# 6. Pipeline ponta a ponta com a melhor configuração da rodada 2 (precisa das variáveis MIRBENCH_NMFP_*)
 python -m experiments.segmentation_ablation.pipeline_check run --dataset ./dataset
 python -m experiments.segmentation_ablation.pipeline_check report --dataset ./dataset
 ```
