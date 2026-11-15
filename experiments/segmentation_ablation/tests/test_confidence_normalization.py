@@ -1,0 +1,91 @@
+import numpy as np
+import pytest
+
+from experiments.segmentation_ablation import confidence_normalization as cn
+from mirbench.benchmark.pipeline import selective_stats
+
+GT = [(0.0, 10.0, "a"), (10.0, 20.0, "b")]  # 20-30 s sem música
+LIMIT = 30.0
+SEGS = [
+    {"start_time": 0.0, "end_time": 10.0, "pred": "a", "confidence": 0.9},
+    {"start_time": 10.0, "end_time": 20.0, "pred": "x", "confidence": 0.3},
+    {"start_time": 20.0, "end_time": 30.0, "pred": "a", "confidence": 0.1},
+]
+DUR = np.array([10.0, 10.0, 10.0])
+
+
+def test_minmax_maps_item_range_to_unit_interval():
+    out = cn.normalize(np.array([0.2, 0.5, 0.8]), DUR, "minmax")
+    assert out.tolist() == pytest.approx([0.0, 0.5, 1.0])
+
+
+def test_minmax_constant_item_is_kept_entirely():
+    assert cn.normalize(np.array([0.4, 0.4]), np.array([1.0, 1.0]), "minmax").tolist() == [1.0, 1.0]
+
+
+def test_robust_clips_outliers_before_scaling():
+    conf = np.concatenate([[0.0], np.linspace(0.4, 0.6, 98), [1.0]])
+    out = cn.normalize(conf, np.ones(100), "robust")
+    assert out.min() == 0.0 and out.max() == 1.0
+    assert (out == 0.0).sum() > 1 and (out == 1.0).sum() > 1  # as pontas foram aparadas
+
+
+def test_rank_is_the_share_of_time_with_lower_confidence():
+    out = cn.normalize(np.array([0.1, 0.5, 0.9, 0.9]), np.array([10.0, 10.0, 5.0, 5.0]), "rank")
+    assert out.tolist() == pytest.approx([0.0, 10 / 30, 20 / 30, 20 / 30])
+
+
+def test_raw_is_unchanged_and_unknown_mode_raises():
+    c = np.array([0.1, 0.2])
+    assert cn.normalize(c, DUR[:2], "raw").tolist() == c.tolist()
+    with pytest.raises(ValueError):
+        cn.normalize(c, DUR[:2], "zscore")
+
+
+@pytest.mark.parametrize("threshold", [0.0, 0.2, 0.5, 0.95])
+def test_window_table_matches_selective_stats(threshold):
+    table = cn.window_table(GT, SEGS, LIMIT)
+    keep = np.array([s["confidence"] >= threshold for s in SEGS])
+    got = cn.stats_for_keep(table, keep)
+    triples = [(s["start_time"], s["end_time"], s["pred"], s["confidence"]) for s in SEGS]
+    ref = selective_stats(GT, triples, 1.0, LIMIT, threshold)
+    assert got["retained_frames"] == ref["retained_frames"]
+    assert got["retained_hits"] == ref["retained_hits"]
+    assert got["frame_accuracy"] == pytest.approx(ref["frame_accuracy"])
+    assert got["loss_rate"] == pytest.approx(ref["loss_rate"])
+    if ref["music_coverage"] is not None:
+        assert got["music_coverage"] == pytest.approx(ref["music_coverage"])
+
+
+def _toy():
+    """Dois itens com escalas diferentes: no B todas as confianças são baixas, mas a ordem é a certa."""
+    gt = {"A": GT, "B": GT}
+    segs_b = [dict(s, confidence=c) for s, c in zip(SEGS, (0.25, 0.12, 0.10))]
+    return gt, {"A": {"effective_limit_sec": LIMIT, "segments": SEGS}, "B": {"effective_limit_sec": LIMIT, "segments": segs_b}}
+
+
+def test_normalization_rescues_the_low_scale_item():
+    gt, detail = _toy()
+    curves = cn.build_curves(gt, detail, thresholds=(0.0, 0.3))
+    raw_loss_b = curves["raw"]["per_item_loss"][1][1]
+    minmax_loss_b = curves["minmax"]["per_item_loss"][1][1]
+    assert raw_loss_b == pytest.approx(1.0)       # com limiar 0,3 cru, o item B perde tudo
+    assert minmax_loss_b < 1.0                    # normalizado, o melhor trecho do B sobrevive
+
+
+def test_accuracy_at_loss_interpolates_along_the_curve():
+    thresholds = np.array([0.0, 0.5, 1.0])
+    retained = np.array([100.0, 60.0, 20.0])
+    hits = np.array([50.0, 36.0, 16.0])
+    acc = cn.accuracy_at_loss(retained, hits, 100.0, thresholds, 0.2)
+    assert acc == pytest.approx(0.5 + (0.6 - 0.5) * (0.2 / 0.4))   # perda 0,2 fica entre os dois primeiros pontos
+
+
+def test_report_is_built_and_encodable():
+    gt, detail = _toy()
+    gt = {f"i{k}": GT for k in range(4)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGS} for k in range(4)}
+    res = cn.run_ablation(gt, detail, n_boot=50, seed=0)
+    text = cn.build_report("toy", res)
+    assert "min-max" in text and "mesma perda" in text
+    text.encode("utf-8")
