@@ -53,6 +53,9 @@ experiments/             pesquisa fora do pacote (não registra métodos, não a
 - Nenhuma estratégia de pós-processamento (merge de trechos, confidence-guided merge,
   same-label merge, sandwich merge) deve ser adicionada — decisão explícita do escopo
   deste projeto.
+- Abstenção por confiança **não é** pós-processamento de segmentos: `--min-confidence` (com `--metric majority`
+  ou `selective`) só **descarta** trechos inteiros na hora de medir; fronteiras, rótulos e ordem dos demais não
+  mudam e nada é fundido. `identify` continua devolvendo todos os trechos.
 - `bench-identification` roda sobre as fronteiras do **ground truth**, não sobre a saída
   de um segmentador — é isso que isola a métrica de classificação da de segmentação.
 
@@ -115,7 +118,13 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   — por trecho *previsto*, acerta se o rótulo bate com o do ground truth que **mais
   tempo** ocupa dentro daquele trecho (soma de sobreposição via `majority_gt_label`,
   não ponto central — divergem quando há 2+ fronteiras de GT dentro de um mesmo
-  trecho previsto). Por padrão todo trecho previsto conta (`unknown` = erro); `--min-confidence X` (só com `majority`) transforma `unknown` e `confidence < X` em abstenções e o JSON registra `coverage`, `min_confidence` e `mean_coverage` — sempre reportar a cobertura junto da acurácia. `majority` e `frame` vão para tabelas separadas no README (`build_pipeline_table`). `--seg-method ground_truth` é um pseudo-segmentador: usa as
+  trecho previsto). `--metric selective --min-confidence X`: mesma grade de 1 s, mas o
+  espaço amostral são só os frames cobertos por trechos com `confidence >= X` (`unknown`
+  também sai); reporta `selective_accuracy` (acerto do que ficou), `loss_rate` (fração do
+  tempo sem resposta, **inclui** o que o segmentador já deixava descoberto) e
+  `mean_confidence` (do que ficou), mais `frame_accuracy` com o descarte e
+  `music_coverage`; os `mean_*` pesam itens igual e os `pooled_*` somam frames. Detalhe por
+  trecho vai para `<seg>_<id>_selective.json`. A escala da confidence varia por método. Por padrão todo trecho previsto conta (`unknown` = erro); `--min-confidence X` (só com `majority`) transforma `unknown` e `confidence < X` em abstenções e o JSON registra `coverage`, `min_confidence` e `mean_coverage` — sempre reportar a cobertura junto da acurácia. `majority` e `frame` vão para tabelas separadas no README (`build_pipeline_table`). `--seg-method ground_truth` é um pseudo-segmentador: usa as
   fronteiras do GT como entrada da identificação (nenhum segmentador roda) — dá o
   teto do pipeline para um `id_method` na mesma métrica. **Não** faz parte do
   `bench-all` — requer escolha explícita de par. O cache usa o mesmo mecanismo de

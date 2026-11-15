@@ -9,6 +9,10 @@ avalia as duas etapas juntas. Duas métricas disponíveis via `metric=`:
 - `"majority"`: `majority_vote_accuracy` — fração de trechos *previstos* (pelo
   segmentador) cujo rótulo bate com o rótulo do ground truth que mais tempo
   ocupa dentro daquele trecho (soma de sobreposição, não ponto central).
+- `"selective"`: `selective_accuracy` na mesma grade de 1s, mas só sobre os frames
+  cobertos por trechos que passaram pelo filtro `min_confidence` (abstenção: o trecho
+  é descartado inteiro, sem merge nem alteração de fronteira). Vem com `loss_rate`
+  (tempo descartado) e `mean_confidence` — ver `selective_stats`.
 
 Não está incluída no `bench-all` (métricas de segmentação e identificação são
 mantidas separadas lá para facilitar diagnóstico).
@@ -118,6 +122,7 @@ def segment_detail(
 
 
 UNKNOWN_LABEL = "unknown"
+METRIC_KEYS = {"frame": "frame_accuracy", "majority": "majority_vote_accuracy", "selective": "selective_accuracy"}
 
 
 def majority_vote_stats(
@@ -167,8 +172,98 @@ def majority_vote_accuracy(
     return majority_vote_stats(gt_triples, pred_triples, min_confidence)[0]
 
 
+def selective_stats(
+    gt_triples: list[tuple],
+    pred_triples: list[tuple],
+    resolution: float,
+    limit: float,
+    min_confidence: float | None = None,
+) -> dict:
+    """Métrica seletiva: o pipeline responde só onde confia e reporta o que respondeu.
+
+    Cada tripla é `(start, end, rótulo[, confidence])`. Com `min_confidence`, trechos
+    `unknown` ou com `confidence < min_confidence` são **descartados** (abstenção, os
+    tempos dos demais não mudam: não há merge nem reordenação); `confidence=None` nunca
+    descarta. Sem limiar nada é descartado.
+
+    Na mesma grade de `frame_accuracy` (ponto central de cada frame de `resolution`s),
+    o espaço amostral de `selective_accuracy` e `mean_confidence` são só os frames
+    cobertos por um trecho mantido:
+
+    - `selective_accuracy`: fração desses frames cujo rótulo bate com o do GT (um frame
+      com rótulo de faixa onde o GT não tem música é erro); `None` se nada foi mantido.
+    - `loss_rate`: fração dos frames do item que ficaram sem resposta (1 - mantidos/total).
+    - `mean_confidence`: confidence média desses frames (`None` sem nenhuma medida).
+
+    Também devolve `frame_accuracy` do pipeline com o filtro (frame descartado = sem
+    música, como num gap), `music_coverage` (fração dos frames de música do GT que
+    seguem cobertos) e as contagens brutas, para agregar por tempo entre itens.
+    """
+    gt_frames = frame_labels(gt_triples, resolution, limit)
+    n = len(gt_frames)
+    kept = [
+        t for t in pred_triples
+        if min_confidence is None
+        or not (t[2] == UNKNOWN_LABEL or (len(t) > 3 and t[3] is not None and t[3] < min_confidence))
+    ]
+    pred_frames = frame_labels(kept, resolution, limit)
+    conf_sum, conf_frames = 0.0, 0
+    for i in range(n):
+        if pred_frames[i] == NO_MUSIC:
+            continue
+        center = (i + 0.5) * resolution
+        for start, end, _label, *rest in kept:
+            if start <= center < end:
+                if rest and rest[0] is not None:
+                    conf_sum += rest[0]
+                    conf_frames += 1
+                break
+    retained = [p != NO_MUSIC for p in pred_frames]
+    music = [g != NO_MUSIC for g in gt_frames]
+    retained_frames = sum(retained)
+    retained_hits = sum(1 for r, p, g in zip(retained, pred_frames, gt_frames) if r and p == g)
+    hits = sum(1 for p, g in zip(pred_frames, gt_frames) if p == g)
+    music_frames = sum(music)
+    return {
+        "selective_accuracy": retained_hits / retained_frames if retained_frames else None,
+        "loss_rate": 1 - retained_frames / n if n else 0.0,
+        "mean_confidence": conf_sum / conf_frames if conf_frames else None,
+        "frame_accuracy": hits / n if n else 0.0,
+        "music_coverage": sum(1 for r, m in zip(retained, music) if r and m) / music_frames if music_frames else None,
+        "frames": n,
+        "retained_frames": retained_frames,
+        "retained_hits": retained_hits,
+        "confidence_sum": conf_sum,
+        "confidence_frames": conf_frames,
+    }
+
+
+def _selective_summary(per_item: dict[str, dict]) -> dict:
+    """Agregados da métrica seletiva: média dos itens (como as outras métricas) e por tempo.
+
+    `mean_*` pesa cada item igual; `pooled_*` soma os frames de todos os itens, que é o
+    que descreve o conjunto de dados que sobra. Item sem frame mantido ou sem confidence
+    fica fora da média de acerto/confiança (mas conta na perda).
+    """
+    def mean(key: str) -> float | None:
+        vals = [v[key] for v in per_item.values() if v.get(key) is not None]
+        return round(sum(vals) / len(vals), 4) if vals else None
+
+    tot = {k: sum(v.get(k, 0) for v in per_item.values())
+           for k in ("frames", "retained_frames", "retained_hits", "confidence_sum", "confidence_frames")}
+    return {
+        "mean_loss_rate": mean("loss_rate"),
+        "mean_confidence": mean("mean_confidence"),
+        "mean_frame_accuracy": mean("frame_accuracy"),
+        "mean_music_coverage": mean("music_coverage"),
+        "pooled_selective_accuracy": round(tot["retained_hits"] / tot["retained_frames"], 4) if tot["retained_frames"] else None,
+        "pooled_loss_rate": round(1 - tot["retained_frames"] / tot["frames"], 4) if tot["frames"] else None,
+        "pooled_mean_confidence": round(tot["confidence_sum"] / tot["confidence_frames"], 4) if tot["confidence_frames"] else None,
+    }
+
+
 def _detail_filename(seg_method: str, id_method: str, metric: str) -> str:
-    suffix = "_majority" if metric == "majority" else ""
+    suffix = "" if metric == "frame" else f"_{metric}"
     return f"{seg_method}_{id_method}{suffix}.json"
 
 
@@ -214,8 +309,10 @@ def run_pipeline_benchmark(
     trecho previsto, acerta se o rótulo bate com o do ground truth que mais
     tempo ocupa dentro daquele trecho — ver `majority_gt_label`. Além da acurácia
     registra `coverage` (fração de trechos previstos que contaram). Por padrão
-    todos contam; `min_confidence` (só com `metric="majority"`) permite abstenção
-    — ver `majority_vote_stats`.
+    todos contam; `min_confidence` (com `metric="majority"` ou `"selective"`) permite
+    abstenção — ver `majority_vote_stats` e `selective_stats`. `metric="selective"`
+    mede o acerto só sobre o tempo que sobrou depois do filtro, junto da taxa de
+    perda e da confiança média (`selective_accuracy`, `loss_rate`, `mean_confidence`).
 
     `seg_method="ground_truth"` usa as fronteiras do próprio ground truth como
     entrada da identificação (nenhum segmentador roda) — dá o teto do pipeline
@@ -238,11 +335,11 @@ def run_pipeline_benchmark(
     fora desta rodada são preservados; um detalhe de outra `source_separation` é
     ignorado e substituído. `force`/`force_items` recalculam como de costume.
     """
-    if metric not in ("frame", "majority"):
-        raise ValueError(f"metric inválido: {metric!r} (use 'frame' ou 'majority')")
-    if min_confidence is not None and metric != "majority":
-        raise ValueError("min_confidence só se aplica a metric='majority'")
-    metric_key = "frame_accuracy" if metric == "frame" else "majority_vote_accuracy"
+    if metric not in METRIC_KEYS:
+        raise ValueError(f"metric inválido: {metric!r} (use 'frame', 'majority' ou 'selective')")
+    if min_confidence is not None and metric == "frame":
+        raise ValueError("min_confidence só se aplica a metric='majority' ou 'selective'")
+    metric_key = METRIC_KEYS[metric]
 
     from mirbench.benchmark import load_cached_items
     from mirbench.benchmark.identification import identify_item
@@ -273,6 +370,7 @@ def run_pipeline_benchmark(
             and (runs_path is None or _has_detail(detail_items.get(item.item_id)))
             and metric_key in cached_entry
             and (metric == "frame" or cached_entry.get("min_confidence") == min_confidence)
+            and (metric != "selective" or "retained_frames" in cached_entry)
         ):
             per_item[item.item_id] = cached_entry
             continue
@@ -315,6 +413,10 @@ def run_pipeline_benchmark(
         if metric == "majority":
             score, coverage = majority_vote_stats(gt_triples, pred_triples, min_confidence)
             extra = {"coverage": coverage, "min_confidence": min_confidence}
+        elif metric == "selective":
+            stats = selective_stats(gt_triples, pred_triples, resolution, effective_limit, min_confidence)
+            score = stats["selective_accuracy"]
+            extra = {"min_confidence": min_confidence, **{k: v for k, v in stats.items() if k != "selective_accuracy"}}
         else:
             gt_frames   = frame_labels(gt_triples,   resolution, effective_limit)
             pred_frames = frame_labels(pred_triples,  resolution, effective_limit)
@@ -354,10 +456,8 @@ def run_pipeline_benchmark(
         )
 
     n = len(per_item)
-    mean_score = (
-        round(sum(v[metric_key] for v in per_item.values()) / n, 4)
-        if n else None
-    )
+    scores = [v[metric_key] for v in per_item.values() if v[metric_key] is not None]  # seletiva: item sem nada mantido não tem acerto
+    mean_score = round(sum(scores) / len(scores), 4) if scores else None
 
     result = {
         "seg_method": seg_method,
@@ -365,10 +465,12 @@ def run_pipeline_benchmark(
         "source_separation": source_separation,
         "metric": metric,
     }
-    if metric == "majority":
+    if metric in ("majority", "selective"):
         result["min_confidence"] = min_confidence
     result["items_evaluated"] = n
     result[f"mean_{metric_key}"] = mean_score
+    if metric == "selective":
+        result.update(_selective_summary(per_item))
     if metric == "majority":
         coverages = [v["coverage"] for v in per_item.values() if "coverage" in v]
         result["mean_coverage"] = round(sum(coverages) / len(coverages), 4) if coverages else None

@@ -149,7 +149,7 @@ def _cmd_precompute_separation(args: argparse.Namespace) -> None:
 
 def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
     from mirbench.benchmark import save_benchmark
-    from mirbench.benchmark.pipeline import run_pipeline_benchmark
+    from mirbench.benchmark.pipeline import METRIC_KEYS, run_pipeline_benchmark
 
     result = run_pipeline_benchmark(
         dataset_root=args.dataset,
@@ -165,11 +165,16 @@ def _cmd_bench_pipeline(args: argparse.Namespace) -> None:
         min_confidence=args.min_confidence,
         runs_dir=args.runs_dir,
     )
-    mean_key = "mean_frame_accuracy" if args.metric == "frame" else "mean_majority_vote_accuracy"
+    mean_key = f"mean_{METRIC_KEYS[args.metric]}"
     print(f"  {mean_key}={result[mean_key]}  "
           f"({result['items_evaluated']} item(s))")
     if args.metric == "majority":
         print(f"  mean_coverage={result['mean_coverage']}  min_confidence={result['min_confidence']}")
+    if args.metric == "selective":
+        print(f"  min_confidence={result['min_confidence']}  loss_rate={result['mean_loss_rate']}  "
+              f"mean_confidence={result['mean_confidence']}  (agregado por tempo: "
+              f"selective_accuracy={result['pooled_selective_accuracy']}  loss_rate={result['pooled_loss_rate']}  "
+              f"mean_confidence={result['pooled_mean_confidence']})")
     if args.output:
         out_path = save_benchmark(result, args.output)
         print(f"\nResultado salvo em: {out_path}")
@@ -380,15 +385,17 @@ def main() -> None:
         help="Recalcula só os item_ids listados, mesmo que já estejam no cache",
     )
     sp.add_argument(
-        "--metric", choices=["frame", "majority"], default="frame",
+        "--metric", choices=["frame", "majority", "selective"], default="frame",
         help="frame: frame_accuracy por grade de 1s (default). majority: "
              "por trecho previsto, acerta se bate com o rótulo do GT que mais "
-             "tempo ocupa dentro do trecho (majority_vote_accuracy)",
+             "tempo ocupa dentro do trecho (majority_vote_accuracy). selective: "
+             "grade de 1s só sobre os trechos que passaram pelo filtro --min-confidence; "
+             "reporta selective_accuracy, loss_rate e mean_confidence",
     )
     sp.add_argument(
         "--min-confidence", type=float, default=None, dest="min_confidence",
-        help="(só com --metric majority) trechos 'unknown' ou com confidence abaixo "
-             "do limiar são abstenções: saem do cálculo e baixam a cobertura. "
+        help="(com --metric majority ou selective) trechos 'unknown' ou com confidence "
+             "abaixo do limiar são abstenções (descartados inteiros, sem merge). "
              "Default: desligado (todo trecho conta). A escala varia por método.",
     )
     sp.add_argument(
@@ -431,8 +438,8 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    if args.command == "bench-pipeline" and args.min_confidence is not None and args.metric != "majority":
-        parser.error("--min-confidence só se aplica a --metric majority")
+    if args.command == "bench-pipeline" and args.min_confidence is not None and args.metric == "frame":
+        parser.error("--min-confidence só se aplica a --metric majority ou selective")
 
     if args.command == "version":
         from mirbench import __version__

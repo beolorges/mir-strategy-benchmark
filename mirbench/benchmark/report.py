@@ -112,15 +112,46 @@ def build_pipeline_table(results_dir: str | Path) -> str:
     if not entries:
         return "_Nenhum resultado de pipeline encontrado em `results/`._"
 
-    frame = [d for d in entries if d.get("metric", "frame") != "majority"]
+    frame = [d for d in entries if d.get("metric", "frame") not in ("majority", "selective")]
     majority = [d for d in entries if d.get("metric") == "majority"]
+    selective = [d for d in entries if d.get("metric") == "selective"]
 
     parts = []
     if frame:
         parts.append(_pipeline_frame_table(frame))
     if majority:
         parts.append(_pipeline_majority_table(majority))
+    if selective:
+        parts.append(_pipeline_selective_table(selective))
     return "\n\n".join(parts)
+
+
+def _pipeline_selective_table(entries: list[dict]) -> str:
+    rows = [
+        (
+            d.get("seg_method", "?"), d.get("id_method", "?"), d.get("source_separation", "none"),
+            d.get("min_confidence"), d.get("mean_selective_accuracy"), d.get("mean_loss_rate"),
+            d.get("mean_confidence"), d.get("mean_frame_accuracy"),
+        )
+        for d in entries
+    ]
+    rows.sort(key=lambda r: (r[4] if r[4] is not None else -1.0), reverse=True)
+    lines = [
+        "**selective_accuracy** (grade de 1 s só sobre o tempo que passou pelo filtro de confiança; "
+        "`perda` = fração do tempo descartada; `confiança` = confidence média do que ficou; "
+        "`frame_accuracy` = a métrica padrão com o descarte; `limiar` = `min_confidence`, "
+        "`—` = sem descarte)",
+        "",
+        "| Segmentador | Identificador | Sep. fontes | limiar | selective_accuracy | perda | confiança | frame_accuracy |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for seg, idn, sep, thr, acc, loss, conf, fa in rows:
+        thr_label = "—" if thr is None else f"{thr:g}"
+        lines.append(
+            f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {thr_label} | {_fmt(acc)} | {_fmt(loss)} | "
+            f"{_fmt(conf)} | {_fmt(fa)} |"
+        )
+    return "\n".join(lines)
 
 
 def _sep_label(sep: str) -> str:
