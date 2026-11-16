@@ -41,7 +41,7 @@ def f3(v) -> str:
 def _table(caption: str, label: str, spec: str, header: str, rows: list[str], small: bool = False) -> str:
     body = "\n".join(f"    {r}\\\\" for r in rows)
     pre = "  \\small\n" if small else ""
-    return (f"\\begin{{table}}[!htbp]\n  \\caption{{{caption}}}\n  \\label{{{label}}}\n{pre}  \\begin{{tabular}}{{{spec}}}\n    \\toprule\n"
+    return (f"\\begin{{table}}[!htbp]\n  \\centering\n  \\caption{{{caption}}}\n  \\label{{{label}}}\n{pre}  \\begin{{tabular}}{{{spec}}}\n    \\toprule\n"
             f"    {header}\\\\\n    \\midrule\n{body}\n  \\bottomrule\n\\end{{tabular}}\n\\end{{table}}\n")
 
 
@@ -135,17 +135,16 @@ def tex_pipeline_majority(d: dict) -> str:
 
 
 def tex_seg_summary(d: dict, ceilings: dict) -> str:
-    """Uma tabela só para a seção de segmentação: F1 de fronteiras, teto, decomposição da perda e pipeline, por segmentador."""
+    """Tabela da seção de segmentação: F1 de fronteiras, teto e decomposição da perda, por segmentador."""
     f1 = {e["method"]: e["mean"]["3.0s"]["f1"] for e in d["segmentation"]}
-    pipe = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
     segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -ceilings[s]["a_track"][0])
-    rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_track'][0])} & {f3(ceilings[s]['loss_silence'])} & {f3(ceilings[s]['loss_uncovered'])} & "
-            f"{f3(ceilings[s]['loss_mixing'])} & " + " & ".join(f3(pipe.get((s, i))) for i in ("nmfp", "chroma")) for s in segs]
+    rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_track'][0])} & {f3(ceilings[s]['loss_silence'])} & "
+            f"{f3(ceilings[s]['loss_uncovered'])} & {f3(ceilings[s]['loss_mixing'])}" for s in segs]
     n = next(iter(ceilings.values()))["n_items"]
-    return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}_{{C}}$. F1@3s: boundary F1 (3\\,s tolerance). Silence, Uncov. and Mixing split $1-A^{{*}}_{{C}}$ "
-                  "(shares of the duration). \\texttt{nmfp}, \\texttt{chroma}: pipeline frame accuracy; a dash means not run.",
-                  "tab:seg-summary", "lcccccccc",
-                  "Segmenter & F1@3s & $A^{*}_{C}$ & Silence & Uncov. & Mixing & \\texttt{nmfp} & \\texttt{chroma}", rows, small=True)
+    return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}_{{C}}$. F1@3s: boundary F1 (3\\,s tolerance). "
+                  "The last three columns split $1-A^{*}_{C}$ (shares of the video duration).",
+                  "tab:seg-summary", "lccccc",
+                  "Segmenter & F1@3s & $A^{*}_{C}$ & Silence covered & Music uncovered & Track mixing", rows, small=True)
 
 
 def tex_ceiling(ceilings: dict) -> str:
