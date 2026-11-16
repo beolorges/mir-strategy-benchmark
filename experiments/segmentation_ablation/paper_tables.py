@@ -134,15 +134,18 @@ def tex_pipeline_majority(d: dict) -> str:
                   "tab:pipeline-majority", "llcc", "Segmenter & Identifier & majority\\_vote\\_accuracy & Coverage", rows)
 
 
-def tex_seg_vs_pipeline(d: dict, ceilings: dict) -> str:
-    """Ranking por F1 de fronteiras contra ranking por teto e por pipeline, um segmentador por linha."""
+def tex_seg_summary(d: dict, ceilings: dict) -> str:
+    """Uma tabela só para a seção de segmentação: F1 de fronteiras, teto, decomposição da perda e pipeline, por segmentador."""
     f1 = {e["method"]: e["mean"]["3.0s"]["f1"] for e in d["segmentation"]}
     pipe = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
     segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -ceilings[s]["a_track"][0])
-    rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_track'][0])} & " + " & ".join(f3(pipe.get((s, i))) for i in SUMMARY_IDENTIFIERS) for s in segs]
-    return _table("Segmenters ordered by their ceiling $A^{*}_{C}$: boundary F1 with a 3\\,s tolerance, the ceiling, and the frame accuracy of the end-to-end pipeline with three identifiers. "
-                  "A dash means the pair was not run.",
-                  "tab:seg-vs-pipeline", "lccccc", "Segmenter & F1@3s & $A^{*}_{C}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
+    rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_track'][0])} & {f3(ceilings[s]['loss_silence'])} & {f3(ceilings[s]['loss_uncovered'])} & "
+            f"{f3(ceilings[s]['loss_mixing'])} & " + " & ".join(f3(pipe.get((s, i))) for i in ("nmfp", "chroma")) for s in segs]
+    n = next(iter(ceilings.values()))["n_items"]
+    return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}_{{C}}$. F1@3s: boundary F1 (3\\,s tolerance). Silence, Uncov. and Mixing split $1-A^{{*}}_{{C}}$ "
+                  "(shares of the duration). \\texttt{nmfp}, \\texttt{chroma}: pipeline frame accuracy; a dash means not run.",
+                  "tab:seg-summary", "lcccccccc",
+                  "Segmenter & F1@3s & $A^{*}_{C}$ & Silence & Uncov. & Mixing & \\texttt{nmfp} & \\texttt{chroma}", rows, small=True)
 
 
 def tex_ceiling(ceilings: dict) -> str:
@@ -152,10 +155,8 @@ def tex_ceiling(ceilings: dict) -> str:
         if name in ceilings:
             c = ceilings[name]
             rows.append(f"{tt(name)} & {c['a_empty'][0]:.3f} & {c['a_track'][0]:.3f} & {c['loss_silence']:.3f} & {c['loss_uncovered']:.3f} & {c['loss_mixing']:.3f}")
-    return _table(f"Frame-accuracy ceilings of each segmenter with a perfect classifier, mean over {n} items. $A^{{*}}_{{\\varnothing}}$: the oracle may answer ``no music'' for a segment without music; "
-                  "$A^{*}_{C}$: the oracle must name a track, as a closed-set identifier does. The last three columns split $1-A^{*}_{C}$ (as shares of the item duration): "
-                  "silence covered (time inside predicted segments with no music), music not covered (music outside every segment) and track mixing "
-                  "(music inside a segment but not in the segment's majority track). They add up to $1-A^{*}_{C}$ within 0.002.",
+    return _table(f"Ceilings of each segmenter with a perfect classifier (mean over {n} items). $A^{{*}}_{{\\varnothing}}$ lets the oracle answer ``no music'' for segments without music; $A^{{*}}_{{C}}$ does not. "
+                  "The last three columns split $1-A^{*}_{C}$ (shares of the item duration).",
                   "tab:ceiling", "lccccc", "Segmenter & $A^{*}_{\\varnothing}$ & $A^{*}_{C}$ & Silence cov. & Music uncov. & Track mixing", rows, small=True)
 
 
@@ -338,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
         "tab_ceiling": tex_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
         "tab_min_confidence": tex_min_confidence(res, pipeline_tex), "tab_matched_loss": tex_matched_loss(res),
         "tab_loss_for_accuracy": tex_loss_for_accuracy(res),
-        "tab_seg_vs_pipeline": tex_seg_vs_pipeline(core, {k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
+        "tab_seg_summary": tex_seg_summary(core, {k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
     }
     all_norm = load_all_normalizations(exp)
     if all_norm:
