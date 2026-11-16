@@ -203,7 +203,7 @@ def tex_pipeline_matrix(d: dict, ceilings: dict, gt_acc: dict[str, float] | None
         rows.append("Annotated boundaries & 1.000 & " + " & ".join(f3(gt_acc.get(i)) for i in ids))
     n = next(iter(ceilings.values()))["n_items"]
     return _table(f"End-to-end pipeline (segmenter followed by identifier): frame accuracy over {n} items. $A^{{*}}_{{C}}$ is the ceiling of the segmenter "
-                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation. A dash means the pair was not run.",
+                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation, measured like the pipeline: the unannotated time, about 12\\% of the videos, counts as correct, so these values are higher than the time-weighted accuracy of Table~\\ref{tab:identification}. A dash means the pair was not run.",
                   "tab:pipeline", "lcccc",
                   "Segmenter & $A^{*}_{C}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
 
