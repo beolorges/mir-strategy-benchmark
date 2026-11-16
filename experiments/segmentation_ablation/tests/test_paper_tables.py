@@ -168,6 +168,10 @@ def test_pipeline_matrix_and_abstention_tables(inputs, tmp_path):
     matrix = (out / "tab_pipeline_matrix.tex").read_text(encoding="utf-8")
     assert "\\texttt{gated\\_grid} & 0.850 & 0.750" in matrix and "Annotated boundaries & 1.000 & 0.250" in matrix
     assert "\\label{tab:pipeline}" in matrix
+    # segundo bloco: predicted-segment accuracy (o fixture tem 0,800 para gated_grid x nmfp) e, nas fronteiras anotadas, a segment accuracy (0,900)
+    assert "\\emph{Predicted-segment accuracy}" in matrix and "\\texttt{gated\\_grid} & -- & 0.800" in matrix
+    assert "Annotated boundaries & -- & 0.900" in matrix
+    assert "\\texttt{imagebind}" in matrix and matrix.count("\\midrule") == 2   # abaixo do cabeçalho e entre os dois blocos
     abstention = (out / "tab_abstention.tex").read_text(encoding="utf-8")
     assert "\\label{tab:abstention}" in abstention and "\\texttt{gated\\_grid} & \\texttt{nmfp}" in abstention
     assert abstention.count("\\begin{table}") == 1 and abstention.count("\\begin{tabular}") == abstention.count("\\end{tabular}") == 1

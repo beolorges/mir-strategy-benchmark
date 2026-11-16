@@ -40,9 +40,11 @@ def f3(v) -> str:
     return "--" if v is None else f"{v:.3f}"
 
 
-def _table(caption: str, label: str, spec: str, header: str, rows: list[str], small: bool = False) -> str:
-    body = "\n".join(f"    {r}\\\\" for r in rows)
+def _table(caption: str, label: str, spec: str, header: str, rows: list[str], small: bool = False, tabcolsep: str | None = None) -> str:
+    body = "\n".join(f"    {r}" if r.startswith("\\midrule") else f"    {r}\\\\" for r in rows)
     pre = "  \\small\n" if small else ""
+    if tabcolsep:
+        pre += f"  \\setlength{{\\tabcolsep}}{{{tabcolsep}}}\n"
     return (f"\\begin{{table}}[!htbp]\n  \\centering\n  \\caption{{{caption}}}\n  \\label{{{label}}}\n{pre}  \\begin{{tabular}}{{{spec}}}\n    \\toprule\n"
             f"    {header}\\\\\n    \\midrule\n{body}\n  \\bottomrule\n\\end{{tabular}}\n\\end{{table}}\n")
 
@@ -193,19 +195,36 @@ def gt_boundary_frame_accuracy(runs_dir: Path) -> dict[str, float]:
     return out
 
 
+PIPELINE_IDENTIFIERS = ("nmfp", "dejavu_tuned", "dejavu", "chroma", "encodec", "imagebind")
+
+
 def tex_pipeline_matrix(d: dict, ceilings: dict, gt_acc: dict[str, float] | None = None) -> str:
-    """Pipeline segmentador x identificador (`frame_accuracy`), com o teto de cada segmentador e a linha de segmentação perfeita."""
-    ids = ("nmfp", "dejavu_tuned", "chroma")
-    pipe = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
-    segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -pipe.get((s, ids[0]), -1.0))
-    rows = [f"{tt(s)} & {f3(ceilings[s]['a_track'][0])} & " + " & ".join(f3(pipe.get((s, i))) for i in ids) for s in segs]
-    if gt_acc:
-        rows.append("Annotated boundaries & 1.000 & " + " & ".join(f3(gt_acc.get(i)) for i in ids))
+    """Pipeline segmentador x identificador: timeline accuracy (`frame_accuracy`) e predicted-segment accuracy (`majority_vote_accuracy`).
+
+    Cada medida é um bloco da tabela, com o teto do segmentador e a linha das fronteiras anotadas (segmentação perfeita)."""
+    ids = PIPELINE_IDENTIFIERS
+    frame = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
+    major = {(e["seg_method"], e["id_method"]): e["mean_majority_vote_accuracy"] for e in d["majority"] if e.get("min_confidence") is None}
+    seg_acc = {e["method"]: e["mean_segment_accuracy"] for e in d["identification"]}
+    segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -frame.get((s, ids[0]), -1.0))
+    n_cols = 2 + len(ids) - 1
+
+    def block(values: dict, ceiling: bool, perfect: dict | None) -> list[str]:
+        rows = [f"{tt(s)} & {f3(ceilings[s]['a_track'][0]) if ceiling else '--'} & " + " & ".join(f3(values.get((s, i))) for i in ids) for s in segs]
+        if perfect:
+            rows.append(f"Annotated boundaries & {'1.000' if ceiling else '--'} & " + " & ".join(f3(perfect.get(i)) for i in ids))
+        return rows
+
+    rows = [f"\\multicolumn{{{n_cols + 1}}}{{l}}{{\\emph{{Timeline accuracy}}}}"] + block(frame, True, gt_acc)
+    rows += ["\\midrule", f"\\multicolumn{{{n_cols + 1}}}{{l}}{{\\emph{{Predicted-segment accuracy}}}}"] + block(major, False, seg_acc)
     n = next(iter(ceilings.values()))["n_items"]
-    return _table(f"End-to-end pipeline (segmenter followed by identifier): timeline accuracy over {n} items. $A^{{*}}$ is the ceiling of the segmenter "
-                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation, measured like the pipeline: the unannotated time, about 12\\% of the videos, counts as correct, so these values are higher than the music-time accuracy of Table~\\ref{tab:identification}. A dash means the pair was not run.",
-                  "tab:pipeline", "lcccc",
-                  "Segmenter & $A^{*}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
+    header = "Segmenter & $A^{*}$ & " + " & ".join(f"\\texttt{{{i.replace('_', chr(92) + '_')}}}" for i in ids)
+    return _table(f"End-to-end pipeline (segmenter followed by identifier) over {n} items, with two measures. Predicted-segment accuracy counts a predicted segment as correct "
+                  "when its label is the annotated track that occupies most of it. $A^{*}$ is the ceiling of the segmenter with a perfect classifier. "
+                  "Annotated boundaries gives each identifier with perfect segmentation: measured like the pipeline, the unannotated time (about 12\\% of the videos) counts as correct in the timeline accuracy, "
+                  "so these values are higher than the music-time accuracy of Table~\\ref{tab:identification}; for the predicted-segment accuracy they are the segment accuracy of that table. "
+                  "A dash means the pair was not run.",
+                  "tab:pipeline", "l" + "c" * (len(ids) + 1), header, rows, small=True, tabcolsep="4pt")
 
 
 def tex_ceiling(ceilings: dict) -> str:
