@@ -8,8 +8,8 @@ Subcomandos são adicionados incrementalmente, um por método/etapa:
   bench-segmentation    Benchmark de segmentação vs ground truth.
   bench-identification  Benchmark de identificação vs ground truth.
   bench-pipeline        Benchmark end-to-end: segmentador × identificador → frame accuracy.
-  bench-all             Roda todos os métodos + atualiza as tabelas do README.
-  update-readme         Só regrava as tabelas do README a partir de results/*.json.
+  bench-all             Roda todos os métodos + atualiza as tabelas de docs/results.md.
+  update-readme         Só regrava as tabelas de docs/results.md a partir de results/*.json.
   rescore               Repontua runs/ e results/ contra o GT atual, sem reclassificar.
 """
 
@@ -443,9 +443,10 @@ def main() -> None:
 
     sp = subparsers.add_parser(
         "update-readme",
-        help="Regrava as tabelas de resultados do README a partir de results/*.json.",
+        help="Regrava as tabelas de resultados de docs/results.md a partir de results/*.json.",
     )
-    sp.add_argument("--readme", default="README.md", help="Caminho do README (default: README.md)")
+    sp.add_argument("--readme", default="docs/results.md",
+                    help="Documento com os marcadores de resultados (default: docs/results.md)")
     sp.add_argument(
         "--results-dir", default="results",
         help="Pasta com os bench_*.json (default: results)",
@@ -454,14 +455,15 @@ def main() -> None:
     sp = subparsers.add_parser(
         "bench-all",
         help="Roda bench-segmentation e bench-identification pra todos os métodos "
-             "registrados, com cache incremental, e atualiza as tabelas do README.",
+             "registrados, com cache incremental, e atualiza as tabelas de docs/results.md.",
     )
     sp.add_argument("--dataset", required=True, help="Raiz do dataset (items/)")
     sp.add_argument(
         "--results-dir", default="results",
         help="Pasta onde salvar/ler bench_*.json (default: results)",
     )
-    sp.add_argument("--readme", default="README.md", help="Caminho do README (default: README.md)")
+    sp.add_argument("--readme", default="docs/results.md",
+                    help="Documento com os marcadores de resultados (default: docs/results.md)")
     sp.add_argument(
         "--force", action="store_true",
         help="Ignora o cache e recalcula todos os itens de todos os métodos",

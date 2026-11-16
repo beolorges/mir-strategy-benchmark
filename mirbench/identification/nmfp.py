@@ -58,7 +58,7 @@ def load_settings() -> NmfpSettings:
     if missing:
         raise RuntimeError(
             "método 'nmfp' não configurado: defina " + ", ".join(missing)
-            + " (ver README, seção 'Extra NMFP')."
+            + " (ver docs/installation.md, seção 'Extra nmfp')."
         )
     return NmfpSettings(
         python=os.environ[ENV_PYTHON],

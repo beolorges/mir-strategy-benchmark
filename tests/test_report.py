@@ -63,8 +63,8 @@ def test_build_identification_table_sorted_by_accuracy_desc(tmp_path):
     assert "0.378" in lines[2]
 
 
-def test_build_identification_table_shows_sep_fontes_column(tmp_path):
-    """Quando há resultado com source_separation != none, mostra coluna Sep. fontes."""
+def test_build_identification_table_leaves_out_source_separation_results(tmp_path):
+    """Resultados com source_separation != none não entram na tabela (e não há coluna de separação)."""
     _write(tmp_path, "bench_identification_chroma.json", {
         "method": "chroma", "source_separation": "none", "mean_segment_accuracy": 0.35,
     })
@@ -75,11 +75,9 @@ def test_build_identification_table_shows_sep_fontes_column(tmp_path):
     table = build_identification_table(tmp_path)
     lines = table.splitlines()
 
-    assert lines[0] == "| Método | Sep. fontes | segment_accuracy |"
-    # cinematic (0.42) antes de none (0.35)
-    assert "cinematic" in lines[2]
-    assert "0.420" in lines[2]
-    assert "—" in lines[3]   # none é exibido como —
+    assert lines[0] == "| Método | segment_accuracy |"
+    assert len(lines) == 3
+    assert "0.350" in lines[2] and "0.420" not in table
 
 
 def test_build_identification_table_empty_dir(tmp_path):
@@ -186,4 +184,16 @@ def test_build_pipeline_table_majority_without_coverage_or_threshold_shows_dashe
     table = build_pipeline_table(tmp_path)
     assert "frame_accuracy" not in table
     row = [l for l in table.splitlines() if "`a`" in l][0]
-    assert "0.614" in row and row.count("-") >= 2  # sem cobertura e sem limiar registrados
+    assert row == "| `a` | `b` | — | 0.614 | - |"  # sem limiar (—) e sem cobertura (-) registrados
+
+
+def test_build_pipeline_table_has_no_source_separation_column_and_skips_separated_runs(tmp_path):
+    _write(tmp_path, "bench_pipeline_a_b.json", {
+        "seg_method": "a", "id_method": "b", "source_separation": "none", "mean_frame_accuracy": 0.5,
+    })
+    _write(tmp_path, "bench_pipeline_a_b_cinematic.json", {
+        "seg_method": "a", "id_method": "b", "source_separation": "cinematic", "mean_frame_accuracy": 0.9,
+    })
+    table = build_pipeline_table(tmp_path)
+    assert "Sep. fontes" not in table and "0.900" not in table
+    assert table.splitlines()[0] == "| Segmentador | Identificador | frame_accuracy |"

@@ -1,8 +1,9 @@
-"""Geração das tabelas de resultados do README a partir de `results/*.json`.
+"""Geração das tabelas de resultados (`docs/results.md`) a partir de `results/*.json`.
 
 As três tabelas (segmentação, identificação, pipeline) ficam entre marcadores HTML no
-README; `update_readme_tables` regrava só o que está entre eles, sem tocar no
-resto do arquivo. Ver `mirbench update-readme` / `mirbench bench-all`.
+documento alvo (por padrão `docs/results.md`); `update_readme_tables` regrava só o que
+está entre eles, sem tocar no resto do arquivo. Resultados com separação de fontes não
+entram nas tabelas. Ver `mirbench update-readme` / `mirbench bench-all`.
 """
 
 from __future__ import annotations
@@ -72,31 +73,20 @@ def build_segmentation_table(results_dir: str | Path) -> str:
 def build_identification_table(results_dir: str | Path) -> str:
     """Tabela markdown de `segment_accuracy` por método, uma linha por
     `results/bench_identification_<método>.json`, ordenada por acurácia decrescente.
-    Inclui coluna "Sep. fontes" quando algum resultado usa source_separation != "none"."""
-    entries = _load_results(Path(results_dir), "bench_identification")
+    Resultados com separação de fontes (`source_separation` != "none") ficam de fora."""
+    entries = [
+        d for d in _load_results(Path(results_dir), "bench_identification")
+        if d.get("source_separation", "none") == "none"
+    ]
     if not entries:
         return "_Nenhum resultado de identificação encontrado em `results/`._"
 
-    rows = [
-        (
-            data.get("method", "?"),
-            data.get("source_separation", "none"),
-            data.get("mean_segment_accuracy"),
-        )
-        for data in entries
-    ]
-    rows.sort(key=lambda r: r[2] if r[2] is not None else -1.0, reverse=True)
+    rows = [(data.get("method", "?"), data.get("mean_segment_accuracy")) for data in entries]
+    rows.sort(key=lambda r: r[1] if r[1] is not None else -1.0, reverse=True)
 
-    has_sep = any(sep != "none" for _, sep, _ in rows)
-    if has_sep:
-        lines = ["| Método | Sep. fontes | segment_accuracy |", "|---|---|---|"]
-        for method, sep, acc in rows:
-            sep_label = f"`{sep}`" if sep != "none" else "—"
-            lines.append(f"| `{method}` | {sep_label} | {_fmt(acc)} |")
-    else:
-        lines = ["| Método | segment_accuracy |", "|---|---|"]
-        for method, _, acc in rows:
-            lines.append(f"| `{method}` | {_fmt(acc)} |")
+    lines = ["| Método | segment_accuracy |", "|---|---|"]
+    for method, acc in rows:
+        lines.append(f"| `{method}` | {_fmt(acc)} |")
     return "\n".join(lines)
 
 
@@ -108,7 +98,10 @@ def build_pipeline_table(results_dir: str | Path) -> str:
     cada uma ordenada pela pontuação decrescente. A tabela de majority traz a
     cobertura (fração de trechos respondidos) e o limiar `min_confidence`
     usado (`—` = sem abstenção)."""
-    entries = _load_results(Path(results_dir), "bench_pipeline")
+    entries = [
+        d for d in _load_results(Path(results_dir), "bench_pipeline")
+        if d.get("source_separation", "none") == "none"
+    ]
     if not entries:
         return "_Nenhum resultado de pipeline encontrado em `results/`._"
 
@@ -129,79 +122,71 @@ def build_pipeline_table(results_dir: str | Path) -> str:
 def _pipeline_selective_table(entries: list[dict]) -> str:
     rows = [
         (
-            d.get("seg_method", "?"), d.get("id_method", "?"), d.get("source_separation", "none"),
+            d.get("seg_method", "?"), d.get("id_method", "?"),
             d.get("min_confidence"), d.get("mean_selective_accuracy"), d.get("mean_loss_rate"),
             d.get("mean_confidence"), d.get("mean_frame_accuracy"),
         )
         for d in entries
     ]
-    rows.sort(key=lambda r: (r[4] if r[4] is not None else -1.0), reverse=True)
+    rows.sort(key=lambda r: (r[3] if r[3] is not None else -1.0), reverse=True)
     lines = [
         "**selective_accuracy** (grade de 1 s só sobre o tempo que passou pelo filtro de confiança; "
         "`perda` = fração do tempo descartada; `confiança` = confidence média do que ficou; "
         "`frame_accuracy` = a métrica padrão com o descarte; `limiar` = `min_confidence`, "
         "`—` = sem descarte)",
         "",
-        "| Segmentador | Identificador | Sep. fontes | limiar | selective_accuracy | perda | confiança | frame_accuracy |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Segmentador | Identificador | limiar | selective_accuracy | perda | confiança | frame_accuracy |",
+        "|---|---|---|---|---|---|---|",
     ]
-    for seg, idn, sep, thr, acc, loss, conf, fa in rows:
+    for seg, idn, thr, acc, loss, conf, fa in rows:
         thr_label = "—" if thr is None else f"{thr:g}"
         lines.append(
-            f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {thr_label} | {_fmt(acc)} | {_fmt(loss)} | "
+            f"| `{seg}` | `{idn}` | {thr_label} | {_fmt(acc)} | {_fmt(loss)} | "
             f"{_fmt(conf)} | {_fmt(fa)} |"
         )
     return "\n".join(lines)
 
 
-def _sep_label(sep: str) -> str:
-    return sep if sep != "none" else "-"
-
-
 def _pipeline_frame_table(entries: list[dict]) -> str:
     rows = [
         (
-            d.get("seg_method", "?"), d.get("id_method", "?"),
-            d.get("source_separation", "none"), d.get("mean_frame_accuracy"),
+            d.get("seg_method", "?"), d.get("id_method", "?"), d.get("mean_frame_accuracy"),
         )
         for d in entries
     ]
-    rows.sort(key=lambda r: r[3] if r[3] is not None else -1.0, reverse=True)
-    lines = ["| Segmentador | Identificador | Sep. fontes | frame_accuracy |", "|---|---|---|---|"]
-    for seg, idn, sep, fa in rows:
-        lines.append(f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {_fmt(fa)} |")
+    rows.sort(key=lambda r: r[2] if r[2] is not None else -1.0, reverse=True)
+    lines = ["| Segmentador | Identificador | frame_accuracy |", "|---|---|---|"]
+    for seg, idn, fa in rows:
+        lines.append(f"| `{seg}` | `{idn}` | {_fmt(fa)} |")
     return "\n".join(lines)
 
 
 def _pipeline_majority_table(entries: list[dict]) -> str:
     rows = [
         (
-            d.get("seg_method", "?"), d.get("id_method", "?"),
-            d.get("source_separation", "none"), d.get("min_confidence"),
+            d.get("seg_method", "?"), d.get("id_method", "?"), d.get("min_confidence"),
             d.get("mean_majority_vote_accuracy"), d.get("mean_coverage"),
         )
         for d in entries
     ]
-    rows.sort(key=lambda r: r[4] if r[4] is not None else -1.0, reverse=True)
+    rows.sort(key=lambda r: r[3] if r[3] is not None else -1.0, reverse=True)
     lines = [
         "**majority_vote_accuracy** (por trecho previsto; `cobertura` = fração de trechos "
         "respondidos; `limiar` = `min_confidence`, `—` = sem abstenção)",
         "",
-        "| Segmentador | Identificador | Sep. fontes | limiar | majority_vote_accuracy | cobertura |",
-        "|---|---|---|---|---|---|",
+        "| Segmentador | Identificador | limiar | majority_vote_accuracy | cobertura |",
+        "|---|---|---|---|---|",
     ]
-    for seg, idn, sep, thr, acc, cov in rows:
+    for seg, idn, thr, acc, cov in rows:
         thr_label = "—" if thr is None else f"{thr:g}"
-        lines.append(
-            f"| `{seg}` | `{idn}` | {_sep_label(sep)} | {thr_label} | {_fmt(acc)} | {_fmt(cov)} |"
-        )
+        lines.append(f"| `{seg}` | `{idn}` | {thr_label} | {_fmt(acc)} | {_fmt(cov)} |")
     return "\n".join(lines)
 
 
 def _replace_between_markers(text: str, start: str, end: str, new_content: str) -> str:
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
     if not pattern.search(text):
-        raise ValueError(f"marcador não encontrado no README: {start} ... {end}")
+        raise ValueError(f"marcador não encontrado no documento de resultados: {start} ... {end}")
     return pattern.sub(f"{start}\n{new_content}\n{end}", text, count=1)
 
 
@@ -209,8 +194,9 @@ def update_readme_tables(
     readme_path: str | Path,
     results_dir: str | Path = DEFAULT_RESULTS_DIR,
 ) -> None:
-    """Regrava só o conteúdo entre os marcadores de resultados no README, a
-    partir dos arquivos em `results_dir`. O resto do arquivo fica intocado."""
+    """Regrava só o conteúdo entre os marcadores de resultados no documento
+    (por padrão `docs/results.md`), a partir dos arquivos em `results_dir`. O resto
+    do arquivo fica intocado."""
     path = Path(readme_path)
     text = path.read_text(encoding="utf-8")
 

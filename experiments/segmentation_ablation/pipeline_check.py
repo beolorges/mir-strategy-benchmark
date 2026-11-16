@@ -10,7 +10,7 @@ Fluxo (retomável, um item por vez; o nmfp roda no WSL2):
 
 Os segmentos saem do cache de features do harness (sem refazer os ~70 min de segmentação).
 O `nmfp` é configurado pelas variáveis de ambiente do mirbench (`MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG`,
-`MIRBENCH_NMFP_EXTRACTION`; ver README, seção "Extra nmfp"); sem elas `identify_item` falha listando as que faltam.
+`MIRBENCH_NMFP_EXTRACTION`; ver docs/installation.md, seção "Extra nmfp"); sem elas `identify_item` falha listando as que faltam.
 """
 
 from __future__ import annotations

@@ -80,6 +80,23 @@ def test_per_pipeline_table_is_generated_from_all_normalization_files(inputs, tm
     assert "velho" not in md and "`gated_grid` | `nmfp`" in md and "`fixed_grid` | `chroma`" in md
 
 
+def test_summary_block_goes_to_its_own_file(inputs, tmp_path):
+    results, exp = inputs
+    results_doc = tmp_path / "results.md"
+    results_doc.write_text("<!-- mirbench:paper:ceiling -->\n<!-- /mirbench:paper:ceiling -->\n"
+                           "<!-- mirbench:paper:min-confidence -->\n<!-- /mirbench:paper:min-confidence -->\n", encoding="utf-8")
+    readme = tmp_path / "README.md"
+    readme.write_text("# x\n<!-- mirbench:paper:summary -->\nvelho\n<!-- /mirbench:paper:summary -->\nfim\n", encoding="utf-8")
+    pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json",
+             "--readme", str(results_doc), "--summary", str(readme)])
+    text = readme.read_text(encoding="utf-8")
+    assert "velho" not in text and text.endswith("fim\n")
+    assert "| `nmfp` | 0.900 |" in text                         # identificação (a linha cinematic não entra)
+    assert "0.100" not in text
+    assert "| `gated_grid` | — | 0.850 | 0.750 | — | — |" in text  # sem F1 no fixture; teto A*_C e pipeline nmfp; sem dejavu_tuned/chroma
+    assert "mirbench:paper:summary" not in results_doc.read_text(encoding="utf-8")
+
+
 def test_replace_block_requires_the_markers():
     with pytest.raises(ValueError):
         pt.replace_block("sem marcadores", "ceiling", "x")

@@ -6,7 +6,7 @@ demanda. O banco é limpo antes do catálogo de cada item, para não misturar
 faixas de itens diferentes na mesma consulta.
 
 Requer um MySQL acessível — ver `docker-compose.yml` — e o pacote `dejavu`
-instalado separadamente (ver README.md e o comentário em pyproject.toml sobre
+instalado separadamente (ver docs/installation.md e o comentário em pyproject.toml sobre
 por que ele não é uma dependência normal).
 
 O hash do Dejavu é derivado de posições de bin de frequência num espectrograma

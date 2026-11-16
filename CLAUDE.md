@@ -14,13 +14,13 @@ mirbench/
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
 ├── preprocessing/       source_separation.py (BandIt Plus via MSST subprocess)
-├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), rescore.py (repontuação sem reclassificar), report.py (tabelas do README)
+├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), rescore.py (repontuação sem reclassificar), report.py (tabelas de docs/results.md)
 └── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-pipeline, bench-all, update-readme, rescore
-experiments/             pesquisa fora do pacote (não registra métodos); hoje só segmentation_ablation/ (ver README, seção "Experimentos"); `paper_tables.py` gera as tabelas LaTeX do paper e os blocos `mirbench:paper:*` do README a partir de `results/`
+experiments/             pesquisa fora do pacote (não registra métodos); hoje só segmentation_ablation/ (ver `experiments/segmentation_ablation/README.md`); `paper_tables.py` gera as tabelas LaTeX do paper, os blocos `mirbench:paper:*` de `docs/results.md` (`--readme`) e o bloco `mirbench:paper:summary` do `README.md` (`--summary`) a partir de `results/`
 docs/gt_revision/        lista do que mudou no ground truth na revisão de 15/11/2026 (o dataset em si não é versionado)
 ```
 
-## Cache incremental e tabelas do README
+## Cache incremental e tabelas de resultados
 
 - Os benchmarks são **incrementais**: cada `results/bench_*.json` é também o cache.
   `run_*_benchmark(cache_path=...)` reaproveita itens já presentes no arquivo apontado
@@ -32,13 +32,15 @@ docs/gt_revision/        lista do que mudou no ground truth na revisão de 15/11
   frente se um método falhar** (reporta as falhas no fim, não aborta), e no fim chama
   `update_readme_tables`. **`bench-pipeline` não é incluído no `bench-all`** — requer
   escolha explícita de par (segmentador, identificador).
-- As três tabelas de resultados do README ficam entre marcadores HTML
+- As três tabelas de resultados ficam em `docs/results.md`, entre marcadores HTML
   (`<!-- mirbench:results:segmentation -->`, `:identification`, `:pipeline`).
   `report.py` regrava só o conteúdo entre os marcadores a partir de `results/*.json`
   — **não editar os números à mão**; rodar `mirbench update-readme` (ou `bench-all`).
   Remover os dois primeiros marcadores quebra o update (`ValueError`); o marcador de
-  pipeline é opcional — se não estiver no README, `update_readme_tables` pula essa
-  tabela silenciosamente.
+  pipeline é opcional — se não estiver no documento, `update_readme_tables` pula essa
+  tabela silenciosamente. O `README.md` só tem o bloco `<!-- mirbench:paper:summary -->`, regravado por
+  `paper_tables --summary README.md`; a documentação extensa mora em `docs/` (instalação, uso, métodos, resultados, reprodução).
+  Resultados com `source_separation != none` não entram nas tabelas.
 
 ## Contratos que não podem quebrar
 
@@ -86,14 +88,14 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 ## Notas de implementação por método
 
 - `nmfp.py`: ponte para um ambiente separado (`afp`, TensorFlow; no Windows, dentro do WSL2 via `scripts/nmfp/`). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. O modelo é o `nmfp-triplet` público dos autores (Zenodo 10.5281/zenodo.15719945). Embeddings das referências são cacheados em `<references>/.nmfp_cache/`; o cache só vale se estiver **completo** (`_missing_embeddings`) e a ponte exige todos os `.npy` esperados (`_require_embeddings`) — o `extraction.py` termina com SIGTERM mesmo em sucesso, então não se valida pelo código de saída. Armadilhas já vistas: (1) oneDNN em CPU quebra o LayerNorm em float16 (use `TF_ENABLE_ONEDNN_OPTS=0`) e só o 1º arquivo de cada chamada era gravado; (2) com UM único arquivo o script grava `<saída>.npy` ao lado da pasta (`_collect_single_file_output`).
-- `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir` (`bench_identification_<método>.json`) e por trecho previsto gerado por `bench-pipeline --runs-dir` (`<seg>_<id>[_majority].json`, ver `segment_detail`); `results/` é o resumo que alimenta o README (não misturar os dois formatos — `bench-pipeline --runs-dir` não altera o `-o`). Com `--runs-dir` o cache de `results/` só vale para itens que já têm detalhe gravado.
+- `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir` (`bench_identification_<método>.json`) e por trecho previsto gerado por `bench-pipeline --runs-dir` (`<seg>_<id>[_majority].json`, ver `segment_detail`); `results/` é o resumo que alimenta `docs/results.md` (não misturar os dois formatos — `bench-pipeline --runs-dir` não altera o `-o`). Com `--runs-dir` o cache de `results/` só vale para itens que já têm detalhe gravado.
 - `rescore` (`benchmark/rescore.py`): o ground truth só entra na hora de pontuar, então depois de revisar o GT as predições gravadas em `runs/` continuam valendo e `mirbench rescore --dataset D` refaz as notas sem reclassificar: `runs/bench_identification_*.json` (rótulo de GT, `correct`, `segment_accuracy`) e, de cada detalhe de pipeline `runs/<seg>_<id>.json`, todos os `results/bench_pipeline_<seg>_<id>*.json` do par (frame, majority e selective, mantendo a métrica e o `--min-confidence` de cada um). O detalhe de pipeline serve a todas as métricas, então basta rodar `bench-pipeline --runs-dir` uma vez por par. Itens que saíram do dataset são descartados. Se as fronteiras do GT mudaram (identificação) ou o limite de áudio do item mudou (pipeline), o detalhe é **obsoleto** e `rescore` aborta sem gravar nada: reclassifique/rode aquele item de novo. Por padrão só mexe nos detalhes sem separação de fontes (`--source-separation`). `results/stale_old_gt/` e `runs/stale_old_gt/` guardam as rodadas `cinematic` feitas com o GT anterior; não entram nas tabelas.
 - A segmentação (F1 de fronteiras) não guarda os trechos previstos: se as **fronteiras** do GT mudarem, rode `bench-segmentation --force-items <itens>` (mudança só de rótulo não afeta a segmentação).
 - `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (60 s; era 15 s até 09/2026) antes da
   média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
   longos (dataset tem até ~370s) colapsam para um vetor quase constante e perdem todo
   sinal discriminativo (verificado empiricamente, não é só teoria). Mesmo com a
-  correção, o desempenho varia muito por item — ver README.md.
+  correção, o desempenho varia muito por item — ver `docs/results.md`.
 - `imagebind.py`: monkeypatcha `torchaudio.load` pra ler via `soundfile` antes de
   chamar `imagebind.data.load_and_transform_audio_data` — o `torchaudio.load` das
   versões atuais delega pro backend `torchcodec`, que exige bibliotecas nativas do
@@ -133,7 +135,7 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
   `bench-all` — requer escolha explícita de par. O cache usa o mesmo mecanismo de
   `load_cached_items` dos outros benchmarks e é ciente da métrica (um item cujo
   registro não tem a chave da métrica pedida é recalculado, não reaproveitado errado).
-  O marcador de pipeline no README é opcional; se ausente, `update_readme_tables`
+  O marcador de pipeline em `docs/results.md` é opcional; se ausente, `update_readme_tables`
   ignora silenciosamente (não levanta `ValueError`).
 - `source_separation.py` (`preprocessing/`): invoca `inference.py` do MSST via
   subprocess (não importa o código de treino). Config BandIt Plus e checkpoint (~142MB)

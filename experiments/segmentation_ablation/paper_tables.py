@@ -1,10 +1,11 @@
-"""Tabelas do paper (LaTeX, em inglês) e blocos extras do README, geradas dos mesmos `results/*.json`.
+"""Tabelas do paper (LaTeX, em inglês) e blocos extras da documentação, geradas dos mesmos `results/*.json`.
 
-As três tabelas do README geradas por `mirbench update-readme` (segmentação, identificação, pipeline) continuam lá; este script
+As três tabelas geradas por `mirbench update-readme` (segmentação, identificação, pipeline) ficam em `docs/results.md`; este script
 gera a versão LaTeX delas e as tabelas novas (tetos de oráculo, descarte por confiança), que ficam entre marcadores
-`<!-- mirbench:paper:... -->` no README. Tudo sai dos mesmos arquivos, então README e paper têm os mesmos números.
+`<!-- mirbench:paper:... -->` em `docs/results.md` (`--readme`), e o resumo do `README.md` (`--summary`, bloco
+`mirbench:paper:summary`). Tudo sai dos mesmos arquivos, então documentação e paper têm os mesmos números.
 
-    python -m experiments.segmentation_ablation.paper_tables --tex-dir ../overleaf-fdg2027/tables --readme README.md
+    python -m experiments.segmentation_ablation.paper_tables --tex-dir ../overleaf-fdg2027/tables --readme docs/results.md --summary README.md
 """
 
 from __future__ import annotations
@@ -215,7 +216,7 @@ def md_min_confidence_all(entries: list[dict]) -> str:
             + _md(["segmentador", "identificador", "acerto sem corte", "perda sem corte", "acerto cru @0,30", "acerto min-max @0,30", "perda p/ 0,85", "perda p/ 0,90"], rows))
 
 
-# ── README ────────────────────────────────────────────────────────────────────
+# ── documentação (markdown) ────────────────────────────────────────────────────────────────────
 
 def md_ceiling(ceilings: dict) -> str:
     rows = [[f"`{n}`", f"{c['a_empty'][0]:.3f} ({c['a_empty'][1]:.3f}-{c['a_empty'][2]:.3f})", f"{c['a_track'][0]:.3f} ({c['a_track'][1]:.3f}-{c['a_track'][2]:.3f})",
@@ -252,11 +253,32 @@ def md_min_confidence(res: dict, pipeline_name: str) -> str:
     return "\n".join(parts)
 
 
+SUMMARY_IDENTIFIERS = ("nmfp", "dejavu_tuned", "chroma")
+
+
+def md_summary(core: dict, ceilings: dict) -> str:
+    """Resumo do README: identificação nas fronteiras do GT e, por segmentador, F1 de fronteiras, teto e pipeline."""
+    ident_rows = [[f"`{e['method']}`", f"{e['mean_segment_accuracy']:.3f}"] for e in core["identification"]]
+    f1 = {e["method"]: e["mean"]["3.0s"]["f1"] for e in core["segmentation"]}
+    pipe = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in core["frame"]}
+    segs = sorted({s for s, _ in pipe}, key=lambda s: -pipe.get((s, SUMMARY_IDENTIFIERS[0]), -1.0))
+
+    def cell(v) -> str:
+        return "—" if v is None else f"{v:.3f}"
+
+    seg_rows = [[f"`{s}`", cell(f1.get(s)), cell(ceilings[s]["a_track"][0] if s in ceilings else None)]
+                + [cell(pipe.get((s, i))) for i in SUMMARY_IDENTIFIERS] for s in segs]
+    return ("**Identificação sobre as fronteiras do ground truth** (`segment_accuracy`)\n\n"
+            + _md(["Identificador", "segment_accuracy"], ident_rows)
+            + "\n\n**Pipeline completo por segmentador** (`frame_accuracy`; `teto` = `A*_C`, o máximo que o segmentador permite com classificador perfeito)\n\n"
+            + _md(["Segmentador", "F1@3s", "teto"] + [f"`{i}`" for i in SUMMARY_IDENTIFIERS], seg_rows))
+
+
 def replace_block(text: str, name: str, content: str) -> str:
     start, end = f"<!-- mirbench:paper:{name} -->", f"<!-- /mirbench:paper:{name} -->"
     pattern = re.compile(re.escape(start) + r".*?" + re.escape(end), re.DOTALL)
     if not pattern.search(text):
-        raise ValueError(f"marcador não encontrado no README: {start}")
+        raise ValueError(f"marcador não encontrado no documento: {start}")
     return pattern.sub(lambda _m: f"{start}\n{content}\n{end}", text, count=1)
 
 
@@ -267,7 +289,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--normalization", default="confidence_normalization_gated_grid_nmfp.json", help="JSON da ablation em --exp-results")
     parser.add_argument("--pipeline-name", default="`gated_grid` × `nmfp`")
     parser.add_argument("--tex-dir", default=None, help="Pasta de saída dos .tex (ex.: ../overleaf-fdg2027/tables)")
-    parser.add_argument("--readme", default=None, help="README cujos blocos `mirbench:paper:*` serão regravados")
+    parser.add_argument("--readme", default=None, help="Documento de resultados (docs/results.md) cujos blocos `mirbench:paper:*` serão regravados")
+    parser.add_argument("--summary", default=None, help="README cujo bloco `mirbench:paper:summary` (resumo) será regravado")
     args = parser.parse_args(argv)
 
     core = load_core(Path(args.results_dir))
@@ -299,6 +322,11 @@ def main(argv: list[str] | None = None) -> int:
         text = replace_block(text, "min-confidence", md_min_confidence(res, args.pipeline_name))
         if all_norm and "<!-- mirbench:paper:min-confidence-all -->" in text:
             text = replace_block(text, "min-confidence-all", md_min_confidence_all(all_norm))
+        path.write_text(text, encoding="utf-8")
+        print(f"  {path}")
+    if args.summary:
+        path = Path(args.summary)
+        text = replace_block(path.read_text(encoding="utf-8"), "summary", md_summary(core, ceilings))
         path.write_text(text, encoding="utf-8")
         print(f"  {path}")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
