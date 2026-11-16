@@ -167,6 +167,54 @@ def tex_loss_for_accuracy(res: dict) -> str:
                   "tab:loss-for-accuracy", "lccc", "Target accuracy & Raw & Min-max & Robust min-max", rows)
 
 
+def load_all_normalizations(exp: Path) -> list[dict]:
+    """Ablations por pipeline (`confidence_normalization_<seg>_<id>.json`), com `seg`/`id` extraídos do nome do arquivo."""
+    out = []
+    for path in sorted(exp.glob("confidence_normalization_*.json")):
+        stem = path.stem[len("confidence_normalization_"):]
+        seg = next((s for s in CEILING_SEGMENTERS if stem.startswith(s + "_")), None)
+        if seg is None:
+            continue
+        out.append({"seg": seg, "id": stem[len(seg) + 1:], "res": json.loads(path.read_text(encoding="utf-8"))})
+    out.sort(key=lambda e: -e["res"]["curves"]["raw"][0]["pooled_accuracy"])
+    return out
+
+
+def _loss_for(res: dict, mode: str, target: float) -> float | None:
+    d = res["loss_for_accuracy"][mode]
+    return d.get(str(target), d.get(f"{target:g}"))
+
+
+def _all_pipeline_cells(e: dict, tex: bool) -> list[str]:
+    res = e["res"]
+    none = res["curves"]["raw"][0]
+    m = res["matched"]["0.3"]
+    cells = [f"{none['pooled_accuracy']:.3f}", f"{none['pooled_loss']:.3f}", f"{m['raw']['accuracy']:.3f}", f"{m['minmax']['accuracy']:.3f}"]
+    for target in (0.85, 0.90):
+        v = _loss_for(res, "minmax", target)
+        cells.append("--" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.1f}\\,h)" if tex else f"{v:.3f} ({(1 - v) * res['total_hours']:.1f} h)")
+    return cells
+
+
+def tex_min_confidence_all(entries: list[dict]) -> str:
+    rows = [f"{tt(e['seg'])} & {tt(e['id'])} & " + " & ".join(_all_pipeline_cells(e, True)) for e in entries]
+    hours = entries[0]["res"]["total_hours"]
+    return _table("Confidence-based abstention in every pipeline (accuracy of the kept time, pooled by time over the items). "
+                  "Acc.\\ and Loss: nothing discarded by confidence (the loss is only what the segmenter leaves uncovered). "
+                  "Raw and Min-max: accuracy at 0.30 total loss with the raw confidence and with the per-game min-max. "
+                  f"$L_{{a}}$: loss needed with the min-max to reach accuracy $a$, and the hours left (of {hours:.1f}\\,h); ``--'' means the target is never reached.",
+                  "tab:min-confidence-all", "llcccccc",
+                  "Segmenter & Identifier & Acc. & Loss & Raw & Min-max & $L_{0.85}$ & $L_{0.90}$",
+                  rows, small=True)
+
+
+def md_min_confidence_all(entries: list[dict]) -> str:
+    rows = [[f"`{e['seg']}`", f"`{e['id']}`"] + _all_pipeline_cells(e, False) for e in entries]
+    return ("**Descarte por confiança em todos os pipelines** (acerto do tempo mantido, por tempo; sem corte = nada descartado por confiança; "
+            "perda 0,30 compara a confiança crua com a min-max por jogo; as duas últimas colunas são a perda necessária com a min-max para chegar a 0,85 e 0,90 de acerto, e as horas que sobram; `--` = o alvo nunca é atingido)\n\n"
+            + _md(["segmentador", "identificador", "acerto sem corte", "perda sem corte", "acerto cru @0,30", "acerto min-max @0,30", "perda p/ 0,85", "perda p/ 0,90"], rows))
+
+
 # ── README ────────────────────────────────────────────────────────────────────
 
 def md_ceiling(ceilings: dict) -> str:
@@ -235,6 +283,9 @@ def main(argv: list[str] | None = None) -> int:
         "tab_min_confidence": tex_min_confidence(res, pipeline_tex), "tab_matched_loss": tex_matched_loss(res),
         "tab_loss_for_accuracy": tex_loss_for_accuracy(res),
     }
+    all_norm = load_all_normalizations(exp)
+    if all_norm:
+        tables["tab_min_confidence_all"] = tex_min_confidence_all(all_norm)
     if args.tex_dir:
         out = Path(args.tex_dir)
         out.mkdir(parents=True, exist_ok=True)
@@ -246,6 +297,8 @@ def main(argv: list[str] | None = None) -> int:
         text = path.read_text(encoding="utf-8")
         text = replace_block(text, "ceiling", md_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}))
         text = replace_block(text, "min-confidence", md_min_confidence(res, args.pipeline_name))
+        if all_norm and "<!-- mirbench:paper:min-confidence-all -->" in text:
+            text = replace_block(text, "min-confidence-all", md_min_confidence_all(all_norm))
         path.write_text(text, encoding="utf-8")
         print(f"  {path}")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

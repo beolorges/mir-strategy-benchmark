@@ -62,6 +62,24 @@ def test_all_tables_are_generated_and_exclude_source_separation(inputs, tmp_path
     assert "velho" not in text and "Tetos com classificador perfeito" in text and "Descarte por confiança" in text and text.endswith("fim\n")
 
 
+def test_per_pipeline_table_is_generated_from_all_normalization_files(inputs, tmp_path):
+    results, exp = inputs
+    for seg, idm in (("gated_grid", "nmfp"), ("fixed_grid", "chroma")):
+        cn.dump_json(cn.run_ablation({f"i{k}": GT for k in range(3)},
+                                     {f"i{k}": {"effective_limit_sec": 30.0, "segments": SEGS} for k in range(3)}, n_boot=20, seed=0),
+                     exp / f"confidence_normalization_{seg}_{idm}.json")
+    out = tmp_path / "tables"
+    readme = tmp_path / "README.md"
+    readme.write_text("<!-- mirbench:paper:ceiling -->\n<!-- /mirbench:paper:ceiling -->\n<!-- mirbench:paper:min-confidence -->\n<!-- /mirbench:paper:min-confidence -->\n"
+                      "<!-- mirbench:paper:min-confidence-all -->\nvelho\n<!-- /mirbench:paper:min-confidence-all -->\n", encoding="utf-8")
+    pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--tex-dir", str(out), "--readme", str(readme)])
+    tex = (out / "tab_min_confidence_all.tex").read_text(encoding="utf-8")
+    assert "\\texttt{gated\\_grid} & \\texttt{nmfp}" in tex and "\\texttt{fixed\\_grid} & \\texttt{chroma}" in tex
+    assert tex.count("\\begin{table}") == 1 and "\\label{tab:min-confidence-all}" in tex
+    md = readme.read_text(encoding="utf-8")
+    assert "velho" not in md and "`gated_grid` | `nmfp`" in md and "`fixed_grid` | `chroma`" in md
+
+
 def test_replace_block_requires_the_markers():
     with pytest.raises(ValueError):
         pt.replace_block("sem marcadores", "ceiling", "x")

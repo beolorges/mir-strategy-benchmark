@@ -14,9 +14,10 @@ mirbench/
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
 ├── preprocessing/       source_separation.py (BandIt Plus via MSST subprocess)
-├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), report.py (tabelas do README)
-└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-pipeline, bench-all, update-readme
-experiments/             pesquisa fora do pacote (não registra métodos, não alimenta o README); hoje só segmentation_ablation/ (ver README, seção "Experimentos")
+├── benchmark/           segmentation.py (boundary F1), identification.py (segment accuracy), pipeline.py (frame_accuracy), rescore.py (repontuação sem reclassificar), report.py (tabelas do README)
+└── cli/main.py          argparse: segment, identify, bench-segmentation, bench-identification, bench-pipeline, bench-all, update-readme, rescore
+experiments/             pesquisa fora do pacote (não registra métodos); hoje só segmentation_ablation/ (ver README, seção "Experimentos"); `paper_tables.py` gera as tabelas LaTeX do paper e os blocos `mirbench:paper:*` do README a partir de `results/`
+docs/gt_revision/        lista do que mudou no ground truth na revisão de 15/11/2026 (o dataset em si não é versionado)
 ```
 
 ## Cache incremental e tabelas do README
@@ -86,6 +87,8 @@ Um arquivo novo em `segmentation/` ou `identification/` + uma linha no registro
 
 - `nmfp.py`: ponte para um ambiente separado (`afp`, TensorFlow; no Windows, dentro do WSL2 via `scripts/nmfp/`). Os caminhos vêm de `MIRBENCH_NMFP_PYTHON`, `MIRBENCH_NMFP_CONFIG` e `MIRBENCH_NMFP_EXTRACTION` (`load_settings`); não reintroduzir caminhos de máquina no código. O modelo é o `nmfp-triplet` público dos autores (Zenodo 10.5281/zenodo.15719945). Embeddings das referências são cacheados em `<references>/.nmfp_cache/`; o cache só vale se estiver **completo** (`_missing_embeddings`) e a ponte exige todos os `.npy` esperados (`_require_embeddings`) — o `extraction.py` termina com SIGTERM mesmo em sucesso, então não se valida pelo código de saída. Armadilhas já vistas: (1) oneDNN em CPU quebra o LayerNorm em float16 (use `TF_ENABLE_ONEDNN_OPTS=0`) e só o 1º arquivo de cada chamada era gravado; (2) com UM único arquivo o script grava `<saída>.npy` ao lado da pasta (`_collect_single_file_output`).
 - `runs/`: detalhe por segmento gerado por `bench-identification --runs-dir` (`bench_identification_<método>.json`) e por trecho previsto gerado por `bench-pipeline --runs-dir` (`<seg>_<id>[_majority].json`, ver `segment_detail`); `results/` é o resumo que alimenta o README (não misturar os dois formatos — `bench-pipeline --runs-dir` não altera o `-o`). Com `--runs-dir` o cache de `results/` só vale para itens que já têm detalhe gravado.
+- `rescore` (`benchmark/rescore.py`): o ground truth só entra na hora de pontuar, então depois de revisar o GT as predições gravadas em `runs/` continuam valendo e `mirbench rescore --dataset D` refaz as notas sem reclassificar: `runs/bench_identification_*.json` (rótulo de GT, `correct`, `segment_accuracy`) e, de cada detalhe de pipeline `runs/<seg>_<id>.json`, todos os `results/bench_pipeline_<seg>_<id>*.json` do par (frame, majority e selective, mantendo a métrica e o `--min-confidence` de cada um). O detalhe de pipeline serve a todas as métricas, então basta rodar `bench-pipeline --runs-dir` uma vez por par. Itens que saíram do dataset são descartados. Se as fronteiras do GT mudaram (identificação) ou o limite de áudio do item mudou (pipeline), o detalhe é **obsoleto** e `rescore` aborta sem gravar nada: reclassifique/rode aquele item de novo. Por padrão só mexe nos detalhes sem separação de fontes (`--source-separation`). `results/stale_old_gt/` e `runs/stale_old_gt/` guardam as rodadas `cinematic` feitas com o GT anterior; não entram nas tabelas.
+- A segmentação (F1 de fronteiras) não guarda os trechos previstos: se as **fronteiras** do GT mudarem, rode `bench-segmentation --force-items <itens>` (mudança só de rótulo não afeta a segmentação).
 - `encodec.py`: trunca trecho de consulta e referência a `SNIPPET_SEC` (60 s; era 15 s até 09/2026) antes da
   média temporal dos vetores contínuos do encoder — sem isso, trechos de consulta
   longos (dataset tem até ~370s) colapsam para um vetor quase constante e perdem todo
