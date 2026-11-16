@@ -48,7 +48,7 @@ def test_all_tables_are_generated_and_exclude_source_separation(inputs, tmp_path
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--tex-dir", str(out), "--readme", str(readme)])
     names = sorted(p.stem for p in out.glob("*.tex"))
     assert names == ["tab_ceiling", "tab_identification", "tab_loss_for_accuracy", "tab_matched_loss", "tab_min_confidence",
-                     "tab_pipeline_frame", "tab_pipeline_majority", "tab_segmentation"]
+                     "tab_pipeline_frame", "tab_pipeline_majority", "tab_seg_vs_pipeline", "tab_segmentation"]
     ident = (out / "tab_identification.tex").read_text(encoding="utf-8")
     assert "0.900" in ident and "0.100" not in ident          # a linha cinematic não entra
     frame = (out / "tab_pipeline_frame.tex").read_text(encoding="utf-8")

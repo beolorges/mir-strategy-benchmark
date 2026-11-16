@@ -208,6 +208,11 @@ Cada linha é a diferença `A − B` na mesma métrica, calculada item a item no
 | F1@3 s | — | `self_similarity` − `fixed_grid` | +0,158 | +0,107 a +0,209 | 18 / 1 |
 | F1@3 s | — | `energy` − `self_similarity` | +0,086 | −0,013 a +0,186 | 12 / 7 |
 | F1@3 s | — | `gated_grid` − `fixed_grid` | +0,067 | +0,035 a +0,103 | 15 / 4 |
+| A*_C | — | `gated_grid` − `fixed_grid` | +0,051 | +0,021 a +0,094 | 17 / 2 |
+| A*_C | — | `gated_grid` − `self_similarity` | +0,061 | +0,037 a +0,088 | 17 / 2 |
+| A*_C | — | `fixed_grid` − `self_similarity` | +0,010 | −0,048 a +0,059 | 10 / 9 |
+| A*_C | — | `fixed_grid` − `energy` | +0,146 | +0,046 a +0,249 | 13 / 6 |
+| A*_C | — | `self_similarity` − `energy` | +0,136 | +0,071 a +0,209 | 15 / 4 |
 | segment_accuracy | — | `nmfp` − `dejavu_tuned` | +0,109 | +0,045 a +0,191 | 14 / 4 |
 | segment_accuracy | — | `nmfp` − `dejavu` | +0,131 | +0,058 a +0,227 | 14 / 2 |
 | segment_accuracy | — | `dejavu_tuned` − `dejavu` | +0,022 | −0,021 a +0,055 | 13 / 2 |
@@ -251,7 +256,7 @@ Tudo parte de `results/` e `runs/` (gerados pelos comandos `mirbench`) e dos arq
 | `frame_accuracy` com as fronteiras do GT (tabela por tempo da seção 2) e razão pipeline/teto | `ceiling_table.py` | `runs/bench_identification_*.json` e `results/bench_pipeline_*.json` | `ceiling_table.md` |
 | Abstenção: acerto, perda, perda por acerto-alvo, acerto à mesma perda | `confidence_normalization.py --detail runs/<seg>_<id>.json`, depois `paper_tables.py` | detalhe por trecho do pipeline | `confidence_normalization_<seg>_<id>.{md,json}` |
 | AUC da confiança e validação deixando um item de fora | `confidence_discard.py` | `runs/gated_grid_nmfp.json` | `confidence_discard_gated_grid_nmfp.md` |
-| Diferenças pareadas (seção 5) | `paired_comparisons.py`, via `paper_tables.py` | `results/bench_*.json` | bloco da seção 5 |
+| Diferenças pareadas (seção 5) | `paired_comparisons.py`, via `paper_tables.py` | `results/bench_*.json` e `ceiling_table.json` (para `A*_C`) | bloco da seção 5 |
 | Contagem de trechos (729 no GT, 1.326 e 376 previstos) | soma de `gt_segments` e `pred_segments` | `results/bench_segmentation_*.json` | sem script próprio |
 | Exemplos por item (`clock-tower`, `simcity`, `super-mario-kart`; "sem o `clock-tower`") | leitura de `items[<item>].frame_accuracy` | `results/bench_pipeline_*.json` | sem script próprio |
 | Máximo da `frame_accuracy` com descarte ("melhor limiar da própria amostra") | máximo de `curves[...].frame_accuracy` | `confidence_normalization_<seg>_<id>.json` | sem script próprio |

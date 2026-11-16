@@ -7,6 +7,7 @@ Lê os valores por item de `results/bench_*.json` (nada é recalculado a partir 
 - `segment_accuracy`: `results/bench_identification_<método>.json` (sem separação de fontes), `items[<item>].segment_accuracy`.
 - `frame_accuracy`: `results/bench_pipeline_<seg>_<id>.json`, `items[<item>].frame_accuracy`.
 - `majority_vote_accuracy`: `results/bench_pipeline_<seg>_<id>_majority.json` sem `--min-confidence`.
+- `A*_C` (teto): `experiments/segmentation_ablation/results/ceiling_table.json`, `<segmentador>.<item>.a_track`.
 
 IC: `evaluate.paired_bootstrap_ci` (10.000 reamostragens dos itens, semente 0). "a favor / contra": itens em que A é maior / menor
 que B (empates, com diferença menor que 1e-9, não contam).
@@ -24,6 +25,7 @@ import numpy as np
 from experiments.segmentation_ablation.evaluate import paired_bootstrap_ci
 
 TIE = 1e-9
+EXP_RESULTS = Path(__file__).resolve().parent / "results"
 
 # (métrica, tipo, contexto, A, B). `contexto` é o segmentador ou o identificador fixo da comparação; vazio quando não há.
 COMPARISONS: tuple[tuple[str, str, str, str, str], ...] = (
@@ -31,6 +33,11 @@ COMPARISONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("F1@3 s", "seg", "", "self_similarity", "fixed_grid"),
     ("F1@3 s", "seg", "", "energy", "self_similarity"),
     ("F1@3 s", "seg", "", "gated_grid", "fixed_grid"),
+    ("A*_C", "ceil", "", "gated_grid", "fixed_grid"),
+    ("A*_C", "ceil", "", "gated_grid", "self_similarity"),
+    ("A*_C", "ceil", "", "fixed_grid", "self_similarity"),
+    ("A*_C", "ceil", "", "fixed_grid", "energy"),
+    ("A*_C", "ceil", "", "self_similarity", "energy"),
     ("segment_accuracy", "ident", "", "nmfp", "dejavu_tuned"),
     ("segment_accuracy", "ident", "", "nmfp", "dejavu"),
     ("segment_accuracy", "ident", "", "dejavu_tuned", "dejavu"),
@@ -67,8 +74,11 @@ def _read(path: Path) -> dict | None:
         return None
 
 
-def per_item(results_dir: Path, kind: str, metric: str, seg: str, ident: str) -> dict[str, float]:
+def per_item(results_dir: Path, kind: str, metric: str, seg: str, ident: str, exp_dir: Path | None = None) -> dict[str, float]:
     """Valor por item de uma medida; `{}` quando o arquivo não existe."""
+    if metric == "A*_C":
+        data = _read((exp_dir or EXP_RESULTS) / "ceiling_table.json")
+        return {i: v["a_track"] for i, v in (data or {}).get(seg, {}).items()}
     if metric == "F1@3 s":
         data = _read(results_dir / f"bench_segmentation_{seg}.json")
         return {i: v["windows"]["3.0s"]["f1"] for i, v in (data or {}).get("items", {}).items()}
@@ -84,8 +94,9 @@ def per_item(results_dir: Path, kind: str, metric: str, seg: str, ident: str) ->
     return {i: v[metric] for i, v in data["items"].items()}
 
 
-def compute_rows(results_dir: str | Path) -> list[dict]:
+def compute_rows(results_dir: str | Path, exp_dir: str | Path | None = None) -> list[dict]:
     results_dir = Path(results_dir)
+    exp_dir = Path(exp_dir) if exp_dir else None
     rows = []
     for metric, kind, context, a, b in COMPARISONS:
         if kind == "pipe-id":
@@ -94,8 +105,8 @@ def compute_rows(results_dir: str | Path) -> list[dict]:
         elif kind == "pipe-seg":
             va, vb = (per_item(results_dir, kind, metric, x, context) for x in (a, b))
             label, shown_context = f"`{a}` − `{b}`", f"com `{context}`"
-        elif kind == "seg":
-            va, vb = (per_item(results_dir, kind, metric, x, "") for x in (a, b))
+        elif kind in ("seg", "ceil"):
+            va, vb = (per_item(results_dir, kind, metric, x, "", exp_dir) for x in (a, b))
             label, shown_context = f"`{a}` − `{b}`", ""
         else:
             va, vb = (per_item(results_dir, kind, metric, "", x) for x in (a, b))
