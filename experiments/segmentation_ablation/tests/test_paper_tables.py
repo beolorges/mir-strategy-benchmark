@@ -48,7 +48,7 @@ def test_all_tables_are_generated_and_exclude_source_separation(inputs, tmp_path
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--tex-dir", str(out), "--readme", str(readme)])
     names = sorted(p.stem for p in out.glob("*.tex"))
     assert names == ["tab_ceiling", "tab_identification", "tab_loss_for_accuracy", "tab_matched_loss", "tab_min_confidence",
-                     "tab_pipeline_frame", "tab_pipeline_majority", "tab_seg_summary", "tab_segmentation"]
+                     "tab_pipeline_frame", "tab_pipeline_majority", "tab_pipeline_matrix", "tab_seg_summary", "tab_segmentation"]
     ident = (out / "tab_identification.tex").read_text(encoding="utf-8")
     assert "0.900" in ident and "0.100" not in ident          # a linha cinematic não entra
     frame = (out / "tab_pipeline_frame.tex").read_text(encoding="utf-8")
@@ -139,14 +139,38 @@ def test_identification_table_has_time_weighted_accuracy_from_runs(inputs, tmp_p
     runs.mkdir()
     # 10 s certos e 30 s errados: 0,25 por tempo (o silêncio fora dos segmentos não entra), mesmo com 1 de 2 segmentos certos
     _write(runs / "bench_identification_nmfp.json", {"method": "nmfp", "source_separation": "none", "items": {
-        "i0": {"segments": [{"start_time": 0.0, "end_time": 10.0, "correct": True}, {"start_time": 10.0, "end_time": 40.0, "correct": False}]}}})
+        "i0": {"effective_limit_sec": 40.0, "segments": [
+            {"start_time": 0.0, "end_time": 10.0, "gt": "a", "pred": "a", "correct": True},
+            {"start_time": 10.0, "end_time": 40.0, "gt": "b", "pred": "x", "correct": False}]}}})
     _write(runs / "bench_identification_nmfp_cinematic.json", {"method": "nmfp", "source_separation": "cinematic", "items": {
-        "i0": {"segments": [{"start_time": 0.0, "end_time": 10.0, "correct": True}]}}})
+        "i0": {"effective_limit_sec": 40.0, "segments": [{"start_time": 0.0, "end_time": 10.0, "gt": "a", "pred": "a", "correct": True}]}}})
     assert pt.time_weighted_accuracy(runs) == {"nmfp": pytest.approx(0.25)}
     out = tmp_path / "tables"
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--runs-dir", str(runs), "--tex-dir", str(out)])
     text = (out / "tab_identification.tex").read_text(encoding="utf-8")
     assert "\\texttt{nmfp} & 0.900 & 0.250" in text and "Time-weighted accuracy" in text
+
+
+def test_pipeline_matrix_and_abstention_tables(inputs, tmp_path):
+    results, exp = inputs
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    # 10 s certos e 30 s errados em 40 s: 0,25 com as fronteiras do GT como segmentação
+    _write(runs / "bench_identification_nmfp.json", {"method": "nmfp", "source_separation": "none", "items": {
+        "i0": {"effective_limit_sec": 40.0, "segments": [
+            {"start_time": 0.0, "end_time": 10.0, "gt": "a", "pred": "a", "correct": True},
+            {"start_time": 10.0, "end_time": 40.0, "gt": "b", "pred": "x", "correct": False}]}}})
+    assert pt.gt_boundary_frame_accuracy(runs) == {"nmfp": pytest.approx(0.25)}
+    cn.dump_json(cn.run_ablation({f"i{k}": GT for k in range(3)}, {f"i{k}": {"effective_limit_sec": 30.0, "segments": SEGS} for k in range(3)}, n_boot=20, seed=0),
+                 exp / "confidence_normalization_gated_grid_nmfp.json")
+    out = tmp_path / "tables"
+    pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--runs-dir", str(runs), "--tex-dir", str(out)])
+    matrix = (out / "tab_pipeline_matrix.tex").read_text(encoding="utf-8")
+    assert "\\texttt{gated\\_grid} & 0.850 & 0.750" in matrix and "Annotated boundaries & 1.000 & 0.250" in matrix
+    assert "\\label{tab:pipeline}" in matrix
+    abstention = (out / "tab_abstention.tex").read_text(encoding="utf-8")
+    assert "\\label{tab:abstention}" in abstention and "\\texttt{gated\\_grid} & \\texttt{nmfp}" in abstention
+    assert abstention.count("\\begin{table}") == 1 and abstention.count("\\begin{tabular}") == abstention.count("\\end{tabular}") == 1
 
 
 def test_replace_block_requires_the_markers():

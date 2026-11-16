@@ -20,6 +20,7 @@ import numpy as np
 
 from experiments.segmentation_ablation.ceiling_table import _ci
 from experiments.segmentation_ablation.paired_comparisons import compute_rows, md_paired
+from mirbench.benchmark.pipeline import frame_accuracy, frame_labels
 from mirbench.benchmark.report import _load_results
 
 REPO = Path(__file__).resolve().parents[2]
@@ -28,6 +29,7 @@ MODE_NAMES = {"raw": "raw confidence", "minmax": "per-game min-max", "robust": "
 CEILING_SEGMENTERS = ("fixed_grid", "gated_grid", "energy", "self_similarity")
 THRESHOLD_ROWS = (0.20, 0.30, 0.40, 0.50, 0.60)
 PIPELINE_KEY = "mean_frame_accuracy"
+MAX_REPORTED_LOSS = 0.90  # acima disso o acerto-alvo só é atingido com meia dúzia de trechos sobrando
 
 
 def tt(name: str) -> str:
@@ -170,6 +172,42 @@ def tex_seg_summary(d: dict, ceilings: dict) -> str:
                   "Segmenter & F1@3s & $A^{*}_{C}$ & Silence covered & Music uncovered & Track mixing", rows, small=True)
 
 
+def gt_boundary_frame_accuracy(runs_dir: Path) -> dict[str, float]:
+    """`frame_accuracy` de cada identificador com as fronteiras do GT como segmentação (média dos itens), a partir de `runs/`.
+
+    É a métrica do pipeline com segmentação perfeita: o silêncio sem trecho conta como certo, como em `frame_accuracy`.
+    Reproduz a tabela "Segmentação perfeita" de `ceiling_table.md`."""
+    out: dict[str, float] = {}
+    for path in sorted(Path(runs_dir).glob("bench_identification_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("source_separation", "none") != "none":
+            continue
+        accs = []
+        for item in data["items"].values():
+            limit = item["effective_limit_sec"]
+            gt = [(s["start_time"], s["end_time"], s["gt"]) for s in item["segments"]]
+            pred = [(s["start_time"], s["end_time"], s["pred"]) for s in item["segments"]]
+            accs.append(frame_accuracy(frame_labels(gt, 1.0, limit), frame_labels(pred, 1.0, limit)))
+        if accs:
+            out[data["method"]] = float(np.mean(accs))
+    return out
+
+
+def tex_pipeline_matrix(d: dict, ceilings: dict, gt_acc: dict[str, float] | None = None) -> str:
+    """Pipeline segmentador x identificador (`frame_accuracy`), com o teto de cada segmentador e a linha de segmentação perfeita."""
+    ids = ("nmfp", "dejavu_tuned", "chroma")
+    pipe = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
+    segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -pipe.get((s, ids[0]), -1.0))
+    rows = [f"{tt(s)} & {f3(ceilings[s]['a_track'][0])} & " + " & ".join(f3(pipe.get((s, i))) for i in ids) for s in segs]
+    if gt_acc:
+        rows.append("Annotated boundaries & 1.000 & " + " & ".join(f3(gt_acc.get(i)) for i in ids))
+    n = next(iter(ceilings.values()))["n_items"]
+    return _table(f"End-to-end pipeline (segmenter followed by identifier): frame accuracy over {n} items. $A^{{*}}_{{C}}$ is the ceiling of the segmenter "
+                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation. A dash means the pair was not run.",
+                  "tab:pipeline", "lcccc",
+                  "Segmenter & $A^{*}_{C}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
+
+
 def tex_ceiling(ceilings: dict) -> str:
     n = next(iter(ceilings.values()))["n_items"]
     rows = []
@@ -262,6 +300,28 @@ def tex_min_confidence_all(entries: list[dict]) -> str:
                   "tab:min-confidence-all", "llcccccc",
                   "Segmenter & Identifier & Acc. & Loss & Raw & Min-max & $L_{0.85}$ & $L_{0.90}$",
                   rows, small=True)
+
+
+def tex_abstention(entries: list[dict]) -> str:
+    """Perda de tempo necessária para chegar a 0,85 e 0,90 de acerto, com a confiança crua e com a min-max por jogo, em cada pipeline."""
+    def cell(res: dict, mode: str, target: float) -> str:
+        loss = _loss_for(res, mode, target)
+        return f3(loss if loss is not None and loss <= MAX_REPORTED_LOSS else None)
+
+    rows = []
+    for e in entries:
+        res = e["res"]
+        none = res["curves"]["raw"][0]
+        rows.append(f"{tt(e['seg'])} & {tt(e['id'])} & {none['pooled_accuracy']:.3f} & " + " & ".join(
+            cell(res, mode, target) for target in (0.85, 0.90) for mode in ("raw", "minmax")))
+    hours = entries[0]["res"]["total_hours"]
+    return _table("Discarding low-confidence segments in every pipeline. Accuracy: share of the kept time that is labeled correctly when nothing is discarded by confidence. "
+                  f"The last columns give the share of the video ({hours:.1f}\\,h) that must be discarded to reach an accuracy of 0.85 and 0.90, with the raw confidence and with the confidence rescaled per game (min-max); "
+                  "a dash means the target is not reached unless more than 90\\% of the video is discarded.",
+                  "tab:abstention", "llccccc",
+                  "Segmenter & Identifier & Accuracy & \\multicolumn{2}{c}{Loss for 0.85} & \\multicolumn{2}{c}{Loss for 0.90} \\\\\n"
+                  "    \\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n"
+                  "     &  &  & Raw & Min-max & Raw & Min-max", rows, small=True)
 
 
 def md_min_confidence_all(entries: list[dict]) -> str:
@@ -365,8 +425,12 @@ def main(argv: list[str] | None = None) -> int:
         "tab_seg_summary": tex_seg_summary(core, {k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
     }
     all_norm = load_all_normalizations(exp)
+    runs_dir = Path(args.runs_dir)
+    gt_acc = gt_boundary_frame_accuracy(runs_dir) if runs_dir.is_dir() else None
+    tables["tab_pipeline_matrix"] = tex_pipeline_matrix(core, {k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}, gt_acc)
     if all_norm:
         tables["tab_min_confidence_all"] = tex_min_confidence_all(all_norm)
+        tables["tab_abstention"] = tex_abstention(all_norm)
     if args.tex_dir:
         out = Path(args.tex_dir)
         out.mkdir(parents=True, exist_ok=True)

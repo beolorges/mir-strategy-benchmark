@@ -195,7 +195,7 @@ O pipeline pode descartar trechos inteiros cuja `confidence` fica abaixo de um l
 | `fixed_grid` | `chroma` | 0.202 | 0.000 | 0.259 | 0.260 | -- | -- |
 <!-- /mirbench:paper:min-confidence-all -->
 
-Para 0,90 de acerto é preciso descartar 31,4% do tempo com `gated_grid` × `nmfp`, 43,2% com `fixed_grid` × `nmfp` e 69,1% com `self_similarity` × `nmfp`. Com `dejavu_tuned`, `chroma` ou `energy` o acerto não chega a 0,85 em perda nenhuma, e no `dejavu_tuned` sobre a grade a min-max chega a ser pior que a confiança crua (0,710 contra 0,780 em 0,30). A `frame_accuracy` só melhora nas grades cegas com identificador fraco, em que descartar janelas sem música ajuda (`fixed_grid` × `dejavu_tuned` 0,648 → 0,691 com a min-max; `fixed_grid` × `chroma` 0,201 → 0,237 com a confiança crua). Os arquivos por pipeline estão em `experiments/segmentation_ablation/results/confidence_normalization_<segmentador>_<identificador>.{md,json}`.
+Para 0,90 de acerto é preciso descartar 31,4% do tempo com `gated_grid` × `nmfp`, 43,2% com `fixed_grid` × `nmfp` e 69,1% com `self_similarity` × `nmfp`. Com `dejavu_tuned`, `chroma` ou `energy` o acerto não chega a 0,85 com a min-max, e com a confiança crua só ao descartar mais de 96% do tempo; no `dejavu_tuned` sobre a grade a min-max chega a ser pior que a confiança crua (0,710 contra 0,780 em 0,30). A `frame_accuracy` só melhora nas grades cegas com identificador fraco, em que descartar janelas sem música ajuda (`fixed_grid` × `dejavu_tuned` 0,648 → 0,691 com a min-max; `fixed_grid` × `chroma` 0,201 → 0,237 com a confiança crua). Os arquivos por pipeline estão em `experiments/segmentation_ablation/results/confidence_normalization_<segmentador>_<identificador>.{md,json}`.
 
 ## 5. Comparações pareadas
 
