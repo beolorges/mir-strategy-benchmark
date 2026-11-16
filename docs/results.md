@@ -92,12 +92,17 @@ O identificador roda sobre as fronteiras que o **segmentador** produziu, então 
 | `gated_grid` | `nmfp` | 0.799 |
 | `fixed_grid` | `nmfp` | 0.743 |
 | `self_similarity` | `nmfp` | 0.721 |
+| `gated_grid` | `dejavu_tuned` | 0.694 |
+| `gated_grid` | `dejavu` | 0.674 |
 | `fixed_grid` | `dejavu_tuned` | 0.648 |
 | `self_similarity` | `dejavu_tuned` | 0.646 |
 | `energy` | `dejavu_tuned` | 0.519 |
 | `energy` | `nmfp` | 0.515 |
 | `self_similarity` | `chroma` | 0.432 |
 | `energy` | `chroma` | 0.419 |
+| `gated_grid` | `encodec` | 0.352 |
+| `gated_grid` | `chroma` | 0.272 |
+| `gated_grid` | `imagebind` | 0.222 |
 | `fixed_grid` | `chroma` | 0.201 |
 
 **majority_vote_accuracy** (por trecho previsto; `cobertura` = fração de trechos respondidos; `limiar` = `min_confidence`, `—` = sem abstenção)
@@ -107,13 +112,18 @@ O identificador roda sobre as fronteiras que o **segmentador** produziu, então 
 | `gated_grid` | `nmfp` | — | 0.811 | 1.000 |
 | `self_similarity` | `nmfp` | — | 0.789 | 1.000 |
 | `fixed_grid` | `nmfp` | — | 0.786 | 1.000 |
+| `gated_grid` | `dejavu_tuned` | — | 0.697 | 1.000 |
 | `self_similarity` | `dejavu_tuned` | — | 0.688 | 1.000 |
 | `fixed_grid` | `dejavu_tuned` | — | 0.687 | 1.000 |
+| `gated_grid` | `dejavu` | — | 0.675 | 1.000 |
 | `energy` | `nmfp` | — | 0.589 | 1.000 |
 | `energy` | `dejavu_tuned` | — | 0.589 | 1.000 |
 | `energy` | `chroma` | — | 0.434 | 1.000 |
 | `self_similarity` | `chroma` | — | 0.329 | 1.000 |
+| `gated_grid` | `encodec` | — | 0.328 | 1.000 |
+| `gated_grid` | `chroma` | — | 0.238 | 1.000 |
 | `fixed_grid` | `chroma` | — | 0.212 | 1.000 |
+| `gated_grid` | `imagebind` | — | 0.189 | 1.000 |
 
 **selective_accuracy** (grade de 1 s só sobre o tempo que passou pelo filtro de confiança; `perda` = fração do tempo descartada; `confiança` = confidence média do que ficou; `frame_accuracy` = a métrica padrão com o descarte; `limiar` = `min_confidence`, `—` = sem descarte)
 
@@ -186,13 +196,18 @@ O pipeline pode descartar trechos inteiros cuja `confidence` fica abaixo de um l
 | `gated_grid` | `nmfp` | 0.794 | 0.056 | 0.871 | 0.896 | 0.178 (7.5 h) | 0.314 (6.2 h) |
 | `fixed_grid` | `nmfp` | 0.744 | 0.000 | 0.842 | 0.866 | 0.261 (6.7 h) | 0.432 (5.1 h) |
 | `self_similarity` | `nmfp` | 0.724 | 0.085 | 0.756 | 0.790 | 0.466 (4.8 h) | 0.691 (2.8 h) |
+| `gated_grid` | `dejavu_tuned` | 0.683 | 0.056 | 0.788 | 0.718 | -- | -- |
+| `gated_grid` | `dejavu` | 0.662 | 0.056 | 0.775 | 0.732 | -- | -- |
 | `fixed_grid` | `dejavu_tuned` | 0.650 | 0.000 | 0.780 | 0.710 | -- | -- |
 | `self_similarity` | `dejavu_tuned` | 0.644 | 0.085 | 0.696 | 0.672 | -- | -- |
 | `energy` | `dejavu_tuned` | 0.495 | 0.056 | 0.492 | 0.513 | -- | -- |
 | `energy` | `nmfp` | 0.489 | 0.056 | 0.547 | 0.545 | -- | -- |
 | `self_similarity` | `chroma` | 0.414 | 0.085 | 0.470 | 0.483 | -- | -- |
 | `energy` | `chroma` | 0.394 | 0.056 | 0.501 | 0.460 | -- | -- |
+| `gated_grid` | `encodec` | 0.317 | 0.059 | 0.404 | 0.384 | -- | -- |
+| `gated_grid` | `chroma` | 0.236 | 0.056 | 0.286 | 0.289 | -- | -- |
 | `fixed_grid` | `chroma` | 0.202 | 0.000 | 0.259 | 0.260 | -- | -- |
+| `gated_grid` | `imagebind` | 0.183 | 0.056 | 0.177 | 0.201 | -- | -- |
 <!-- /mirbench:paper:min-confidence-all -->
 
 Para 0,90 de acerto é preciso descartar 31,4% do tempo com `gated_grid` × `nmfp`, 43,2% com `fixed_grid` × `nmfp` e 69,1% com `self_similarity` × `nmfp`. Com `dejavu_tuned`, `chroma` ou `energy` o acerto não chega a 0,85 com a min-max, e com a confiança crua só ao descartar mais de 96% do tempo; no `dejavu_tuned` sobre a grade a min-max chega a ser pior que a confiança crua (0,710 contra 0,780 em 0,30). A `frame_accuracy` só melhora nas grades cegas com identificador fraco, em que descartar janelas sem música ajuda (`fixed_grid` × `dejavu_tuned` 0,648 → 0,691 com a min-max; `fixed_grid` × `chroma` 0,201 → 0,237 com a confiança crua). Os arquivos por pipeline estão em `experiments/segmentation_ablation/results/confidence_normalization_<segmentador>_<identificador>.{md,json}`.
@@ -231,6 +246,12 @@ Cada linha é a diferença `A − B` na mesma métrica, calculada item a item no
 | frame_accuracy | sobre `fixed_grid` | `nmfp` − `dejavu_tuned` | +0,095 | +0,023 a +0,183 | 13 / 6 |
 | frame_accuracy | sobre `self_similarity` | `nmfp` − `dejavu_tuned` | +0,075 | −0,003 a +0,158 | 13 / 6 |
 | frame_accuracy | sobre `energy` | `nmfp` − `dejavu_tuned` | −0,004 | −0,080 a +0,066 | 10 / 8 |
+| frame_accuracy | sobre `gated_grid` | `nmfp` − `dejavu_tuned` | +0,105 | +0,028 a +0,198 | 13 / 6 |
+| frame_accuracy | sobre `gated_grid` | `nmfp` − `dejavu` | +0,125 | +0,040 a +0,231 | 14 / 5 |
+| frame_accuracy | sobre `gated_grid` | `dejavu_tuned` − `dejavu` | +0,020 | +0,003 a +0,040 | 13 / 3 |
+| frame_accuracy | sobre `gated_grid` | `dejavu_tuned` − `encodec` | +0,342 | +0,232 a +0,454 | 17 / 2 |
+| frame_accuracy | sobre `gated_grid` | `encodec` − `chroma` | +0,080 | −0,043 a +0,198 | 11 / 8 |
+| frame_accuracy | sobre `gated_grid` | `encodec` − `imagebind` | +0,129 | +0,023 a +0,231 | 12 / 6 |
 | frame_accuracy | sobre `fixed_grid` | `nmfp` − `chroma` | +0,543 | +0,475 a +0,605 | 19 / 0 |
 | frame_accuracy | sobre `self_similarity` | `nmfp` − `chroma` | +0,290 | +0,212 a +0,364 | 18 / 1 |
 | frame_accuracy | sobre `energy` | `nmfp` − `chroma` | +0,097 | +0,034 a +0,166 | 14 / 5 |

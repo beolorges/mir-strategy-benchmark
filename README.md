@@ -29,7 +29,7 @@ Nos 19 itens validados do dataset (detalhes, comparações pareadas e descarte p
 
 | Segmentador | F1@3s | teto | `nmfp` | `dejavu_tuned` | `chroma` |
 |---|---|---|---|---|---|
-| `gated_grid` | 0.306 | 0.890 | 0.799 | — | — |
+| `gated_grid` | 0.306 | 0.890 | 0.799 | 0.694 | 0.272 |
 | `fixed_grid` | 0.239 | 0.839 | 0.743 | 0.648 | 0.201 |
 | `self_similarity` | 0.397 | 0.829 | 0.721 | 0.646 | 0.432 |
 | `energy` | 0.483 | 0.693 | 0.515 | 0.519 | 0.419 |

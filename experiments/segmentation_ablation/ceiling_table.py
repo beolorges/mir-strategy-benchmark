@@ -38,7 +38,7 @@ NO_TRACK = "\0sem-faixa"  # rótulo do oráculo `A*_C` quando o trecho não tem 
 MIN_OVERLAP_SEC = 1.0  # uma faixa só conta em um trecho se sobrepõe pelo menos isto
 ROUND2_BEST = SegConfig(gate="G2", kernel="32", taper="gauss", feature="both", axis="fixed", peaks="P0")
 IDENTIFIERS = ("nmfp", "dejavu_tuned", "dejavu", "chroma", "encodec", "imagebind")
-PIPELINE_IDS = ("nmfp", "dejavu_tuned", "chroma")  # pares segmentador x identificador já medidos
+PIPELINE_IDS = IDENTIFIERS  # pares segmentador x identificador já medidos (os que não existem são pulados)
 
 
 def grid_pairs(limit: float, window_sec: float) -> list[tuple[float, float]]:

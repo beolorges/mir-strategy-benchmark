@@ -1,0 +1,164 @@
+{
+  "seg_method": "gated_grid",
+  "id_method": "dejavu_tuned",
+  "source_separation": "none",
+  "metric": "majority",
+  "min_confidence": null,
+  "items_evaluated": 19,
+  "mean_majority_vote_accuracy": 0.6966,
+  "mean_coverage": 1.0,
+  "items": {
+    "bust-a-move": {
+      "majority_vote_accuracy": 0.2849,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 41,
+      "pred_segments": 172,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "capcoms-soccer-shootout": {
+      "majority_vote_accuracy": 0.9101,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 77,
+      "pred_segments": 178,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "chrono-trigger": {
+      "majority_vote_accuracy": 0.64,
+      "effective_limit_sec": 1763.8,
+      "gt_segments": 26,
+      "pred_segments": 150,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "clock-tower": {
+      "majority_vote_accuracy": 0.181,
+      "effective_limit_sec": 1798.0,
+      "gt_segments": 9,
+      "pred_segments": 116,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "donkey-kong-country": {
+      "majority_vote_accuracy": 0.7654,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 48,
+      "pred_segments": 179,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "doom": {
+      "majority_vote_accuracy": 0.9438,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 9,
+      "pred_segments": 178,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "f-zero": {
+      "majority_vote_accuracy": 0.8771,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 28,
+      "pred_segments": 179,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "final-fantasy-iv": {
+      "majority_vote_accuracy": 0.8614,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 42,
+      "pred_segments": 166,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "front-mission-gun-hazard": {
+      "majority_vote_accuracy": 0.8772,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 29,
+      "pred_segments": 171,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "jurassic-park": {
+      "majority_vote_accuracy": 0.2753,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 9,
+      "pred_segments": 178,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "majority_vote_accuracy": 0.743,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 22,
+      "pred_segments": 179,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "mortal-kombat": {
+      "majority_vote_accuracy": 0.6698,
+      "effective_limit_sec": 1163.7,
+      "gt_segments": 57,
+      "pred_segments": 106,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "simcity": {
+      "majority_vote_accuracy": 0.9611,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 21,
+      "pred_segments": 180,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "star-fox": {
+      "majority_vote_accuracy": 0.7616,
+      "effective_limit_sec": 1787.9,
+      "gt_segments": 29,
+      "pred_segments": 172,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "street-fighter-ii": {
+      "majority_vote_accuracy": 0.8,
+      "effective_limit_sec": 973.7,
+      "gt_segments": 41,
+      "pred_segments": 95,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "super-mario-kart": {
+      "majority_vote_accuracy": 0.6872,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 76,
+      "pred_segments": 179,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "super-mario-world": {
+      "majority_vote_accuracy": 0.6629,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 98,
+      "pred_segments": 175,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "super-metroid": {
+      "majority_vote_accuracy": 0.7102,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 21,
+      "pred_segments": 176,
+      "coverage": 1.0,
+      "min_confidence": null
+    },
+    "tetris-attack": {
+      "majority_vote_accuracy": 0.6228,
+      "effective_limit_sec": 1741.9,
+      "gt_segments": 46,
+      "pred_segments": 167,
+      "coverage": 1.0,
+      "min_confidence": null
+    }
+  }
+}

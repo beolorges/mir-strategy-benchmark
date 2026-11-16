@@ -25,6 +25,11 @@ Pureza = tempo na faixa majoritária / tempo de música dentro dos trechos. 'Mú
 | `fixed_grid` | `dejavu_tuned` | 0.648 | 0.839 | 0.773 |
 | `fixed_grid` | `chroma` | 0.201 | 0.839 | 0.239 |
 | `gated_grid` | `nmfp` | 0.799 | 0.890 | 0.898 |
+| `gated_grid` | `dejavu_tuned` | 0.694 | 0.890 | 0.780 |
+| `gated_grid` | `dejavu` | 0.674 | 0.890 | 0.758 |
+| `gated_grid` | `chroma` | 0.272 | 0.890 | 0.306 |
+| `gated_grid` | `encodec` | 0.352 | 0.890 | 0.395 |
+| `gated_grid` | `imagebind` | 0.222 | 0.890 | 0.250 |
 | `energy` | `nmfp` | 0.515 | 0.693 | 0.744 |
 | `energy` | `dejavu_tuned` | 0.519 | 0.693 | 0.750 |
 | `energy` | `chroma` | 0.419 | 0.693 | 0.604 |
