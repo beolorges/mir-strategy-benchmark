@@ -111,7 +111,7 @@ def tex_segmentation(d: dict) -> str:
                   "tab:segmentation", "lcccccc", "Method & P@0.5s & R@0.5s & F1@0.5s & P@3s & R@3s & F1@3s", rows)
 
 
-def time_weighted_accuracy(runs_dir: Path) -> dict[str, float]:
+def music_time_accuracy(runs_dir: Path) -> dict[str, float]:
     """Acerto ponderado pelo tempo de música anotado, por identificador, sobre as fronteiras do GT.
 
     Por item: tempo dos segmentos certos / tempo de todos os segmentos anotados (o silêncio não entra); depois, média dos itens.
@@ -137,8 +137,8 @@ def tex_identification(d: dict, time_acc: dict[str, float] | None = None) -> str
     time_acc = time_acc or {}
     rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f} & {f3(time_acc.get(e['method']))}" for e in d["identification"]]
     return _table(f"Identification on the ground-truth boundaries, over {n} items. Segment accuracy counts segments; "
-                  "time-weighted accuracy counts the annotated music time labeled with the right track.",
-                  "tab:identification", "lcc", "Method & Segment accuracy & Time-weighted accuracy", rows, small=True)
+                  "music-time accuracy counts the annotated music time labeled with the right track.",
+                  "tab:identification", "lcc", "Method & Segment accuracy & Music-time accuracy", rows, small=True)
 
 
 def tex_pipeline_frame(d: dict, ceilings: dict) -> str:
@@ -148,15 +148,15 @@ def tex_pipeline_frame(d: dict, ceilings: dict) -> str:
         c = ceilings.get(e["seg_method"])
         a_c = c["a_track"][0] if c else None
         rows.append(f"{tt(e['seg_method'])} & {tt(e['id_method'])} & {e['mean_frame_accuracy']:.3f} & {f3(a_c)} & {f3(e['mean_frame_accuracy'] / a_c if a_c else None)}")
-    return _table(f"End-to-end pipeline (segmenter followed by identifier) measured by frame accuracy at 1\\,s resolution over {n} items. "
-                  "The last two columns give the ceiling $A^{*}_{C}$ of the segmenter with a perfect classifier (Table~\\ref{tab:ceiling}) and the ratio of the measured accuracy to it.",
-                  "tab:pipeline-frame", "llccc", "Segmenter & Identifier & frame\\_accuracy & Ceiling $A^{*}_{C}$ & Ratio", rows)
+    return _table(f"End-to-end pipeline (segmenter followed by identifier) measured by timeline accuracy at 1\\,s resolution over {n} items. "
+                  "The last two columns give the ceiling $A^{*}$ of the segmenter with a perfect classifier (Table~\\ref{tab:ceiling}) and the ratio of the measured accuracy to it.",
+                  "tab:pipeline-frame", "llccc", "Segmenter & Identifier & Timeline accuracy & Ceiling $A^{*}$ & Ratio", rows)
 
 
 def tex_pipeline_majority(d: dict) -> str:
     rows = [f"{tt(e['seg_method'])} & {tt(e['id_method'])} & {e['mean_majority_vote_accuracy']:.3f} & {f3(e.get('mean_coverage'))}" for e in d["majority"]]
-    return _table("End-to-end pipeline measured by majority-vote accuracy (per predicted segment); coverage is 1.0 in all rows, i.e., no segment was discarded.",
-                  "tab:pipeline-majority", "llcc", "Segmenter & Identifier & majority\\_vote\\_accuracy & Coverage", rows)
+    return _table("End-to-end pipeline measured by predicted-segment accuracy (a predicted segment is correct if its label is the annotated track that occupies most of it); coverage is 1.0 in all rows, i.e., no segment was discarded.",
+                  "tab:pipeline-majority", "llcc", "Segmenter & Identifier & Predicted-segment accuracy & Coverage", rows)
 
 
 def tex_seg_summary(d: dict, ceilings: dict) -> str:
@@ -166,10 +166,10 @@ def tex_seg_summary(d: dict, ceilings: dict) -> str:
     rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_track'][0])} & {f3(ceilings[s]['loss_silence'])} & "
             f"{f3(ceilings[s]['loss_uncovered'])} & {f3(ceilings[s]['loss_mixing'])}" for s in segs]
     n = next(iter(ceilings.values()))["n_items"]
-    return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}_{{C}}$. F1@3s: boundary F1 (3\\,s tolerance). "
-                  "The last three columns split $1-A^{*}_{C}$ (shares of the video duration).",
+    return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}$. "
+                  "The last three columns split $1-A^{*}$ (shares of the video duration).",
                   "tab:seg-summary", "lccccc",
-                  "Segmenter & F1@3s & $A^{*}_{C}$ & Silence covered & Music uncovered & Track mixing", rows, small=True)
+                  "Segmenter & Boundary F1 (3\\,s) & $A^{*}$ & Silence covered & Music uncovered & Track mixing", rows, small=True)
 
 
 def gt_boundary_frame_accuracy(runs_dir: Path) -> dict[str, float]:
@@ -202,10 +202,10 @@ def tex_pipeline_matrix(d: dict, ceilings: dict, gt_acc: dict[str, float] | None
     if gt_acc:
         rows.append("Annotated boundaries & 1.000 & " + " & ".join(f3(gt_acc.get(i)) for i in ids))
     n = next(iter(ceilings.values()))["n_items"]
-    return _table(f"End-to-end pipeline (segmenter followed by identifier): frame accuracy over {n} items. $A^{{*}}_{{C}}$ is the ceiling of the segmenter "
-                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation, measured like the pipeline: the unannotated time, about 12\\% of the videos, counts as correct, so these values are higher than the time-weighted accuracy of Table~\\ref{tab:identification}. A dash means the pair was not run.",
+    return _table(f"End-to-end pipeline (segmenter followed by identifier): timeline accuracy over {n} items. $A^{{*}}$ is the ceiling of the segmenter "
+                  "with a perfect classifier. The last row gives each identifier on the annotated boundaries, that is, with perfect segmentation, measured like the pipeline: the unannotated time, about 12\\% of the videos, counts as correct, so these values are higher than the music-time accuracy of Table~\\ref{tab:identification}. A dash means the pair was not run.",
                   "tab:pipeline", "lcccc",
-                  "Segmenter & $A^{*}_{C}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
+                  "Segmenter & $A^{*}$ & \\texttt{nmfp} & \\texttt{dejavu\\_tuned} & \\texttt{chroma}", rows, small=True)
 
 
 def tex_ceiling(ceilings: dict) -> str:
@@ -215,9 +215,9 @@ def tex_ceiling(ceilings: dict) -> str:
         if name in ceilings:
             c = ceilings[name]
             rows.append(f"{tt(name)} & {c['a_empty'][0]:.3f} & {c['a_track'][0]:.3f} & {c['loss_silence']:.3f} & {c['loss_uncovered']:.3f} & {c['loss_mixing']:.3f}")
-    return _table(f"Ceilings of each segmenter with a perfect classifier (mean over {n} items). $A^{{*}}_{{\\varnothing}}$ lets the oracle answer ``no music'' for segments without music; $A^{{*}}_{{C}}$ does not. "
-                  "The last three columns split $1-A^{*}_{C}$ (shares of the item duration).",
-                  "tab:ceiling", "lccccc", "Segmenter & $A^{*}_{\\varnothing}$ & $A^{*}_{C}$ & Silence cov. & Music uncov. & Track mixing", rows, small=True)
+    return _table(f"Ceilings of each segmenter with a perfect classifier (mean over {n} items). $A^{{*}}_{{\\varnothing}}$ lets the oracle answer ``no music'' for segments without music; $A^{{*}}$ does not. "
+                  "The last three columns split $1-A^{*}$ (shares of the item duration).",
+                  "tab:ceiling", "lccccc", "Segmenter & $A^{*}_{\\varnothing}$ & $A^{*}$ & Silence cov. & Music uncov. & Track mixing", rows, small=True)
 
 
 def _row_at(res: dict, mode: str, threshold: float) -> dict:
@@ -233,10 +233,10 @@ def tex_min_confidence(res: dict, pipeline_name: str) -> str:
         for t in THRESHOLD_ROWS:
             r = _row_at(res, mode, t)
             rows.append(f"{MODE_NAMES[mode]} & {t:.2f} & {r['pooled_accuracy']:.3f} & {r['pooled_loss']:.3f} & {r['mean_confidence']:.3f} & {r['frame_accuracy']:.3f}")
-    return _table(f"Discarding low-confidence segments in the {pipeline_name} pipeline ({n} items). Accuracy is the share of correctly labeled 1\\,s frames among the frames that were kept; "
-                  "loss is the share of the item duration left without an answer (it includes the time the segmenter already leaves uncovered); confidence is the mean of the kept frames "
-                  "(raw scale); frame accuracy is the usual metric over all frames, where a discarded frame counts as no music. Accuracy and loss are pooled over time.",
-                  "tab:min-confidence", "llcccc", "Confidence & Threshold & Accuracy & Loss & Mean conf. & Frame acc.", rows, small=True)
+    return _table(f"Discarding low-confidence segments in the {pipeline_name} pipeline ({n} items). Answered-time accuracy is the share of the answered seconds that are labeled correctly; "
+                  "the unanswered share is the part of the item duration left without an answer (it includes the time the segmenter already leaves uncovered); confidence is the mean over the answered seconds "
+                  "(raw scale); timeline accuracy is the usual metric over the whole video, where a discarded second counts as no music. Both measures are pooled over time.",
+                  "tab:min-confidence", "llcccc", "Confidence & Threshold & Answered-time acc. & Unanswered share & Mean conf. & Timeline acc.", rows, small=True)
 
 
 def tex_matched_loss(res: dict) -> str:
@@ -244,9 +244,9 @@ def tex_matched_loss(res: dict) -> str:
     for target, per_mode in res["matched"].items():
         raw, mm = per_mode["raw"]["accuracy"], per_mode["minmax"]
         rows.append(f"{float(target):.2f} & {raw:.3f} & {mm['accuracy']:.3f} & {mm['diff_vs_raw']:+.3f} [{mm['ci'][0]:+.3f}, {mm['ci'][1]:+.3f}]")
-    return _table("Accuracy of the kept frames at the same total loss, with the raw confidence and with the confidence rescaled per game (smallest value of the game $\\mapsto$ 0, largest $\\mapsto$ 1) "
+    return _table("Answered-time accuracy at the same unanswered share, with the raw confidence and with the confidence rescaled per game (smallest value of the game $\\mapsto$ 0, largest $\\mapsto$ 1) "
                   "before the cut. The last column is the difference with a 95\\% bootstrap interval over items.",
-                  "tab:matched-loss", "lccc", "Loss & Raw & Min-max & Difference [95\\% CI]", rows)
+                  "tab:matched-loss", "lccc", "Unanswered share & Raw & Min-max & Difference [95\\% CI]", rows)
 
 
 def tex_loss_for_accuracy(res: dict) -> str:
@@ -257,8 +257,8 @@ def tex_loss_for_accuracy(res: dict) -> str:
             v = res["loss_for_accuracy"][mode][str(a)] if str(a) in res["loss_for_accuracy"][mode] else res["loss_for_accuracy"][mode][f"{a:g}"]
             cells.append("--" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.1f}\\,h)")
         rows.append(f"{a:.2f} & " + " & ".join(cells))
-    return _table(f"Share of the duration that must be discarded to reach a target accuracy on the kept frames, and the hours left (of {res['total_hours']:.1f}\\,h in total).",
-                  "tab:loss-for-accuracy", "lccc", "Target accuracy & Raw & Min-max & Robust min-max", rows)
+    return _table(f"Unanswered share needed to reach a target answered-time accuracy, and the hours left (of {res['total_hours']:.1f}\\,h in total).",
+                  "tab:loss-for-accuracy", "lccc", "Target answered-time accuracy & Raw & Min-max & Robust min-max", rows)
 
 
 def load_all_normalizations(exp: Path) -> list[dict]:
@@ -293,12 +293,12 @@ def _all_pipeline_cells(e: dict, tex: bool) -> list[str]:
 def tex_min_confidence_all(entries: list[dict]) -> str:
     rows = [f"{tt(e['seg'])} & {tt(e['id'])} & " + " & ".join(_all_pipeline_cells(e, True)) for e in entries]
     hours = entries[0]["res"]["total_hours"]
-    return _table("Confidence-based abstention in every pipeline (accuracy of the kept time, pooled by time over the items). "
-                  "Acc.\\ and Loss: nothing discarded by confidence (the loss is only what the segmenter leaves uncovered). "
-                  "Raw and Min-max: accuracy at 0.30 total loss with the raw confidence and with the per-game min-max. "
-                  f"$L_{{a}}$: loss needed with the min-max to reach accuracy $a$, and the hours left (of {hours:.1f}\\,h); ``--'' means the target is never reached.",
+    return _table("Confidence-based abstention in every pipeline (answered-time accuracy, pooled over the items). "
+                  "Acc. and Unans.: answered-time accuracy and unanswered share when nothing is discarded by confidence (the unanswered share is then only what the segmenter leaves uncovered). "
+                  "Raw and Min-max: accuracy at an unanswered share of 0.30 with the raw confidence and with the per-game min-max. "
+                  f"$L_{{a}}$: unanswered share needed with the min-max to reach accuracy $a$, and the hours left (of {hours:.1f}\\,h); ``--'' means the target is never reached.",
                   "tab:min-confidence-all", "llcccccc",
-                  "Segmenter & Identifier & Acc. & Loss & Raw & Min-max & $L_{0.85}$ & $L_{0.90}$",
+                  "Segmenter & Identifier & Acc. & Unans. & Raw & Min-max & $L_{0.85}$ & $L_{0.90}$",
                   rows, small=True)
 
 
@@ -315,11 +315,11 @@ def tex_abstention(entries: list[dict]) -> str:
         rows.append(f"{tt(e['seg'])} & {tt(e['id'])} & {none['pooled_accuracy']:.3f} & " + " & ".join(
             cell(res, mode, target) for target in (0.85, 0.90) for mode in ("raw", "minmax")))
     hours = entries[0]["res"]["total_hours"]
-    return _table("Discarding low-confidence segments in every pipeline. Accuracy: share of the kept time that is labeled correctly when nothing is discarded by confidence. "
-                  f"The last columns give the share of the video ({hours:.1f}\\,h) that must be discarded to reach an accuracy of 0.85 and 0.90, with the raw confidence and with the confidence rescaled per game (min-max); "
+    return _table("Discarding low-confidence segments in every pipeline. Accuracy: answered-time accuracy when nothing is discarded by confidence. "
+                  f"The last columns give the unanswered share (of the {hours:.1f}\\,h of video) needed to reach an answered-time accuracy of 0.85 and 0.90, with the raw confidence and with the confidence rescaled per game (min-max); "
                   "a dash means the target is not reached unless more than 90\\% of the video is discarded.",
                   "tab:abstention", "llccccc",
-                  "Segmenter & Identifier & Accuracy & \\multicolumn{2}{c}{Loss for 0.85} & \\multicolumn{2}{c}{Loss for 0.90} \\\\\n"
+                  "Segmenter & Identifier & Accuracy & \\multicolumn{2}{c}{Unanswered for 0.85} & \\multicolumn{2}{c}{Unanswered for 0.90} \\\\\n"
                   "    \\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n"
                   "     &  &  & Raw & Min-max & Raw & Min-max", rows, small=True)
 
@@ -417,7 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     pipeline_tex = args.pipeline_name.replace("`", "").replace(" × ", " $\\times$ ").replace("_", "\\_")
 
     tables = {
-        "tab_segmentation": tex_segmentation(core), "tab_identification": tex_identification(core, time_weighted_accuracy(Path(args.runs_dir)) if Path(args.runs_dir).is_dir() else None),
+        "tab_segmentation": tex_segmentation(core), "tab_identification": tex_identification(core, music_time_accuracy(Path(args.runs_dir)) if Path(args.runs_dir).is_dir() else None),
         "tab_pipeline_frame": tex_pipeline_frame(core, ceilings), "tab_pipeline_majority": tex_pipeline_majority(core),
         "tab_ceiling": tex_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
         "tab_min_confidence": tex_min_confidence(res, pipeline_tex), "tab_matched_loss": tex_matched_loss(res),

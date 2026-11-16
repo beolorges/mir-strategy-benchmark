@@ -133,7 +133,7 @@ def test_paired_comparisons_use_the_items_both_methods_have(tmp_path):
     assert "+0,050" in text and "1 / 0" in text and "com `nmfp`" in text
 
 
-def test_identification_table_has_time_weighted_accuracy_from_runs(inputs, tmp_path):
+def test_identification_table_has_music_time_accuracy_from_runs(inputs, tmp_path):
     results, exp = inputs
     runs = tmp_path / "runs"
     runs.mkdir()
@@ -144,11 +144,11 @@ def test_identification_table_has_time_weighted_accuracy_from_runs(inputs, tmp_p
             {"start_time": 10.0, "end_time": 40.0, "gt": "b", "pred": "x", "correct": False}]}}})
     _write(runs / "bench_identification_nmfp_cinematic.json", {"method": "nmfp", "source_separation": "cinematic", "items": {
         "i0": {"effective_limit_sec": 40.0, "segments": [{"start_time": 0.0, "end_time": 10.0, "gt": "a", "pred": "a", "correct": True}]}}})
-    assert pt.time_weighted_accuracy(runs) == {"nmfp": pytest.approx(0.25)}
+    assert pt.music_time_accuracy(runs) == {"nmfp": pytest.approx(0.25)}
     out = tmp_path / "tables"
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--runs-dir", str(runs), "--tex-dir", str(out)])
     text = (out / "tab_identification.tex").read_text(encoding="utf-8")
-    assert "\\texttt{nmfp} & 0.900 & 0.250" in text and "Time-weighted accuracy" in text
+    assert "\\texttt{nmfp} & 0.900 & 0.250" in text and "Music-time accuracy" in text
 
 
 def test_pipeline_matrix_and_abstention_tables(inputs, tmp_path):
