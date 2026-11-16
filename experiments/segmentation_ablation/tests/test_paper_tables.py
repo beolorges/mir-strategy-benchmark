@@ -133,6 +133,22 @@ def test_paired_comparisons_use_the_items_both_methods_have(tmp_path):
     assert "+0,050" in text and "1 / 0" in text and "com `nmfp`" in text
 
 
+def test_identification_table_has_time_weighted_accuracy_from_runs(inputs, tmp_path):
+    results, exp = inputs
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    # 10 s certos e 30 s errados: 0,25 por tempo (o silêncio fora dos segmentos não entra), mesmo com 1 de 2 segmentos certos
+    _write(runs / "bench_identification_nmfp.json", {"method": "nmfp", "source_separation": "none", "items": {
+        "i0": {"segments": [{"start_time": 0.0, "end_time": 10.0, "correct": True}, {"start_time": 10.0, "end_time": 40.0, "correct": False}]}}})
+    _write(runs / "bench_identification_nmfp_cinematic.json", {"method": "nmfp", "source_separation": "cinematic", "items": {
+        "i0": {"segments": [{"start_time": 0.0, "end_time": 10.0, "correct": True}]}}})
+    assert pt.time_weighted_accuracy(runs) == {"nmfp": pytest.approx(0.25)}
+    out = tmp_path / "tables"
+    pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--runs-dir", str(runs), "--tex-dir", str(out)])
+    text = (out / "tab_identification.tex").read_text(encoding="utf-8")
+    assert "\\texttt{nmfp} & 0.900 & 0.250" in text and "Time-weighted accuracy" in text
+
+
 def test_replace_block_requires_the_markers():
     with pytest.raises(ValueError):
         pt.replace_block("sem marcadores", "ceiling", "x")

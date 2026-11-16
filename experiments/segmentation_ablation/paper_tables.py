@@ -109,11 +109,34 @@ def tex_segmentation(d: dict) -> str:
                   "tab:segmentation", "lcccccc", "Method & P@0.5s & R@0.5s & F1@0.5s & P@3s & R@3s & F1@3s", rows)
 
 
-def tex_identification(d: dict) -> str:
+def time_weighted_accuracy(runs_dir: Path) -> dict[str, float]:
+    """Acerto ponderado pelo tempo de música anotado, por identificador, sobre as fronteiras do GT.
+
+    Por item: tempo dos segmentos certos / tempo de todos os segmentos anotados (o silêncio não entra); depois, média dos itens.
+    Lê `runs/bench_identification_<método>.json` (rodadas sem separação de fontes)."""
+    out: dict[str, float] = {}
+    for path in sorted(Path(runs_dir).glob("bench_identification_*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if data.get("source_separation", "none") != "none":
+            continue
+        per_item = []
+        for item in data["items"].values():
+            segs = item["segments"]
+            total = sum(s["end_time"] - s["start_time"] for s in segs)
+            if total > 0:
+                per_item.append(sum(s["end_time"] - s["start_time"] for s in segs if s["correct"]) / total)
+        if per_item:
+            out[data["method"]] = float(np.mean(per_item))
+    return out
+
+
+def tex_identification(d: dict, time_acc: dict[str, float] | None = None) -> str:
     n = d["identification"][0]["items_evaluated"]
-    rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f}" for e in d["identification"]]
-    return _table(f"Identification accuracy (\\texttt{{segment\\_accuracy}}) on the ground-truth boundaries, over {n} items.",
-                  "tab:identification", "lc", "Method & segment\\_accuracy", rows)
+    time_acc = time_acc or {}
+    rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f} & {f3(time_acc.get(e['method']))}" for e in d["identification"]]
+    return _table(f"Identification on the ground-truth boundaries, over {n} items. Segment accuracy counts segments; "
+                  "time-weighted accuracy counts the annotated music time labeled with the right track.",
+                  "tab:identification", "lcc", "Method & Segment accuracy & Time-weighted accuracy", rows, small=True)
 
 
 def tex_pipeline_frame(d: dict, ceilings: dict) -> str:
@@ -319,6 +342,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="paper_tables")
     parser.add_argument("--results-dir", default=str(REPO / "results"))
     parser.add_argument("--exp-results", default=str(EXP_RESULTS))
+    parser.add_argument("--runs-dir", default=str(REPO / "runs"), help="runs/ com bench_identification_<método>.json (acerto ponderado pelo tempo)")
     parser.add_argument("--normalization", default="confidence_normalization_gated_grid_nmfp.json", help="JSON da ablation em --exp-results")
     parser.add_argument("--pipeline-name", default="`gated_grid` × `nmfp`")
     parser.add_argument("--tex-dir", default=None, help="Pasta de saída dos .tex (ex.: ../overleaf-fdg2027/tables)")
@@ -333,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
     pipeline_tex = args.pipeline_name.replace("`", "").replace(" × ", " $\\times$ ").replace("_", "\\_")
 
     tables = {
-        "tab_segmentation": tex_segmentation(core), "tab_identification": tex_identification(core),
+        "tab_segmentation": tex_segmentation(core), "tab_identification": tex_identification(core, time_weighted_accuracy(Path(args.runs_dir)) if Path(args.runs_dir).is_dir() else None),
         "tab_pipeline_frame": tex_pipeline_frame(core, ceilings), "tab_pipeline_majority": tex_pipeline_majority(core),
         "tab_ceiling": tex_ceiling({k: v for k, v in ceilings.items() if k in CEILING_SEGMENTERS}),
         "tab_min_confidence": tex_min_confidence(res, pipeline_tex), "tab_matched_loss": tex_matched_loss(res),
