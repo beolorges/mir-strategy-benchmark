@@ -19,41 +19,39 @@ Boundary F-measure (`mir_eval.segment.detection`) com tolerâncias de 0,5 s e 3 
 | `fixed_grid` | 0.042 | 0.108 | 0.056 | 0.178 | 0.476 | 0.239 |
 <!-- /mirbench:results:segmentation -->
 
-Pelo F1@3 s o `energy` lidera, seguido do `self_similarity`, da `gated_grid` e da `fixed_grid` (grade cega, que corta a cada 10 s sem olhar o conteúdo). O `self_similarity` **sobre-segmenta** (1.326 trechos previstos contra 729 do GT) e o `energy` sub-segmenta (376 trechos). As diferenças pareadas estão na [seção 5](#5-comparações-pareadas).
+Pelo F1@3 s o `energy` lidera, seguido do `self_similarity`, da `gated_grid` e da `fixed_grid` (grade cega, que corta a cada 10 s sem olhar o conteúdo). O `self_similarity` **sobre-segmenta** (1.326 trechos previstos contra 729 do GT) e o `energy` sub-segmenta (376 trechos). As diferenças pareadas estão na [seção 5](#5-comparações-pareadas) e a origem de cada número na [seção 6](#6-como-cada-número-é-calculado).
 
 ### O erro que a segmentação introduz: o teto
 
-Cada segmentador limita o que qualquer identificador consegue: se um trecho previsto mistura faixas ou cobre silêncio, o rótulo único dele erra parte do tempo mesmo com classificador perfeito. O **teto** `A*_C` mede esse limite: é a `frame_accuracy` de um oráculo que acerta o rótulo majoritário de cada trecho previsto e é obrigado a nomear uma faixa, como faz um identificador de conjunto fechado. `A*_∅` deixa o oráculo responder "sem música"; a diferença `A*_∅ − A*_C` é a margem de detecção de música. `1 − A*_C` é a perda que a segmentação introduz.
+Cada segmentador limita o que qualquer identificador consegue: se um trecho previsto mistura faixas ou cobre silêncio, o rótulo único dele erra parte do tempo mesmo com classificador perfeito. O **teto** `A*_C` mede esse limite: é a `frame_accuracy` de um oráculo que acerta o rótulo majoritário de cada trecho previsto e é obrigado a nomear uma faixa, como faz um identificador de conjunto fechado. `A*_∅` deixa o oráculo responder "sem música"; a diferença `A*_∅ − A*_C` é a margem de detecção de música. `1 − A*_C` é a perda que a segmentação introduz, e as três últimas colunas a decompõem.
 
 <!-- mirbench:paper:ceiling -->
-**Tetos com classificador perfeito** (`frame_accuracy`, média dos itens, IC 95% por bootstrap; `A*_∅` deixa o oráculo responder "sem música", `A*_C` obriga a nomear uma faixa)
+**Tetos com classificador perfeito** (`frame_accuracy`, média dos itens, IC 95% por bootstrap; `A*_∅` deixa o oráculo responder "sem música", `A*_C` obriga a nomear uma faixa; as três últimas colunas decompõem `1 − A*_C`, em fração da duração do item)
 
-| Segmentador | A*_∅ | A*_C | cobre a música | silêncio coberto | pureza | trechos/item |
-|---|---|---|---|---|---|---|
-| `fixed_grid` | 0.912 (0.890-0.934) | 0.839 (0.746-0.898) | 1.000 | 0.121 | 0.957 | 171.9 |
-| `gated_grid` | 0.936 (0.913-0.956) | 0.890 (0.836-0.929) | 0.992 | 0.072 | 0.966 | 162.9 |
-| `energy` | 0.727 (0.627-0.816) | 0.693 (0.597-0.782) | 0.992 | 0.072 | 0.737 | 19.8 |
-| `self_similarity` | 0.866 (0.826-0.905) | 0.829 (0.774-0.877) | 0.966 | 0.066 | 0.912 | 69.8 |
+| Segmentador | A*_∅ | A*_C | silêncio coberto | música não coberta | mistura de faixas |
+|---|---|---|---|---|---|
+| `fixed_grid` | 0.912 (0.890-0.934) | 0.839 (0.746-0.898) | 0.123 | 0.000 | 0.038 |
+| `gated_grid` | 0.936 (0.913-0.956) | 0.890 (0.836-0.929) | 0.073 | 0.007 | 0.030 |
+| `energy` | 0.727 (0.627-0.816) | 0.693 (0.597-0.782) | 0.073 | 0.007 | 0.227 |
+| `self_similarity` | 0.866 (0.826-0.905) | 0.829 (0.774-0.877) | 0.067 | 0.030 | 0.074 |
 <!-- /mirbench:paper:ceiling -->
 
-**O que cada coluna é.** O "classificador perfeito" é um oráculo que dá a cada trecho previsto o rótulo de GT que mais tempo ocupa dentro dele. Os dois tetos são `frame_accuracy` (grade de 1 s); um frame que nenhum trecho previsto cobre recebe "sem música" e conta como certo quando o GT também não tem música ali.
+**Como o teto é calculado.** Para cada item, o segmentador produz os trechos previstos. Os de `fixed_grid` e `gated_grid` são regenerados pelo próprio harness; os de `energy` e `self_similarity` vêm do cache de features, conferido contra os resultados publicados por `python -m experiments.segmentation_ablation.run check`. O "classificador perfeito" é um oráculo que dá a cada trecho o rótulo de GT que mais tempo ocupa dentro dele (a sobreposição de uma faixa soma os pedaços do GT com o mesmo rótulo). A `frame_accuracy` é medida na grade de 1 s (ponto central de cada segundo) até o limite de áudio do item (o menor entre 1.800 s e o fim do último trecho do GT); um segundo que nenhum trecho cobre recebe "sem música" e conta como certo quando o GT também não tem música ali. `A*_∅` aceita "sem música" como resposta do oráculo e `A*_C` não (um trecho sobre silêncio recebe um rótulo que nunca bate com o GT). Os valores da tabela são médias dos itens, com IC 95% por bootstrap sobre os itens (10.000 reamostragens, semente 0).
 
-| Coluna | O que é |
-|---|---|
-| `A*_∅` | Teto em que o oráculo **pode** responder "sem música" quando o trecho não toca nenhuma faixa do GT. Um trecho sobre silêncio puro acerta. |
-| `A*_C` | Teto em que o oráculo **tem de nomear uma faixa** em todo trecho, como faz um identificador de conjunto fechado (nenhum dos seis responde "sem música"). Um trecho sobre silêncio puro sempre erra. É o teto que vale para o pipeline. |
-| `A*_∅ − A*_C` | Margem de detecção de música: o que se ganharia sabendo quais trechos previstos não têm música. |
-| cobre a música | Fração do tempo de música anotada no GT que cai dentro de algum trecho previsto. 1,000 = nenhuma música ficou sem trecho; abaixo disso, o segmentador perdeu música e nenhum identificador a recupera. |
-| silêncio coberto | Fração da duração do item que está dentro de trechos previstos mas **sem música** no GT (silêncio, efeito sonoro, diálogo). É tempo que o pipeline rotula com uma faixa e erra. |
-| pureza | Dentro dos trechos previstos, fração do tempo de música que pertence à faixa **majoritária** do trecho. 1,000 = nenhum trecho mistura faixas; o resto é erro inevitável de dar um só rótulo a um trecho que cobre mais de uma faixa. |
-| trechos/item | Número médio de trechos previstos por item (o GT tem cerca de 38). Mede a granularidade: ~172 na grade de 10 s, ~20 no `energy`. |
+| Coluna | O que é | Como é calculada, por item |
+|---|---|---|
+| `A*_∅` | Teto em que o oráculo pode responder "sem música" | `frame_accuracy` do oráculo que aceita "sem música" |
+| `A*_C` | Teto em que o oráculo tem de nomear uma faixa; é o que vale para o pipeline, pois nenhum identificador responde "sem música" | `frame_accuracy` do oráculo que sempre nomeia uma faixa |
+| silêncio coberto | Tempo que o pipeline rotula com uma faixa onde o GT não tem música (silêncio, efeito, diálogo) | Σ sobre os trechos de (duração do trecho − tempo de música do GT dentro dele) ÷ duração do item |
+| música não coberta | Música do GT que não está em trecho nenhum; nenhum identificador a recupera | (tempo de música do GT − tempo de música dentro dos trechos) ÷ duração do item |
+| mistura de faixas | Música que está em um trecho mas não na faixa majoritária dele; é o erro inevitável de dar um só rótulo a um trecho que cobre mais de uma faixa | Σ sobre os trechos de (música no trecho − música da faixa majoritária no trecho) ÷ duração do item |
 
-`A*_∅`, `A*_C` e a razão com o pipeline são médias dos itens; "cobre a música", "silêncio coberto" e "pureza" somam o tempo de todos os itens. Aproximadamente, `1 − A*_C` ≈ silêncio coberto + música não coberta + (1 − pureza) × música coberta. Na `fixed_grid`: 0,121 + 0 + ~0,04 ≈ 0,16, que é `1 − 0,839`.
+As três perdas somam `1 − A*_C` com diferença de até 0,002: `A*_C` é medido na grade de 1 s e as perdas em tempo contínuo. Quando os trechos do GT se sobrepõem, uma perda pode sair levemente negativa e é levada a zero. Exemplo: uma janela de 10 s com 6 s da faixa A, 3 s da B e 1 s de silêncio perde 3 s de mistura (a B) e 1 s de silêncio coberto; o oráculo rotula A e acerta os outros 6 s. Colunas que não entraram aqui (cobre a música, pureza, trechos por item, mediana de duração) continuam em `experiments/segmentation_ablation/results/ceiling_table.md`.
 
-- `gated_grid` tem o maior teto: cobre 99,2% da música e deixa só 7,2% do tempo de silêncio coberto.
-- `fixed_grid` cobre toda a música, mas rotula com alguma faixa todo o silêncio (12,1% do tempo).
-- `self_similarity` perde música (cobre 96,6%) e mistura faixas (pureza 0,912).
-- `energy` produz trechos longos (mediana de 35 s; 63% da música está em trechos com 2 ou mais faixas), então a pureza cai para 0,737.
+- `fixed_grid` (perda 0,161): quase toda ela é silêncio coberto (0,123), porque a grade rotula tudo; cobre toda a música.
+- `gated_grid` (0,110): o gate quase divide o silêncio coberto por dois (0,123 → 0,073) e perde só 0,007 de música; é o maior teto.
+- `self_similarity` (0,171): é a única que perde música de forma relevante (0,030) e mistura faixas (0,074).
+- `energy` (0,307): produz trechos longos (mediana de 35 s, em `ceiling_table.md`), então quase toda a perda é mistura de faixas (0,227).
 - **O F1 não prediz o teto**: a grade cega tem o pior F1 e um teto acima do `self_similarity`; o `energy` tem o melhor F1 e o pior teto.
 
 ## 2. Identificação com segmentação perfeita
@@ -71,7 +69,7 @@ Cada identificador roda sobre as fronteiras do GT, o que isola o erro de classif
 | `imagebind` | 0.371 |
 <!-- /mirbench:results:identification -->
 
-A mesma situação medida por **tempo** (`frame_accuracy` com as fronteiras do GT como segmentação; fonte: `experiments/segmentation_ablation/results/ceiling_table.md`):
+A mesma situação medida por **tempo** (`frame_accuracy` de cada identificador sobre as fronteiras do GT, média dos itens; gerada por `ceiling_table.py` a partir de `runs/bench_identification_*.json`, em `experiments/segmentation_ablation/results/ceiling_table.md`):
 
 | Identificador | `frame_accuracy` |
 |---|---|
@@ -129,13 +127,13 @@ O identificador roda sobre as fronteiras que o **segmentador** produziu, então 
 - **A identificação fraca desaba em janelas curtas.** Com a grade de 10 s, o `dejavu_tuned` fica em 0,648 e o `chroma` em 0,201: a correlação cromática precisa de janelas longas.
 - **`gated_grid` (grade só dentro das regiões de música).** +0,056 sobre a `fixed_grid` (melhor em 15 dos 19 itens). O ganho vem de não rotular o tempo sem música; o `clock-tower` (música esparsa) contribui com +0,374 (0,506 contra 0,132) e, sem ele, a diferença média é +0,038.
 - **Por que o F1 não prediz o pipeline.** O `energy` sub-segmenta e o pipeline atribui um rótulo por trecho previsto: no `simcity` (1 trecho contra 21 do GT) ele faz 0,029 contra 0,906 da grade; no `super-mario-kart` (5 contra 76), 0,046 contra 0,805. Já a grade, que não detecta silêncio, vai mal no `clock-tower` (0,132).
-- **`self_similarity` e `fixed_grid` são equivalentes** (−0,022, IC de −0,096 a +0,053), embora o F1 da primeira seja bem maior. Ambos superam o `energy`.
+- **`self_similarity` e `fixed_grid` são equivalentes** (−0,022, IC de −0,096 a +0,050), embora o F1 da primeira seja bem maior. Ambos superam o `energy`.
 - **`majority`:** o ranking é o mesmo, com `self_similarity` (0,789) e `fixed_grid` (0,786) empatados com o `nmfp`; a cobertura é 1,0 em todas as linhas (sem abstenção).
 - O `music_events` ainda não foi medido no pipeline.
 
 ## 4. Abstenção por confiança
 
-O pipeline pode descartar trechos inteiros cuja `confidence` fica abaixo de um limiar (`--metric selective --min-confidence X`); não há merge, e fronteiras e rótulos dos demais não mudam. O **acerto** é medido só sobre o tempo que ficou (frames mantidos certos / frames mantidos) e a **perda** é a fração do tempo sem resposta, que inclui o que o segmentador já deixava descoberto (5,6% no `gated_grid`). A escala da confiança do `nmfp` varia por jogo (mediana dos acertos de 0,17 no `bust-a-move` a 0,88 no `simcity`), então também se testa reescalá-la por jogo (min-max) antes do corte.
+O pipeline pode descartar trechos inteiros cuja `confidence` fica abaixo de um limiar (`--metric selective --min-confidence X`); não há merge, e fronteiras e rótulos dos demais não mudam. O **acerto** é medido só sobre o tempo que ficou (frames mantidos certos / frames mantidos) e a **perda** é a fração do tempo sem resposta, que inclui o que o segmentador já deixava descoberto (5,6% no `gated_grid`). A escala da confiança do `nmfp` varia por jogo (mediana da confiança das janelas certas de 0,23 no `bust-a-move` a 0,91 no `simcity`), então também se testa reescalá-la por jogo (min-max) antes do corte.
 
 <!-- mirbench:paper:min-confidence -->
 **Descarte por confiança no pipeline `gated_grid` × `nmfp`** (19 itens; acerto e perda por tempo; a perda inclui o que o segmentador já deixa sem cobertura; confiança média na escala crua)
@@ -176,7 +174,7 @@ O pipeline pode descartar trechos inteiros cuja `confidence` fica abaixo de um l
 | 0.95 | 0.870 (1.2 h) | 0.763 (2.1 h) | 0.704 (2.7 h) |
 <!-- /mirbench:paper:min-confidence -->
 
-- **O acerto do que fica sobe, a `frame_accuracy` não.** Com o `gated_grid` × `nmfp`, o acerto vai de 0,794 para 0,832 (perda 18,6%) em X = 0,30 e 0,870 (perda 29,7%) em X = 0,40, mas a `frame_accuracy` cai (0,799 → 0,752 → 0,709), porque o tempo descartado vira "sem música". No melhor limiar da própria amostra ela só chega a 0,804, e com validação deixando um item de fora fica −0,016 (IC de −0,049 a +0,000).
+- **O acerto do que fica sobe, a `frame_accuracy` não.** Com o `gated_grid` × `nmfp`, o acerto vai de 0,794 para 0,832 (perda 18,6%) em X = 0,30 e 0,870 (perda 29,7%) em X = 0,40, mas a `frame_accuracy` cai (0,799 → 0,752 → 0,709), porque o tempo descartado vira "sem música". No melhor limiar da própria amostra (o máximo da curva, portanto otimista) ela só chega a 0,804, e com validação deixando um item de fora fica −0,016 (IC de −0,049 a +0,000).
 - **Normalizar por jogo ajuda pouco.** Para chegar a 0,90 de acerto, a confiança crua exige descartar 37,5% do tempo e a min-max 31,4% (ficam 6,2 h de 9,1 h). Mas na mesma perda a diferença é de +0,010 a +0,025 entre 10% e 30%, e **todos os ICs incluem zero**.
 - **Só vale com `nmfp` e boa segmentação.** A tabela abaixo cobre os 10 pipelines.
 
@@ -201,40 +199,65 @@ Para 0,90 de acerto é preciso descartar 31,4% do tempo com `gated_grid` × `nmf
 
 ## 5. Comparações pareadas
 
-Diferença `A − B` com IC 95% por bootstrap sobre os itens; "a favor / contra" conta os itens em que A é melhor / pior que B. `—`: contagem não registrada.
+Cada linha é a diferença `A − B` na mesma métrica, calculada item a item nos itens que os dois métodos têm em comum (19, salvo indicação). Os valores por item vêm de `results/bench_*.json` e a tabela é gerada por `experiments/segmentation_ablation/paired_comparisons.py` (via `paper_tables`). O IC 95% é por bootstrap sobre os itens (10.000 reamostragens, semente 0, `evaluate.paired_bootstrap_ci`). "A favor / contra" conta os itens em que A é melhor / pior que B; empates não entram.
 
-| Medida | Comparação (A − B) | Diferença | IC 95% | a favor / contra |
-|---|---|---|---|---|
-| F1@3 s | `energy` − `fixed_grid` | +0,244 | +0,106 a +0,382 | 14 / — |
-| F1@3 s | `self_similarity` − `fixed_grid` | +0,158 | +0,107 a +0,212 | 18 / 1 |
-| F1@3 s | `energy` − `self_similarity` | +0,086 | −0,013 a +0,189 | 12 / 7 |
-| F1@3 s | `gated_grid` − `fixed_grid` | +0,067 | +0,035 a +0,103 | 15 / 4 |
-| `segment_accuracy` | `nmfp` − `dejavu_tuned` | +0,109 | +0,045 a +0,188 | 14 / 4 |
-| `segment_accuracy` | `nmfp` − `dejavu` | +0,131 | +0,058 a +0,226 | — |
-| `segment_accuracy` | `dejavu_tuned` − `dejavu` | +0,022 | −0,021 a +0,054 | 13 / 2 |
-| `segment_accuracy` | `dejavu_tuned` − `chroma` | +0,111 | +0,012 a +0,191 | — |
-| `segment_accuracy` | `dejavu` − `chroma` | +0,088 | −0,026 a +0,192 | — |
-| `segment_accuracy` | `chroma` − `encodec` | +0,208 | +0,078 a +0,349 | — |
-| `frame_accuracy`, `nmfp` | `gated_grid` − `fixed_grid` | +0,056 | +0,021 a +0,101 | 15 / 4 |
-| `frame_accuracy`, `nmfp` | `gated_grid` − `self_similarity` | +0,078 | +0,033 a +0,130 | — |
-| `frame_accuracy`, `nmfp` | `self_similarity` − `fixed_grid` | −0,022 | −0,096 a +0,053 | — |
-| `frame_accuracy`, `nmfp` | `self_similarity` − `energy` | +0,206 | +0,121 a +0,298 | — |
-| `frame_accuracy`, `nmfp` | `fixed_grid` − `energy` | +0,228 | +0,092 a +0,372 | 14 / — |
-| `frame_accuracy`, `dejavu_tuned` | `self_similarity` − `fixed_grid` | −0,002 | −0,068 a +0,070 | — |
-| `frame_accuracy`, `dejavu_tuned` | `self_similarity` − `energy` | +0,127 | +0,050 a +0,201 | — |
-| `frame_accuracy`, `chroma` | `self_similarity` − `fixed_grid` | +0,231 | +0,176 a +0,289 | — |
-| `frame_accuracy`, `chroma` | `self_similarity` − `energy` | +0,013 | −0,072 a +0,109 | — |
-| `frame_accuracy`, sobre `fixed_grid` | `nmfp` − `dejavu_tuned` | +0,095 | +0,025 a +0,185 | 13 / 6 |
-| `frame_accuracy`, sobre `self_similarity` | `nmfp` − `dejavu_tuned` | +0,075 | −0,002 a +0,159 | — |
-| `frame_accuracy`, sobre `energy` | `nmfp` − `dejavu_tuned` | −0,004 | −0,078 a +0,065 | — |
-| `frame_accuracy`, sobre `fixed_grid` | `nmfp` − `chroma` | +0,543 | — | 19 / 0 |
-| `frame_accuracy`, sobre `self_similarity` | `nmfp` − `chroma` | +0,290 | +0,212 a +0,364 | — |
-| `frame_accuracy`, sobre `energy` | `nmfp` − `chroma` | +0,097 | +0,034 a +0,166 | — |
-| `majority_vote_accuracy`, `nmfp` | `self_similarity` − `fixed_grid` | +0,003 | −0,039 a +0,042 | — |
-| `majority_vote_accuracy`, `nmfp` | `fixed_grid` − `energy` | +0,198 | +0,081 a +0,331 | — |
-| `majority_vote_accuracy`, sobre `self_similarity` | `nmfp` − `dejavu_tuned` | +0,102 | +0,016 a +0,204 | — |
-| `majority_vote_accuracy`, sobre `fixed_grid` | `nmfp` − `dejavu_tuned` | +0,100 | +0,025 a +0,191 | — |
-| `majority_vote_accuracy`, sobre `energy` | `nmfp` − `dejavu_tuned` | +0,000 | −0,141 a +0,098 | — |
+<!-- mirbench:paper:paired -->
+| Medida | Contexto | Comparação (A − B) | Diferença | IC 95% | a favor / contra |
+|---|---|---|---|---|---|
+| F1@3 s | — | `energy` − `fixed_grid` | +0,244 | +0,106 a +0,382 | 14 / 5 |
+| F1@3 s | — | `self_similarity` − `fixed_grid` | +0,158 | +0,107 a +0,209 | 18 / 1 |
+| F1@3 s | — | `energy` − `self_similarity` | +0,086 | −0,013 a +0,186 | 12 / 7 |
+| F1@3 s | — | `gated_grid` − `fixed_grid` | +0,067 | +0,035 a +0,103 | 15 / 4 |
+| segment_accuracy | — | `nmfp` − `dejavu_tuned` | +0,109 | +0,045 a +0,191 | 14 / 4 |
+| segment_accuracy | — | `nmfp` − `dejavu` | +0,131 | +0,058 a +0,227 | 14 / 2 |
+| segment_accuracy | — | `dejavu_tuned` − `dejavu` | +0,022 | −0,021 a +0,055 | 13 / 2 |
+| segment_accuracy | — | `dejavu_tuned` − `chroma` | +0,111 | +0,010 a +0,192 | 15 / 3 |
+| segment_accuracy | — | `dejavu` − `chroma` | +0,088 | −0,029 a +0,194 | 14 / 5 |
+| segment_accuracy | — | `chroma` − `encodec` | +0,208 | +0,076 a +0,349 | 16 / 3 |
+| frame_accuracy | com `nmfp` | `gated_grid` − `fixed_grid` | +0,056 | +0,022 a +0,102 | 15 / 4 |
+| frame_accuracy | com `nmfp` | `gated_grid` − `self_similarity` | +0,078 | +0,034 a +0,130 | 15 / 4 |
+| frame_accuracy | com `nmfp` | `self_similarity` − `fixed_grid` | −0,022 | −0,096 a +0,050 | 8 / 10 |
+| frame_accuracy | com `nmfp` | `self_similarity` − `energy` | +0,206 | +0,120 a +0,298 | 15 / 3 |
+| frame_accuracy | com `nmfp` | `fixed_grid` − `energy` | +0,228 | +0,092 a +0,372 | 14 / 5 |
+| frame_accuracy | com `dejavu_tuned` | `self_similarity` − `fixed_grid` | −0,002 | −0,069 a +0,067 | 8 / 11 |
+| frame_accuracy | com `dejavu_tuned` | `self_similarity` − `energy` | +0,127 | +0,051 a +0,202 | 14 / 4 |
+| frame_accuracy | com `chroma` | `self_similarity` − `fixed_grid` | +0,231 | +0,175 a +0,290 | 19 / 0 |
+| frame_accuracy | com `chroma` | `self_similarity` − `energy` | +0,013 | −0,074 a +0,108 | 8 / 11 |
+| frame_accuracy | sobre `fixed_grid` | `nmfp` − `dejavu_tuned` | +0,095 | +0,023 a +0,183 | 13 / 6 |
+| frame_accuracy | sobre `self_similarity` | `nmfp` − `dejavu_tuned` | +0,075 | −0,003 a +0,158 | 13 / 6 |
+| frame_accuracy | sobre `energy` | `nmfp` − `dejavu_tuned` | −0,004 | −0,080 a +0,066 | 10 / 8 |
+| frame_accuracy | sobre `fixed_grid` | `nmfp` − `chroma` | +0,543 | +0,475 a +0,605 | 19 / 0 |
+| frame_accuracy | sobre `self_similarity` | `nmfp` − `chroma` | +0,290 | +0,212 a +0,364 | 18 / 1 |
+| frame_accuracy | sobre `energy` | `nmfp` − `chroma` | +0,097 | +0,034 a +0,166 | 14 / 5 |
+| majority_vote_accuracy | com `nmfp` | `self_similarity` − `fixed_grid` | +0,003 | −0,040 a +0,042 | 10 / 9 |
+| majority_vote_accuracy | com `nmfp` | `fixed_grid` − `energy` | +0,198 | +0,081 a +0,335 | 15 / 4 |
+| majority_vote_accuracy | sobre `self_similarity` | `nmfp` − `dejavu_tuned` | +0,102 | +0,014 a +0,203 | 11 / 7 |
+| majority_vote_accuracy | sobre `fixed_grid` | `nmfp` − `dejavu_tuned` | +0,100 | +0,025 a +0,190 | 13 / 6 |
+| majority_vote_accuracy | sobre `energy` | `nmfp` − `dejavu_tuned` | +0,000 | −0,140 a +0,097 | 11 / 4 |
+
+(Itens por comparação: até 19.)
+<!-- /mirbench:paper:paired -->
+
+## 6. Como cada número é calculado
+
+Tudo parte de `results/` e `runs/` (gerados pelos comandos `mirbench`) e dos arquivos de `experiments/segmentation_ablation/results/`. Comandos completos em [reproduce.md](reproduce.md).
+
+| Número | Script | Entrada | Saída |
+|---|---|---|---|
+| F1@0,5 s e F1@3 s | `mirbench bench-segmentation` (`mir_eval.segment.detection`) | vídeo e GT | `results/bench_segmentation_<método>.json` |
+| `segment_accuracy` | `mirbench bench-identification` (sobre as fronteiras do GT) | vídeo, catálogo e GT | `results/bench_identification_<método>.json` e `runs/` (detalhe por segmento) |
+| Pipeline: `frame_accuracy`, `majority_vote_accuracy`, `selective_accuracy` | `mirbench bench-pipeline` (`--metric`, `--runs-dir`) | idem | `results/bench_pipeline_<seg>_<id>[_majority\|_selective].json` e `runs/<seg>_<id>.json` |
+| Tetos `A*_∅` e `A*_C`, decomposição da perda | `ceiling_table.py`, depois `paper_tables.py` | GT e trechos previstos (cache de features do harness) | `ceiling_table.{md,json}`; a decomposição é feita pelo `paper_tables.py` |
+| `frame_accuracy` com as fronteiras do GT (tabela por tempo da seção 2) e razão pipeline/teto | `ceiling_table.py` | `runs/bench_identification_*.json` e `results/bench_pipeline_*.json` | `ceiling_table.md` |
+| Abstenção: acerto, perda, perda por acerto-alvo, acerto à mesma perda | `confidence_normalization.py --detail runs/<seg>_<id>.json`, depois `paper_tables.py` | detalhe por trecho do pipeline | `confidence_normalization_<seg>_<id>.{md,json}` |
+| AUC da confiança e validação deixando um item de fora | `confidence_discard.py` | `runs/gated_grid_nmfp.json` | `confidence_discard_gated_grid_nmfp.md` |
+| Diferenças pareadas (seção 5) | `paired_comparisons.py`, via `paper_tables.py` | `results/bench_*.json` | bloco da seção 5 |
+| Contagem de trechos (729 no GT, 1.326 e 376 previstos) | soma de `gt_segments` e `pred_segments` | `results/bench_segmentation_*.json` | sem script próprio |
+| Exemplos por item (`clock-tower`, `simcity`, `super-mario-kart`; "sem o `clock-tower`") | leitura de `items[<item>].frame_accuracy` | `results/bench_pipeline_*.json` | sem script próprio |
+| Máximo da `frame_accuracy` com descarte ("melhor limiar da própria amostra") | máximo de `curves[...].frame_accuracy` | `confidence_normalization_<seg>_<id>.json` | sem script próprio |
+| Mediana da confiança dos acertos por jogo | mediana do campo `confidence` dos segmentos com `correct: true`, por jogo | `runs/gated_grid_nmfp.json` | sem script próprio |
+
+Verificação: o `ceiling_table.json` versionado foi regenerado do zero em 16/11/2026 com `ceiling_table.py` e saiu idêntico.
 
 ## Notas
 

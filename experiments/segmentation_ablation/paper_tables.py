@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.segmentation_ablation.ceiling_table import _ci
+from experiments.segmentation_ablation.paired_comparisons import compute_rows, md_paired
 from mirbench.benchmark.report import _load_results
 
 REPO = Path(__file__).resolve().parents[2]
@@ -62,6 +63,24 @@ def load_core(results_dir: Path) -> dict:
     }
 
 
+def loss_components(comps: list[dict]) -> dict[str, float]:
+    """Decompõe `1 - A*_C` em três perdas, cada uma em fração da duração do item e depois média dos itens (como `A*_C`).
+
+    - `loss_silence`: tempo dentro de trechos previstos que não tem música no GT (silêncio, efeito, diálogo);
+    - `loss_uncovered`: tempo de música do GT que não está em nenhum trecho previsto;
+    - `loss_mixing`: tempo de música que está em trechos previstos mas não na faixa majoritária do trecho.
+    A soma reproduz `1 - A*_C` a menos da amostragem da grade de 1 s (diferença observada de até 0,002).
+    Pequenos negativos (sobreposição entre trechos do GT) são levados a zero."""
+    def mean(key) -> float:
+        return float(np.mean([max(key(c) / c["limit"], 0.0) for c in comps]))
+
+    return {
+        "loss_silence": mean(lambda c: c["silence_covered"]),
+        "loss_uncovered": mean(lambda c: c["music_time"] - c["music_covered"]),
+        "loss_mixing": mean(lambda c: c["music_covered"] - c["majority_time"]),
+    }
+
+
 def ceiling_summary(path: Path) -> dict[str, dict]:
     """Médias por segmentador (IC 95% sobre os itens) a partir de `ceiling_table.json`."""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -73,6 +92,7 @@ def ceiling_summary(path: Path) -> dict[str, dict]:
             "a_empty": _ci([v["a_empty"] for v in items.values()]), "a_track": _ci([v["a_track"] for v in items.values()]),
             "music_covered": tot["music_covered"] / max(tot["music_time"], 1e-9), "silence_covered": tot["silence_covered"] / max(tot["limit"], 1e-9),
             "purity": tot["majority_time"] / max(tot["music_covered"], 1e-9), "segments_per_item": tot["n_segments"] / len(items), "n_items": len(items),
+            **loss_components(comps),
         }
     return out
 
@@ -120,11 +140,12 @@ def tex_ceiling(ceilings: dict) -> str:
     for name in CEILING_SEGMENTERS:
         if name in ceilings:
             c = ceilings[name]
-            rows.append(f"{tt(name)} & {c['a_empty'][0]:.3f} & {c['a_track'][0]:.3f} & {c['music_covered']:.3f} & {c['silence_covered']:.3f} & {c['purity']:.3f} & {c['segments_per_item']:.1f}")
+            rows.append(f"{tt(name)} & {c['a_empty'][0]:.3f} & {c['a_track'][0]:.3f} & {c['loss_silence']:.3f} & {c['loss_uncovered']:.3f} & {c['loss_mixing']:.3f}")
     return _table(f"Frame-accuracy ceilings of each segmenter with a perfect classifier, mean over {n} items. $A^{{*}}_{{\\emptyset}}$: the oracle may answer ``no music'' for a segment without music; "
-                  "$A^{*}_{C}$: the oracle must name a track, as a closed-set identifier does. Music covered: share of ground-truth music inside predicted segments; silence covered: "
-                  "share of the item duration that is covered without music; purity: share of the music time inside a segment that belongs to the segment's majority track.",
-                  "tab:ceiling", "lcccccc", "Segmenter & $A^{*}_{\\emptyset}$ & $A^{*}_{C}$ & Music cov. & Silence cov. & Purity & Seg./item", rows, small=True)
+                  "$A^{*}_{C}$: the oracle must name a track, as a closed-set identifier does. The last three columns split $1-A^{*}_{C}$ (as shares of the item duration): "
+                  "silence covered (time inside predicted segments with no music), music not covered (music outside every segment) and track mixing "
+                  "(music inside a segment but not in the segment's majority track). They add up to $1-A^{*}_{C}$ within 0.002.",
+                  "tab:ceiling", "lccccc", "Segmenter & $A^{*}_{\\emptyset}$ & $A^{*}_{C}$ & Silence cov. & Music uncov. & Track mixing", rows, small=True)
 
 
 def _row_at(res: dict, mode: str, threshold: float) -> dict:
@@ -220,9 +241,10 @@ def md_min_confidence_all(entries: list[dict]) -> str:
 
 def md_ceiling(ceilings: dict) -> str:
     rows = [[f"`{n}`", f"{c['a_empty'][0]:.3f} ({c['a_empty'][1]:.3f}-{c['a_empty'][2]:.3f})", f"{c['a_track'][0]:.3f} ({c['a_track'][1]:.3f}-{c['a_track'][2]:.3f})",
-             f"{c['music_covered']:.3f}", f"{c['silence_covered']:.3f}", f"{c['purity']:.3f}", f"{c['segments_per_item']:.1f}"] for n, c in ceilings.items()]
-    return ("**Tetos com classificador perfeito** (`frame_accuracy`, média dos itens, IC 95% por bootstrap; `A*_∅` deixa o oráculo responder \"sem música\", `A*_C` obriga a nomear uma faixa)\n\n"
-            + _md(["Segmentador", "A*_∅", "A*_C", "cobre a música", "silêncio coberto", "pureza", "trechos/item"], rows))
+             f"{c['loss_silence']:.3f}", f"{c['loss_uncovered']:.3f}", f"{c['loss_mixing']:.3f}"] for n, c in ceilings.items()]
+    return ("**Tetos com classificador perfeito** (`frame_accuracy`, média dos itens, IC 95% por bootstrap; `A*_∅` deixa o oráculo responder \"sem música\", `A*_C` obriga a nomear uma faixa; "
+            "as três últimas colunas decompõem `1 − A*_C`, em fração da duração do item)\n\n"
+            + _md(["Segmentador", "A*_∅", "A*_C", "silêncio coberto", "música não coberta", "mistura de faixas"], rows))
 
 
 def md_min_confidence(res: dict, pipeline_name: str) -> str:
@@ -322,6 +344,8 @@ def main(argv: list[str] | None = None) -> int:
         text = replace_block(text, "min-confidence", md_min_confidence(res, args.pipeline_name))
         if all_norm and "<!-- mirbench:paper:min-confidence-all -->" in text:
             text = replace_block(text, "min-confidence-all", md_min_confidence_all(all_norm))
+        if "<!-- mirbench:paper:paired -->" in text:
+            text = replace_block(text, "paired", md_paired(compute_rows(args.results_dir)))
         path.write_text(text, encoding="utf-8")
         print(f"  {path}")
     if args.summary:

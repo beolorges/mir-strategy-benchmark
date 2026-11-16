@@ -97,6 +97,42 @@ def test_summary_block_goes_to_its_own_file(inputs, tmp_path):
     assert "mirbench:paper:summary" not in results_doc.read_text(encoding="utf-8")
 
 
+def test_ceiling_block_splits_the_loss_into_three_additive_components(inputs, tmp_path):
+    results, exp = inputs
+    doc = tmp_path / "results.md"
+    doc.write_text("<!-- mirbench:paper:ceiling -->\n<!-- /mirbench:paper:ceiling -->\n"
+                   "<!-- mirbench:paper:min-confidence -->\n<!-- /mirbench:paper:min-confidence -->\n", encoding="utf-8")
+    pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--normalization", "norm.json", "--readme", str(doc)])
+    text = doc.read_text(encoding="utf-8")
+    # fixture: limite 30 s, 10 s de silêncio coberto, música 20 s toda coberta, 19 s na faixa majoritária
+    assert "| `gated_grid` | 0.900 (0.900-0.900) | 0.850 (0.850-0.850) | 0.333 | 0.000 | 0.033 |" in text
+    assert "pureza" not in text and "trechos/item" not in text
+    comps = [{"limit": 30.0, "silence_covered": 10.0, "music_time": 20.0, "music_covered": 18.0, "majority_time": 15.0},
+             {"limit": 60.0, "silence_covered": 0.0, "music_time": 40.0, "music_covered": 41.0, "majority_time": 39.0}]
+    got = pt.loss_components(comps)
+    assert got["loss_silence"] == pytest.approx((10 / 30 + 0) / 2)
+    assert got["loss_uncovered"] == pytest.approx((2 / 30 + 0) / 2)          # sobra negativa (GT sobreposto) vira 0
+    assert got["loss_mixing"] == pytest.approx((3 / 30 + 2 / 60) / 2)
+
+
+def test_paired_comparisons_use_the_items_both_methods_have(tmp_path):
+    from experiments.segmentation_ablation import paired_comparisons as pc
+
+    def pipe(seg, idn, values):
+        _write(tmp_path / f"bench_pipeline_{seg}_{idn}.json",
+               {"seg_method": seg, "id_method": idn, "source_separation": "none",
+                "items": {k: {"frame_accuracy": v} for k, v in values.items()}})
+
+    pipe("gated_grid", "nmfp", {"a": 0.9, "b": 0.8, "c": 0.7})
+    pipe("fixed_grid", "nmfp", {"a": 0.8, "b": 0.8, "d": 0.1})        # só `a` e `b` são comuns; `b` empata
+    rows = [r for r in pc.compute_rows(tmp_path) if r["comparison"] == "`gated_grid` − `fixed_grid`" and r["metric"] == "frame_accuracy"]
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["n"] == 2 and r["wins"] == 1 and r["losses"] == 0 and r["diff"] == pytest.approx(0.05)
+    text = pc.md_paired(rows)
+    assert "+0,050" in text and "1 / 0" in text and "com `nmfp`" in text
+
+
 def test_replace_block_requires_the_markers():
     with pytest.raises(ValueError):
         pt.replace_block("sem marcadores", "ceiling", "x")
