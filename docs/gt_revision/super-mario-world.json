@@ -1,0 +1,67 @@
+{
+  "item": "super-mario-world",
+  "source": "revisão do usuário em 15/11/2026, ouvindo o vídeo",
+  "note": "ground_truth.json do dataset editado (backup em analise-paper/backups/super_mario_world_ground_truth.original.json)",
+  "edits": [
+    {
+      "start": 257.6,
+      "end": 274.0,
+      "file": "13b Underground (Yoshi).mp3",
+      "new_start": null,
+      "new_end": null
+    },
+    {
+      "start": 330.6,
+      "end": 338.0,
+      "file": "17b P-Switch (Cave).mp3",
+      "new_start": null,
+      "new_end": null
+    },
+    {
+      "start": 797.2,
+      "end": 805.9,
+      "file": "24 Course Clear.mp3",
+      "new_start": null,
+      "new_end": 805.9
+    },
+    {
+      "start": 810.9,
+      "end": 817.0,
+      "file": "04 Wandering the Plains.mp3",
+      "new_start": 810.9,
+      "new_end": null
+    },
+    {
+      "start": 930.8,
+      "end": 940.0,
+      "file": "04 Wandering the Plains.mp3",
+      "new_start": null,
+      "new_end": null
+    },
+    {
+      "start": 1334.5,
+      "end": 1340.2,
+      "file": "04 Wandering the Plains.mp3",
+      "new_start": null,
+      "new_end": null
+    },
+    {
+      "start": 1634.8,
+      "end": 1641.5,
+      "file": "04 Wandering the Plains.mp3",
+      "new_start": null,
+      "new_end": null
+    },
+    {
+      "split": [
+        1703.5,
+        1711.5,
+        1727.5
+      ],
+      "files": [
+        "11b Overworld (Yoshi).mp3",
+        "18a Invincible.mp3"
+      ]
+    }
+  ]
+}

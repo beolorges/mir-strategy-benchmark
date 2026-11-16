@@ -4,8 +4,8 @@
   "source_separation": "none",
   "metric": "majority",
   "min_confidence": null,
-  "items_evaluated": 20,
-  "mean_majority_vote_accuracy": 0.6137,
+  "items_evaluated": 19,
+  "mean_majority_vote_accuracy": 0.6868,
   "mean_coverage": 1.0,
   "items": {
     "bust-a-move": {
@@ -17,7 +17,7 @@
       "min_confidence": null
     },
     "capcoms-soccer-shootout": {
-      "majority_vote_accuracy": 0.4444,
+      "majority_vote_accuracy": 0.9333,
       "effective_limit_sec": 1800.0,
       "gt_segments": 77,
       "pred_segments": 180,
@@ -25,7 +25,7 @@
       "min_confidence": null
     },
     "chrono-trigger": {
-      "majority_vote_accuracy": 0.5763,
+      "majority_vote_accuracy": 0.5989,
       "effective_limit_sec": 1763.8,
       "gt_segments": 26,
       "pred_segments": 177,
@@ -41,7 +41,7 @@
       "min_confidence": null
     },
     "donkey-kong-country": {
-      "majority_vote_accuracy": 0.6778,
+      "majority_vote_accuracy": 0.7056,
       "effective_limit_sec": 1800.0,
       "gt_segments": 48,
       "pred_segments": 180,
@@ -65,7 +65,7 @@
       "min_confidence": null
     },
     "final-fantasy-iv": {
-      "majority_vote_accuracy": 0.7667,
+      "majority_vote_accuracy": 0.8389,
       "effective_limit_sec": 1800.0,
       "gt_segments": 42,
       "pred_segments": 180,
@@ -73,17 +73,9 @@
       "min_confidence": null
     },
     "front-mission-gun-hazard": {
-      "majority_vote_accuracy": 0.8556,
+      "majority_vote_accuracy": 0.8778,
       "effective_limit_sec": 1800.0,
       "gt_segments": 29,
-      "pred_segments": 180,
-      "coverage": 1.0,
-      "min_confidence": null
-    },
-    "harvest-moon": {
-      "majority_vote_accuracy": 0.0889,
-      "effective_limit_sec": 1800.0,
-      "gt_segments": 20,
       "pred_segments": 180,
       "coverage": 1.0,
       "min_confidence": null
@@ -97,7 +89,7 @@
       "min_confidence": null
     },
     "legend-of-zelda-the-a-link-to-the-past": {
-      "majority_vote_accuracy": 0.5556,
+      "majority_vote_accuracy": 0.7333,
       "effective_limit_sec": 1800.0,
       "gt_segments": 22,
       "pred_segments": 180,
@@ -105,15 +97,15 @@
       "min_confidence": null
     },
     "mortal-kombat": {
-      "majority_vote_accuracy": 0.6154,
+      "majority_vote_accuracy": 0.6239,
       "effective_limit_sec": 1163.7,
-      "gt_segments": 55,
+      "gt_segments": 57,
       "pred_segments": 117,
       "coverage": 1.0,
       "min_confidence": null
     },
     "simcity": {
-      "majority_vote_accuracy": 0.9556,
+      "majority_vote_accuracy": 0.9667,
       "effective_limit_sec": 1800.0,
       "gt_segments": 21,
       "pred_segments": 180,
@@ -121,7 +113,7 @@
       "min_confidence": null
     },
     "star-fox": {
-      "majority_vote_accuracy": 0.7654,
+      "majority_vote_accuracy": 0.7765,
       "effective_limit_sec": 1787.9,
       "gt_segments": 29,
       "pred_segments": 179,
@@ -145,9 +137,9 @@
       "min_confidence": null
     },
     "super-mario-world": {
-      "majority_vote_accuracy": 0.6333,
+      "majority_vote_accuracy": 0.65,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 97,
+      "gt_segments": 98,
       "pred_segments": 180,
       "coverage": 1.0,
       "min_confidence": null
@@ -161,7 +153,7 @@
       "min_confidence": null
     },
     "tetris-attack": {
-      "majority_vote_accuracy": 0.6686,
+      "majority_vote_accuracy": 0.6743,
       "effective_limit_sec": 1741.9,
       "gt_segments": 46,
       "pred_segments": 175,

@@ -6,14 +6,14 @@
 
 | Segmentador | A*_∅ | A*_C | cobre a música | silêncio coberto | pureza | música em trechos com 2+ faixas | trechos/item | mediana (s) | trechos < 10 s |
 |---|---|---|---|---|---|---|---|---|---|
-| `fixed_grid` | 0.914 (0.893-0.934) | 0.841 (0.754-0.897) | 1.000 | 0.120 | 0.959 | 0.107 | 172.3 | 10.0 | 0.002 |
-| `fixed_grid_5s` | 0.948 (0.933-0.962) | 0.860 (0.771-0.916) | 1.000 | 0.120 | 0.979 | 0.040 | 344.4 | 5.0 | 1.000 |
-| `fixed_grid_20s` | 0.872 (0.842-0.901) | 0.810 (0.724-0.871) | 1.000 | 0.120 | 0.926 | 0.219 | 86.2 | 20.0 | 0.002 |
-| `gated_grid` | 0.936 (0.915-0.956) | 0.889 (0.839-0.927) | 0.991 | 0.074 | 0.967 | 0.090 | 163.4 | 10.0 | 0.066 |
-| `energy` | 0.735 (0.645-0.818) | 0.702 (0.614-0.785) | 0.991 | 0.074 | 0.751 | 0.629 | 20.4 | 32.2 | 0.166 |
-| `self_similarity` | 0.871 (0.833-0.905) | 0.833 (0.781-0.878) | 0.964 | 0.068 | 0.920 | 0.320 | 69.9 | 11.8 | 0.403 |
-| `self_similarity_round2_best` | 0.903 (0.873-0.932) | 0.858 (0.802-0.904) | 0.986 | 0.074 | 0.935 | 0.303 | 50.2 | 15.9 | 0.378 |
-| `ground_truth` | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) | 1.006 | -0.005 | 0.994 | 0.032 | 37.2 | 18.0 | 0.333 |
+| `fixed_grid` | 0.912 (0.890-0.934) | 0.839 (0.746-0.898) | 1.000 | 0.121 | 0.957 | 0.111 | 171.9 | 10.0 | 0.002 |
+| `fixed_grid_5s` | 0.946 (0.930-0.961) | 0.858 (0.765-0.917) | 1.000 | 0.121 | 0.978 | 0.042 | 343.6 | 5.0 | 1.000 |
+| `fixed_grid_20s` | 0.868 (0.835-0.899) | 0.805 (0.714-0.869) | 1.000 | 0.121 | 0.921 | 0.227 | 86.1 | 20.0 | 0.002 |
+| `gated_grid` | 0.936 (0.913-0.956) | 0.890 (0.836-0.929) | 0.992 | 0.072 | 0.966 | 0.094 | 162.9 | 10.0 | 0.066 |
+| `energy` | 0.727 (0.627-0.816) | 0.693 (0.597-0.782) | 0.992 | 0.072 | 0.737 | 0.632 | 19.8 | 35.0 | 0.176 |
+| `self_similarity` | 0.866 (0.826-0.905) | 0.829 (0.774-0.877) | 0.966 | 0.066 | 0.912 | 0.328 | 69.8 | 11.7 | 0.417 |
+| `self_similarity_round2_best` | 0.903 (0.867-0.934) | 0.857 (0.797-0.905) | 0.987 | 0.072 | 0.931 | 0.302 | 48.8 | 16.2 | 0.383 |
+| `ground_truth` | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) | 1.007 | -0.006 | 0.994 | 0.034 | 38.3 | 17.9 | 0.341 |
 
 Pureza = tempo na faixa majoritária / tempo de música dentro dos trechos. 'Música em trechos com 2+ faixas' é a fração do tempo coberto em trechos com 2+ faixas com sobreposição >= 1 s.
 
@@ -21,23 +21,24 @@ Pureza = tempo na faixa majoritária / tempo de música dentro dos trechos. 'Mú
 
 | Segmentador | Identificador | A real | A*_C | A / A*_C |
 |---|---|---|---|---|
-| `fixed_grid` | `nmfp` | 0.664 | 0.841 | 0.790 |
-| `fixed_grid` | `dejavu_tuned` | 0.579 | 0.841 | 0.688 |
-| `fixed_grid` | `chroma` | 0.185 | 0.841 | 0.220 |
-| `energy` | `nmfp` | 0.481 | 0.702 | 0.685 |
-| `energy` | `dejavu_tuned` | 0.480 | 0.702 | 0.684 |
-| `energy` | `chroma` | 0.388 | 0.702 | 0.552 |
-| `self_similarity` | `nmfp` | 0.656 | 0.833 | 0.788 |
-| `self_similarity` | `dejavu_tuned` | 0.588 | 0.833 | 0.706 |
-| `self_similarity` | `chroma` | 0.391 | 0.833 | 0.469 |
+| `fixed_grid` | `nmfp` | 0.743 | 0.839 | 0.886 |
+| `fixed_grid` | `dejavu_tuned` | 0.648 | 0.839 | 0.773 |
+| `fixed_grid` | `chroma` | 0.201 | 0.839 | 0.239 |
+| `gated_grid` | `nmfp` | 0.799 | 0.890 | 0.898 |
+| `energy` | `nmfp` | 0.515 | 0.693 | 0.744 |
+| `energy` | `dejavu_tuned` | 0.519 | 0.693 | 0.750 |
+| `energy` | `chroma` | 0.419 | 0.693 | 0.604 |
+| `self_similarity` | `nmfp` | 0.721 | 0.829 | 0.870 |
+| `self_similarity` | `dejavu_tuned` | 0.646 | 0.829 | 0.780 |
+| `self_similarity` | `chroma` | 0.432 | 0.829 | 0.521 |
 
 ## Segmentação perfeita (fronteiras do GT, teto 1,000)
 
 | Identificador | frame_accuracy |
 |---|---|
-| `nmfp` | 0.787 |
-| `dejavu_tuned` | 0.768 |
-| `dejavu` | 0.793 |
-| `chroma` | 0.682 |
-| `encodec` | 0.486 |
-| `imagebind` | 0.329 |
+| `nmfp` | 0.880 |
+| `dejavu_tuned` | 0.831 |
+| `dejavu` | 0.858 |
+| `chroma` | 0.765 |
+| `encodec` | 0.515 |
+| `imagebind` | 0.366 |

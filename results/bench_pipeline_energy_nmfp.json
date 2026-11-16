@@ -3,8 +3,8 @@
   "id_method": "nmfp",
   "source_separation": "none",
   "metric": "frame",
-  "items_evaluated": 20,
-  "mean_frame_accuracy": 0.4809,
+  "items_evaluated": 19,
+  "mean_frame_accuracy": 0.5154,
   "items": {
     "bust-a-move": {
       "frame_accuracy": 0.4128,
@@ -19,7 +19,7 @@
       "pred_segments": 4
     },
     "chrono-trigger": {
-      "frame_accuracy": 0.7778,
+      "frame_accuracy": 0.818,
       "effective_limit_sec": 1763.8,
       "gt_segments": 26,
       "pred_segments": 22
@@ -49,7 +49,7 @@
       "pred_segments": 12
     },
     "final-fantasy-iv": {
-      "frame_accuracy": 0.425,
+      "frame_accuracy": 0.4272,
       "effective_limit_sec": 1800.0,
       "gt_segments": 42,
       "pred_segments": 12
@@ -60,12 +60,6 @@
       "gt_segments": 29,
       "pred_segments": 29
     },
-    "harvest-moon": {
-      "frame_accuracy": 0.0889,
-      "effective_limit_sec": 1800.0,
-      "gt_segments": 20,
-      "pred_segments": 33
-    },
     "jurassic-park": {
       "frame_accuracy": 0.8617,
       "effective_limit_sec": 1800.0,
@@ -73,15 +67,15 @@
       "pred_segments": 13
     },
     "legend-of-zelda-the-a-link-to-the-past": {
-      "frame_accuracy": 0.4006,
+      "frame_accuracy": 0.5544,
       "effective_limit_sec": 1800.0,
       "gt_segments": 22,
       "pred_segments": 16
     },
     "mortal-kombat": {
-      "frame_accuracy": 0.7096,
+      "frame_accuracy": 0.7191,
       "effective_limit_sec": 1163.7,
-      "gt_segments": 55,
+      "gt_segments": 57,
       "pred_segments": 40
     },
     "simcity": {
@@ -109,9 +103,9 @@
       "pred_segments": 5
     },
     "super-mario-world": {
-      "frame_accuracy": 0.3283,
+      "frame_accuracy": 0.3472,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 97,
+      "gt_segments": 98,
       "pred_segments": 28
     },
     "super-metroid": {
@@ -121,7 +115,7 @@
       "pred_segments": 25
     },
     "tetris-attack": {
-      "frame_accuracy": 0.6734,
+      "frame_accuracy": 0.7118,
       "effective_limit_sec": 1741.9,
       "gt_segments": 46,
       "pred_segments": 21

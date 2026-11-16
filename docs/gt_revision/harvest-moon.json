@@ -1,0 +1,9 @@
+{
+  "item": "harvest-moon",
+  "source": "revisão do usuário em 15/11/2026, ouvindo o início do vídeo",
+  "status": "REVISÃO INCOMPLETA: o resto do ground truth deste item está sob suspeita e o item foi retirado das contas (movido para dataset/_excluded/)",
+  "edits": [
+    {"replaced_segments": "6 primeiros trechos (0.105-58.842 s)", "by": {"start": 8.0, "end": 63.0, "file": "harvest-moon_audio_0001.mp3"}, "note": "antes de 8 s é silêncio"},
+    {"segment": "61.359-83.701 s (era harvest-moon_audio_0007.mp3)", "new_start": 63.0, "file": "harvest-moon_audio_0002.mp3"}
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "source": "revisão do usuário em 15/11/2026, ouvindo os vídeos",
+  "reviewed_ok_without_changes": [
+    "super-mario-kart",
+    "super-metroid",
+    "bust-a-move"
+  ],
+  "note": "backups em analise-paper/backups/<jogo>_ground_truth.original.json",
+  "items": {
+    "tetris-attack": {
+      "n_segments_before": 46,
+      "n_segments_after": 46,
+      "changes": [
+        {
+          "index": 38,
+          "start": 1633.28,
+          "end": 1657.834,
+          "from": "tetris-attack_audio_0036.mp3",
+          "to": "tetris-attack_audio_0035.mp3"
+        },
+        {
+          "index": 39,
+          "start": 1657.715,
+          "end": 1665.485,
+          "from": "tetris-attack_audio_0035.mp3",
+          "to": "tetris-attack_audio_0034.mp3"
+        },
+        {
+          "index": 40,
+          "start": 1665.485,
+          "end": 1698.758,
+          "from": "tetris-attack_audio_0036.mp3",
+          "to": "tetris-attack_audio_0035.mp3"
+        },
+        {
+          "index": 41,
+          "start": 1698.639,
+          "end": 1704.036,
+          "from": "tetris-attack_audio_0035.mp3",
+          "to": "tetris-attack_audio_0034.mp3"
+        },
+        {
+          "index": 42,
+          "start": 1703.918,
+          "end": 1713.052,
+          "from": "tetris-attack_audio_0036.mp3",
+          "to": "tetris-attack_audio_0035.mp3"
+        },
+        {
+          "index": 43,
+          "start": 1712.933,
+          "end": 1714.178,
+          "from": "tetris-attack_audio_0035.mp3",
+          "to": "tetris-attack_audio_0034.mp3"
+        },
+        {
+          "index": 44,
+          "start": 1714.119,
+          "end": 1725.862,
+          "from": "tetris-attack_audio_0036.mp3",
+          "to": "tetris-attack_audio_0035.mp3"
+        }
+      ]
+    },
+    "donkey-kong-country": {
+      "n_segments_before": 48,
+      "n_segments_after": 48,
+      "changes": [
+        {
+          "index": 18,
+          "start": 650.183,
+          "end": 680.998,
+          "from": "donkey-kong-country_audio_0012.mp3",
+          "to": "donkey-kong-country_audio_0011.mp3"
+        },
+        {
+          "index": 20,
+          "start": 689.022,
+          "end": 707.105,
+          "from": "donkey-kong-country_audio_0012.mp3",
+          "to": "donkey-kong-country_audio_0011.mp3"
+        }
+      ]
+    },
+    "simcity": {
+      "n_segments_before": 21,
+      "n_segments_after": 21,
+      "changes": [
+        {
+          "index": 7,
+          "start": 723.12,
+          "end": 733.12,
+          "from": "simcity_audio_0004.mp3",
+          "to": "simcity_audio_0007.mp3"
+        },
+        {
+          "index": 8,
+          "start": 733.12,
+          "end": 741.32,
+          "from": "simcity_audio_0009.mp3",
+          "to": "simcity_audio_0010.mp3"
+        },
+        {
+          "index": 10,
+          "start": 748.32,
+          "end": 751.32,
+          "from": "simcity_audio_0009.mp3",
+          "to": "simcity_audio_0010.mp3"
+        }
+      ]
+    },
+    "chrono-trigger": {
+      "n_segments_before": 26,
+      "n_segments_after": 26,
+      "changes": [
+        {
+          "index": 5,
+          "start": 511.151,
+          "end": 581.503,
+          "from": "chrono-trigger_audio_0004.mp3",
+          "to": "chrono-trigger_audio_0005.mp3"
+        },
+        {
+          "index": 7,
+          "start": 594.367,
+          "end": 601.804,
+          "from": "chrono-trigger_audio_0004.mp3",
+          "to": "chrono-trigger_audio_0005.mp3"
+        }
+      ]
+    },
+    "final-fantasy-iv": {
+      "n_segments_before": 42,
+      "n_segments_after": 42,
+      "changes": [
+        {
+          "index": 14,
+          "start": 1233.504,
+          "end": 1237.504,
+          "from": "final-fantasy-iv_audio_0010.mp3",
+          "to": "final-fantasy-iv_audio_0013.mp3"
+        },
+        {
+          "index": 35,
+          "start": 1461.728,
+          "end": 1575.808,
+          "from": "final-fantasy-iv_audio_0009.mp3",
+          "to": "final-fantasy-iv_audio_0014.mp3"
+        }
+      ]
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "n_segments_before": 22,
+      "n_segments_after": 22,
+      "changes": [
+        {
+          "index": 3,
+          "start": 243.968,
+          "end": 284.416,
+          "from": "legend-of-zelda-the-a-link-to-the-past_audio_0003.mp3",
+          "to": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3"
+        },
+        {
+          "index": 16,
+          "start": 1024.512,
+          "end": 1341.88,
+          "from": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "to": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3"
+        }
+      ]
+    },
+    "front-mission-gun-hazard": {
+      "n_segments_before": 29,
+      "n_segments_after": 29,
+      "changes": [
+        {
+          "index": 15,
+          "start": 1082.88,
+          "end": 1177.874,
+          "from": "front-mission-gun-hazard_audio_0003.mp3",
+          "to": "front-mission-gun-hazard_audio_0011.mp3"
+        }
+      ]
+    },
+    "star-fox": {
+      "n_segments_before": 29,
+      "n_segments_after": 29,
+      "changes": [
+        {
+          "index": 28,
+          "start": 1693.792,
+          "end": 1787.88,
+          "from": "star-fox_audio_0026.mp3",
+          "to": "star-fox_audio_0044.mp3"
+        }
+      ]
+    },
+    "mortal-kombat": {
+      "n_segments_before": 55,
+      "n_segments_after": 57,
+      "changes": [
+        {
+          "index": 39,
+          "start": 685.072,
+          "end": 697.097,
+          "from": "mortal-kombat_audio_0025.mp3",
+          "split_at": 691.1,
+          "to": [
+            "mortal-kombat_audio_0025.mp3",
+            "mortal-kombat_audio_0026.mp3"
+          ]
+        },
+        {
+          "index": 51,
+          "start": 960.604,
+          "end": 971.783,
+          "from": "mortal-kombat_audio_0025.mp3",
+          "split_at": 966.8,
+          "to": [
+            "mortal-kombat_audio_0025.mp3",
+            "mortal-kombat_audio_0026.mp3"
+          ]
+        }
+      ]
+    }
+  }
+}

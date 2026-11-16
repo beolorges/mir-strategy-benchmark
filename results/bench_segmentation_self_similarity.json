@@ -1,16 +1,16 @@
 {
   "method": "self_similarity",
-  "items_evaluated": 20,
+  "items_evaluated": 19,
   "mean": {
     "0.5s": {
-      "precision": 0.2306,
-      "recall": 0.3756,
-      "f1": 0.2434
+      "precision": 0.2401,
+      "recall": 0.3872,
+      "f1": 0.2519
     },
     "3.0s": {
-      "precision": 0.3703,
-      "recall": 0.577,
-      "f1": 0.387
+      "precision": 0.383,
+      "recall": 0.5867,
+      "f1": 0.3966
     }
   },
   "items": {
@@ -167,23 +167,6 @@
       "pred_segments": 80,
       "effective_limit_sec": 1800.0
     },
-    "harvest-moon": {
-      "windows": {
-        "0.5s": {
-          "precision": 0.0577,
-          "recall": 0.15,
-          "f1": 0.0833
-        },
-        "3.0s": {
-          "precision": 0.1538,
-          "recall": 0.4,
-          "f1": 0.2222
-        }
-      },
-      "gt_segments": 20,
-      "pred_segments": 72,
-      "effective_limit_sec": 1800.0
-    },
     "jurassic-park": {
       "windows": {
         "0.5s": {
@@ -221,17 +204,17 @@
     "mortal-kombat": {
       "windows": {
         "0.5s": {
-          "precision": 0.3967,
-          "recall": 0.4364,
-          "f1": 0.4156
+          "precision": 0.4132,
+          "recall": 0.4464,
+          "f1": 0.4292
         },
         "3.0s": {
-          "precision": 0.595,
-          "recall": 0.6545,
-          "f1": 0.6234
+          "precision": 0.6116,
+          "recall": 0.6607,
+          "f1": 0.6352
         }
       },
-      "gt_segments": 55,
+      "gt_segments": 57,
       "pred_segments": 80,
       "effective_limit_sec": 1163.7
     },
@@ -306,17 +289,17 @@
     "super-mario-world": {
       "windows": {
         "0.5s": {
-          "precision": 0.2661,
-          "recall": 0.2736,
-          "f1": 0.2698
+          "precision": 0.2569,
+          "recall": 0.2593,
+          "f1": 0.2581
         },
         "3.0s": {
-          "precision": 0.4771,
-          "recall": 0.4906,
-          "f1": 0.4837
+          "precision": 0.4862,
+          "recall": 0.4907,
+          "f1": 0.4885
         }
       },
-      "gt_segments": 97,
+      "gt_segments": 98,
       "pred_segments": 77,
       "effective_limit_sec": 1800.0
     },

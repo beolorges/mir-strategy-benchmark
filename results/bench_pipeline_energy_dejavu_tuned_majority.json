@@ -4,8 +4,8 @@
   "source_separation": "none",
   "metric": "majority",
   "min_confidence": null,
-  "items_evaluated": 20,
-  "mean_majority_vote_accuracy": 0.5472,
+  "items_evaluated": 19,
+  "mean_majority_vote_accuracy": 0.5886,
   "mean_coverage": 1.0,
   "items": {
     "bust-a-move": {
@@ -17,7 +17,7 @@
       "min_confidence": null
     },
     "capcoms-soccer-shootout": {
-      "majority_vote_accuracy": 0.25,
+      "majority_vote_accuracy": 0.5,
       "effective_limit_sec": 1800.0,
       "gt_segments": 77,
       "pred_segments": 4,
@@ -80,14 +80,6 @@
       "coverage": 1.0,
       "min_confidence": null
     },
-    "harvest-moon": {
-      "majority_vote_accuracy": 0.1212,
-      "effective_limit_sec": 1800.0,
-      "gt_segments": 20,
-      "pred_segments": 33,
-      "coverage": 1.0,
-      "min_confidence": null
-    },
     "jurassic-park": {
       "majority_vote_accuracy": 0.4615,
       "effective_limit_sec": 1800.0,
@@ -97,7 +89,7 @@
       "min_confidence": null
     },
     "legend-of-zelda-the-a-link-to-the-past": {
-      "majority_vote_accuracy": 0.6875,
+      "majority_vote_accuracy": 0.75,
       "effective_limit_sec": 1800.0,
       "gt_segments": 22,
       "pred_segments": 16,
@@ -107,7 +99,7 @@
     "mortal-kombat": {
       "majority_vote_accuracy": 0.75,
       "effective_limit_sec": 1163.7,
-      "gt_segments": 55,
+      "gt_segments": 57,
       "pred_segments": 40,
       "coverage": 1.0,
       "min_confidence": null
@@ -147,7 +139,7 @@
     "super-mario-world": {
       "majority_vote_accuracy": 0.3571,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 97,
+      "gt_segments": 98,
       "pred_segments": 28,
       "coverage": 1.0,
       "min_confidence": null
@@ -161,7 +153,7 @@
       "min_confidence": null
     },
     "tetris-attack": {
-      "majority_vote_accuracy": 0.6667,
+      "majority_vote_accuracy": 0.7143,
       "effective_limit_sec": 1741.9,
       "gt_segments": 46,
       "pred_segments": 21,

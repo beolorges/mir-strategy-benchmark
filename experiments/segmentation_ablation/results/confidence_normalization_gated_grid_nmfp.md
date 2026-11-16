@@ -1,15 +1,15 @@
 # Normalização da confiança por jogo: gated_grid_nmfp
 
-20 itens. Cada item tem a confiança reescalada com a própria distribuição e depois se descartam os trechos abaixo do limiar. Acerto = `selective_accuracy` por tempo (frames mantidos certos / frames mantidos); perda = fração dos frames do item sem resposta (inclui o que o gate já deixava descoberto). Confiança média = confidence **crua** do que ficou.
+19 itens. Cada item tem a confiança reescalada com a própria distribuição e depois se descartam os trechos abaixo do limiar. Acerto = `selective_accuracy` por tempo (frames mantidos certos / frames mantidos); perda = fração dos frames do item sem resposta (inclui o que o gate já deixava descoberto). Confiança média = confidence **crua** do que ficou.
 
 ## Limiar 0.3 aplicado depois de normalizar
 
 | normalização | acerto (tempo) | perda (tempo) | acerto (itens) | perda (itens) | perda mín–máx entre itens | confiança média | `frame_accuracy` | música coberta |
 |---|---|---|---|---|---|---|---|---|
-| sem normalizar | 0.729 | 0.178 | 0.744 | 0.175 | 0.008–0.911 | 0.634 | 0.674 | 0.882 |
-| min-max por jogo | 0.785 | 0.256 | 0.774 | 0.256 | 0.064–0.667 | 0.652 | 0.680 | 0.817 |
-| min-max robusta (p5–p95) | 0.808 | 0.312 | 0.811 | 0.314 | 0.108–0.845 | 0.674 | 0.663 | 0.768 |
-| ranking por jogo | 0.789 | 0.342 | 0.788 | 0.342 | 0.302–0.570 | 0.671 | 0.615 | 0.725 |
+| sem normalizar | 0.832 | 0.186 | 0.830 | 0.183 | 0.008–0.911 | 0.627 | 0.752 | 0.877 |
+| min-max por jogo | 0.879 | 0.257 | 0.864 | 0.257 | 0.064–0.667 | 0.644 | 0.750 | 0.820 |
+| min-max robusta (p5–p95) | 0.902 | 0.314 | 0.900 | 0.315 | 0.108–0.845 | 0.667 | 0.727 | 0.770 |
+| ranking por jogo | 0.884 | 0.343 | 0.876 | 0.343 | 0.302–0.570 | 0.663 | 0.677 | 0.727 |
 
 Cada normalização perde uma fração diferente do tempo para o mesmo limiar, então esta tabela sozinha não diz qual é melhor. A comparação justa está abaixo.
 
@@ -19,11 +19,24 @@ Para cada perda alvo, o acerto por tempo de cada normalização (interpolado ao 
 
 | perda | sem normalizar | min-max por jogo | min-max robusta (p5–p95) | ranking por jogo |
 |---|---|---|---|---|
-| 0.10 | 0.718 | 0.729 (+0.011; -0.002 a +0.024) | 0.726 (+0.008; -0.005 a +0.023) | 0.727 (+0.009; -0.004 a +0.023) |
-| 0.15 | 0.723 | 0.743 (+0.020; -0.003 a +0.044) | 0.747 (+0.024; -0.002 a +0.041) | 0.748 (+0.025; -0.002 a +0.042) |
-| 0.20 | 0.734 | 0.765 (+0.031; -0.000 a +0.063) | 0.763 (+0.029; +0.000 a +0.055) | 0.762 (+0.028; -0.002 a +0.055) |
-| 0.30 | 0.765 | 0.805 (+0.041; +0.002 a +0.098) | 0.804 (+0.039; +0.006 a +0.086) | 0.782 (+0.018; -0.024 a +0.072) |
-| 0.40 | 0.794 | 0.829 (+0.036; +0.002 a +0.093) | 0.823 (+0.029; -0.003 a +0.085) | 0.797 (+0.004; -0.046 a +0.066) |
+| 0.10 | 0.811 | 0.821 (+0.010; -0.003 a +0.021) | 0.816 (+0.005; -0.007 a +0.018) | 0.817 (+0.006; -0.007 a +0.018) |
+| 0.15 | 0.822 | 0.838 (+0.016; -0.005 a +0.034) | 0.840 (+0.018; -0.007 a +0.033) | 0.840 (+0.018; -0.007 a +0.034) |
+| 0.20 | 0.836 | 0.858 (+0.022; -0.005 a +0.052) | 0.857 (+0.020; -0.006 a +0.044) | 0.857 (+0.021; -0.006 a +0.044) |
+| 0.30 | 0.871 | 0.896 (+0.025; -0.004 a +0.079) | 0.899 (+0.028; +0.000 a +0.073) | 0.877 (+0.006; -0.030 a +0.053) |
+| 0.40 | 0.906 | 0.917 (+0.011; -0.002 a +0.063) | 0.913 (+0.008; -0.003 a +0.059) | 0.893 (-0.013; -0.055 a +0.032) |
+| 0.50 | 0.919 | 0.928 (+0.008; -0.001 a +0.024) | 0.929 (+0.009; -0.003 a +0.020) | 0.904 (-0.015; -0.061 a +0.020) |
+| 0.60 | 0.935 | 0.941 (+0.006; -0.001 a +0.020) | 0.942 (+0.007; -0.006 a +0.022) | 0.920 (-0.015; -0.056 a +0.024) |
+
+## Quanto descartar para chegar a um acerto-alvo
+
+Perda total (fração do tempo sem resposta) em que o acerto por tempo chega ao alvo, e as horas que sobram (de 9.06 h no total; a perda inclui o tempo que o gate já deixa sem cobertura). `—`: o alvo nunca é atingido.
+
+| acerto-alvo | sem normalizar | min-max por jogo | min-max robusta (p5–p95) | ranking por jogo |
+|---|---|---|---|---|
+| 0.80 | 0.066 (8.47 h) | 0.066 (8.46 h) | 0.069 (8.44 h) | 0.068 (8.44 h) |
+| 0.85 | 0.245 (6.85 h) | 0.178 (7.45 h) | 0.181 (7.42 h) | 0.176 (7.47 h) |
+| 0.90 | 0.375 (5.67 h) | 0.314 (6.22 h) | 0.303 (6.32 h) | 0.466 (4.84 h) |
+| 0.95 | 0.870 (1.18 h) | 0.763 (2.15 h) | 0.704 (2.68 h) | 0.924 (0.69 h) |
 
 ## Perda por item no limiar do cabeçalho
 
@@ -38,7 +51,6 @@ Para cada perda alvo, o acerto por tempo de cada normalização (interpolado ao 
 | f-zero | 0.091 | 0.113 | 0.176 | 0.315 |
 | final-fantasy-iv | 0.133 | 0.178 | 0.206 | 0.358 |
 | front-mission-gun-hazard | 0.144 | 0.194 | 0.217 | 0.338 |
-| harvest-moon | 0.027 | 0.241 | 0.279 | 0.322 |
 | jurassic-park | 0.120 | 0.197 | 0.203 | 0.322 |
 | legend-of-zelda-the-a-link-to-the-past | 0.041 | 0.149 | 0.243 | 0.310 |
 | mortal-kombat | 0.146 | 0.199 | 0.355 | 0.381 |
@@ -59,20 +71,19 @@ Ordenado pelo acerto com min-max. `sem filtro` = acerto sobre o tempo que o gate
 | doom | 0.980 | 0.990 | 0.996 | 0.76 |
 | jurassic-park | 0.936 | 0.992 | 0.992 | 0.80 |
 | f-zero | 0.936 | 0.967 | 0.979 | 0.89 |
-| simcity | 0.900 | 0.900 | 0.945 | 0.94 |
+| simcity | 0.908 | 0.908 | 0.954 | 0.94 |
+| tetris-attack | 0.839 | 0.907 | 0.946 | 0.70 |
 | bust-a-move | 0.913 | 1.000 | 0.936 | 0.88 |
+| front-mission-gun-hazard | 0.816 | 0.902 | 0.930 | 0.81 |
 | street-fighter-ii | 0.776 | 0.790 | 0.927 | 0.69 |
+| chrono-trigger | 0.712 | 0.874 | 0.909 | 0.63 |
 | super-mario-kart | 0.809 | 0.903 | 0.909 | 0.73 |
-| front-mission-gun-hazard | 0.793 | 0.876 | 0.903 | 0.81 |
-| tetris-attack | 0.800 | 0.861 | 0.897 | 0.70 |
-| mortal-kombat | 0.842 | 0.864 | 0.883 | 0.80 |
-| chrono-trigger | 0.665 | 0.815 | 0.845 | 0.63 |
-| final-fantasy-iv | 0.741 | 0.783 | 0.811 | 0.82 |
-| donkey-kong-country | 0.676 | 0.730 | 0.808 | 0.74 |
-| star-fox | 0.704 | 0.800 | 0.789 | 0.60 |
-| super-mario-world | 0.633 | 0.664 | 0.737 | 0.71 |
+| capcoms-soccer-shootout | 0.891 | 0.899 | 0.903 | 0.66 |
+| mortal-kombat | 0.853 | 0.875 | 0.895 | 0.80 |
+| final-fantasy-iv | 0.810 | 0.850 | 0.881 | 0.82 |
+| donkey-kong-country | 0.696 | 0.754 | 0.829 | 0.74 |
+| star-fox | 0.715 | 0.814 | 0.807 | 0.60 |
+| super-mario-world | 0.659 | 0.693 | 0.765 | 0.71 |
+| legend-of-zelda-the-a-link-to-the-past | 0.696 | 0.709 | 0.750 | 0.85 |
 | super-metroid | 0.710 | 0.714 | 0.718 | 0.79 |
-| legend-of-zelda-the-a-link-to-the-past | 0.496 | 0.513 | 0.550 | 0.85 |
 | clock-tower | 0.212 | 0.228 | 0.393 | 0.33 |
-| capcoms-soccer-shootout | 0.398 | 0.399 | 0.382 | 0.66 |
-| harvest-moon | 0.088 | 0.088 | 0.076 | 0.76 |
