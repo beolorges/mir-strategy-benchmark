@@ -36,6 +36,20 @@ Cada segmentador limita o que qualquer identificador consegue: se um trecho prev
 | `self_similarity` | 0.866 (0.826-0.905) | 0.829 (0.774-0.877) | 0.966 | 0.066 | 0.912 | 69.8 |
 <!-- /mirbench:paper:ceiling -->
 
+**O que cada coluna é.** O "classificador perfeito" é um oráculo que dá a cada trecho previsto o rótulo de GT que mais tempo ocupa dentro dele. Os dois tetos são `frame_accuracy` (grade de 1 s); um frame que nenhum trecho previsto cobre recebe "sem música" e conta como certo quando o GT também não tem música ali.
+
+| Coluna | O que é |
+|---|---|
+| `A*_∅` | Teto em que o oráculo **pode** responder "sem música" quando o trecho não toca nenhuma faixa do GT. Um trecho sobre silêncio puro acerta. |
+| `A*_C` | Teto em que o oráculo **tem de nomear uma faixa** em todo trecho, como faz um identificador de conjunto fechado (nenhum dos seis responde "sem música"). Um trecho sobre silêncio puro sempre erra. É o teto que vale para o pipeline. |
+| `A*_∅ − A*_C` | Margem de detecção de música: o que se ganharia sabendo quais trechos previstos não têm música. |
+| cobre a música | Fração do tempo de música anotada no GT que cai dentro de algum trecho previsto. 1,000 = nenhuma música ficou sem trecho; abaixo disso, o segmentador perdeu música e nenhum identificador a recupera. |
+| silêncio coberto | Fração da duração do item que está dentro de trechos previstos mas **sem música** no GT (silêncio, efeito sonoro, diálogo). É tempo que o pipeline rotula com uma faixa e erra. |
+| pureza | Dentro dos trechos previstos, fração do tempo de música que pertence à faixa **majoritária** do trecho. 1,000 = nenhum trecho mistura faixas; o resto é erro inevitável de dar um só rótulo a um trecho que cobre mais de uma faixa. |
+| trechos/item | Número médio de trechos previstos por item (o GT tem cerca de 38). Mede a granularidade: ~172 na grade de 10 s, ~20 no `energy`. |
+
+`A*_∅`, `A*_C` e a razão com o pipeline são médias dos itens; "cobre a música", "silêncio coberto" e "pureza" somam o tempo de todos os itens. Aproximadamente, `1 − A*_C` ≈ silêncio coberto + música não coberta + (1 − pureza) × música coberta. Na `fixed_grid`: 0,121 + 0 + ~0,04 ≈ 0,16, que é `1 − 0,839`.
+
 - `gated_grid` tem o maior teto: cobre 99,2% da música e deixa só 7,2% do tempo de silêncio coberto.
 - `fixed_grid` cobre toda a música, mas rotula com alguma faixa todo o silêncio (12,1% do tempo).
 - `self_similarity` perde música (cobre 96,6%) e mistura faixas (pureza 0,912).
