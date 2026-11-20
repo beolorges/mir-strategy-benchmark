@@ -11,34 +11,34 @@ A identificação é avaliada sobre as fronteiras do *ground truth* (segmentaç�
 
 ## Resultados em resumo
 
-Nos 19 itens validados do dataset (detalhes, comparações pareadas e descarte por confiança em [docs/results.md](docs/results.md)):
+Nos 19 itens validados do dataset (detalhes, heatmap por jogo e comparações pareadas em [docs/results.md](docs/results.md)):
 
 <!-- mirbench:paper:summary -->
-**Identificação sobre as fronteiras do ground truth** (`segment_accuracy`)
+**Identificação sobre as fronteiras do ground truth** (`segment_accuracy`; só os trechos de música anotada)
 
 | Identificador | segment_accuracy |
 |---|---|
-| `nmfp` | 0.918 |
-| `dejavu_tuned` | 0.809 |
+| `nmfp` | 0.930 |
+| `dejavu_tuned` | 0.804 |
 | `dejavu` | 0.787 |
-| `chroma` | 0.698 |
-| `encodec` | 0.490 |
-| `imagebind` | 0.371 |
+| `chroma` | 0.686 |
+| `encodec` | 0.493 |
+| `imagebind` | 0.362 |
 
-**Pipeline completo por segmentador** (`frame_accuracy`; `teto` = `A*_C`, o máximo que o segmentador permite com classificador perfeito)
+**Pipeline completo por segmentador** (`frame_accuracy`; `teto` = `A*`, o máximo que o segmentador permite com classificador perfeito)
 
 | Segmentador | F1@3s | teto | `nmfp` | `dejavu_tuned` | `chroma` |
 |---|---|---|---|---|---|
-| `gated_grid` | 0.306 | 0.890 | 0.799 | 0.694 | 0.272 |
-| `fixed_grid` | 0.239 | 0.839 | 0.743 | 0.648 | 0.201 |
-| `self_similarity` | 0.397 | 0.829 | 0.721 | 0.646 | 0.432 |
-| `energy` | 0.483 | 0.693 | 0.515 | 0.519 | 0.419 |
+| `gated_grid` | 0.319 | 0.933 | 0.811 | 0.701 | 0.274 |
+| `fixed_grid` | 0.247 | 0.909 | 0.754 | 0.654 | 0.202 |
+| `self_similarity` | 0.426 | 0.871 | 0.746 | 0.654 | 0.444 |
+| `energy` | 0.488 | 0.717 | 0.519 | 0.524 | 0.428 |
 <!-- /mirbench:paper:summary -->
 
 - **A segmentação limita o resultado.** O teto é o `frame_accuracy` de um classificador perfeito sobre as fronteiras daquele segmentador; o pipeline com o `nmfp` fica perto dele nos três melhores segmentadores.
 - **O F1 de fronteiras não prediz o pipeline.** A grade cega (`fixed_grid`) tem o pior F1 e um teto acima do `self_similarity`; o `energy` tem o melhor F1 e o pior teto.
 - **O melhor classificador é o `nmfp`** (fingerprint neural), com folga sobre o fingerprinting exato (Dejavu) e o croma; `encodec` e `imagebind` ficam bem atrás.
-- **Descartar trechos de baixa confiança** eleva o acerto do que sobra (com `gated_grid` × `nmfp`, 0,90 de acerto custa cerca de 31% do tempo), mas só vale com `nmfp` e boa segmentação, e não melhora a `frame_accuracy`.
+- **A perda do pipeline se reparte entre as duas etapas.** Com `gated_grid` × `nmfp` (0,811), a segmentação custa 0,067 (`1 − A*`) e o `nmfp` com segmentação perfeita custa 0,097; o resto é interação.
 
 ## Início rápido
 
@@ -76,10 +76,10 @@ Descrição de cada um e das métricas em [docs/methods-and-metrics.md](docs/met
 
 | Documento | Conteúdo |
 |---|---|
-| [docs/results.md](docs/results.md) | Resultados completos: segmentação e teto, identificação, pipelines, abstenção por confiança, comparações pareadas |
+| [docs/results.md](docs/results.md) | Resultados completos: segmentação e teto, identificação, pipelines, heatmap por jogo, comparações pareadas |
 | [docs/installation.md](docs/installation.md) | Requisitos, extras (`dejavu`, `encodec`, `imagebind`, `ossl`, `nmfp`), layout do dataset, banco do Dejavu |
 | [docs/usage.md](docs/usage.md) | Comandos, flags, pipeline e `--runs-dir` |
 | [docs/methods-and-metrics.md](docs/methods-and-metrics.md) | Métodos de segmentação e identificação, métricas |
 | [docs/reproduce.md](docs/reproduce.md) | Reproduzir os resultados, `rescore`, custo computacional, testes |
 | [docs/gt_revision/](docs/gt_revision/) | Revisão do ground truth |
-| [experiments/segmentation_ablation/](experiments/segmentation_ablation/README.md) | Harness de pesquisa (ablação do `self_similarity`, tetos, descarte por confiança) |
+| [experiments/segmentation_ablation/](experiments/segmentation_ablation/README.md) | Harness de pesquisa (ablação do `self_similarity`, tetos) |

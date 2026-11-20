@@ -9,11 +9,11 @@ python -m experiments.segmentation_ablation.run cache --dataset ./dataset --mem-
 python -m experiments.segmentation_ablation.run check --dataset ./dataset
 # 3. Grade pré-declarada (rodada 1: 1.200 configurações; --round 2: rodada exploratória de 216)
 python -m experiments.segmentation_ablation.run grid --dataset ./dataset [--round 2]
-# 4. Tetos com classificador perfeito por segmentador (A*_∅ e A*_C), composição dos trechos e razão pipeline/teto
+# 4. Teto A* com classificador perfeito por segmentador, decomposição da perda (música não coberta, mistura silêncio-música, mistura de faixas) e razão pipeline/teto
 python -m experiments.segmentation_ablation.ceiling_table --dataset ./dataset [--include-round2]
-# 5. Simula o descarte de janelas de baixa confiança sobre o detalhe por trecho de um pipeline (runs/<seg>_<id>.json)
+# 5. (fora do paper; resultados de 16-17/11 obsoletos, em results/stale_gt_revision/) Simula o descarte de janelas de baixa confiança sobre o detalhe por trecho de um pipeline (runs/<seg>_<id>.json)
 python -m experiments.segmentation_ablation.confidence_discard --dataset ./dataset --detail runs/gated_grid_nmfp.json
-# 5b. Ablation: normaliza a confiança por jogo (min-max, robusta, ranking) antes do corte e compara à mesma perda
+# 5b. (idem) Ablation: normaliza a confiança por jogo (min-max, robusta, ranking) antes do corte e compara à mesma perda
 python -m experiments.segmentation_ablation.confidence_normalization --dataset ./dataset --detail runs/gated_grid_nmfp.json
 # 6. Pipeline ponta a ponta com a melhor configuração da rodada 2 (precisa das variáveis MIRBENCH_NMFP_*)
 python -m experiments.segmentation_ablation.pipeline_check run --dataset ./dataset

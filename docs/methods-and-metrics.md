@@ -35,7 +35,7 @@ Nenhum método aplica pós-processamento (merge de trechos, confidence-guided me
 
 - **Segmentação**: boundary F-measure (`mir_eval.segment.detection`) com tolerâncias de 0,5 s e 3,0 s (padrão MIREX).
 - **Identificação**: `segment_accuracy` — fração de trechos (por contagem) cujo rótulo previsto corresponde ao do ground truth. Medida sempre sobre as fronteiras do ground truth, isolando erros de classificação de erros de segmentação.
-- **Pipeline** (`bench-pipeline`): `frame_accuracy` — fração de frames de 1 s nos quais o rótulo previsto pelo pipeline (segmentador + identificador) corresponde ao do ground truth. Frames não cobertos por nenhum segmento recebem o rótulo sentinela `__silence__`.
+- **Pipeline** (`bench-pipeline`): `frame_accuracy` — fração de frames de 1 s nos quais o rótulo previsto pelo pipeline (segmentador + identificador) corresponde ao do ground truth. O GT só tem música: frames que o GT não cobre ou que nenhum trecho previsto cobre recebem o rótulo sentinela `silence.wav` (`pipeline.NO_MUSIC`, "sem música") e só acertam quando os dois lados o têm. Nenhum identificador responde "sem música".
 - **Pipeline, majority-vote** (`bench-pipeline --metric majority`): `majority_vote_accuracy` — por trecho **previsto**, acerta se o rótulo previsto é o do ground truth que mais tempo ocupa dentro do trecho (soma de sobreposição). Conta por trecho, não por tempo, e perdoa fronteiras imperfeitas; **não mede a cobertura** do que o pipeline deixou de prever. É complementar à `frame_accuracy`, não substituta, e os dois números não são comparáveis. Por padrão todo trecho conta (`unknown` conta como erro). Com `--min-confidence X`, trechos `unknown` ou com `confidence < X` viram abstenções (saem do cálculo) e o resultado traz `coverage`, a fração de trechos respondidos — sem olhar a cobertura, quem responde pouco pontua alto. A escala de `confidence` varia por método, então o limiar só vale dentro de um mesmo identificador.
 
 ## Nomes das métricas: artigo e código
@@ -46,10 +46,11 @@ O artigo usa nomes que dizem o que se conta (segmentos ou segundos) e sobre o qu
 |---|---|---|
 | Boundary F1 (0,5 s e 3 s) | `windows` em `bench_segmentation_*.json` | F1 de fronteiras (`mir_eval`) com tolerância de 0,5 s e de 3 s |
 | Segment accuracy | `segment_accuracy` | fração dos segmentos anotados com a faixa certa (fronteiras anotadas) |
-| Music-time accuracy | `paper_tables.music_time_accuracy`, a partir de `runs/bench_identification_*.json` | fração do tempo de música anotado com a faixa certa; o silêncio não entra |
+| Time-weighted accuracy | `paper_tables.time_accuracy`, a partir de `runs/bench_identification_*.json` | fração do tempo de música anotado com a faixa certa (fronteiras anotadas) |
 | Timeline accuracy | `frame_accuracy` | fração dos segundos do vídeo (grade de 1 s) com o rótulo certo; "sem música" é um rótulo válido |
 | Predicted-segment accuracy | `majority_vote_accuracy` | por trecho previsto, acerta se o rótulo é a faixa anotada que mais ocupa o trecho |
-| Ceiling `A*` | `A*_C` (`a_track` em `ceiling_table.json`); `A*_∅` é `a_empty` | `timeline accuracy` de um classificador perfeito sobre os trechos previstos |
-| Silence covered, music uncovered, track mixing | `loss_silence`, `loss_uncovered`, `loss_mixing` | as três partes de `1 − A*` |
-| Answered-time accuracy | `selective_accuracy` (`pooled_accuracy` nas ablações) | acerto do tempo que ficou depois do descarte por confiança |
-| Unanswered share | `loss_rate` (`pooled_loss` nas ablações) | fração do vídeo sem resposta: o que o segmentador não cobriu mais o que foi descartado |
+| Ceiling `A*` | `a_star` em `ceiling_table.json` | `timeline accuracy` de um classificador perfeito sobre os trechos previstos (rótulo de GT majoritário de cada trecho; o tempo sem música anotada é um rótulo) |
+| Music uncovered, silence–music mixing, track mixing | `music_uncovered`, `silence_mixing`, `track_mixing` em `ceiling_table.json` | as três partes de `1 − A*` |
+| Pipeline heatmap | `paper_tables.pipeline_item_accuracy`, a partir de `results/bench_pipeline_gated_grid_*.json` | `frame_accuracy` por jogo do `gated_grid` com cada identificador |
+| Heatmap | `paper_tables.item_accuracy`, a partir de `results/bench_identification_*.json` | `segment_accuracy` por jogo e identificador |
+| Answered-time accuracy, unanswered share (fora do paper) | `selective_accuracy`, `loss_rate` (`--metric selective`) | acerto do tempo que ficou e fração sem resposta depois do descarte por confiança; a análise saiu do paper (ver `docs/results.md`, Notas) |
