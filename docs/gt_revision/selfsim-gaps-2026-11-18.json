@@ -1,0 +1,16 @@
+{
+  "source": "revisão do usuário em 18/11/2026, ouvindo clipes dos candidatos",
+  "method": "trechos em que o self_similarity e o NMFP (confiança >= 0,5) apontam uma faixa dentro de uma lacuna do GT (nenhuma música anotada); o usuário ouviu os 9 clipes e confirmou que há música. Os limites são os do segmento do self_similarity; no 01, dois segmentos consecutivos com a mesma faixa viraram um.",
+  "note": "os segmentos são acrescentados a ground_truth.json e a ground_truth.no_silence.json; o silêncio é refeito em seguida (scripts/apply_gt_additions.py). Backups locais: ground_truth.pre_selfsim_additions.json e ground_truth.no_silence.pre_selfsim_additions.json",
+  "additions": [
+    {"id": "01A", "item": "chrono-trigger", "start": 165.465, "end": 194.0, "file": "chrono-trigger_audio_0001.mp3"},
+    {"id": "02A", "item": "clock-tower", "start": 524.817, "end": 544.322, "file": "clock-tower_audio_0009.mp3"},
+    {"id": "03A", "item": "chrono-trigger", "start": 1252.02, "end": 1260.751, "file": "chrono-trigger_audio_0042.mp3"},
+    {"id": "04A", "item": "capcoms-soccer-shootout", "start": 453.5, "end": 460.823, "file": "capcoms-soccer-shootout_audio_0002.mp3"},
+    {"id": "05A", "item": "super-metroid", "start": 643.0, "end": 649.276, "file": "super-metroid_audio_0032.mp3"},
+    {"id": "06A", "item": "super-metroid", "start": 1475.303, "end": 1481.944, "file": "super-metroid_audio_0017.mp3"},
+    {"id": "07A", "item": "donkey-kong-country", "start": 1.75, "end": 8.25, "file": "donkey-kong-country_audio_0027.mp3"},
+    {"id": "08A", "item": "donkey-kong-country", "start": 643.75, "end": 649.973, "file": "donkey-kong-country_audio_0002.mp3"},
+    {"id": "09B", "item": "super-metroid", "start": 335.0, "end": 343.5, "file": "super-metroid_audio_0030.mp3"}
+  ]
+}

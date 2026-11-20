@@ -11,6 +11,7 @@ mirbench/
 ├── schemas.py           pydantic: Segment, LabeledSegment, SegmentationResult, IdentificationResult
 ├── audio.py             extração de áudio (ffmpeg), load/slice/write de waveform
 ├── dataset.py           descoberta de items/ no dataset
+├── silence.py           `references/silence.wav` (silêncio digital) por item e, opcionalmente, GT preenchido com silêncio; hoje o GT só tem música (`python -m mirbench.silence --dataset D [--remove]`)
 ├── segmentation/        um arquivo por método + registro SEGMENTERS (_common.py: utilitários compartilhados)
 ├── identification/      um arquivo por método + registro IDENTIFIERS
 ├── preprocessing/       source_separation.py (BandIt Plus via MSST subprocess)
@@ -41,6 +42,29 @@ docs/gt_revision/        lista do que mudou no ground truth na revisão de 15/11
   tabela silenciosamente. O `README.md` só tem o bloco `<!-- mirbench:paper:summary -->`, regravado por
   `paper_tables --summary README.md`; a documentação extensa mora em `docs/` (instalação, uso, métodos, resultados, reprodução).
   Resultados com `source_separation != none` não entram nas tabelas.
+
+## O silêncio no GT (tentado em 17/11/2026, desfeito em 18/11/2026)
+
+Em 17/11/2026 cada item ganhou `references/silence.wav` (60 s de silêncio digital) e o GT passou a ter um segmento `silence.wav` em cada
+lacuna de ao menos 1 s, para que os identificadores pudessem responder "silêncio". Em 18/11/2026 os segmentos de silêncio saíram do GT
+(`python -m mirbench.silence --dataset D --remove`): **o GT só tem música e o tempo não anotado fica sem classe**, como antes. O motivo
+é que a lacuna não é silêncio de verdade (é música não anotada, efeito, diálogo), e perguntar "silêncio" para ela só mede o que o
+anotador não escreveu.
+
+- A pontuação por tempo não depende disso: `pipeline.frame_labels` já dá o rótulo `NO_MUSIC` (`== SILENCE_FILE`) ao tempo que o GT
+  não cobre e ao que nenhum trecho previsto cobre, então o e2e continua igual. A identificação sobre o GT (`bench-identification`) só
+  consulta os trechos de música.
+- `references/silence.wav` também saiu do catálogo de todos os itens (`--remove --drop-reference`, que apaga junto o embedding em
+  cache `.nmfp_cache/silence.npy`): nenhum identificador responde "silêncio", e `NO_MUSIC` só aparece como rótulo do tempo que o GT
+  ou os trechos previstos não cobrem.
+- Se o silêncio voltar ao catálogo: o chroma apara o silêncio das referências (`librosa.effects.trim`) e descarta a faixa, e o
+  Dejavu não gera impressões de um sinal vazio; nenhum dos dois responde silêncio.
+- `python -m mirbench.silence --dataset D` (sem `--remove`) refaz o GT com silêncio, idempotente. Os resultados de antes de 17/11/2026
+  (GT sem silêncio) estão em `results/stale_no_silence/` e `runs/stale_no_silence/`; a identificação do Dejavu e do Dejavu tuned que
+  ficou em `results/` e `runs/` foi rodada com o GT preenchido e está obsoleta. Todos precisam ser refeitos de qualquer modo, porque
+  as fronteiras e rótulos do GT mudaram em 11 jogos (ver `docs/gt_revision/`).
+- `scripts/apply_gt_additions.py` aplica revisões do GT listadas em `docs/gt_revision/*.json` e só refaz o silêncio se o GT do item
+  ainda tiver segmentos de silêncio.
 
 ## Contratos que não podem quebrar
 

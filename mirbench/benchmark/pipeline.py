@@ -24,7 +24,11 @@ import json
 import math
 from pathlib import Path
 
-NO_MUSIC = "__silence__"
+from mirbench.silence import SILENCE_FILE
+
+# Tempo que nenhum trecho previsto cobre recebe o rótulo de silêncio — o mesmo `file` dos segmentos de silêncio do GT
+# (ver `mirbench.silence`), então o silêncio não coberto e o silêncio respondido pelo identificador contam igual.
+NO_MUSIC = SILENCE_FILE
 RESOLUTION_SEC = 1.0  # grade 1-segundo (mesma resolução do OSSL paper)
 GROUND_TRUTH_SEG = "ground_truth"  # pseudo-segmentador: usa as fronteiras do GT (teto do pipeline)
 

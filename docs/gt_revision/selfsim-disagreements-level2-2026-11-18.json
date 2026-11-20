@@ -1,0 +1,240 @@
+{
+  "source": "revisão do usuário em 18/11/2026, ouvindo clipes (pasta clips_divergencias_gt_nivel2)",
+  "method": "mesmo levantamento do nível 1, para confiança do NMFP entre 0,5 e 0,7 (segmentos consecutivos com a mesma resposta e a mesma faixa no GT foram juntados). O usuário ouviu os 27 clipes e confirmou que o NMFP acertou em 21; os casos 2, 3, 6, 13, 14 e 21 não foram confirmados e não entram. Os limites são os do segmento do self_similarity.",
+  "note": "cada trecho vira um segmento da faixa do NMFP e sobrescreve o que o GT tinha ali; vizinho da mesma faixa encostado é juntado (scripts/apply_gt_additions.py). Backups locais: ground_truth.pre_selfsim-disagreements-level2-2026-11-18.json e ground_truth.no_silence.pre_selfsim-disagreements-level2-2026-11-18.json",
+  "not_confirmed": [
+    {
+      "id": "N2-02",
+      "item": "final-fantasy-iv",
+      "start": 119.072,
+      "end": 131.611,
+      "nmfp": "final-fantasy-iv_audio_0058.mp3"
+    },
+    {
+      "id": "N2-03",
+      "item": "final-fantasy-iv",
+      "start": 178.051,
+      "end": 237.076,
+      "nmfp": "final-fantasy-iv_audio_0058.mp3"
+    },
+    {
+      "id": "N2-06",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 80.805,
+      "end": 87.586,
+      "nmfp": "legend-of-zelda-the-a-link-to-the-past_audio_0008.mp3"
+    },
+    {
+      "id": "N2-13",
+      "item": "simcity",
+      "start": 702.218,
+      "end": 733.379,
+      "nmfp": "simcity_audio_0007.mp3"
+    },
+    {
+      "id": "N2-14",
+      "item": "simcity",
+      "start": 1558.105,
+      "end": 1567.626,
+      "nmfp": "simcity_audio_0010.mp3"
+    },
+    {
+      "id": "N2-21",
+      "item": "super-metroid",
+      "start": 458.037,
+      "end": 467.603,
+      "nmfp": "super-metroid_audio_0025.mp3"
+    }
+  ],
+  "replacements": [
+    {
+      "id": "N2-01",
+      "item": "capcoms-soccer-shootout",
+      "start": 1295.395,
+      "end": 1532.889,
+      "file": "capcoms-soccer-shootout_audio_0017.mp3",
+      "gt_before": "capcoms-soccer-shootout_audio_0021.mp3",
+      "nmfp_confidence": "0.60-0.60"
+    },
+    {
+      "id": "N2-04",
+      "item": "front-mission-gun-hazard",
+      "start": 1698.354,
+      "end": 1720.25,
+      "file": "front-mission-gun-hazard_audio_0003.mp3",
+      "gt_before": "front-mission-gun-hazard_audio_0007.mp3",
+      "nmfp_confidence": "0.57-0.57"
+    },
+    {
+      "id": "N2-05",
+      "item": "front-mission-gun-hazard",
+      "start": 1738.75,
+      "end": 1745.25,
+      "file": "front-mission-gun-hazard_audio_0008.mp3",
+      "gt_before": "front-mission-gun-hazard_audio_0006.mp3",
+      "nmfp_confidence": "0.64-0.64"
+    },
+    {
+      "id": "N2-07",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 413.501,
+      "end": 433.517,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.63-0.63"
+    },
+    {
+      "id": "N2-08",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 642.171,
+      "end": 668.688,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.59-0.59"
+    },
+    {
+      "id": "N2-09",
+      "item": "mortal-kombat",
+      "start": 89.397,
+      "end": 95.75,
+      "file": "mortal-kombat_audio_0020.mp3",
+      "gt_before": "mortal-kombat_audio_0018.mp3",
+      "nmfp_confidence": "0.54-0.54"
+    },
+    {
+      "id": "N2-10",
+      "item": "mortal-kombat",
+      "start": 261.828,
+      "end": 269.25,
+      "file": "mortal-kombat_audio_0026.mp3",
+      "gt_before": "mortal-kombat_audio_0025.mp3",
+      "nmfp_confidence": "0.64-0.64"
+    },
+    {
+      "id": "N2-11",
+      "item": "mortal-kombat",
+      "start": 315.745,
+      "end": 323.408,
+      "file": "mortal-kombat_audio_0013.mp3",
+      "gt_before": "mortal-kombat_audio_0024.mp3",
+      "nmfp_confidence": "0.50-0.50"
+    },
+    {
+      "id": "N2-12",
+      "item": "mortal-kombat",
+      "start": 422.557,
+      "end": 429.105,
+      "file": "mortal-kombat_audio_0017.mp3",
+      "gt_before": "mortal-kombat_audio_0015.mp3",
+      "nmfp_confidence": "0.55-0.55"
+    },
+    {
+      "id": "N2-15",
+      "item": "super-mario-world",
+      "start": 309.429,
+      "end": 337.247,
+      "file": "12b Athletic (Yoshi).mp3",
+      "gt_before": "12a Athletic.mp3",
+      "nmfp_confidence": "0.51-0.51"
+    },
+    {
+      "id": "N2-16",
+      "item": "super-mario-world",
+      "start": 486.922,
+      "end": 502.108,
+      "file": "17d P-Switch (Cave Hurry).mp3",
+      "gt_before": "17a P-Switch.mp3",
+      "nmfp_confidence": "0.53-0.53"
+    },
+    {
+      "id": "N2-17",
+      "item": "super-mario-world",
+      "start": 1168.0,
+      "end": 1175.673,
+      "file": "04 Wandering the Plains.mp3",
+      "gt_before": "03 Yoshi's Island.mp3",
+      "nmfp_confidence": "0.65-0.65"
+    },
+    {
+      "id": "N2-18",
+      "item": "super-mario-world",
+      "start": 1264.75,
+      "end": 1271.25,
+      "file": "04 Wandering the Plains.mp3",
+      "gt_before": "03 Yoshi's Island.mp3",
+      "nmfp_confidence": "0.64-0.64"
+    },
+    {
+      "id": "N2-19",
+      "item": "super-mario-world",
+      "start": 1580.25,
+      "end": 1588.013,
+      "file": "04 Wandering the Plains.mp3",
+      "gt_before": "03 Yoshi's Island.mp3",
+      "nmfp_confidence": "0.65-0.65"
+    },
+    {
+      "id": "N2-20",
+      "item": "super-metroid",
+      "start": 438.114,
+      "end": 448.284,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0003.mp3",
+      "nmfp_confidence": "0.53-0.53"
+    },
+    {
+      "id": "N2-22",
+      "item": "super-metroid",
+      "start": 467.603,
+      "end": 477.309,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0003.mp3",
+      "nmfp_confidence": "0.63-0.63"
+    },
+    {
+      "id": "N2-23",
+      "item": "super-metroid",
+      "start": 496.582,
+      "end": 507.25,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0003.mp3",
+      "nmfp_confidence": "0.54-0.54"
+    },
+    {
+      "id": "N2-24",
+      "item": "super-metroid",
+      "start": 985.78,
+      "end": 1004.263,
+      "file": "super-metroid_audio_0032.mp3",
+      "gt_before": "silence.wav",
+      "nmfp_confidence": "0.52-0.52"
+    },
+    {
+      "id": "N2-25",
+      "item": "super-metroid",
+      "start": 1274.636,
+      "end": 1284.296,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0007.mp3",
+      "nmfp_confidence": "0.62-0.62"
+    },
+    {
+      "id": "N2-26",
+      "item": "super-metroid",
+      "start": 1346.711,
+      "end": 1362.268,
+      "file": "super-metroid_audio_0032.mp3",
+      "gt_before": "silence.wav",
+      "nmfp_confidence": "0.67-0.67"
+    },
+    {
+      "id": "N2-27",
+      "item": "super-metroid",
+      "start": 1482.25,
+      "end": 1524.111,
+      "file": "super-metroid_audio_0032.mp3",
+      "gt_before": "super-metroid_audio_0007.mp3",
+      "nmfp_confidence": "0.59-0.59"
+    }
+  ]
+}

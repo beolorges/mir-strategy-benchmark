@@ -1,0 +1,178 @@
+{
+  "source": "revisão do usuário em 18/11/2026, ouvindo clipes (pasta clips_divergencias_gt, nível 1)",
+  "method": "segmentos do self_similarity em que o NMFP responde, com confiança >= 0,7, uma faixa diferente da do GT; segmentos consecutivos com a mesma resposta e a mesma faixa no GT foram juntados. O usuário ouviu os 20 clipes e confirmou que o NMFP acertou em 19 (o 11, Star Fox 3,5 a 39,2 s, não foi confirmado e não entra). Os limites são os do segmento do self_similarity.",
+  "note": "cada trecho vira um segmento da faixa do NMFP e sobrescreve o que o GT tinha ali (scripts/apply_gt_additions.py recorta os segmentos cruzados e refaz o silêncio). Backups locais: ground_truth.pre_selfsim-disagreements-2026-11-18.json e ground_truth.no_silence.pre_selfsim-disagreements-2026-11-18.json",
+  "replacements": [
+    {
+      "id": "N1-01",
+      "item": "chrono-trigger",
+      "start": 1449.111,
+      "end": 1481.99,
+      "file": "chrono-trigger_audio_0005.mp3",
+      "gt_before": "chrono-trigger_audio_0007.mp3",
+      "nmfp_confidence": "0.86-0.86"
+    },
+    {
+      "id": "N1-02",
+      "item": "final-fantasy-iv",
+      "start": 1026.75,
+      "end": 1033.427,
+      "file": "final-fantasy-iv_audio_0007.mp3",
+      "gt_before": "final-fantasy-iv_audio_0005.mp3",
+      "nmfp_confidence": "0.81-0.81"
+    },
+    {
+      "id": "N1-03",
+      "item": "final-fantasy-iv",
+      "start": 1151.199,
+      "end": 1157.515,
+      "file": "final-fantasy-iv_audio_0013.mp3",
+      "gt_before": "final-fantasy-iv_audio_0009.mp3",
+      "nmfp_confidence": "0.78-0.78"
+    },
+    {
+      "id": "N1-04",
+      "item": "front-mission-gun-hazard",
+      "start": 1227.25,
+      "end": 1234.25,
+      "file": "front-mission-gun-hazard_audio_0008.mp3",
+      "gt_before": "front-mission-gun-hazard_audio_0006.mp3",
+      "nmfp_confidence": "0.73-0.73"
+    },
+    {
+      "id": "N1-05",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 279.754,
+      "end": 301.349,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+      "nmfp_confidence": "0.77-0.77"
+    },
+    {
+      "id": "N1-06",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 328.237,
+      "end": 335.482,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.77-0.77"
+    },
+    {
+      "id": "N1-07",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 452.046,
+      "end": 485.994,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.77-0.92"
+    },
+    {
+      "id": "N1-08",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 692.883,
+      "end": 720.469,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.74-0.81"
+    },
+    {
+      "id": "N1-09",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 977.653,
+      "end": 987.405,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+      "nmfp_confidence": "0.86-0.86"
+    },
+    {
+      "id": "N1-10",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 1396.309,
+      "end": 1405.922,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0002.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+      "nmfp_confidence": "0.83-0.83"
+    },
+    {
+      "id": "N1-12",
+      "item": "super-mario-world",
+      "start": 1417.578,
+      "end": 1424.0,
+      "file": "04 Wandering the Plains.mp3",
+      "gt_before": "08 Valley of Bowser.mp3",
+      "nmfp_confidence": "0.80-0.80"
+    },
+    {
+      "id": "N1-13",
+      "item": "super-metroid",
+      "start": 147.5,
+      "end": 159.75,
+      "file": "super-metroid_audio_0028.mp3",
+      "gt_before": "super-metroid_audio_0002.mp3",
+      "nmfp_confidence": "0.84-0.84"
+    },
+    {
+      "id": "N1-14",
+      "item": "super-metroid",
+      "start": 344.5,
+      "end": 361.0,
+      "file": "super-metroid_audio_0030.mp3",
+      "gt_before": "super-metroid_audio_0003.mp3",
+      "nmfp_confidence": "0.95-0.95"
+    },
+    {
+      "id": "N1-15",
+      "item": "super-metroid",
+      "start": 1294.095,
+      "end": 1300.225,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0007.mp3",
+      "nmfp_confidence": "0.94-0.94"
+    },
+    {
+      "id": "N1-16",
+      "item": "super-metroid",
+      "start": 1785.243,
+      "end": 1791.28,
+      "file": "super-metroid_audio_0017.mp3",
+      "gt_before": "super-metroid_audio_0007.mp3",
+      "nmfp_confidence": "0.94-0.94"
+    },
+    {
+      "id": "N1-17",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 385.823,
+      "end": 413.501,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.77-0.82"
+    },
+    {
+      "id": "N1-18",
+      "item": "legend-of-zelda-the-a-link-to-the-past",
+      "start": 614.446,
+      "end": 642.171,
+      "file": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+      "gt_before": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+      "nmfp_confidence": "0.75-0.75"
+    },
+    {
+      "id": "N1-19",
+      "item": "super-mario-world",
+      "start": 301.674,
+      "end": 309.429,
+      "file": "12b Athletic (Yoshi).mp3",
+      "gt_before": "12a Athletic.mp3",
+      "nmfp_confidence": "0.71-0.71"
+    },
+    {
+      "id": "N1-20",
+      "item": "super-mario-world",
+      "start": 337.247,
+      "end": 368.408,
+      "file": "12b Athletic (Yoshi).mp3",
+      "gt_before": "12a Athletic.mp3",
+      "nmfp_confidence": "0.71-0.71"
+    }
+  ]
+}
