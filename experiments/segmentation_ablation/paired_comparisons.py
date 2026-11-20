@@ -6,8 +6,7 @@ Lê os valores por item de `results/bench_*.json` (nada é recalculado a partir 
 - F1@3 s: `results/bench_segmentation_<método>.json`, `items[<item>].windows["3.0s"].f1`.
 - `segment_accuracy`: `results/bench_identification_<método>.json` (sem separação de fontes), `items[<item>].segment_accuracy`.
 - `frame_accuracy`: `results/bench_pipeline_<seg>_<id>.json`, `items[<item>].frame_accuracy`.
-- `majority_vote_accuracy`: `results/bench_pipeline_<seg>_<id>_majority.json` sem `--min-confidence`.
-- `A*_C` (teto): `experiments/segmentation_ablation/results/ceiling_table.json`, `<segmentador>.<item>.a_track`.
+- `A*` (teto): `experiments/segmentation_ablation/results/ceiling_table.json`, `<segmentador>.<item>.a_star`.
 
 IC: `evaluate.paired_bootstrap_ci` (10.000 reamostragens dos itens, semente 0). "a favor / contra": itens em que A é maior / menor
 que B (empates, com diferença menor que 1e-9, não contam).
@@ -33,11 +32,11 @@ COMPARISONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("F1@3 s", "seg", "", "self_similarity", "fixed_grid"),
     ("F1@3 s", "seg", "", "energy", "self_similarity"),
     ("F1@3 s", "seg", "", "gated_grid", "fixed_grid"),
-    ("A*_C", "ceil", "", "gated_grid", "fixed_grid"),
-    ("A*_C", "ceil", "", "gated_grid", "self_similarity"),
-    ("A*_C", "ceil", "", "fixed_grid", "self_similarity"),
-    ("A*_C", "ceil", "", "fixed_grid", "energy"),
-    ("A*_C", "ceil", "", "self_similarity", "energy"),
+    ("A*", "ceil", "", "gated_grid", "fixed_grid"),
+    ("A*", "ceil", "", "gated_grid", "self_similarity"),
+    ("A*", "ceil", "", "fixed_grid", "self_similarity"),
+    ("A*", "ceil", "", "fixed_grid", "energy"),
+    ("A*", "ceil", "", "self_similarity", "energy"),
     ("segment_accuracy", "ident", "", "nmfp", "dejavu_tuned"),
     ("segment_accuracy", "ident", "", "nmfp", "dejavu"),
     ("segment_accuracy", "ident", "", "dejavu_tuned", "dejavu"),
@@ -65,11 +64,6 @@ COMPARISONS: tuple[tuple[str, str, str, str, str], ...] = (
     ("frame_accuracy", "pipe-id", "fixed_grid", "nmfp", "chroma"),
     ("frame_accuracy", "pipe-id", "self_similarity", "nmfp", "chroma"),
     ("frame_accuracy", "pipe-id", "energy", "nmfp", "chroma"),
-    ("majority_vote_accuracy", "pipe-seg", "nmfp", "self_similarity", "fixed_grid"),
-    ("majority_vote_accuracy", "pipe-seg", "nmfp", "fixed_grid", "energy"),
-    ("majority_vote_accuracy", "pipe-id", "self_similarity", "nmfp", "dejavu_tuned"),
-    ("majority_vote_accuracy", "pipe-id", "fixed_grid", "nmfp", "dejavu_tuned"),
-    ("majority_vote_accuracy", "pipe-id", "energy", "nmfp", "dejavu_tuned"),
 )
 
 
@@ -82,9 +76,9 @@ def _read(path: Path) -> dict | None:
 
 def per_item(results_dir: Path, kind: str, metric: str, seg: str, ident: str, exp_dir: Path | None = None) -> dict[str, float]:
     """Valor por item de uma medida; `{}` quando o arquivo não existe."""
-    if metric == "A*_C":
+    if metric == "A*":
         data = _read((exp_dir or EXP_RESULTS) / "ceiling_table.json")
-        return {i: v["a_track"] for i, v in (data or {}).get(seg, {}).items()}
+        return {i: v["a_star"] for i, v in (data or {}).get(seg, {}).items()}
     if metric == "F1@3 s":
         data = _read(results_dir / f"bench_segmentation_{seg}.json")
         return {i: v["windows"]["3.0s"]["f1"] for i, v in (data or {}).get("items", {}).items()}
@@ -93,8 +87,7 @@ def per_item(results_dir: Path, kind: str, metric: str, seg: str, ident: str, ex
         if data is None or data.get("source_separation", "none") != "none":
             return {}
         return {i: v["segment_accuracy"] for i, v in data["items"].items()}
-    suffix = "_majority" if metric == "majority_vote_accuracy" else ""
-    data = _read(results_dir / f"bench_pipeline_{seg}_{ident}{suffix}.json")
+    data = _read(results_dir / f"bench_pipeline_{seg}_{ident}.json")
     if data is None or data.get("source_separation", "none") != "none" or data.get("min_confidence") is not None:
         return {}
     return {i: v[metric] for i, v in data["items"].items()}

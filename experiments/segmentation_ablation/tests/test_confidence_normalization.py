@@ -114,6 +114,28 @@ def test_ablation_reports_the_loss_needed_for_a_target_accuracy_and_the_hours_le
     assert "acerto-alvo" in text
 
 
+def test_value_at_accuracy_interpolates_any_curve_and_none_when_never_reached():
+    thresholds = np.array([0.0, 0.5, 1.0])
+    retained = np.array([100.0, 60.0, 20.0])
+    hits = np.array([50.0, 36.0, 16.0])
+    music_kept = np.array([1.0, 0.8, 0.2])
+    assert cn.value_at_accuracy(music_kept, retained, hits, thresholds, 0.7) == pytest.approx(0.8 + (0.2 - 0.8) * 0.5)
+    assert cn.value_at_accuracy(music_kept, retained, hits, thresholds, 0.5) == pytest.approx(1.0)
+    assert cn.value_at_accuracy(music_kept, retained, hits, thresholds, 0.95) is None
+
+
+def test_ablation_reports_the_music_kept_at_each_target():
+    gt = {f"i{k}": GT for k in range(4)}
+    detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGS} for k in range(4)}
+    res = cn.run_ablation(gt, detail, n_boot=20, seed=0)
+    kept = res["music_kept_for_accuracy"]
+    assert set(kept) == set(cn.MODES) and set(kept["raw"]) == set(cn.TARGET_ACCURACIES)
+    for mode in cn.MODES:
+        for v in kept[mode].values():
+            assert v is None or 0.0 <= v <= 1.0
+    assert "música anotada" in cn.build_report("toy", res)
+
+
 def test_result_dumps_to_json_and_back(tmp_path):
     gt = {f"i{k}": GT for k in range(3)}
     detail = {f"i{k}": {"effective_limit_sec": LIMIT, "segments": SEGS} for k in range(3)}

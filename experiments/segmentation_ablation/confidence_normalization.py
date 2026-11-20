@@ -100,7 +100,7 @@ def stats_for_keep(table: dict, keep: np.ndarray) -> dict[str, float | None]:
     music_kept = float(table["music"][keep].sum())
     n = table["n"]
     return {
-        "retained_frames": retained, "retained_hits": hits,
+        "retained_frames": retained, "retained_hits": hits, "music_kept_frames": music_kept,
         "selective_accuracy": hits / retained if retained else None,
         "loss_rate": 1 - retained / n if n else 0.0,
         "frame_accuracy": (hits + silence_left_out) / n if n else 0.0,
@@ -117,9 +117,11 @@ def accuracy_at_loss(retained: np.ndarray, hits: np.ndarray, frames: float, thre
     return float(np.interp(target, loss[ok], acc[ok]))
 
 
-def loss_at_accuracy(retained: np.ndarray, hits: np.ndarray, frames: float, thresholds: np.ndarray, target: float) -> float | None:
-    """Menor perda total em que o acerto por tempo chega a `target`, por interpolação linear (`None` se nunca chega)."""
-    loss = 1 - np.asarray(retained, dtype=float) / frames
+def value_at_accuracy(value: np.ndarray, retained: np.ndarray, hits: np.ndarray, thresholds: np.ndarray, target: float) -> float | None:
+    """`value` (uma curva ao longo do limiar) no primeiro ponto em que o acerto por tempo chega a `target`, por interpolação linear.
+
+    `None` se o acerto nunca chega ao alvo.
+    """
     with np.errstate(invalid="ignore", divide="ignore"):
         acc = np.asarray(hits, dtype=float) / np.asarray(retained, dtype=float)
     prev = None
@@ -128,11 +130,17 @@ def loss_at_accuracy(retained: np.ndarray, hits: np.ndarray, frames: float, thre
             continue
         if acc[i] >= target:
             if prev is None or acc[i] == acc[prev]:
-                return float(loss[i])
+                return float(value[i])
             frac = (target - acc[prev]) / (acc[i] - acc[prev])
-            return float(loss[prev] + frac * (loss[i] - loss[prev]))
+            return float(value[prev] + frac * (value[i] - value[prev]))
         prev = i
     return None
+
+
+def loss_at_accuracy(retained: np.ndarray, hits: np.ndarray, frames: float, thresholds: np.ndarray, target: float) -> float | None:
+    """Menor perda total em que o acerto por tempo chega a `target`, por interpolação linear (`None` se nunca chega)."""
+    loss = 1 - np.asarray(retained, dtype=float) / frames
+    return value_at_accuracy(loss, retained, hits, thresholds, target)
 
 
 def build_curves(gt_by_item: dict, detail: dict, thresholds=THRESHOLDS) -> dict:
@@ -146,6 +154,7 @@ def build_curves(gt_by_item: dict, detail: dict, thresholds=THRESHOLDS) -> dict:
         norm = {i: normalize(conf[i], dur[i], mode) for i in ids}
         shape = (len(ids), len(thresholds))
         retained, hits, loss = np.zeros(shape), np.zeros(shape), np.zeros(shape)
+        music_kept = np.zeros(shape)
         frame_acc, coverage, conf_sum = np.zeros(shape), np.full(shape, np.nan), np.zeros(shape)
         for a, i in enumerate(ids):
             for b, t in enumerate(thresholds):
@@ -153,12 +162,14 @@ def build_curves(gt_by_item: dict, detail: dict, thresholds=THRESHOLDS) -> dict:
                 s = stats_for_keep(tables[i], keep)
                 retained[a, b], hits[a, b], loss[a, b] = s["retained_frames"], s["retained_hits"], s["loss_rate"]
                 frame_acc[a, b] = s["frame_accuracy"]
+                music_kept[a, b] = s["music_kept_frames"]
                 if s["music_coverage"] is not None:
                     coverage[a, b] = s["music_coverage"]
                 conf_sum[a, b] = float((tables[i]["frames"][keep] * conf[i][keep]).sum())
         out[mode] = {"retained": retained, "hits": hits, "per_item_loss": loss, "frame_accuracy": frame_acc,
-                     "music_coverage": coverage, "conf_sum": conf_sum,
-                     "frames": np.array([tables[i]["n"] for i in ids], dtype=float), "ids": ids}
+                     "music_coverage": coverage, "conf_sum": conf_sum, "music_kept": music_kept,
+                     "frames": np.array([tables[i]["n"] for i in ids], dtype=float),
+                     "music_total": np.array([tables[i]["total_music"] for i in ids], dtype=float), "ids": ids}
     return out
 
 
@@ -209,6 +220,12 @@ def run_ablation(gt_by_item: dict, detail: dict, n_boot: int = 2000, seed: int =
     res["total_hours"] = total_frames / 3600.0
     res["loss_for_accuracy"] = {
         m: {a: loss_at_accuracy(curves[m]["retained"].sum(0), curves[m]["hits"].sum(0), total_frames, thr, a) for a in TARGET_ACCURACIES}
+        for m in MODES
+    }
+    # fração do tempo de música anotada (somado entre itens) que segue coberta por um trecho mantido quando o acerto chega ao alvo
+    res["music_kept_for_accuracy"] = {
+        m: {a: value_at_accuracy(curves[m]["music_kept"].sum(0) / curves[m]["music_total"].sum(), curves[m]["retained"].sum(0),
+                                 curves[m]["hits"].sum(0), thr, a) for a in TARGET_ACCURACIES}
         for m in MODES
     }
     # a normalização só realoca a perda entre itens: quantos itens ganham acerto no limiar do cabeçalho?
@@ -266,6 +283,16 @@ def build_report(name: str, res: dict) -> str:
         for m in MODES:
             v = res["loss_for_accuracy"][m][a]
             cells.append("—" if v is None else f"{v:.3f} ({(1 - v) * res['total_hours']:.2f} h)")
+        lines.append(f"| {a:.2f} | " + " | ".join(cells) + " |")
+    lines += ["", "## Quanto da música anotada fica ao chegar ao acerto-alvo", "",
+              "Fração do tempo de música anotada (somado entre os itens) que continua coberta por um trecho mantido quando o acerto por tempo chega ao alvo. "
+              "Descartar silêncio ou tempo sem música não reduz esta fração; só o descarte de música a reduz. `—`: o alvo nunca é atingido.", "",
+              "| acerto-alvo | " + " | ".join(names[m] for m in MODES) + " |", "|---|" + "---|" * len(MODES)]
+    for a in TARGET_ACCURACIES:
+        cells = []
+        for m in MODES:
+            v = res["music_kept_for_accuracy"][m][a]
+            cells.append("—" if v is None else f"{v:.3f}")
         lines.append(f"| {a:.2f} | " + " | ".join(cells) + " |")
     lines += ["", "## Perda por item no limiar do cabeçalho", "",
               "| item | " + " | ".join(names[m] for m in MODES) + " |", "|---|" + "---|" * len(MODES)]

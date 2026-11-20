@@ -1,15 +1,17 @@
-"""Tabela de tetos por segmentador: o máximo de `frame_accuracy` com um classificador perfeito.
+"""Tabela de tetos por segmentador: o máximo de `frame_accuracy` com um classificador perfeito (`A*`).
 
-Dois tetos, conforme o que o oráculo pode responder em um trecho previsto:
+O silêncio é uma classe do catálogo (ver `mirbench.silence`): o GT cobre todo o tempo anotado e o tempo que nenhum trecho
+previsto cobre é silêncio. O oráculo dá a cada trecho previsto o rótulo de GT que mais tempo ocupa nele (música ou silêncio,
+`majority_gt_label`) e `A*` é a `frame_accuracy` (grade de 1 s, ponto central) desse rótulo contra o GT.
 
-- `A*_∅` (`a_empty`): o oráculo dá ao trecho o rótulo de GT majoritário e pode responder "sem música" quando o trecho não
-  tem nenhuma sobreposição com o GT (convenção de `majority_gt_label`, a mesma de `evaluate.oracle_ceiling`).
-- `A*_C` (`a_track`): o oráculo tem de nomear uma faixa em todo trecho previsto. É o único teto que um identificador de
-  conjunto fechado do mirbench alcança, pois ele nunca responde "sem música"; só o segmentador pode deixar quadros
-  sem cobertura. A diferença `A*_∅ - A*_C` é a margem de detecção de música.
+`1 - A*` se decompõe em três perdas, em fração da duração do item (somam exatamente `1 - A*`):
 
-Também mede a composição dos trechos (pureza, nº de faixas, duração) e a razão `frame_accuracy real / A*_C` dos pipelines já
-medidos (`results/bench_pipeline_<seg>_<id>.json`) e das identificações sobre o GT (`runs/bench_identification_<id>.json`).
+- `music_uncovered`: música do GT que nenhum trecho previsto cobre (o tempo descoberto vira silêncio);
+- `silence_mixing`: trecho que mistura silêncio e música, e o oráculo erra a parte minoritária;
+- `track_mixing`: trecho com 2+ faixas, e o oráculo erra as minoritárias.
+
+Também mede a razão `frame_accuracy real / A*` dos pipelines já medidos (`results/bench_pipeline_<seg>_<id>.json`) e a
+`frame_accuracy` das identificações sobre o GT (`runs/bench_identification_<id>.json`).
 
     python -m experiments.segmentation_ablation.ceiling_table --dataset D [--include-round2] [--out results/ceiling_table.md]
 
@@ -34,8 +36,6 @@ from mirbench.dataset import load_dataset
 from mirbench.segmentation.gated_grid import split_region
 
 REPO = Path(__file__).resolve().parents[2]
-NO_TRACK = "\0sem-faixa"  # rótulo do oráculo `A*_C` quando o trecho não tem música: nunca bate com o GT
-MIN_OVERLAP_SEC = 1.0  # uma faixa só conta em um trecho se sobrepõe pelo menos isto
 ROUND2_BEST = SegConfig(gate="G2", kernel="32", taper="gauss", feature="both", axis="fixed", peaks="P0")
 IDENTIFIERS = ("nmfp", "dejavu_tuned", "dejavu", "chroma", "encodec", "imagebind")
 PIPELINE_IDS = IDENTIFIERS  # pares segmentador x identificador já medidos (os que não existem são pulados)
@@ -50,46 +50,29 @@ def grid_pairs(limit: float, window_sec: float) -> list[tuple[float, float]]:
     return pairs
 
 
-def oracle_ceilings(gt: list[tuple[float, float, str]], pairs: list[tuple[float, float]], limit: float) -> tuple[float, float]:
-    """`(A*_∅, A*_C)` em `frame_accuracy` (grade de 1 s, ponto central)."""
+COVERED = "\0covered"  # marca de quadro coberto por algum trecho previsto (nunca é um rótulo de GT)
+
+
+def oracle_ceiling(gt: list[tuple[float, float, str]], pairs: list[tuple[float, float]], limit: float) -> dict[str, float]:
+    """`A*` e a decomposição de `1 - A*`, em fração dos quadros de 1 s do item (ver o docstring do módulo)."""
     gt_frames = frame_labels(gt, 1.0, limit)
-    with_empty, tracks_only = [], []
-    for start, end in pairs:
-        label = majority_gt_label(gt, start, end)
-        with_empty.append((start, end, label))
-        tracks_only.append((start, end, NO_TRACK if label == NO_MUSIC else label))
-    return (
-        frame_accuracy(gt_frames, frame_labels(with_empty, 1.0, limit)),
-        frame_accuracy(gt_frames, frame_labels(tracks_only, 1.0, limit)),
-    )
-
-
-def composition(gt: list[tuple[float, float, str]], pairs: list[tuple[float, float]], limit: float) -> dict[str, float]:
-    """Somas em segundos (para agregar entre itens) sobre os trechos previstos, recortados em [0, limit]."""
-    clipped = [(max(0.0, s), min(e, limit)) for s, e in pairs if min(e, limit) > max(0.0, s)]
-    music_time = sum(max(0.0, min(e, limit) - max(s, 0.0)) for s, e, _ in gt)
-    covered = in_music = majority = multi_time = 0.0
-    n_multi = n_short = 0
-    for s, e in clipped:
-        overlap: dict[str, float] = {}
-        for gs, ge, label in gt:
-            ov = min(e, ge, limit) - max(s, gs)
-            if ov > 0:
-                overlap[label] = overlap.get(label, 0.0) + ov
-        d = e - s
-        covered += d
-        in_music += sum(overlap.values())
-        majority += max(overlap.values(), default=0.0)
-        if sum(v >= MIN_OVERLAP_SEC for v in overlap.values()) >= 2:
-            multi_time += d
-            n_multi += 1
-        n_short += d < 10.0
-    return {
-        "n_segments": float(len(clipped)), "limit": limit, "covered": covered, "music_time": music_time,
-        "music_covered": in_music, "silence_covered": covered - in_music, "majority_time": majority,
-        "multi_track_time": multi_time, "n_multi_track": float(n_multi), "n_short": float(n_short),
-        "durations": [e - s for s, e in clipped],
-    }
+    n = len(gt_frames)
+    if n == 0:
+        return {"a_star": 0.0, "music_uncovered": 0.0, "silence_mixing": 0.0, "track_mixing": 0.0, "n_segments": float(len(pairs))}
+    oracle = frame_labels([(s, e, majority_gt_label(gt, s, e)) for s, e in pairs], 1.0, limit)
+    covered = frame_labels([(s, e, COVERED) for s, e in pairs], 1.0, limit)
+    hits = music_uncovered = silence_mixing = track_mixing = 0
+    for g, p, c in zip(gt_frames, oracle, covered):
+        if g == p:
+            hits += 1
+        elif c != COVERED:
+            music_uncovered += 1          # sem trecho: o quadro vira silêncio, e o GT tem música
+        elif g == NO_MUSIC or p == NO_MUSIC:
+            silence_mixing += 1
+        else:
+            track_mixing += 1
+    return {"a_star": hits / n, "music_uncovered": music_uncovered / n, "silence_mixing": silence_mixing / n,
+            "track_mixing": track_mixing / n, "n_segments": float(len(pairs))}
 
 
 def gt_frame_accuracy(gt: list[tuple[float, float, str]], run_segments: list[dict], limit: float) -> float:
@@ -104,37 +87,26 @@ def _ci(values: list[float]) -> tuple[float, float, float]:
 
 
 def build_table(per_item: dict[str, dict[str, dict]], pipeline: dict, gt_runs: dict) -> str:
-    """Markdown a partir de `per_item[segmentador][item] = {a_empty, a_track, comp}`."""
+    """Markdown a partir de `per_item[segmentador][item] = {a_star, music_uncovered, silence_mixing, track_mixing, n_segments}`."""
     lines = ["# Tetos por segmentador (classificador perfeito)", "",
-             "`frame_accuracy` em grade de 1 s, média dos itens (IC 95% por bootstrap sobre os itens).",
-             "`A*_∅`: o oráculo pode responder \"sem música\" quando o trecho não tem música. `A*_C`: tem de nomear uma faixa",
-             "(o que um identificador de conjunto fechado faz). `A*_∅ - A*_C` é a margem de detecção de música.", "",
-             "| Segmentador | A*_∅ | A*_C | cobre a música | silêncio coberto | pureza | música em trechos com 2+ faixas | trechos/item | mediana (s) | trechos < 10 s |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "`A*`: `frame_accuracy` (grade de 1 s) de um oráculo que dá a cada trecho previsto o rótulo de GT que mais tempo o ocupa "
+             "(música ou silêncio); média dos itens, IC 95% por bootstrap sobre os itens. As três perdas são frações da duração do item e "
+             "somam `1 - A*`.", "",
+             "| Segmentador | A* | música não coberta | mistura silêncio-música | mistura de faixas | trechos/item |",
+             "|---|---|---|---|---|---|"]
     for name, items in per_item.items():
-        a_e, a_c = [v["a_empty"] for v in items.values()], [v["a_track"] for v in items.values()]
-        comps = [v["comp"] for v in items.values()]
-        tot = {k: sum(c[k] for c in comps) for k in ("music_time", "music_covered", "majority_time", "multi_track_time",
-                                                      "covered", "n_segments", "n_short", "limit", "silence_covered")}
-        durs = np.concatenate([c["durations"] for c in comps]) if comps else np.array([])
-        me, le, he = _ci(a_e)
-        mc, lc, hc = _ci(a_c)
-        lines.append(
-            f"| `{name}` | {me:.3f} ({le:.3f}-{he:.3f}) | {mc:.3f} ({lc:.3f}-{hc:.3f}) "
-            f"| {tot['music_covered'] / max(tot['music_time'], 1e-9):.3f} | {tot['silence_covered'] / max(tot['limit'], 1e-9):.3f} "
-            f"| {tot['majority_time'] / max(tot['music_covered'], 1e-9):.3f} "
-            f"| {tot['multi_track_time'] / max(tot['covered'], 1e-9):.3f} | {tot['n_segments'] / len(items):.1f} "
-            f"| {float(np.median(durs)) if len(durs) else 0.0:.1f} | {tot['n_short'] / max(tot['n_segments'], 1):.3f} |")
-    lines += ["", "Pureza = tempo na faixa majoritária / tempo de música dentro dos trechos. 'Música em trechos com 2+ faixas' é a "
-              "fração do tempo coberto em trechos com 2+ faixas com sobreposição >= 1 s.", "",
-              "## Razão entre o pipeline real e o teto `A*_C`", "",
-              "| Segmentador | Identificador | A real | A*_C | A / A*_C |", "|---|---|---|---|---|"]
+        m, lo, hi = _ci([v["a_star"] for v in items.values()])
+        mean = {k: float(np.mean([v[k] for v in items.values()])) for k in ("music_uncovered", "silence_mixing", "track_mixing", "n_segments")}
+        lines.append(f"| `{name}` | {m:.3f} ({lo:.3f}-{hi:.3f}) | {mean['music_uncovered']:.3f} | {mean['silence_mixing']:.3f} "
+                     f"| {mean['track_mixing']:.3f} | {mean['n_segments']:.1f} |")
+    lines += ["", "## Razão entre o pipeline real e o teto `A*`", "",
+              "| Segmentador | Identificador | A real | A* | A / A* |", "|---|---|---|---|---|"]
     for name, items in per_item.items():
-        a_c = float(np.mean([v["a_track"] for v in items.values()]))
+        a_star = float(np.mean([v["a_star"] for v in items.values()]))
         for ident in PIPELINE_IDS:
             real = pipeline.get((name, ident))
             if real is not None:
-                lines.append(f"| `{name}` | `{ident}` | {real:.3f} | {a_c:.3f} | {real / a_c:.3f} |")
+                lines.append(f"| `{name}` | `{ident}` | {real:.3f} | {a_star:.3f} | {real / a_star:.3f} |")
     if gt_runs:
         lines += ["", "## Segmentação perfeita (fronteiras do GT, teto 1,000)", "", "| Identificador | frame_accuracy |", "|---|---|"]
         lines += [f"| `{i}` | {v:.3f} |" for i, v in gt_runs.items()]
@@ -178,8 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         pairs_by_name["ground_truth"] = [(s, e) for s, e, _ in gt]
         feats.clear_similarity()
         for name, pairs in pairs_by_name.items():
-            a_e, a_c = oracle_ceilings(gt, pairs, limit)
-            per_item[name][item.item_id] = {"a_empty": a_e, "a_track": a_c, "comp": composition(gt, pairs, limit)}
+            per_item[name][item.item_id] = oracle_ceiling(gt, pairs, limit)
         print(f"{item.item_id}: ok", flush=True)
 
     gt_runs: dict[str, float] = {}
@@ -196,9 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(table, encoding="utf-8")
-    (out.with_suffix(".json")).write_text(json.dumps(
-        {n: {i: {k: v for k, v in d.items() if k != "comp"} | {"comp": {k: v for k, v in d["comp"].items() if k != "durations"}}
-             for i, d in its.items()} for n, its in per_item.items()}, indent=1), encoding="utf-8")
+    out.with_suffix(".json").write_text(json.dumps(per_item, indent=1), encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print(table)
     return 0
