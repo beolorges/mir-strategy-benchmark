@@ -1,0 +1,124 @@
+{
+  "seg_method": "self_similarity",
+  "id_method": "encodec",
+  "source_separation": "none",
+  "metric": "frame",
+  "items_evaluated": 19,
+  "mean_frame_accuracy": 0.3775,
+  "items": {
+    "bust-a-move": {
+      "frame_accuracy": 0.0572,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 41,
+      "pred_segments": 96
+    },
+    "capcoms-soccer-shootout": {
+      "frame_accuracy": 0.0689,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 74,
+      "pred_segments": 28
+    },
+    "chrono-trigger": {
+      "frame_accuracy": 0.5204,
+      "effective_limit_sec": 1763.8,
+      "gt_segments": 29,
+      "pred_segments": 91
+    },
+    "clock-tower": {
+      "frame_accuracy": 0.5089,
+      "effective_limit_sec": 1798.0,
+      "gt_segments": 10,
+      "pred_segments": 63
+    },
+    "donkey-kong-country": {
+      "frame_accuracy": 0.5,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 50,
+      "pred_segments": 61
+    },
+    "doom": {
+      "frame_accuracy": 0.2822,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 9,
+      "pred_segments": 58
+    },
+    "f-zero": {
+      "frame_accuracy": 0.2728,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 28,
+      "pred_segments": 35
+    },
+    "final-fantasy-iv": {
+      "frame_accuracy": 0.1561,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 46,
+      "pred_segments": 81
+    },
+    "front-mission-gun-hazard": {
+      "frame_accuracy": 0.7594,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 32,
+      "pred_segments": 80
+    },
+    "jurassic-park": {
+      "frame_accuracy": 0.0272,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 9,
+      "pred_segments": 67
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "frame_accuracy": 0.5889,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 33,
+      "pred_segments": 123
+    },
+    "mortal-kombat": {
+      "frame_accuracy": 0.1778,
+      "effective_limit_sec": 1163.7,
+      "gt_segments": 61,
+      "pred_segments": 80
+    },
+    "simcity": {
+      "frame_accuracy": 0.5144,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 21,
+      "pred_segments": 99
+    },
+    "star-fox": {
+      "frame_accuracy": 0.0721,
+      "effective_limit_sec": 1787.9,
+      "gt_segments": 29,
+      "pred_segments": 22
+    },
+    "street-fighter-ii": {
+      "frame_accuracy": 0.6232,
+      "effective_limit_sec": 973.7,
+      "gt_segments": 41,
+      "pred_segments": 20
+    },
+    "super-mario-kart": {
+      "frame_accuracy": 0.28,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 76,
+      "pred_segments": 76
+    },
+    "super-mario-world": {
+      "frame_accuracy": 0.4261,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 99,
+      "pred_segments": 77
+    },
+    "super-metroid": {
+      "frame_accuracy": 0.4617,
+      "effective_limit_sec": 1800.0,
+      "gt_segments": 40,
+      "pred_segments": 86
+    },
+    "tetris-attack": {
+      "frame_accuracy": 0.8754,
+      "effective_limit_sec": 1741.9,
+      "gt_segments": 46,
+      "pred_segments": 83
+    }
+  }
+}

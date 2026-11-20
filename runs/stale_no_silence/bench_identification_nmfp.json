@@ -1,0 +1,5952 @@
+{
+  "method": "nmfp",
+  "source_separation": "none",
+  "items": {
+    "bust-a-move": {
+      "segment_accuracy": 0.6829,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 5.839,
+          "end_time": 12.877,
+          "gt": "bust_a_move_001.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": false,
+          "confidence": 0.2729160785675049
+        },
+        {
+          "start_time": 24.361,
+          "end_time": 51.158,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.17652462422847748
+        },
+        {
+          "start_time": 52.434,
+          "end_time": 87.777,
+          "gt": "bust_a_move_008.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": false,
+          "confidence": 0.0967174768447876
+        },
+        {
+          "start_time": 109.663,
+          "end_time": 126.445,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.20339396595954895
+        },
+        {
+          "start_time": 128.843,
+          "end_time": 142.88,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1827602982521057
+        },
+        {
+          "start_time": 145.084,
+          "end_time": 154.751,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.2382473349571228
+        },
+        {
+          "start_time": 157.071,
+          "end_time": 174.626,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.20327337086200714
+        },
+        {
+          "start_time": 177.062,
+          "end_time": 193.303,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.20783115923404694
+        },
+        {
+          "start_time": 195.584,
+          "end_time": 242.914,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_004.mp3",
+          "correct": false,
+          "confidence": 0.13989222049713135
+        },
+        {
+          "start_time": 245.428,
+          "end_time": 257.802,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.21072304248809814
+        },
+        {
+          "start_time": 260.354,
+          "end_time": 278.025,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.225335493683815
+        },
+        {
+          "start_time": 280.384,
+          "end_time": 373.304,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11247056722640991
+        },
+        {
+          "start_time": 375.315,
+          "end_time": 388.81,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.20026454329490662
+        },
+        {
+          "start_time": 391.092,
+          "end_time": 466.92,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11352398991584778
+        },
+        {
+          "start_time": 469.124,
+          "end_time": 488.768,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.18005631864070892
+        },
+        {
+          "start_time": 491.165,
+          "end_time": 542.091,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.13780216872692108
+        },
+        {
+          "start_time": 544.296,
+          "end_time": 555.896,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.19752921164035797
+        },
+        {
+          "start_time": 558.177,
+          "end_time": 581.997,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1614001840353012
+        },
+        {
+          "start_time": 584.201,
+          "end_time": 606.358,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.16510984301567078
+        },
+        {
+          "start_time": 608.601,
+          "end_time": 629.637,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.16127535700798035
+        },
+        {
+          "start_time": 631.995,
+          "end_time": 652.838,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.2072259485721588
+        },
+        {
+          "start_time": 655.274,
+          "end_time": 681.993,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.15780986845493317
+        },
+        {
+          "start_time": 684.391,
+          "end_time": 707.437,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.16009929776191711
+        },
+        {
+          "start_time": 709.757,
+          "end_time": 745.68,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.15028993785381317
+        },
+        {
+          "start_time": 748.039,
+          "end_time": 832.529,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11446473747491837
+        },
+        {
+          "start_time": 834.849,
+          "end_time": 938.945,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.1175936684012413
+        },
+        {
+          "start_time": 941.303,
+          "end_time": 990.489,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.14983642101287842
+        },
+        {
+          "start_time": 992.848,
+          "end_time": 1107.925,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11467026174068451
+        },
+        {
+          "start_time": 1110.284,
+          "end_time": 1155.835,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1338684856891632
+        },
+        {
+          "start_time": 1158.194,
+          "end_time": 1279.265,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11405020207166672
+        },
+        {
+          "start_time": 1281.43,
+          "end_time": 1348.52,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11527220159769058
+        },
+        {
+          "start_time": 1350.646,
+          "end_time": 1448.091,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.11281416565179825
+        },
+        {
+          "start_time": 1450.333,
+          "end_time": 1477.71,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.16613483428955078
+        },
+        {
+          "start_time": 1480.069,
+          "end_time": 1528.791,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1442650407552719
+        },
+        {
+          "start_time": 1531.15,
+          "end_time": 1539.85,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.2475256621837616
+        },
+        {
+          "start_time": 1542.171,
+          "end_time": 1595.92,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_004.mp3",
+          "correct": false,
+          "confidence": 0.12961316108703613
+        },
+        {
+          "start_time": 1598.356,
+          "end_time": 1641.355,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.13113386929035187
+        },
+        {
+          "start_time": 1643.868,
+          "end_time": 1678.476,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.14504218101501465
+        },
+        {
+          "start_time": 1680.951,
+          "end_time": 1706.666,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1550062596797943
+        },
+        {
+          "start_time": 1708.831,
+          "end_time": 1775.534,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_002.mp3",
+          "correct": false,
+          "confidence": 0.10691971331834793
+        },
+        {
+          "start_time": 1778.047,
+          "end_time": 1800.0,
+          "gt": "bust_a_move_007.mp3",
+          "pred": "bust_a_move_007.mp3",
+          "correct": true,
+          "confidence": 0.1697712242603302
+        }
+      ]
+    },
+    "capcoms-soccer-shootout": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 3.466,
+          "end_time": 8.203,
+          "gt": "capcoms-soccer-shootout_audio_0041.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0041.mp3",
+          "correct": true,
+          "confidence": 0.9007174968719482
+        },
+        {
+          "start_time": 9.398,
+          "end_time": 25.78,
+          "gt": "capcoms-soccer-shootout_audio_0001.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.9018204808235168
+        },
+        {
+          "start_time": 25.881,
+          "end_time": 47.949,
+          "gt": "capcoms-soccer-shootout_audio_0002.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.8629235625267029
+        },
+        {
+          "start_time": 52.571,
+          "end_time": 59.157,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8988752961158752
+        },
+        {
+          "start_time": 59.388,
+          "end_time": 62.854,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8997260928153992
+        },
+        {
+          "start_time": 62.854,
+          "end_time": 68.978,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.9138988256454468
+        },
+        {
+          "start_time": 68.978,
+          "end_time": 72.213,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8990268707275391
+        },
+        {
+          "start_time": 72.097,
+          "end_time": 77.759,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.9059772491455078
+        },
+        {
+          "start_time": 77.643,
+          "end_time": 81.34,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8745808005332947
+        },
+        {
+          "start_time": 81.34,
+          "end_time": 87.464,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.9139495491981506
+        },
+        {
+          "start_time": 87.58,
+          "end_time": 90.468,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.9428161978721619
+        },
+        {
+          "start_time": 90.468,
+          "end_time": 97.747,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.901699423789978
+        },
+        {
+          "start_time": 97.863,
+          "end_time": 100.636,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.9195683002471924
+        },
+        {
+          "start_time": 100.52,
+          "end_time": 116.58,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8500005006790161
+        },
+        {
+          "start_time": 116.696,
+          "end_time": 120.971,
+          "gt": "capcoms-soccer-shootout_audio_0009.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.8883454203605652
+        },
+        {
+          "start_time": 121.78,
+          "end_time": 205.893,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.5111633539199829
+        },
+        {
+          "start_time": 205.662,
+          "end_time": 213.403,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.5170578956604004
+        },
+        {
+          "start_time": 213.519,
+          "end_time": 260.197,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.36783671379089355
+        },
+        {
+          "start_time": 260.313,
+          "end_time": 268.4,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.4118824601173401
+        },
+        {
+          "start_time": 268.516,
+          "end_time": 298.788,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.3503144085407257
+        },
+        {
+          "start_time": 298.672,
+          "end_time": 306.875,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.38638070225715637
+        },
+        {
+          "start_time": 306.991,
+          "end_time": 328.828,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.454909086227417
+        },
+        {
+          "start_time": 328.828,
+          "end_time": 337.031,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.45844942331314087
+        },
+        {
+          "start_time": 337.147,
+          "end_time": 447.372,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.4962402880191803
+        },
+        {
+          "start_time": 461.006,
+          "end_time": 490.354,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.32907578349113464
+        },
+        {
+          "start_time": 490.354,
+          "end_time": 497.517,
+          "gt": "capcoms-soccer-shootout_audio_0027.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0027.mp3",
+          "correct": true,
+          "confidence": 0.8211615085601807
+        },
+        {
+          "start_time": 498.326,
+          "end_time": 527.558,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.29878735542297363
+        },
+        {
+          "start_time": 527.673,
+          "end_time": 535.761,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.39374884963035583
+        },
+        {
+          "start_time": 535.761,
+          "end_time": 593.416,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.2990472614765167
+        },
+        {
+          "start_time": 593.3,
+          "end_time": 601.619,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.36317723989486694
+        },
+        {
+          "start_time": 601.619,
+          "end_time": 680.533,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.41047918796539307
+        },
+        {
+          "start_time": 680.417,
+          "end_time": 688.621,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.41458842158317566
+        },
+        {
+          "start_time": 688.736,
+          "end_time": 833.277,
+          "gt": "capcoms-soccer-shootout_audio_0011.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.44026869535446167
+        },
+        {
+          "start_time": 833.393,
+          "end_time": 836.975,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8170175552368164
+        },
+        {
+          "start_time": 836.975,
+          "end_time": 842.174,
+          "gt": "capcoms-soccer-shootout_audio_0034.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.8179728388786316
+        },
+        {
+          "start_time": 844.947,
+          "end_time": 850.84,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8635295629501343
+        },
+        {
+          "start_time": 850.84,
+          "end_time": 852.804,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8200997114181519
+        },
+        {
+          "start_time": 852.804,
+          "end_time": 858.119,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8710548877716064
+        },
+        {
+          "start_time": 858.003,
+          "end_time": 859.967,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.9073755741119385
+        },
+        {
+          "start_time": 859.967,
+          "end_time": 865.744,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8603190183639526
+        },
+        {
+          "start_time": 865.744,
+          "end_time": 867.824,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.873006284236908
+        },
+        {
+          "start_time": 867.94,
+          "end_time": 872.792,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8748027682304382
+        },
+        {
+          "start_time": 872.908,
+          "end_time": 875.45,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8303039073944092
+        },
+        {
+          "start_time": 875.45,
+          "end_time": 880.418,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8967803120613098
+        },
+        {
+          "start_time": 880.302,
+          "end_time": 882.267,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.7750297784805298
+        },
+        {
+          "start_time": 882.267,
+          "end_time": 895.207,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8670651316642761
+        },
+        {
+          "start_time": 895.207,
+          "end_time": 899.135,
+          "gt": "capcoms-soccer-shootout_audio_0009.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.8142110705375671
+        },
+        {
+          "start_time": 900.06,
+          "end_time": 981.978,
+          "gt": "capcoms-soccer-shootout_audio_0017.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.4376848340034485
+        },
+        {
+          "start_time": 981.978,
+          "end_time": 989.95,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.44459468126296997
+        },
+        {
+          "start_time": 989.95,
+          "end_time": 1073.948,
+          "gt": "capcoms-soccer-shootout_audio_0017.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.4550871253013611
+        },
+        {
+          "start_time": 1073.833,
+          "end_time": 1081.92,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.39932316541671753
+        },
+        {
+          "start_time": 1082.036,
+          "end_time": 1206.357,
+          "gt": "capcoms-soccer-shootout_audio_0017.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.48941099643707275
+        },
+        {
+          "start_time": 1218.951,
+          "end_time": 1286.774,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.44366708397865295
+        },
+        {
+          "start_time": 1286.889,
+          "end_time": 1294.746,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.46313172578811646
+        },
+        {
+          "start_time": 1294.861,
+          "end_time": 1375.971,
+          "gt": "capcoms-soccer-shootout_audio_0017.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.49661731719970703
+        },
+        {
+          "start_time": 1375.971,
+          "end_time": 1384.059,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.4047356843948364
+        },
+        {
+          "start_time": 1384.29,
+          "end_time": 1421.494,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.410478800535202
+        },
+        {
+          "start_time": 1421.494,
+          "end_time": 1429.582,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.4038386344909668
+        },
+        {
+          "start_time": 1429.813,
+          "end_time": 1531.95,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.5043604373931885
+        },
+        {
+          "start_time": 1532.412,
+          "end_time": 1537.15,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8938447833061218
+        },
+        {
+          "start_time": 1536.919,
+          "end_time": 1548.01,
+          "gt": "capcoms-soccer-shootout_audio_0034.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.8173068165779114
+        },
+        {
+          "start_time": 1551.13,
+          "end_time": 1558.871,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.851378321647644
+        },
+        {
+          "start_time": 1558.871,
+          "end_time": 1562.222,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8990014791488647
+        },
+        {
+          "start_time": 1562.453,
+          "end_time": 1569.848,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8593148589134216
+        },
+        {
+          "start_time": 1569.848,
+          "end_time": 1573.314,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.895633339881897
+        },
+        {
+          "start_time": 1573.429,
+          "end_time": 1580.477,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.9424115419387817
+        },
+        {
+          "start_time": 1580.593,
+          "end_time": 1583.366,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8717476725578308
+        },
+        {
+          "start_time": 1583.597,
+          "end_time": 1589.836,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8622869253158569
+        },
+        {
+          "start_time": 1589.836,
+          "end_time": 1592.84,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.8963794708251953
+        },
+        {
+          "start_time": 1592.956,
+          "end_time": 1599.541,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8875386714935303
+        },
+        {
+          "start_time": 1599.426,
+          "end_time": 1602.661,
+          "gt": "capcoms-soccer-shootout_audio_0033.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.883090615272522
+        },
+        {
+          "start_time": 1602.661,
+          "end_time": 1616.988,
+          "gt": "capcoms-soccer-shootout_audio_0035.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.8207933902740479
+        },
+        {
+          "start_time": 1616.988,
+          "end_time": 1621.032,
+          "gt": "capcoms-soccer-shootout_audio_0009.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.7170090675354004
+        },
+        {
+          "start_time": 1621.956,
+          "end_time": 1685.619,
+          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.389456570148468
+        },
+        {
+          "start_time": 1685.619,
+          "end_time": 1693.591,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.494788259267807
+        },
+        {
+          "start_time": 1693.707,
+          "end_time": 1797.0,
+          "gt": "capcoms-soccer-shootout_audio_0013.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.37998339533805847
+        },
+        {
+          "start_time": 1797.0,
+          "end_time": 1804.972,
+          "gt": "capcoms-soccer-shootout_audio_0025.mp3",
+          "pred": "capcoms-soccer-shootout_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.364843487739563
+        }
+      ]
+    },
+    "chrono-trigger": {
+      "segment_accuracy": 0.9615,
+      "effective_limit_sec": 1763.8,
+      "segments": [
+        {
+          "start_time": 0.0,
+          "end_time": 34.332,
+          "gt": "chrono-trigger_audio_0069.mp3",
+          "pred": "chrono-trigger_audio_0069.mp3",
+          "correct": true,
+          "confidence": 0.2914589047431946
+        },
+        {
+          "start_time": 34.681,
+          "end_time": 155.454,
+          "gt": "chrono-trigger_audio_0003.mp3",
+          "pred": "chrono-trigger_audio_0016.mp3",
+          "correct": false,
+          "confidence": 0.08055611699819565
+        },
+        {
+          "start_time": 262.46,
+          "end_time": 298.012,
+          "gt": "chrono-trigger_audio_0004.mp3",
+          "pred": "chrono-trigger_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7480857968330383
+        },
+        {
+          "start_time": 299.495,
+          "end_time": 461.102,
+          "gt": "chrono-trigger_audio_0005.mp3",
+          "pred": "chrono-trigger_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.5141391754150391
+        },
+        {
+          "start_time": 461.504,
+          "end_time": 509.945,
+          "gt": "chrono-trigger_audio_0006.mp3",
+          "pred": "chrono-trigger_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7122931480407715
+        },
+        {
+          "start_time": 511.151,
+          "end_time": 581.503,
+          "gt": "chrono-trigger_audio_0005.mp3",
+          "pred": "chrono-trigger_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.33046549558639526
+        },
+        {
+          "start_time": 582.307,
+          "end_time": 593.965,
+          "gt": "chrono-trigger_audio_0006.mp3",
+          "pred": "chrono-trigger_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7811172604560852
+        },
+        {
+          "start_time": 594.367,
+          "end_time": 601.804,
+          "gt": "chrono-trigger_audio_0005.mp3",
+          "pred": "chrono-trigger_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.689586877822876
+        },
+        {
+          "start_time": 602.407,
+          "end_time": 682.406,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.6154189705848694
+        },
+        {
+          "start_time": 688.034,
+          "end_time": 696.879,
+          "gt": "chrono-trigger_audio_0078.mp3",
+          "pred": "chrono-trigger_audio_0078.mp3",
+          "correct": true,
+          "confidence": 0.8193261623382568
+        },
+        {
+          "start_time": 716.979,
+          "end_time": 850.445,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.7113208770751953
+        },
+        {
+          "start_time": 850.244,
+          "end_time": 857.279,
+          "gt": "chrono-trigger_audio_0008.mp3",
+          "pred": "chrono-trigger_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8158928751945496
+        },
+        {
+          "start_time": 862.505,
+          "end_time": 891.048,
+          "gt": "chrono-trigger_audio_0013.mp3",
+          "pred": "chrono-trigger_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.42130717635154724
+        },
+        {
+          "start_time": 897.681,
+          "end_time": 905.922,
+          "gt": "chrono-trigger_audio_0008.mp3",
+          "pred": "chrono-trigger_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.6585626006126404
+        },
+        {
+          "start_time": 908.133,
+          "end_time": 1123.006,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5451101660728455
+        },
+        {
+          "start_time": 1122.805,
+          "end_time": 1127.629,
+          "gt": "chrono-trigger_audio_0008.mp3",
+          "pred": "chrono-trigger_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.7741883397102356
+        },
+        {
+          "start_time": 1133.056,
+          "end_time": 1168.231,
+          "gt": "chrono-trigger_audio_0013.mp3",
+          "pred": "chrono-trigger_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.5059351921081543
+        },
+        {
+          "start_time": 1175.668,
+          "end_time": 1181.9,
+          "gt": "chrono-trigger_audio_0008.mp3",
+          "pred": "chrono-trigger_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.6003732681274414
+        },
+        {
+          "start_time": 1183.307,
+          "end_time": 1221.899,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.48984456062316895
+        },
+        {
+          "start_time": 1269.939,
+          "end_time": 1274.562,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5643138289451599
+        },
+        {
+          "start_time": 1363.406,
+          "end_time": 1369.034,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.4012816548347473
+        },
+        {
+          "start_time": 1432.35,
+          "end_time": 1480.792,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.20570439100265503
+        },
+        {
+          "start_time": 1480.993,
+          "end_time": 1486.621,
+          "gt": "chrono-trigger_audio_0011.mp3",
+          "pred": "chrono-trigger_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.598817765712738
+        },
+        {
+          "start_time": 1488.229,
+          "end_time": 1504.309,
+          "gt": "chrono-trigger_audio_0005.mp3",
+          "pred": "chrono-trigger_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.33419808745384216
+        },
+        {
+          "start_time": 1504.711,
+          "end_time": 1667.122,
+          "gt": "chrono-trigger_audio_0007.mp3",
+          "pred": "chrono-trigger_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.6924738883972168
+        },
+        {
+          "start_time": 1676.77,
+          "end_time": 1763.804,
+          "gt": "chrono-trigger_audio_0009.mp3",
+          "pred": "chrono-trigger_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.2647203207015991
+        }
+      ]
+    },
+    "clock-tower": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1798.0,
+      "segments": [
+        {
+          "start_time": 5.25,
+          "end_time": 48.384,
+          "gt": "clock-tower_audio_0001.mp3",
+          "pred": "clock-tower_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.95172119140625
+        },
+        {
+          "start_time": 64.5,
+          "end_time": 82.75,
+          "gt": "clock-tower_audio_0003.mp3",
+          "pred": "clock-tower_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.8990668058395386
+        },
+        {
+          "start_time": 82.75,
+          "end_time": 143.75,
+          "gt": "clock-tower_audio_0004.mp3",
+          "pred": "clock-tower_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.6297742128372192
+        },
+        {
+          "start_time": 274.25,
+          "end_time": 288.218,
+          "gt": "clock-tower_audio_0005.mp3",
+          "pred": "clock-tower_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6881247162818909
+        },
+        {
+          "start_time": 288.218,
+          "end_time": 290.887,
+          "gt": "clock-tower_audio_0006.mp3",
+          "pred": "clock-tower_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7490789890289307
+        },
+        {
+          "start_time": 505.75,
+          "end_time": 511.232,
+          "gt": "clock-tower_audio_0008.mp3",
+          "pred": "clock-tower_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8781161904335022
+        },
+        {
+          "start_time": 1178.75,
+          "end_time": 1206.016,
+          "gt": "clock-tower_audio_0007.mp3",
+          "pred": "clock-tower_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.7705833911895752
+        },
+        {
+          "start_time": 1480.192,
+          "end_time": 1492.52,
+          "gt": "clock-tower_audio_0007.mp3",
+          "pred": "clock-tower_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5698270797729492
+        },
+        {
+          "start_time": 1731.0,
+          "end_time": 1798.0,
+          "gt": "clock-tower_audio_0012.mp3",
+          "pred": "clock-tower_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.8520167469978333
+        }
+      ]
+    },
+    "donkey-kong-country": {
+      "segment_accuracy": 0.9792,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 10.548,
+          "end_time": 51.475,
+          "gt": "donkey-kong-country_audio_0001.mp3",
+          "pred": "donkey-kong-country_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.3243824541568756
+        },
+        {
+          "start_time": 52.138,
+          "end_time": 56.923,
+          "gt": "donkey-kong-country_audio_0002.mp3",
+          "pred": "donkey-kong-country_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.9502781629562378
+        },
+        {
+          "start_time": 81.598,
+          "end_time": 114.372,
+          "gt": "donkey-kong-country_audio_0003.mp3",
+          "pred": "donkey-kong-country_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.5056663155555725
+        },
+        {
+          "start_time": 114.787,
+          "end_time": 121.304,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7520322203636169
+        },
+        {
+          "start_time": 141.835,
+          "end_time": 225.806,
+          "gt": "donkey-kong-country_audio_0003.mp3",
+          "pred": "donkey-kong-country_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.5759974122047424
+        },
+        {
+          "start_time": 232.889,
+          "end_time": 255.68,
+          "gt": "donkey-kong-country_audio_0004.mp3",
+          "pred": "donkey-kong-country_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.9098500609397888
+        },
+        {
+          "start_time": 264.872,
+          "end_time": 276.739,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6951504349708557
+        },
+        {
+          "start_time": 277.342,
+          "end_time": 284.462,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8180901408195496
+        },
+        {
+          "start_time": 285.215,
+          "end_time": 295.764,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.5899112820625305
+        },
+        {
+          "start_time": 296.253,
+          "end_time": 303.411,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.713146448135376
+        },
+        {
+          "start_time": 304.164,
+          "end_time": 329.329,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.4793946146965027
+        },
+        {
+          "start_time": 329.48,
+          "end_time": 346.131,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8474631309509277
+        },
+        {
+          "start_time": 346.847,
+          "end_time": 370.919,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6024978160858154
+        },
+        {
+          "start_time": 378.567,
+          "end_time": 496.933,
+          "gt": "donkey-kong-country_audio_0007.mp3",
+          "pred": "donkey-kong-country_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8669208288192749
+        },
+        {
+          "start_time": 506.878,
+          "end_time": 592.205,
+          "gt": "donkey-kong-country_audio_0003.mp3",
+          "pred": "donkey-kong-country_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6473445892333984
+        },
+        {
+          "start_time": 599.551,
+          "end_time": 614.582,
+          "gt": "donkey-kong-country_audio_0008.mp3",
+          "pred": "donkey-kong-country_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.926516592502594
+        },
+        {
+          "start_time": 619.668,
+          "end_time": 636.319,
+          "gt": "donkey-kong-country_audio_0009.mp3",
+          "pred": "donkey-kong-country_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.7263371348381042
+        },
+        {
+          "start_time": 636.734,
+          "end_time": 642.686,
+          "gt": "donkey-kong-country_audio_0025.mp3",
+          "pred": "donkey-kong-country_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.8215500116348267
+        },
+        {
+          "start_time": 650.183,
+          "end_time": 680.998,
+          "gt": "donkey-kong-country_audio_0011.mp3",
+          "pred": "donkey-kong-country_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.5692250728607178
+        },
+        {
+          "start_time": 681.488,
+          "end_time": 688.081,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7016081809997559
+        },
+        {
+          "start_time": 689.022,
+          "end_time": 707.105,
+          "gt": "donkey-kong-country_audio_0011.mp3",
+          "pred": "donkey-kong-country_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.42871126532554626
+        },
+        {
+          "start_time": 714.602,
+          "end_time": 729.821,
+          "gt": "donkey-kong-country_audio_0010.mp3",
+          "pred": "donkey-kong-country_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.5213426947593689
+        },
+        {
+          "start_time": 737.393,
+          "end_time": 807.351,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6609761118888855
+        },
+        {
+          "start_time": 808.029,
+          "end_time": 812.323,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7396865487098694
+        },
+        {
+          "start_time": 813.077,
+          "end_time": 857.53,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.38078296184539795
+        },
+        {
+          "start_time": 858.17,
+          "end_time": 869.472,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8454434275627136
+        },
+        {
+          "start_time": 870.263,
+          "end_time": 873.729,
+          "gt": "donkey-kong-country_audio_0005.mp3",
+          "pred": "donkey-kong-country_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.3526155352592468
+        },
+        {
+          "start_time": 990.776,
+          "end_time": 995.711,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.41267693042755127
+        },
+        {
+          "start_time": 996.351,
+          "end_time": 999.968,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7818508744239807
+        },
+        {
+          "start_time": 1000.571,
+          "end_time": 1036.321,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.4849759638309479
+        },
+        {
+          "start_time": 1036.962,
+          "end_time": 1050.561,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8936551809310913
+        },
+        {
+          "start_time": 1057.644,
+          "end_time": 1070.528,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.46562960743904114
+        },
+        {
+          "start_time": 1070.942,
+          "end_time": 1083.864,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7884464263916016
+        },
+        {
+          "start_time": 1091.247,
+          "end_time": 1165.612,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.5755868554115295
+        },
+        {
+          "start_time": 1175.633,
+          "end_time": 1202.87,
+          "gt": "donkey-kong-country_audio_0009.mp3",
+          "pred": "donkey-kong-country_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.735356330871582
+        },
+        {
+          "start_time": 1215.49,
+          "end_time": 1250.864,
+          "gt": "donkey-kong-country_audio_0013.mp3",
+          "pred": "donkey-kong-country_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.7097282409667969
+        },
+        {
+          "start_time": 1251.504,
+          "end_time": 1273.957,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8286130428314209
+        },
+        {
+          "start_time": 1281.002,
+          "end_time": 1386.37,
+          "gt": "donkey-kong-country_audio_0013.mp3",
+          "pred": "donkey-kong-country_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.6840947866439819
+        },
+        {
+          "start_time": 1393.415,
+          "end_time": 1401.967,
+          "gt": "donkey-kong-country_audio_0014.mp3",
+          "pred": "donkey-kong-country_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.7866002917289734
+        },
+        {
+          "start_time": 1402.532,
+          "end_time": 1412.327,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8880700469017029
+        },
+        {
+          "start_time": 1419.258,
+          "end_time": 1480.475,
+          "gt": "donkey-kong-country_audio_0014.mp3",
+          "pred": "donkey-kong-country_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.6514194011688232
+        },
+        {
+          "start_time": 1480.965,
+          "end_time": 1485.938,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.762040376663208
+        },
+        {
+          "start_time": 1486.616,
+          "end_time": 1542.182,
+          "gt": "donkey-kong-country_audio_0014.mp3",
+          "pred": "donkey-kong-country_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.6325579285621643
+        },
+        {
+          "start_time": 1549.415,
+          "end_time": 1668.911,
+          "gt": "donkey-kong-country_audio_0013.mp3",
+          "pred": "donkey-kong-country_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8068526983261108
+        },
+        {
+          "start_time": 1677.048,
+          "end_time": 1729.827,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.4735102951526642
+        },
+        {
+          "start_time": 1730.467,
+          "end_time": 1763.92,
+          "gt": "donkey-kong-country_audio_0006.mp3",
+          "pred": "donkey-kong-country_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8334282636642456
+        },
+        {
+          "start_time": 1771.53,
+          "end_time": 1811.651,
+          "gt": "donkey-kong-country_audio_0012.mp3",
+          "pred": "donkey-kong-country_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.5066346526145935
+        },
+        {
+          "start_time": 1821.031,
+          "end_time": 1915.287,
+          "gt": "donkey-kong-country_audio_0003.mp3",
+          "pred": "unknown",
+          "correct": false,
+          "confidence": 0.0
+        }
+      ]
+    },
+    "doom": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 11.52,
+          "end_time": 18.816,
+          "gt": "01 Title.mp3",
+          "pred": "01 Title.mp3",
+          "correct": true,
+          "confidence": 0.9435186982154846
+        },
+        {
+          "start_time": 26.25,
+          "end_time": 196.5,
+          "gt": "02 At Doom's Gate.mp3",
+          "pred": "02 At Doom's Gate.mp3",
+          "correct": true,
+          "confidence": 0.39147648215293884
+        },
+        {
+          "start_time": 196.75,
+          "end_time": 208.5,
+          "gt": "19 Intermission from Doom.mp3",
+          "pred": "19 Intermission from Doom.mp3",
+          "correct": true,
+          "confidence": 0.8053459525108337
+        },
+        {
+          "start_time": 209.5,
+          "end_time": 625.75,
+          "gt": "03 The Imp's Song.mp3",
+          "pred": "03 The Imp's Song.mp3",
+          "correct": true,
+          "confidence": 0.49922606348991394
+        },
+        {
+          "start_time": 626.0,
+          "end_time": 633.5,
+          "gt": "19 Intermission from Doom.mp3",
+          "pred": "19 Intermission from Doom.mp3",
+          "correct": true,
+          "confidence": 0.8291603326797485
+        },
+        {
+          "start_time": 634.25,
+          "end_time": 1065.0,
+          "gt": "04 Dark Halls.mp3",
+          "pred": "04 Dark Halls.mp3",
+          "correct": true,
+          "confidence": 0.6465624570846558
+        },
+        {
+          "start_time": 1065.0,
+          "end_time": 1545.088,
+          "gt": "09 Hiding the Secrets.mp3",
+          "pred": "09 Hiding the Secrets.mp3",
+          "correct": true,
+          "confidence": 0.608527660369873
+        },
+        {
+          "start_time": 1545.088,
+          "end_time": 1556.608,
+          "gt": "19 Intermission from Doom.mp3",
+          "pred": "19 Intermission from Doom.mp3",
+          "correct": true,
+          "confidence": 0.6638941764831543
+        },
+        {
+          "start_time": 1558.25,
+          "end_time": 1800.25,
+          "gt": "05 Kitchen Ace (and Taking Names).mp3",
+          "pred": "05 Kitchen Ace (and Taking Names).mp3",
+          "correct": true,
+          "confidence": 0.43858039379119873
+        }
+      ]
+    },
+    "f-zero": {
+      "segment_accuracy": 0.9643,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 0.75,
+          "end_time": 20.48,
+          "gt": "f-zero_audio_0001.mp3",
+          "pred": "f-zero_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.5512903332710266
+        },
+        {
+          "start_time": 20.48,
+          "end_time": 165.16,
+          "gt": "f-zero_audio_0010.mp3",
+          "pred": "f-zero_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.756822943687439
+        },
+        {
+          "start_time": 170.48,
+          "end_time": 177.16,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.7905911803245544
+        },
+        {
+          "start_time": 156.16,
+          "end_time": 343.68,
+          "gt": "f-zero_audio_0002.mp3",
+          "pred": "f-zero_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.1456940621137619
+        },
+        {
+          "start_time": 349.44,
+          "end_time": 358.5,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.9030675292015076
+        },
+        {
+          "start_time": 358.75,
+          "end_time": 553.75,
+          "gt": "f-zero_audio_0011.mp3",
+          "pred": "f-zero_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.2866372764110565
+        },
+        {
+          "start_time": 554.5,
+          "end_time": 560.896,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.9366529583930969
+        },
+        {
+          "start_time": 561.25,
+          "end_time": 712.152,
+          "gt": "f-zero_audio_0012.mp3",
+          "pred": "f-zero_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.3686371147632599
+        },
+        {
+          "start_time": 712.152,
+          "end_time": 717.896,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.8445518612861633
+        },
+        {
+          "start_time": 717.896,
+          "end_time": 873.6,
+          "gt": "f-zero_audio_0005.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": false,
+          "confidence": 0.13034963607788086
+        },
+        {
+          "start_time": 873.6,
+          "end_time": 937.728,
+          "gt": "f-zero_audio_0014.mp3",
+          "pred": "f-zero_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.1936187446117401
+        },
+        {
+          "start_time": 937.728,
+          "end_time": 945.5,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6517994999885559
+        },
+        {
+          "start_time": 945.5,
+          "end_time": 953.75,
+          "gt": "f-zero_audio_0001.mp3",
+          "pred": "f-zero_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.8021719455718994
+        },
+        {
+          "start_time": 953.75,
+          "end_time": 960.64,
+          "gt": "f-zero_audio_0017.mp3",
+          "pred": "f-zero_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3997097909450531
+        },
+        {
+          "start_time": 960.64,
+          "end_time": 1113.936,
+          "gt": "f-zero_audio_0010.mp3",
+          "pred": "f-zero_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.7603158950805664
+        },
+        {
+          "start_time": 1113.936,
+          "end_time": 1120.5,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.750329315662384
+        },
+        {
+          "start_time": 1120.5,
+          "end_time": 1124.5,
+          "gt": "f-zero_audio_0017.mp3",
+          "pred": "f-zero_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.5958857536315918
+        },
+        {
+          "start_time": 1124.5,
+          "end_time": 1261.344,
+          "gt": "f-zero_audio_0008.mp3",
+          "pred": "f-zero_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.27227863669395447
+        },
+        {
+          "start_time": 1261.344,
+          "end_time": 1265.344,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.9486719965934753
+        },
+        {
+          "start_time": 1265.344,
+          "end_time": 1273.344,
+          "gt": "f-zero_audio_0017.mp3",
+          "pred": "f-zero_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3662266433238983
+        },
+        {
+          "start_time": 1273.344,
+          "end_time": 1403.008,
+          "gt": "f-zero_audio_0003.mp3",
+          "pred": "f-zero_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7096982002258301
+        },
+        {
+          "start_time": 1409.008,
+          "end_time": 1412.75,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.8429051041603088
+        },
+        {
+          "start_time": 1412.75,
+          "end_time": 1416.75,
+          "gt": "f-zero_audio_0017.mp3",
+          "pred": "f-zero_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.5713121294975281
+        },
+        {
+          "start_time": 1416.0,
+          "end_time": 1571.84,
+          "gt": "f-zero_audio_0006.mp3",
+          "pred": "f-zero_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.28558608889579773
+        },
+        {
+          "start_time": 1576.84,
+          "end_time": 1582.75,
+          "gt": "f-zero_audio_0009.mp3",
+          "pred": "f-zero_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.7839959859848022
+        },
+        {
+          "start_time": 1582.75,
+          "end_time": 1588.75,
+          "gt": "f-zero_audio_0017.mp3",
+          "pred": "f-zero_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.453756719827652
+        },
+        {
+          "start_time": 1588.75,
+          "end_time": 1749.376,
+          "gt": "f-zero_audio_0007.mp3",
+          "pred": "f-zero_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.3688255846500397
+        },
+        {
+          "start_time": 1749.376,
+          "end_time": 1800.25,
+          "gt": "f-zero_audio_0014.mp3",
+          "pred": "f-zero_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.2973634898662567
+        }
+      ]
+    },
+    "final-fantasy-iv": {
+      "segment_accuracy": 0.9524,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 51.84,
+          "end_time": 68.736,
+          "gt": "final-fantasy-iv_audio_0001.mp3",
+          "pred": "final-fantasy-iv_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.8150922060012817
+        },
+        {
+          "start_time": 68.736,
+          "end_time": 237.312,
+          "gt": "final-fantasy-iv_audio_0002.mp3",
+          "pred": "final-fantasy-iv_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.6826449632644653
+        },
+        {
+          "start_time": 245.12,
+          "end_time": 304.256,
+          "gt": "final-fantasy-iv_audio_0003.mp3",
+          "pred": "final-fantasy-iv_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6239926218986511
+        },
+        {
+          "start_time": 347.904,
+          "end_time": 503.41,
+          "gt": "final-fantasy-iv_audio_0025.mp3",
+          "pred": "final-fantasy-iv_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.8815658688545227
+        },
+        {
+          "start_time": 506.41,
+          "end_time": 774.016,
+          "gt": "final-fantasy-iv_audio_0003.mp3",
+          "pred": "final-fantasy-iv_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.3321912884712219
+        },
+        {
+          "start_time": 720.016,
+          "end_time": 879.104,
+          "gt": "final-fantasy-iv_audio_0004.mp3",
+          "pred": "final-fantasy-iv_audio_0003.mp3",
+          "correct": false,
+          "confidence": 0.1777256727218628
+        },
+        {
+          "start_time": 893.5,
+          "end_time": 1041.25,
+          "gt": "final-fantasy-iv_audio_0005.mp3",
+          "pred": "final-fantasy-iv_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.7790138125419617
+        },
+        {
+          "start_time": 1045.248,
+          "end_time": 1055.48,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6694902777671814
+        },
+        {
+          "start_time": 1056.0,
+          "end_time": 1060.816,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6052219867706299
+        },
+        {
+          "start_time": 1061.0,
+          "end_time": 1070.816,
+          "gt": "final-fantasy-iv_audio_0007.mp3",
+          "pred": "final-fantasy-iv_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.7447766661643982
+        },
+        {
+          "start_time": 1070.816,
+          "end_time": 1085.48,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5092156529426575
+        },
+        {
+          "start_time": 1085.48,
+          "end_time": 1092.75,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.23814786970615387
+        },
+        {
+          "start_time": 1093.76,
+          "end_time": 1110.272,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.807598352432251
+        },
+        {
+          "start_time": 1110.272,
+          "end_time": 1233.504,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.23844528198242188
+        },
+        {
+          "start_time": 1233.504,
+          "end_time": 1237.504,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8358751535415649
+        },
+        {
+          "start_time": 1237.504,
+          "end_time": 1253.768,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8188833594322205
+        },
+        {
+          "start_time": 1253.768,
+          "end_time": 1274.48,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5931806564331055
+        },
+        {
+          "start_time": 1274.48,
+          "end_time": 1277.48,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6574633121490479
+        },
+        {
+          "start_time": 1277.48,
+          "end_time": 1297.48,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.46434861421585083
+        },
+        {
+          "start_time": 1297.48,
+          "end_time": 1314.48,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6527411341667175
+        },
+        {
+          "start_time": 1314.48,
+          "end_time": 1317.48,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6833099722862244
+        },
+        {
+          "start_time": 1317.48,
+          "end_time": 1333.48,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.6477188467979431
+        },
+        {
+          "start_time": 1333.48,
+          "end_time": 1352.48,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6055688858032227
+        },
+        {
+          "start_time": 1352.48,
+          "end_time": 1355.94,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.7074403762817383
+        },
+        {
+          "start_time": 1355.94,
+          "end_time": 1364.48,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.7805446982383728
+        },
+        {
+          "start_time": 1364.48,
+          "end_time": 1378.28,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6407722234725952
+        },
+        {
+          "start_time": 1378.28,
+          "end_time": 1382.92,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0031.mp3",
+          "correct": false,
+          "confidence": 0.27810508012771606
+        },
+        {
+          "start_time": 1382.92,
+          "end_time": 1393.92,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.7670856714248657
+        },
+        {
+          "start_time": 1393.92,
+          "end_time": 1412.592,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6607409715652466
+        },
+        {
+          "start_time": 1412.592,
+          "end_time": 1418.592,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.34210488200187683
+        },
+        {
+          "start_time": 1418.592,
+          "end_time": 1422.592,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.6538408994674683
+        },
+        {
+          "start_time": 1422.592,
+          "end_time": 1436.864,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6505959033966064
+        },
+        {
+          "start_time": 1436.592,
+          "end_time": 1439.864,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6889686584472656
+        },
+        {
+          "start_time": 1439.864,
+          "end_time": 1444.032,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "pred": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8689842224121094
+        },
+        {
+          "start_time": 1444.032,
+          "end_time": 1461.728,
+          "gt": "final-fantasy-iv_audio_0025.mp3",
+          "pred": "final-fantasy-iv_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.745458722114563
+        },
+        {
+          "start_time": 1461.728,
+          "end_time": 1575.808,
+          "gt": "final-fantasy-iv_audio_0014.mp3",
+          "pred": "final-fantasy-iv_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.6898436546325684
+        },
+        {
+          "start_time": 1575.808,
+          "end_time": 1582.5,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.44310352206230164
+        },
+        {
+          "start_time": 1604.62,
+          "end_time": 1716.0,
+          "gt": "final-fantasy-iv_audio_0015.mp3",
+          "pred": "final-fantasy-iv_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.7639826536178589
+        },
+        {
+          "start_time": 1755.4,
+          "end_time": 1762.152,
+          "gt": "final-fantasy-iv_audio_0007.mp3",
+          "pred": "final-fantasy-iv_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.7173168659210205
+        },
+        {
+          "start_time": 1762.152,
+          "end_time": 1789.152,
+          "gt": "final-fantasy-iv_audio_0009.mp3",
+          "pred": "final-fantasy-iv_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.38338229060173035
+        },
+        {
+          "start_time": 1789.152,
+          "end_time": 1792.25,
+          "gt": "final-fantasy-iv_audio_0010.mp3",
+          "pred": "final-fantasy-iv_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.44045621156692505
+        },
+        {
+          "start_time": 1792.152,
+          "end_time": 1800.25,
+          "gt": "final-fantasy-iv_audio_0007.mp3",
+          "pred": "final-fantasy-iv_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5216587781906128
+        }
+      ]
+    },
+    "front-mission-gun-hazard": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 7.0,
+          "end_time": 183.016,
+          "gt": "front-mission-gun-hazard_audio_0001.mp3",
+          "pred": "front-mission-gun-hazard_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.9033036231994629
+        },
+        {
+          "start_time": 298.25,
+          "end_time": 428.104,
+          "gt": "front-mission-gun-hazard_audio_0002.mp3",
+          "pred": "front-mission-gun-hazard_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.8073739409446716
+        },
+        {
+          "start_time": 428.104,
+          "end_time": 450.25,
+          "gt": "front-mission-gun-hazard_audio_0003.mp3",
+          "pred": "front-mission-gun-hazard_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6979637145996094
+        },
+        {
+          "start_time": 450.25,
+          "end_time": 505.25,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.6167426109313965
+        },
+        {
+          "start_time": 506.368,
+          "end_time": 515.92,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "pred": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8388298749923706
+        },
+        {
+          "start_time": 517.25,
+          "end_time": 544.5,
+          "gt": "front-mission-gun-hazard_audio_0010.mp3",
+          "pred": "front-mission-gun-hazard_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.7339821457862854
+        },
+        {
+          "start_time": 545.5,
+          "end_time": 583.552,
+          "gt": "front-mission-gun-hazard_audio_0009.mp3",
+          "pred": "front-mission-gun-hazard_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.4199129641056061
+        },
+        {
+          "start_time": 590.5,
+          "end_time": 607.416,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8420054912567139
+        },
+        {
+          "start_time": 608.0,
+          "end_time": 640.416,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "pred": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8728193640708923
+        },
+        {
+          "start_time": 643.25,
+          "end_time": 712.96,
+          "gt": "front-mission-gun-hazard_audio_0007.mp3",
+          "pred": "front-mission-gun-hazard_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8313273191452026
+        },
+        {
+          "start_time": 712.96,
+          "end_time": 841.96,
+          "gt": "front-mission-gun-hazard_audio_0021.mp3",
+          "pred": "front-mission-gun-hazard_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.9292274713516235
+        },
+        {
+          "start_time": 841.96,
+          "end_time": 863.75,
+          "gt": "front-mission-gun-hazard_audio_0003.mp3",
+          "pred": "front-mission-gun-hazard_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7916635870933533
+        },
+        {
+          "start_time": 864.75,
+          "end_time": 907.25,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8462841510772705
+        },
+        {
+          "start_time": 908.25,
+          "end_time": 943.0,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "pred": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8464928269386292
+        },
+        {
+          "start_time": 945.5,
+          "end_time": 1082.88,
+          "gt": "front-mission-gun-hazard_audio_0007.mp3",
+          "pred": "front-mission-gun-hazard_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8223655819892883
+        },
+        {
+          "start_time": 1082.88,
+          "end_time": 1177.874,
+          "gt": "front-mission-gun-hazard_audio_0011.mp3",
+          "pred": "front-mission-gun-hazard_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.4128240942955017
+        },
+        {
+          "start_time": 1177.874,
+          "end_time": 1207.0,
+          "gt": "front-mission-gun-hazard_audio_0003.mp3",
+          "pred": "front-mission-gun-hazard_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7499828934669495
+        },
+        {
+          "start_time": 1208.064,
+          "end_time": 1234.25,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7103897333145142
+        },
+        {
+          "start_time": 1235.25,
+          "end_time": 1279.0,
+          "gt": "front-mission-gun-hazard_audio_0010.mp3",
+          "pred": "front-mission-gun-hazard_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.7152024507522583
+        },
+        {
+          "start_time": 1280.0,
+          "end_time": 1299.5,
+          "gt": "front-mission-gun-hazard_audio_0009.mp3",
+          "pred": "front-mission-gun-hazard_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.6406042575836182
+        },
+        {
+          "start_time": 1300.75,
+          "end_time": 1309.0,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.713627815246582
+        },
+        {
+          "start_time": 1313.92,
+          "end_time": 1329.024,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "pred": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8602955937385559
+        },
+        {
+          "start_time": 1332.0,
+          "end_time": 1511.344,
+          "gt": "front-mission-gun-hazard_audio_0007.mp3",
+          "pred": "front-mission-gun-hazard_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8363315463066101
+        },
+        {
+          "start_time": 1510.912,
+          "end_time": 1530.5,
+          "gt": "front-mission-gun-hazard_audio_0003.mp3",
+          "pred": "front-mission-gun-hazard_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6371470093727112
+        },
+        {
+          "start_time": 1531.25,
+          "end_time": 1556.768,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.8241214752197266
+        },
+        {
+          "start_time": 1556.768,
+          "end_time": 1575.25,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "pred": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8483458757400513
+        },
+        {
+          "start_time": 1577.75,
+          "end_time": 1720.25,
+          "gt": "front-mission-gun-hazard_audio_0007.mp3",
+          "pred": "front-mission-gun-hazard_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8484267592430115
+        },
+        {
+          "start_time": 1721.472,
+          "end_time": 1745.25,
+          "gt": "front-mission-gun-hazard_audio_0006.mp3",
+          "pred": "front-mission-gun-hazard_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.7032726407051086
+        },
+        {
+          "start_time": 1746.0,
+          "end_time": 1800.25,
+          "gt": "front-mission-gun-hazard_audio_0010.mp3",
+          "pred": "front-mission-gun-hazard_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.7852925658226013
+        }
+      ]
+    },
+    "jurassic-park": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 14.848,
+          "end_time": 42.75,
+          "gt": "jurassic-park_audio_0003.mp3",
+          "pred": "jurassic-park_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7231918573379517
+        },
+        {
+          "start_time": 59.04,
+          "end_time": 182.0,
+          "gt": "jurassic-park_audio_0003.mp3",
+          "pred": "jurassic-park_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7778738141059875
+        },
+        {
+          "start_time": 185.216,
+          "end_time": 421.864,
+          "gt": "jurassic-park_audio_0004.mp3",
+          "pred": "jurassic-park_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7769344449043274
+        },
+        {
+          "start_time": 425.416,
+          "end_time": 1040.128,
+          "gt": "jurassic-park_audio_0003.mp3",
+          "pred": "jurassic-park_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.45591238141059875
+        },
+        {
+          "start_time": 1046.512,
+          "end_time": 1090.576,
+          "gt": "jurassic-park_audio_0008.mp3",
+          "pred": "jurassic-park_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.572716236114502
+        },
+        {
+          "start_time": 1093.576,
+          "end_time": 1396.512,
+          "gt": "jurassic-park_audio_0005.mp3",
+          "pred": "jurassic-park_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6195417642593384
+        },
+        {
+          "start_time": 1484.0,
+          "end_time": 1619.25,
+          "gt": "jurassic-park_audio_0006.mp3",
+          "pred": "jurassic-park_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5883460640907288
+        },
+        {
+          "start_time": 1621.75,
+          "end_time": 1700.75,
+          "gt": "jurassic-park_audio_0003.mp3",
+          "pred": "jurassic-park_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.7197399735450745
+        },
+        {
+          "start_time": 1721.5,
+          "end_time": 1800.25,
+          "gt": "jurassic-park_audio_0003.mp3",
+          "pred": "jurassic-park_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.5578696131706238
+        }
+      ]
+    },
+    "legend-of-zelda-the-a-link-to-the-past": {
+      "segment_accuracy": 0.8182,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 5.716,
+          "end_time": 22.528,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0001.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.48044583201408386
+        },
+        {
+          "start_time": 24.5,
+          "end_time": 156.232,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0003.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.8557663559913635
+        },
+        {
+          "start_time": 197.272,
+          "end_time": 243.968,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.4139730930328369
+        },
+        {
+          "start_time": 243.968,
+          "end_time": 284.416,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.8746280074119568
+        },
+        {
+          "start_time": 284.416,
+          "end_time": 301.312,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+          "correct": false,
+          "confidence": 0.6996964812278748
+        },
+        {
+          "start_time": 301.312,
+          "end_time": 427.664,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": false,
+          "confidence": 0.8260890245437622
+        },
+        {
+          "start_time": 427.664,
+          "end_time": 450.32,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0008.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.8952337503433228
+        },
+        {
+          "start_time": 450.32,
+          "end_time": 747.008,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": false,
+          "confidence": 0.41307905316352844
+        },
+        {
+          "start_time": 747.008,
+          "end_time": 824.448,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0009.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5260973572731018
+        },
+        {
+          "start_time": 824.75,
+          "end_time": 877.44,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6928027868270874
+        },
+        {
+          "start_time": 884.992,
+          "end_time": 891.648,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0012.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.7627126574516296
+        },
+        {
+          "start_time": 895.5,
+          "end_time": 912.5,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.7876354455947876
+        },
+        {
+          "start_time": 913.408,
+          "end_time": 924.0,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.791786789894104
+        },
+        {
+          "start_time": 924.25,
+          "end_time": 964.264,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.8300839066505432
+        },
+        {
+          "start_time": 966.0,
+          "end_time": 987.52,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.4588897228240967
+        },
+        {
+          "start_time": 987.52,
+          "end_time": 1023.75,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.28264811635017395
+        },
+        {
+          "start_time": 1024.512,
+          "end_time": 1341.88,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.6305025815963745
+        },
+        {
+          "start_time": 1341.88,
+          "end_time": 1348.608,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0012.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.71639484167099
+        },
+        {
+          "start_time": 1369.528,
+          "end_time": 1505.152,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0029.mp3",
+          "correct": false,
+          "confidence": 0.27969807386398315
+        },
+        {
+          "start_time": 1505.152,
+          "end_time": 1535.36,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.8313620686531067
+        },
+        {
+          "start_time": 1535.36,
+          "end_time": 1565.336,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.91313636302948
+        },
+        {
+          "start_time": 1565.336,
+          "end_time": 1800.15,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+          "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0016.mp3",
+          "correct": true,
+          "confidence": 0.6360655426979065
+        }
+      ]
+    },
+    "mortal-kombat": {
+      "segment_accuracy": 0.9825,
+      "effective_limit_sec": 1163.7,
+      "segments": [
+        {
+          "start_time": 23.316,
+          "end_time": 30.137,
+          "gt": "mortal-kombat_audio_0001.mp3",
+          "pred": "mortal-kombat_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.5543818473815918
+        },
+        {
+          "start_time": 37.483,
+          "end_time": 41.334,
+          "gt": "mortal-kombat_audio_0001.mp3",
+          "pred": "mortal-kombat_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.730029821395874
+        },
+        {
+          "start_time": 43.072,
+          "end_time": 55.285,
+          "gt": "mortal-kombat_audio_0003.mp3",
+          "pred": "mortal-kombat_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6383549571037292
+        },
+        {
+          "start_time": 57.821,
+          "end_time": 69.987,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7775293588638306
+        },
+        {
+          "start_time": 71.349,
+          "end_time": 93.19,
+          "gt": "mortal-kombat_audio_0018.mp3",
+          "pred": "mortal-kombat_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.4548756778240204
+        },
+        {
+          "start_time": 96.244,
+          "end_time": 114.985,
+          "gt": "mortal-kombat_audio_0018.mp3",
+          "pred": "mortal-kombat_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.48793113231658936
+        },
+        {
+          "start_time": 114.938,
+          "end_time": 125.647,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.6137186288833618
+        },
+        {
+          "start_time": 132.458,
+          "end_time": 138.001,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7435333132743835
+        },
+        {
+          "start_time": 139.363,
+          "end_time": 157.776,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.538947343826294
+        },
+        {
+          "start_time": 160.124,
+          "end_time": 176.423,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5901731848716736
+        },
+        {
+          "start_time": 176.329,
+          "end_time": 187.461,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5743662714958191
+        },
+        {
+          "start_time": 193.943,
+          "end_time": 199.204,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7458082437515259
+        },
+        {
+          "start_time": 200.66,
+          "end_time": 220.858,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5092423558235168
+        },
+        {
+          "start_time": 222.737,
+          "end_time": 237.485,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5908793807029724
+        },
+        {
+          "start_time": 237.391,
+          "end_time": 248.242,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.6377361416816711
+        },
+        {
+          "start_time": 253.878,
+          "end_time": 268.486,
+          "gt": "mortal-kombat_audio_0025.mp3",
+          "pred": "mortal-kombat_audio_0026.mp3",
+          "correct": false,
+          "confidence": 0.32110288739204407
+        },
+        {
+          "start_time": 271.023,
+          "end_time": 276.565,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7368527054786682
+        },
+        {
+          "start_time": 278.209,
+          "end_time": 299.722,
+          "gt": "mortal-kombat_audio_0012.mp3",
+          "pred": "mortal-kombat_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.4756889343261719
+        },
+        {
+          "start_time": 300.427,
+          "end_time": 319.309,
+          "gt": "mortal-kombat_audio_0012.mp3",
+          "pred": "mortal-kombat_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.5001549124717712
+        },
+        {
+          "start_time": 319.262,
+          "end_time": 330.394,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5883634686470032
+        },
+        {
+          "start_time": 339.976,
+          "end_time": 360.549,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5000928044319153
+        },
+        {
+          "start_time": 362.475,
+          "end_time": 380.747,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5402071475982666
+        },
+        {
+          "start_time": 380.7,
+          "end_time": 391.738,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.6126301288604736
+        },
+        {
+          "start_time": 398.314,
+          "end_time": 403.857,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7502314448356628
+        },
+        {
+          "start_time": 405.266,
+          "end_time": 428.939,
+          "gt": "mortal-kombat_audio_0015.mp3",
+          "pred": "mortal-kombat_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.5247037410736084
+        },
+        {
+          "start_time": 429.503,
+          "end_time": 449.325,
+          "gt": "mortal-kombat_audio_0015.mp3",
+          "pred": "mortal-kombat_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.6225399971008301
+        },
+        {
+          "start_time": 449.231,
+          "end_time": 460.175,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.6342204809188843
+        },
+        {
+          "start_time": 466.751,
+          "end_time": 472.247,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7701442837715149
+        },
+        {
+          "start_time": 473.468,
+          "end_time": 496.39,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5488442778587341
+        },
+        {
+          "start_time": 498.315,
+          "end_time": 518.56,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.515670657157898
+        },
+        {
+          "start_time": 518.466,
+          "end_time": 529.551,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5546198487281799
+        },
+        {
+          "start_time": 536.221,
+          "end_time": 541.576,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.789691686630249
+        },
+        {
+          "start_time": 542.985,
+          "end_time": 562.337,
+          "gt": "mortal-kombat_audio_0018.mp3",
+          "pred": "mortal-kombat_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.4252389371395111
+        },
+        {
+          "start_time": 565.39,
+          "end_time": 581.36,
+          "gt": "mortal-kombat_audio_0018.mp3",
+          "pred": "mortal-kombat_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.4794316589832306
+        },
+        {
+          "start_time": 581.313,
+          "end_time": 592.257,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.6061918139457703
+        },
+        {
+          "start_time": 599.021,
+          "end_time": 604.752,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7999309301376343
+        },
+        {
+          "start_time": 606.255,
+          "end_time": 636.222,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5704936981201172
+        },
+        {
+          "start_time": 638.383,
+          "end_time": 668.773,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5329285264015198
+        },
+        {
+          "start_time": 668.867,
+          "end_time": 679.999,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5769737958908081
+        },
+        {
+          "start_time": 685.072,
+          "end_time": 691.1,
+          "gt": "mortal-kombat_audio_0025.mp3",
+          "pred": "mortal-kombat_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.4765835106372833
+        },
+        {
+          "start_time": 691.1,
+          "end_time": 697.097,
+          "gt": "mortal-kombat_audio_0026.mp3",
+          "pred": "mortal-kombat_audio_0026.mp3",
+          "correct": true,
+          "confidence": 0.7956207394599915
+        },
+        {
+          "start_time": 699.727,
+          "end_time": 705.035,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7882928848266602
+        },
+        {
+          "start_time": 706.679,
+          "end_time": 741.625,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.48535722494125366
+        },
+        {
+          "start_time": 743.645,
+          "end_time": 776.666,
+          "gt": "mortal-kombat_audio_0009.mp3",
+          "pred": "mortal-kombat_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.4651128649711609
+        },
+        {
+          "start_time": 776.619,
+          "end_time": 787.845,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5896221995353699
+        },
+        {
+          "start_time": 794.327,
+          "end_time": 799.822,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7796249389648438
+        },
+        {
+          "start_time": 801.138,
+          "end_time": 837.728,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5590991973876953
+        },
+        {
+          "start_time": 840.217,
+          "end_time": 869.715,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5199546813964844
+        },
+        {
+          "start_time": 869.621,
+          "end_time": 880.566,
+          "gt": "mortal-kombat_audio_0024.mp3",
+          "pred": "mortal-kombat_audio_0024.mp3",
+          "correct": true,
+          "confidence": 0.5847169756889343
+        },
+        {
+          "start_time": 887.611,
+          "end_time": 916.17,
+          "gt": "mortal-kombat_audio_0021.mp3",
+          "pred": "mortal-kombat_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.5444657206535339
+        },
+        {
+          "start_time": 917.72,
+          "end_time": 957.222,
+          "gt": "mortal-kombat_audio_0021.mp3",
+          "pred": "mortal-kombat_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.538051426410675
+        },
+        {
+          "start_time": 960.604,
+          "end_time": 966.8,
+          "gt": "mortal-kombat_audio_0025.mp3",
+          "pred": "mortal-kombat_audio_0025.mp3",
+          "correct": true,
+          "confidence": 0.4372974634170532
+        },
+        {
+          "start_time": 966.8,
+          "end_time": 971.783,
+          "gt": "mortal-kombat_audio_0026.mp3",
+          "pred": "mortal-kombat_audio_0026.mp3",
+          "correct": true,
+          "confidence": 0.8410909175872803
+        },
+        {
+          "start_time": 974.461,
+          "end_time": 980.52,
+          "gt": "mortal-kombat_audio_0004.mp3",
+          "pred": "mortal-kombat_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7496597170829773
+        },
+        {
+          "start_time": 981.647,
+          "end_time": 1001.751,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.5015052556991577
+        },
+        {
+          "start_time": 1004.005,
+          "end_time": 1025.894,
+          "gt": "mortal-kombat_audio_0006.mp3",
+          "pred": "mortal-kombat_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.590990424156189
+        },
+        {
+          "start_time": 1038.341,
+          "end_time": 1163.707,
+          "gt": "mortal-kombat_audio_0028.mp3",
+          "pred": "mortal-kombat_audio_0028.mp3",
+          "correct": true,
+          "confidence": 0.5915539264678955
+        }
+      ]
+    },
+    "simcity": {
+      "segment_accuracy": 0.9048,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 4.25,
+          "end_time": 54.272,
+          "gt": "simcity_audio_0001.mp3",
+          "pred": "simcity_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.8426730036735535
+        },
+        {
+          "start_time": 54.272,
+          "end_time": 108.88,
+          "gt": "simcity_audio_0002.mp3",
+          "pred": "simcity_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.8294498920440674
+        },
+        {
+          "start_time": 108.88,
+          "end_time": 418.848,
+          "gt": "simcity_audio_0008.mp3",
+          "pred": "simcity_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.452944278717041
+        },
+        {
+          "start_time": 418.848,
+          "end_time": 434.112,
+          "gt": "simcity_audio_0007.mp3",
+          "pred": "simcity_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.828220546245575
+        },
+        {
+          "start_time": 434.112,
+          "end_time": 452.12,
+          "gt": "simcity_audio_0009.mp3",
+          "pred": "simcity_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.7123221755027771
+        },
+        {
+          "start_time": 452.12,
+          "end_time": 458.12,
+          "gt": "simcity_audio_0004.mp3",
+          "pred": "simcity_audio_0003.mp3",
+          "correct": false,
+          "confidence": 0.9274653792381287
+        },
+        {
+          "start_time": 458.12,
+          "end_time": 723.12,
+          "gt": "simcity_audio_0009.mp3",
+          "pred": "simcity_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.8916792273521423
+        },
+        {
+          "start_time": 723.12,
+          "end_time": 733.12,
+          "gt": "simcity_audio_0007.mp3",
+          "pred": "simcity_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.9312784075737
+        },
+        {
+          "start_time": 733.12,
+          "end_time": 741.32,
+          "gt": "simcity_audio_0010.mp3",
+          "pred": "simcity_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.8751733899116516
+        },
+        {
+          "start_time": 741.32,
+          "end_time": 748.32,
+          "gt": "simcity_audio_0015.mp3",
+          "pred": "simcity_audio_0015.mp3",
+          "correct": true,
+          "confidence": 0.9560376405715942
+        },
+        {
+          "start_time": 748.32,
+          "end_time": 751.32,
+          "gt": "simcity_audio_0010.mp3",
+          "pred": "simcity_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.9414603114128113
+        },
+        {
+          "start_time": 751.32,
+          "end_time": 756.352,
+          "gt": "simcity_audio_0004.mp3",
+          "pred": "simcity_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.6774023175239563
+        },
+        {
+          "start_time": 756.352,
+          "end_time": 1356.0,
+          "gt": "simcity_audio_0010.mp3",
+          "pred": "simcity_audio_0003.mp3",
+          "correct": false,
+          "confidence": 0.3165355622768402
+        },
+        {
+          "start_time": 1356.928,
+          "end_time": 1362.0,
+          "gt": "simcity_audio_0004.mp3",
+          "pred": "simcity_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.9314101338386536
+        },
+        {
+          "start_time": 1362.0,
+          "end_time": 1562.5,
+          "gt": "simcity_audio_0010.mp3",
+          "pred": "simcity_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.5455107688903809
+        },
+        {
+          "start_time": 1562.5,
+          "end_time": 1567.488,
+          "gt": "simcity_audio_0005.mp3",
+          "pred": "simcity_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6023163795471191
+        },
+        {
+          "start_time": 1567.488,
+          "end_time": 1674.624,
+          "gt": "simcity_audio_0010.mp3",
+          "pred": "simcity_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6785247921943665
+        },
+        {
+          "start_time": 1674.624,
+          "end_time": 1692.544,
+          "gt": "simcity_audio_0007.mp3",
+          "pred": "simcity_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.9354389309883118
+        },
+        {
+          "start_time": 1692.544,
+          "end_time": 1696.704,
+          "gt": "simcity_audio_0011.mp3",
+          "pred": "simcity_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.9040910005569458
+        },
+        {
+          "start_time": 1696.704,
+          "end_time": 1704.704,
+          "gt": "simcity_audio_0004.mp3",
+          "pred": "simcity_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.8843110203742981
+        },
+        {
+          "start_time": 1704.704,
+          "end_time": 1800.15,
+          "gt": "simcity_audio_0011.mp3",
+          "pred": "simcity_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.875934362411499
+        }
+      ]
+    },
+    "star-fox": {
+      "segment_accuracy": 0.8966,
+      "effective_limit_sec": 1787.9,
+      "segments": [
+        {
+          "start_time": 8.96,
+          "end_time": 39.75,
+          "gt": "star-fox_audio_0044.mp3",
+          "pred": "star-fox_audio_0001.mp3",
+          "correct": false,
+          "confidence": 0.8145254850387573
+        },
+        {
+          "start_time": 39.75,
+          "end_time": 84.5,
+          "gt": "star-fox_audio_0002.mp3",
+          "pred": "star-fox_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.8945980668067932
+        },
+        {
+          "start_time": 85.5,
+          "end_time": 115.616,
+          "gt": "star-fox_audio_0003.mp3",
+          "pred": "star-fox_audio_0003.mp3",
+          "correct": true,
+          "confidence": 0.6454744935035706
+        },
+        {
+          "start_time": 115.616,
+          "end_time": 131.616,
+          "gt": "star-fox_audio_0004.mp3",
+          "pred": "star-fox_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.8872185945510864
+        },
+        {
+          "start_time": 131.616,
+          "end_time": 137.25,
+          "gt": "star-fox_audio_0049.mp3",
+          "pred": "star-fox_audio_0049.mp3",
+          "correct": true,
+          "confidence": 0.5218141078948975
+        },
+        {
+          "start_time": 147.0,
+          "end_time": 166.88,
+          "gt": "star-fox_audio_0005.mp3",
+          "pred": "star-fox_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.6543689370155334
+        },
+        {
+          "start_time": 166.88,
+          "end_time": 332.88,
+          "gt": "star-fox_audio_0006.mp3",
+          "pred": "star-fox_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.28123733401298523
+        },
+        {
+          "start_time": 332.88,
+          "end_time": 366.75,
+          "gt": "star-fox_audio_0017.mp3",
+          "pred": "star-fox_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3780452013015747
+        },
+        {
+          "start_time": 375.88,
+          "end_time": 397.75,
+          "gt": "star-fox_audio_0034.mp3",
+          "pred": "star-fox_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.6158173680305481
+        },
+        {
+          "start_time": 397.75,
+          "end_time": 403.75,
+          "gt": "star-fox_audio_0004.mp3",
+          "pred": "star-fox_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.8117559552192688
+        },
+        {
+          "start_time": 403.75,
+          "end_time": 415.32,
+          "gt": "star-fox_audio_0048.mp3",
+          "pred": "star-fox_audio_0048.mp3",
+          "correct": true,
+          "confidence": 0.2511094808578491
+        },
+        {
+          "start_time": 415.32,
+          "end_time": 582.32,
+          "gt": "star-fox_audio_0011.mp3",
+          "pred": "star-fox_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.3173410892486572
+        },
+        {
+          "start_time": 583.32,
+          "end_time": 611.408,
+          "gt": "star-fox_audio_0022.mp3",
+          "pred": "star-fox_audio_0022.mp3",
+          "correct": true,
+          "confidence": 0.5029891729354858
+        },
+        {
+          "start_time": 617.408,
+          "end_time": 644.5,
+          "gt": "star-fox_audio_0033.mp3",
+          "pred": "star-fox_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.6702350378036499
+        },
+        {
+          "start_time": 655.408,
+          "end_time": 661.5,
+          "gt": "star-fox_audio_0004.mp3",
+          "pred": "star-fox_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.8698465824127197
+        },
+        {
+          "start_time": 673.4,
+          "end_time": 898.064,
+          "gt": "star-fox_audio_0012.mp3",
+          "pred": "star-fox_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.199718177318573
+        },
+        {
+          "start_time": 900.064,
+          "end_time": 971.832,
+          "gt": "star-fox_audio_0044.mp3",
+          "pred": "star-fox_audio_0001.mp3",
+          "correct": false,
+          "confidence": 0.42629364132881165
+        },
+        {
+          "start_time": 991.832,
+          "end_time": 1022.2,
+          "gt": "star-fox_audio_0033.mp3",
+          "pred": "star-fox_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.7483268976211548
+        },
+        {
+          "start_time": 1022.2,
+          "end_time": 1028.75,
+          "gt": "star-fox_audio_0004.mp3",
+          "pred": "star-fox_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.6890102028846741
+        },
+        {
+          "start_time": 1040.25,
+          "end_time": 1193.25,
+          "gt": "star-fox_audio_0007.mp3",
+          "pred": "star-fox_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.22150595486164093
+        },
+        {
+          "start_time": 1193.25,
+          "end_time": 1255.25,
+          "gt": "star-fox_audio_0018.mp3",
+          "pred": "star-fox_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.25372961163520813
+        },
+        {
+          "start_time": 1261.25,
+          "end_time": 1284.21,
+          "gt": "star-fox_audio_0034.mp3",
+          "pred": "star-fox_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.493002712726593
+        },
+        {
+          "start_time": 1284.21,
+          "end_time": 1290.91,
+          "gt": "star-fox_audio_0004.mp3",
+          "pred": "star-fox_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7509867548942566
+        },
+        {
+          "start_time": 1304.576,
+          "end_time": 1417.0,
+          "gt": "star-fox_audio_0011.mp3",
+          "pred": "star-fox_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.3738739490509033
+        },
+        {
+          "start_time": 1417.0,
+          "end_time": 1449.328,
+          "gt": "star-fox_audio_0027.mp3",
+          "pred": "star-fox_audio_0027.mp3",
+          "correct": true,
+          "confidence": 0.46498948335647583
+        },
+        {
+          "start_time": 1451.0,
+          "end_time": 1470.628,
+          "gt": "star-fox_audio_0033.mp3",
+          "pred": "star-fox_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.5918440222740173
+        },
+        {
+          "start_time": 1470.628,
+          "end_time": 1612.792,
+          "gt": "star-fox_audio_0016.mp3",
+          "pred": "star-fox_audio_0016.mp3",
+          "correct": true,
+          "confidence": 0.5547642707824707
+        },
+        {
+          "start_time": 1612.792,
+          "end_time": 1685.792,
+          "gt": "star-fox_audio_0027.mp3",
+          "pred": "star-fox_audio_0025.mp3",
+          "correct": false,
+          "confidence": 0.34766700863838196
+        },
+        {
+          "start_time": 1693.792,
+          "end_time": 1787.88,
+          "gt": "star-fox_audio_0044.mp3",
+          "pred": "star-fox_audio_0044.mp3",
+          "correct": true,
+          "confidence": 0.3862467408180237
+        }
+      ]
+    },
+    "street-fighter-ii": {
+      "segment_accuracy": 0.9756,
+      "effective_limit_sec": 973.7,
+      "segments": [
+        {
+          "start_time": 3.371,
+          "end_time": 7.46,
+          "gt": "street-fighter-ii_audio_0001.mp3",
+          "pred": "street-fighter-ii_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.9188246130943298
+        },
+        {
+          "start_time": 8.033,
+          "end_time": 22.594,
+          "gt": "street-fighter-ii_audio_0002.mp3",
+          "pred": "street-fighter-ii_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.8712888956069946
+        },
+        {
+          "start_time": 26.539,
+          "end_time": 31.739,
+          "gt": "street-fighter-ii_audio_0003.mp3",
+          "pred": "street-fighter-ii_audio_0022.mp3",
+          "correct": false,
+          "confidence": 0.3095380961894989
+        },
+        {
+          "start_time": 31.734,
+          "end_time": 35.362,
+          "gt": "street-fighter-ii_audio_0004.mp3",
+          "pred": "street-fighter-ii_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.9564912915229797
+        },
+        {
+          "start_time": 36.151,
+          "end_time": 64.627,
+          "gt": "street-fighter-ii_audio_0007.mp3",
+          "pred": "street-fighter-ii_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5665913820266724
+        },
+        {
+          "start_time": 66.707,
+          "end_time": 92.385,
+          "gt": "street-fighter-ii_audio_0007.mp3",
+          "pred": "street-fighter-ii_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.5773642063140869
+        },
+        {
+          "start_time": 93.605,
+          "end_time": 98.339,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8344429135322571
+        },
+        {
+          "start_time": 103.503,
+          "end_time": 122.798,
+          "gt": "street-fighter-ii_audio_0008.mp3",
+          "pred": "street-fighter-ii_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.5204950571060181
+        },
+        {
+          "start_time": 124.734,
+          "end_time": 145.248,
+          "gt": "street-fighter-ii_audio_0008.mp3",
+          "pred": "street-fighter-ii_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.5031429529190063
+        },
+        {
+          "start_time": 146.97,
+          "end_time": 151.776,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8307605981826782
+        },
+        {
+          "start_time": 156.868,
+          "end_time": 178.171,
+          "gt": "street-fighter-ii_audio_0006.mp3",
+          "pred": "street-fighter-ii_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.6245895028114319
+        },
+        {
+          "start_time": 179.678,
+          "end_time": 200.766,
+          "gt": "street-fighter-ii_audio_0006.mp3",
+          "pred": "street-fighter-ii_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.632040798664093
+        },
+        {
+          "start_time": 202.487,
+          "end_time": 207.078,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8404728770256042
+        },
+        {
+          "start_time": 212.744,
+          "end_time": 235.266,
+          "gt": "street-fighter-ii_audio_0009.mp3",
+          "pred": "street-fighter-ii_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5588992238044739
+        },
+        {
+          "start_time": 236.916,
+          "end_time": 263.025,
+          "gt": "street-fighter-ii_audio_0009.mp3",
+          "pred": "street-fighter-ii_audio_0009.mp3",
+          "correct": true,
+          "confidence": 0.5202198028564453
+        },
+        {
+          "start_time": 264.244,
+          "end_time": 268.763,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8421950340270996
+        },
+        {
+          "start_time": 299.319,
+          "end_time": 318.614,
+          "gt": "street-fighter-ii_audio_0005.mp3",
+          "pred": "street-fighter-ii_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.48145654797554016
+        },
+        {
+          "start_time": 320.622,
+          "end_time": 343.503,
+          "gt": "street-fighter-ii_audio_0005.mp3",
+          "pred": "street-fighter-ii_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.5825626850128174
+        },
+        {
+          "start_time": 345.225,
+          "end_time": 349.887,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8544988632202148
+        },
+        {
+          "start_time": 355.267,
+          "end_time": 378.148,
+          "gt": "street-fighter-ii_audio_0011.mp3",
+          "pred": "street-fighter-ii_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.5250118970870972
+        },
+        {
+          "start_time": 380.658,
+          "end_time": 405.476,
+          "gt": "street-fighter-ii_audio_0011.mp3",
+          "pred": "street-fighter-ii_audio_0011.mp3",
+          "correct": true,
+          "confidence": 0.5496503710746765
+        },
+        {
+          "start_time": 407.198,
+          "end_time": 411.645,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.889382004737854
+        },
+        {
+          "start_time": 417.383,
+          "end_time": 445.357,
+          "gt": "street-fighter-ii_audio_0010.mp3",
+          "pred": "street-fighter-ii_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.5840741395950317
+        },
+        {
+          "start_time": 447.508,
+          "end_time": 469.098,
+          "gt": "street-fighter-ii_audio_0010.mp3",
+          "pred": "street-fighter-ii_audio_0010.mp3",
+          "correct": true,
+          "confidence": 0.6278785467147827
+        },
+        {
+          "start_time": 471.25,
+          "end_time": 475.841,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8196146488189697
+        },
+        {
+          "start_time": 481.292,
+          "end_time": 502.81,
+          "gt": "street-fighter-ii_audio_0012.mp3",
+          "pred": "street-fighter-ii_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.5768532752990723
+        },
+        {
+          "start_time": 504.89,
+          "end_time": 527.27,
+          "gt": "street-fighter-ii_audio_0012.mp3",
+          "pred": "street-fighter-ii_audio_0012.mp3",
+          "correct": true,
+          "confidence": 0.5748395919799805
+        },
+        {
+          "start_time": 529.708,
+          "end_time": 534.254,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.9183611869812012
+        },
+        {
+          "start_time": 568.154,
+          "end_time": 595.411,
+          "gt": "street-fighter-ii_audio_0019.mp3",
+          "pred": "street-fighter-ii_audio_0019.mp3",
+          "correct": true,
+          "confidence": 0.4286435544490814
+        },
+        {
+          "start_time": 597.563,
+          "end_time": 622.237,
+          "gt": "street-fighter-ii_audio_0019.mp3",
+          "pred": "street-fighter-ii_audio_0019.mp3",
+          "correct": true,
+          "confidence": 0.5335359573364258
+        },
+        {
+          "start_time": 624.173,
+          "end_time": 628.836,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.840265691280365
+        },
+        {
+          "start_time": 634.215,
+          "end_time": 661.615,
+          "gt": "street-fighter-ii_audio_0020.mp3",
+          "pred": "street-fighter-ii_audio_0020.mp3",
+          "correct": true,
+          "confidence": 0.6108006834983826
+        },
+        {
+          "start_time": 663.122,
+          "end_time": 688.083,
+          "gt": "street-fighter-ii_audio_0020.mp3",
+          "pred": "street-fighter-ii_audio_0020.mp3",
+          "correct": true,
+          "confidence": 0.610249936580658
+        },
+        {
+          "start_time": 689.804,
+          "end_time": 694.467,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8222053050994873
+        },
+        {
+          "start_time": 699.703,
+          "end_time": 721.866,
+          "gt": "street-fighter-ii_audio_0021.mp3",
+          "pred": "street-fighter-ii_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.5735254287719727
+        },
+        {
+          "start_time": 724.09,
+          "end_time": 742.954,
+          "gt": "street-fighter-ii_audio_0021.mp3",
+          "pred": "street-fighter-ii_audio_0021.mp3",
+          "correct": true,
+          "confidence": 0.5372275710105896
+        },
+        {
+          "start_time": 744.891,
+          "end_time": 749.768,
+          "gt": "street-fighter-ii_audio_0013.mp3",
+          "pred": "street-fighter-ii_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.8526356220245361
+        },
+        {
+          "start_time": 754.646,
+          "end_time": 777.527,
+          "gt": "street-fighter-ii_audio_0022.mp3",
+          "pred": "street-fighter-ii_audio_0022.mp3",
+          "correct": true,
+          "confidence": 0.6043959259986877
+        },
+        {
+          "start_time": 779.32,
+          "end_time": 804.927,
+          "gt": "street-fighter-ii_audio_0022.mp3",
+          "pred": "street-fighter-ii_audio_0022.mp3",
+          "correct": true,
+          "confidence": 0.6426498293876648
+        },
+        {
+          "start_time": 806.577,
+          "end_time": 838.926,
+          "gt": "street-fighter-ii_audio_0023.mp3",
+          "pred": "street-fighter-ii_audio_0023.mp3",
+          "correct": true,
+          "confidence": 0.9382731318473816
+        },
+        {
+          "start_time": 839.069,
+          "end_time": 973.659,
+          "gt": "street-fighter-ii_audio_0033.mp3",
+          "pred": "street-fighter-ii_audio_0033.mp3",
+          "correct": true,
+          "confidence": 0.9028611183166504
+        }
+      ]
+    },
+    "super-mario-kart": {
+      "segment_accuracy": 0.9079,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 2.75,
+          "end_time": 6.573,
+          "gt": "02 Main Theme.mp3",
+          "pred": "02 Main Theme.mp3",
+          "correct": true,
+          "confidence": 0.7267594337463379
+        },
+        {
+          "start_time": 6.573,
+          "end_time": 12.0,
+          "gt": "03 Choose Your Driver.mp3",
+          "pred": "03 Choose Your Driver.mp3",
+          "correct": true,
+          "confidence": 0.7061931490898132
+        },
+        {
+          "start_time": 12.5,
+          "end_time": 15.528,
+          "gt": "04 Race Fanfare.mp3",
+          "pred": "04 Race Fanfare.mp3",
+          "correct": true,
+          "confidence": 0.6706660389900208
+        },
+        {
+          "start_time": 22.528,
+          "end_time": 89.24,
+          "gt": "07 Mario Circuit.mp3",
+          "pred": "07 Mario Circuit.mp3",
+          "correct": true,
+          "confidence": 0.4769914150238037
+        },
+        {
+          "start_time": 89.24,
+          "end_time": 94.728,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.9007708430290222
+        },
+        {
+          "start_time": 94.728,
+          "end_time": 112.728,
+          "gt": "28 Mario's Ranks.mp3",
+          "pred": "28 Mario's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7717868089675903
+        },
+        {
+          "start_time": 121.728,
+          "end_time": 191.896,
+          "gt": "09 Donut Plains.mp3",
+          "pred": "09 Donut Plains.mp3",
+          "correct": true,
+          "confidence": 0.31669852137565613
+        },
+        {
+          "start_time": 187.896,
+          "end_time": 191.488,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "91 Item Box.mp3",
+          "correct": false,
+          "confidence": 0.2656080424785614
+        },
+        {
+          "start_time": 191.488,
+          "end_time": 205.488,
+          "gt": "10 Donut Plains (Final Lap).mp3",
+          "pred": "10 Donut Plains (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.4578331708908081
+        },
+        {
+          "start_time": 205.488,
+          "end_time": 211.984,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.2949748933315277
+        },
+        {
+          "start_time": 211.984,
+          "end_time": 229.984,
+          "gt": "28 Mario's Ranks.mp3",
+          "pred": "28 Mario's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7724197506904602
+        },
+        {
+          "start_time": 239.984,
+          "end_time": 296.5,
+          "gt": "11 Ghost Valley.mp3",
+          "pred": "11 Ghost Valley.mp3",
+          "correct": true,
+          "confidence": 0.4933249056339264
+        },
+        {
+          "start_time": 296.5,
+          "end_time": 299.2,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.3061695694923401
+        },
+        {
+          "start_time": 299.2,
+          "end_time": 309.2,
+          "gt": "12 Ghost Valley (Final Lap).mp3",
+          "pred": "12 Ghost Valley (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.401838093996048
+        },
+        {
+          "start_time": 309.2,
+          "end_time": 314.2,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.2593710422515869
+        },
+        {
+          "start_time": 314.2,
+          "end_time": 333.392,
+          "gt": "28 Mario's Ranks.mp3",
+          "pred": "28 Mario's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7117164731025696
+        },
+        {
+          "start_time": 342.392,
+          "end_time": 420.064,
+          "gt": "13 Bowser's Castle.mp3",
+          "pred": "13 Bowser's Castle.mp3",
+          "correct": true,
+          "confidence": 0.1556086391210556
+        },
+        {
+          "start_time": 420.064,
+          "end_time": 423.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "18 Koopa Beach (Final Lap).mp3",
+          "correct": false,
+          "confidence": 0.23439444601535797
+        },
+        {
+          "start_time": 420.064,
+          "end_time": 441.76,
+          "gt": "14 Bowser's Castle (Final Lap).mp3",
+          "pred": "14 Bowser's Castle (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.2048487365245819
+        },
+        {
+          "start_time": 441.76,
+          "end_time": 446.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.5596175789833069
+        },
+        {
+          "start_time": 446.168,
+          "end_time": 465.168,
+          "gt": "28 Mario's Ranks.mp3",
+          "pred": "28 Mario's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7487081289291382
+        },
+        {
+          "start_time": 475.168,
+          "end_time": 543.168,
+          "gt": "07 Mario Circuit.mp3",
+          "pred": "07 Mario Circuit.mp3",
+          "correct": true,
+          "confidence": 0.48966455459594727
+        },
+        {
+          "start_time": 543.168,
+          "end_time": 545.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "07 Mario Circuit.mp3",
+          "correct": false,
+          "confidence": 0.3622089624404907
+        },
+        {
+          "start_time": 545.76,
+          "end_time": 561.76,
+          "gt": "08 Mario Circuit (Final Lap).mp3",
+          "pred": "08 Mario Circuit (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.4473601281642914
+        },
+        {
+          "start_time": 562.76,
+          "end_time": 567.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.9195879697799683
+        },
+        {
+          "start_time": 567.168,
+          "end_time": 585.168,
+          "gt": "28 Mario's Ranks.mp3",
+          "pred": "28 Mario's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.796406090259552
+        },
+        {
+          "start_time": 585.168,
+          "end_time": 611.224,
+          "gt": "36 Tournament Win.mp3",
+          "pred": "36 Tournament Win.mp3",
+          "correct": true,
+          "confidence": 0.26116400957107544
+        },
+        {
+          "start_time": 611.224,
+          "end_time": 616.224,
+          "gt": "03 Choose Your Driver.mp3",
+          "pred": "03 Choose Your Driver.mp3",
+          "correct": true,
+          "confidence": 0.7687738537788391
+        },
+        {
+          "start_time": 626.224,
+          "end_time": 682.824,
+          "gt": "15 Choco Island.mp3",
+          "pred": "15 Choco Island.mp3",
+          "correct": true,
+          "confidence": 0.20215119421482086
+        },
+        {
+          "start_time": 682.824,
+          "end_time": 685.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.42131003737449646
+        },
+        {
+          "start_time": 682.824,
+          "end_time": 694.76,
+          "gt": "16 Choco Island (Final Lap).mp3",
+          "pred": "16 Choco Island (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.31943705677986145
+        },
+        {
+          "start_time": 694.76,
+          "end_time": 701.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.23754853010177612
+        },
+        {
+          "start_time": 701.168,
+          "end_time": 719.056,
+          "gt": "31 Toad's Ranks.mp3",
+          "pred": "31 Toad's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7803114652633667
+        },
+        {
+          "start_time": 729.224,
+          "end_time": 781.824,
+          "gt": "11 Ghost Valley.mp3",
+          "pred": "11 Ghost Valley.mp3",
+          "correct": true,
+          "confidence": 0.45050162076950073
+        },
+        {
+          "start_time": 781.824,
+          "end_time": 783.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.5663267374038696
+        },
+        {
+          "start_time": 783.76,
+          "end_time": 794.76,
+          "gt": "12 Ghost Valley (Final Lap).mp3",
+          "pred": "12 Ghost Valley (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.32885104417800903
+        },
+        {
+          "start_time": 795.76,
+          "end_time": 800.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.9056793451309204
+        },
+        {
+          "start_time": 800.168,
+          "end_time": 818.056,
+          "gt": "31 Toad's Ranks.mp3",
+          "pred": "31 Toad's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7182379364967346
+        },
+        {
+          "start_time": 828.224,
+          "end_time": 906.1,
+          "gt": "09 Donut Plains.mp3",
+          "pred": "09 Donut Plains.mp3",
+          "correct": true,
+          "confidence": 0.4843854606151581
+        },
+        {
+          "start_time": 906.1,
+          "end_time": 908.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.42970216274261475
+        },
+        {
+          "start_time": 908.76,
+          "end_time": 926.76,
+          "gt": "10 Donut Plains (Final Lap).mp3",
+          "pred": "10 Donut Plains (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.4729275405406952
+        },
+        {
+          "start_time": 927.76,
+          "end_time": 932.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.8942062258720398
+        },
+        {
+          "start_time": 932.168,
+          "end_time": 951.056,
+          "gt": "31 Toad's Ranks.mp3",
+          "pred": "31 Toad's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8524349331855774
+        },
+        {
+          "start_time": 960.224,
+          "end_time": 1057.1,
+          "gt": "13 Bowser's Castle.mp3",
+          "pred": "13 Bowser's Castle.mp3",
+          "correct": true,
+          "confidence": 0.23028971254825592
+        },
+        {
+          "start_time": 1057.1,
+          "end_time": 1060.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "16 Choco Island (Final Lap).mp3",
+          "correct": false,
+          "confidence": 0.21363715827465057
+        },
+        {
+          "start_time": 1060.76,
+          "end_time": 1082.76,
+          "gt": "14 Bowser's Castle (Final Lap).mp3",
+          "pred": "14 Bowser's Castle (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.35710063576698303
+        },
+        {
+          "start_time": 1083.76,
+          "end_time": 1088.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.862648069858551
+        },
+        {
+          "start_time": 1088.168,
+          "end_time": 1106.056,
+          "gt": "31 Toad's Ranks.mp3",
+          "pred": "31 Toad's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8170854449272156
+        },
+        {
+          "start_time": 1115.224,
+          "end_time": 1194.1,
+          "gt": "07 Mario Circuit.mp3",
+          "pred": "08 Mario Circuit (Final Lap).mp3",
+          "correct": false,
+          "confidence": 0.2641286849975586
+        },
+        {
+          "start_time": 1194.1,
+          "end_time": 1197.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.30883535742759705
+        },
+        {
+          "start_time": 1197.76,
+          "end_time": 1214.434,
+          "gt": "08 Mario Circuit (Final Lap).mp3",
+          "pred": "08 Mario Circuit (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.5494766235351562
+        },
+        {
+          "start_time": 1215.434,
+          "end_time": 1220.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.8610353469848633
+        },
+        {
+          "start_time": 1220.168,
+          "end_time": 1238.056,
+          "gt": "31 Toad's Ranks.mp3",
+          "pred": "31 Toad's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.7628504037857056
+        },
+        {
+          "start_time": 1238.056,
+          "end_time": 1261.536,
+          "gt": "36 Tournament Win.mp3",
+          "pred": "36 Tournament Win.mp3",
+          "correct": true,
+          "confidence": 0.3262907564640045
+        },
+        {
+          "start_time": 1261.536,
+          "end_time": 1269.75,
+          "gt": "03 Choose Your Driver.mp3",
+          "pred": "03 Choose Your Driver.mp3",
+          "correct": true,
+          "confidence": 0.6544676423072815
+        },
+        {
+          "start_time": 1279.224,
+          "end_time": 1336.1,
+          "gt": "17 Koopa Beach.mp3",
+          "pred": "17 Koopa Beach.mp3",
+          "correct": true,
+          "confidence": 0.2719864249229431
+        },
+        {
+          "start_time": 1336.1,
+          "end_time": 1338.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.4980800151824951
+        },
+        {
+          "start_time": 1338.76,
+          "end_time": 1350.434,
+          "gt": "18 Koopa Beach (Final Lap).mp3",
+          "pred": "18 Koopa Beach (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.6616703271865845
+        },
+        {
+          "start_time": 1351.434,
+          "end_time": 1356.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.6932060122489929
+        },
+        {
+          "start_time": 1356.168,
+          "end_time": 1374.056,
+          "gt": "32 Yoshi's Ranks.mp3",
+          "pred": "32 Yoshi's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8656501770019531
+        },
+        {
+          "start_time": 1382.224,
+          "end_time": 1450.1,
+          "gt": "15 Choco Island.mp3",
+          "pred": "15 Choco Island.mp3",
+          "correct": true,
+          "confidence": 0.15861621499061584
+        },
+        {
+          "start_time": 1450.1,
+          "end_time": 1452.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.3394163250923157
+        },
+        {
+          "start_time": 1452.76,
+          "end_time": 1466.434,
+          "gt": "16 Choco Island (Final Lap).mp3",
+          "pred": "16 Choco Island (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.506285548210144
+        },
+        {
+          "start_time": 1467.434,
+          "end_time": 1472.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.7161753177642822
+        },
+        {
+          "start_time": 1472.168,
+          "end_time": 1490.056,
+          "gt": "32 Yoshi's Ranks.mp3",
+          "pred": "32 Yoshi's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8835246562957764
+        },
+        {
+          "start_time": 1499.224,
+          "end_time": 1554.1,
+          "gt": "19 Vanilla Lake.mp3",
+          "pred": "20 Vanilla Lake (Final Lap).mp3",
+          "correct": false,
+          "confidence": 0.280916303396225
+        },
+        {
+          "start_time": 1554.1,
+          "end_time": 1556.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.6003074049949646
+        },
+        {
+          "start_time": 1556.76,
+          "end_time": 1567.434,
+          "gt": "20 Vanilla Lake (Final Lap).mp3",
+          "pred": "20 Vanilla Lake (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.5389719009399414
+        },
+        {
+          "start_time": 1568.434,
+          "end_time": 1572.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.9068853259086609
+        },
+        {
+          "start_time": 1572.168,
+          "end_time": 1590.056,
+          "gt": "32 Yoshi's Ranks.mp3",
+          "pred": "32 Yoshi's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8497909903526306
+        },
+        {
+          "start_time": 1599.224,
+          "end_time": 1686.1,
+          "gt": "13 Bowser's Castle.mp3",
+          "pred": "91 Item Box.mp3",
+          "correct": false,
+          "confidence": 0.1067904382944107
+        },
+        {
+          "start_time": 1686.1,
+          "end_time": 1689.76,
+          "gt": "23 Final Lap Notice.mp3",
+          "pred": "23 Final Lap Notice.mp3",
+          "correct": true,
+          "confidence": 0.2714695930480957
+        },
+        {
+          "start_time": 1689.76,
+          "end_time": 1709.3,
+          "gt": "14 Bowser's Castle (Final Lap).mp3",
+          "pred": "14 Bowser's Castle (Final Lap).mp3",
+          "correct": true,
+          "confidence": 0.49671950936317444
+        },
+        {
+          "start_time": 1710.3,
+          "end_time": 1715.168,
+          "gt": "25 New Record.mp3",
+          "pred": "25 New Record.mp3",
+          "correct": true,
+          "confidence": 0.8507435917854309
+        },
+        {
+          "start_time": 1715.168,
+          "end_time": 1732.056,
+          "gt": "32 Yoshi's Ranks.mp3",
+          "pred": "32 Yoshi's Ranks.mp3",
+          "correct": true,
+          "confidence": 0.8605674505233765
+        },
+        {
+          "start_time": 1741.76,
+          "end_time": 1800.15,
+          "gt": "07 Mario Circuit.mp3",
+          "pred": "07 Mario Circuit.mp3",
+          "correct": true,
+          "confidence": 0.6491777300834656
+        }
+      ]
+    },
+    "super-mario-world": {
+      "segment_accuracy": 0.7041,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 2.776,
+          "end_time": 35.2,
+          "gt": "02 Title.mp3",
+          "pred": "02 Title.mp3",
+          "correct": true,
+          "confidence": 0.746303141117096
+        },
+        {
+          "start_time": 35.2,
+          "end_time": 43.008,
+          "gt": "23 World Clear.mp3",
+          "pred": "23 World Clear.mp3",
+          "correct": true,
+          "confidence": 0.9817375540733337
+        },
+        {
+          "start_time": 55.168,
+          "end_time": 82.0,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.3840635418891907
+        },
+        {
+          "start_time": 82.0,
+          "end_time": 93.5,
+          "gt": "13a Underground.mp3",
+          "pred": "25 Fade Out!.mp3",
+          "correct": false,
+          "confidence": 0.1823931336402893
+        },
+        {
+          "start_time": 93.5,
+          "end_time": 122.0,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.5528616309165955
+        },
+        {
+          "start_time": 122.0,
+          "end_time": 132.36,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.7119724154472351
+        },
+        {
+          "start_time": 132.36,
+          "end_time": 143.36,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "03 Yoshi's Island.mp3",
+          "correct": true,
+          "confidence": 0.5725191831588745
+        },
+        {
+          "start_time": 143.36,
+          "end_time": 169.36,
+          "gt": "19a Bonus Game.mp3",
+          "pred": "19a Bonus Game.mp3",
+          "correct": true,
+          "confidence": 0.2856239378452301
+        },
+        {
+          "start_time": 169.36,
+          "end_time": 177.36,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.9150676131248474
+        },
+        {
+          "start_time": 177.36,
+          "end_time": 196.813,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.3038051724433899
+        },
+        {
+          "start_time": 196.813,
+          "end_time": 257.591,
+          "gt": "11a Overworld.mp3",
+          "pred": "11b Overworld (Yoshi).mp3",
+          "correct": false,
+          "confidence": 0.5504993200302124
+        },
+        {
+          "start_time": 257.591,
+          "end_time": 274.0,
+          "gt": "13b Underground (Yoshi).mp3",
+          "pred": "13b Underground (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.25562137365341187
+        },
+        {
+          "start_time": 274.0,
+          "end_time": 282.591,
+          "gt": "11a Overworld.mp3",
+          "pred": "17a P-Switch.mp3",
+          "correct": false,
+          "confidence": 0.38972705602645874
+        },
+        {
+          "start_time": 282.591,
+          "end_time": 291.0,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.7651200890541077
+        },
+        {
+          "start_time": 291.0,
+          "end_time": 296.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "03 Yoshi's Island.mp3",
+          "correct": true,
+          "confidence": 0.5375770330429077
+        },
+        {
+          "start_time": 296.0,
+          "end_time": 330.591,
+          "gt": "12a Athletic.mp3",
+          "pred": "12b Athletic (Yoshi).mp3",
+          "correct": false,
+          "confidence": 0.4919990003108978
+        },
+        {
+          "start_time": 330.591,
+          "end_time": 338.0,
+          "gt": "17b P-Switch (Cave).mp3",
+          "pred": "17b P-Switch (Cave).mp3",
+          "correct": true,
+          "confidence": 0.6323754787445068
+        },
+        {
+          "start_time": 338.0,
+          "end_time": 370.591,
+          "gt": "12a Athletic.mp3",
+          "pred": "12b Athletic (Yoshi).mp3",
+          "correct": false,
+          "confidence": 0.6444329619407654
+        },
+        {
+          "start_time": 370.591,
+          "end_time": 379.0,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.4742960035800934
+        },
+        {
+          "start_time": 379.0,
+          "end_time": 385.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "03 Yoshi's Island.mp3",
+          "correct": true,
+          "confidence": 0.6640906929969788
+        },
+        {
+          "start_time": 385.0,
+          "end_time": 400.28,
+          "gt": "12b Athletic (Yoshi).mp3",
+          "pred": "12b Athletic (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.5720497369766235
+        },
+        {
+          "start_time": 400.28,
+          "end_time": 426.112,
+          "gt": "11b Overworld (Yoshi).mp3",
+          "pred": "11b Overworld (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.5925097465515137
+        },
+        {
+          "start_time": 426.112,
+          "end_time": 436.28,
+          "gt": "12b Athletic (Yoshi).mp3",
+          "pred": "12b Athletic (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.5865495800971985
+        },
+        {
+          "start_time": 436.28,
+          "end_time": 450.28,
+          "gt": "18a Invincible.mp3",
+          "pred": "18a Invincible.mp3",
+          "correct": true,
+          "confidence": 0.5352669954299927
+        },
+        {
+          "start_time": 450.28,
+          "end_time": 454.28,
+          "gt": "12b Athletic (Yoshi).mp3",
+          "pred": "12b Athletic (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.6746556162834167
+        },
+        {
+          "start_time": 454.28,
+          "end_time": 463.0,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.5586514472961426
+        },
+        {
+          "start_time": 463.0,
+          "end_time": 468.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "03 Yoshi's Island.mp3",
+          "correct": true,
+          "confidence": 0.5766016244888306
+        },
+        {
+          "start_time": 468.0,
+          "end_time": 489.216,
+          "gt": "16a Fortress.mp3",
+          "pred": "16a Fortress.mp3",
+          "correct": true,
+          "confidence": 0.6778646111488342
+        },
+        {
+          "start_time": 489.216,
+          "end_time": 502.28,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17d P-Switch (Cave Hurry).mp3",
+          "correct": false,
+          "confidence": 0.5794292688369751
+        },
+        {
+          "start_time": 502.28,
+          "end_time": 537.216,
+          "gt": "16a Fortress.mp3",
+          "pred": "16a Fortress.mp3",
+          "correct": true,
+          "confidence": 0.5872834920883179
+        },
+        {
+          "start_time": 537.216,
+          "end_time": 547.024,
+          "gt": "21a Boss Battle.mp3",
+          "pred": "21a Boss Battle.mp3",
+          "correct": true,
+          "confidence": 0.5442698001861572
+        },
+        {
+          "start_time": 547.024,
+          "end_time": 559.016,
+          "gt": "27 Fortress Clear.mp3",
+          "pred": "27 Fortress Clear.mp3",
+          "correct": true,
+          "confidence": 0.7707542777061462
+        },
+        {
+          "start_time": 559.744,
+          "end_time": 563.696,
+          "gt": "22 Egg is Rescued.mp3",
+          "pred": "22 Egg is Rescued.mp3",
+          "correct": true,
+          "confidence": 0.9243800044059753
+        },
+        {
+          "start_time": 565.75,
+          "end_time": 578.5,
+          "gt": "23 World Clear.mp3",
+          "pred": "23 World Clear.mp3",
+          "correct": true,
+          "confidence": 0.9560721516609192
+        },
+        {
+          "start_time": 585.0,
+          "end_time": 589.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.7079970240592957
+        },
+        {
+          "start_time": 589.0,
+          "end_time": 659.112,
+          "gt": "11b Overworld (Yoshi).mp3",
+          "pred": "11b Overworld (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.3922160267829895
+        },
+        {
+          "start_time": 659.112,
+          "end_time": 669.0,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6701010465621948
+        },
+        {
+          "start_time": 669.0,
+          "end_time": 675.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6392561197280884
+        },
+        {
+          "start_time": 669.0,
+          "end_time": 675.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6392561197280884
+        },
+        {
+          "start_time": 675.0,
+          "end_time": 775.25,
+          "gt": "13b Underground (Yoshi).mp3",
+          "pred": "13b Underground (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.45984697341918945
+        },
+        {
+          "start_time": 775.0,
+          "end_time": 779.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.4915021061897278
+        },
+        {
+          "start_time": 779.0,
+          "end_time": 790.28,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17d P-Switch (Cave Hurry).mp3",
+          "correct": false,
+          "confidence": 0.2600048780441284
+        },
+        {
+          "start_time": 790.28,
+          "end_time": 797.25,
+          "gt": "19a Bonus Game.mp3",
+          "pred": "19a Bonus Game.mp3",
+          "correct": true,
+          "confidence": 0.6773328185081482
+        },
+        {
+          "start_time": 797.25,
+          "end_time": 805.9,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.8188049793243408
+        },
+        {
+          "start_time": 810.9,
+          "end_time": 817.0,
+          "gt": "04 Wandering the Plains.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "confidence": 0.495707243680954
+        },
+        {
+          "start_time": 815.744,
+          "end_time": 898.56,
+          "gt": "13a Underground.mp3",
+          "pred": "25 Fade Out!.mp3",
+          "correct": false,
+          "confidence": 0.17492513358592987
+        },
+        {
+          "start_time": 898.56,
+          "end_time": 907.75,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.5230947732925415
+        },
+        {
+          "start_time": 907.75,
+          "end_time": 926.25,
+          "gt": "19a Bonus Game.mp3",
+          "pred": "19a Bonus Game.mp3",
+          "correct": true,
+          "confidence": 0.5337828397750854
+        },
+        {
+          "start_time": 926.25,
+          "end_time": 930.75,
+          "gt": "20 Bonus Game Clear.mp3",
+          "pred": "20 Bonus Game Clear.mp3",
+          "correct": true,
+          "confidence": 0.6156174540519714
+        },
+        {
+          "start_time": 930.75,
+          "end_time": 940.0,
+          "gt": "04 Wandering the Plains.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "confidence": 0.6047642827033997
+        },
+        {
+          "start_time": 940.0,
+          "end_time": 981.75,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.36963099241256714
+        },
+        {
+          "start_time": 981.75,
+          "end_time": 986.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6721299886703491
+        },
+        {
+          "start_time": 986.0,
+          "end_time": 1053.336,
+          "gt": "14a Swimming.mp3",
+          "pred": "14a Swimming.mp3",
+          "correct": true,
+          "confidence": 0.47211718559265137
+        },
+        {
+          "start_time": 1053.056,
+          "end_time": 1061.504,
+          "gt": "17b P-Switch (Cave).mp3",
+          "pred": "17a P-Switch.mp3",
+          "correct": false,
+          "confidence": 0.5787883996963501
+        },
+        {
+          "start_time": 1061.504,
+          "end_time": 1069.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.40490224957466125
+        },
+        {
+          "start_time": 1069.0,
+          "end_time": 1090.808,
+          "gt": "14a Swimming.mp3",
+          "pred": "14a Swimming.mp3",
+          "correct": true,
+          "confidence": 0.3884790539741516
+        },
+        {
+          "start_time": 1090.808,
+          "end_time": 1110.56,
+          "gt": "13a Underground.mp3",
+          "pred": "13a Underground.mp3",
+          "correct": true,
+          "confidence": 0.4917437434196472
+        },
+        {
+          "start_time": 1110.56,
+          "end_time": 1157.888,
+          "gt": "14a Swimming.mp3",
+          "pred": "14a Swimming.mp3",
+          "correct": true,
+          "confidence": 0.6789747476577759
+        },
+        {
+          "start_time": 1157.888,
+          "end_time": 1167.75,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6786559820175171
+        },
+        {
+          "start_time": 1167.75,
+          "end_time": 1175.0,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6640992760658264
+        },
+        {
+          "start_time": 1175.0,
+          "end_time": 1194.25,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.5291994214057922
+        },
+        {
+          "start_time": 1194.25,
+          "end_time": 1204.504,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17a P-Switch.mp3",
+          "correct": true,
+          "confidence": 0.5233246684074402
+        },
+        {
+          "start_time": 1204.504,
+          "end_time": 1222.25,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.5863888263702393
+        },
+        {
+          "start_time": 1222.25,
+          "end_time": 1230.504,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17b P-Switch (Cave).mp3",
+          "correct": false,
+          "confidence": 0.6042999029159546
+        },
+        {
+          "start_time": 1230.504,
+          "end_time": 1250.25,
+          "gt": "21a Boss Battle.mp3",
+          "pred": "21a Boss Battle.mp3",
+          "correct": true,
+          "confidence": 0.7236857414245605
+        },
+        {
+          "start_time": 1250.25,
+          "end_time": 1260.25,
+          "gt": "27 Fortress Clear.mp3",
+          "pred": "21a Boss Battle.mp3",
+          "correct": false,
+          "confidence": 0.23257669806480408
+        },
+        {
+          "start_time": 1265.25,
+          "end_time": 1271.25,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6578484773635864
+        },
+        {
+          "start_time": 1271.25,
+          "end_time": 1318.888,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.6089673638343811
+        },
+        {
+          "start_time": 1318.888,
+          "end_time": 1323.504,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17b P-Switch (Cave).mp3",
+          "correct": false,
+          "confidence": 0.6451247930526733
+        },
+        {
+          "start_time": 1323.504,
+          "end_time": 1334.5,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6612432599067688
+        },
+        {
+          "start_time": 1334.5,
+          "end_time": 1340.25,
+          "gt": "04 Wandering the Plains.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "confidence": 0.4395255446434021
+        },
+        {
+          "start_time": 1345.5,
+          "end_time": 1365.25,
+          "gt": "13a Underground.mp3",
+          "pred": "25 Fade Out!.mp3",
+          "correct": false,
+          "confidence": 0.22229985892772675
+        },
+        {
+          "start_time": 1365.25,
+          "end_time": 1380.25,
+          "gt": "18b Invincible (Cave).mp3",
+          "pred": "18b Invincible (Cave).mp3",
+          "correct": true,
+          "confidence": 0.592538058757782
+        },
+        {
+          "start_time": 1380.25,
+          "end_time": 1402.25,
+          "gt": "13a Underground.mp3",
+          "pred": "13a Underground.mp3",
+          "correct": true,
+          "confidence": 0.2057460993528366
+        },
+        {
+          "start_time": 1402.25,
+          "end_time": 1412.25,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6547002196311951
+        },
+        {
+          "start_time": 1412.25,
+          "end_time": 1423.808,
+          "gt": "08 Valley of Bowser.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.4071860611438751
+        },
+        {
+          "start_time": 1423.808,
+          "end_time": 1452.808,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.6969850063323975
+        },
+        {
+          "start_time": 1452.808,
+          "end_time": 1456.808,
+          "gt": "17a P-Switch.mp3",
+          "pred": "17b P-Switch (Cave).mp3",
+          "correct": false,
+          "confidence": 0.5677734017372131
+        },
+        {
+          "start_time": 1456.808,
+          "end_time": 1466.808,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.686229944229126
+        },
+        {
+          "start_time": 1466.808,
+          "end_time": 1476.808,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6391364932060242
+        },
+        {
+          "start_time": 1476.808,
+          "end_time": 1484.808,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.4760535955429077
+        },
+        {
+          "start_time": 1484.808,
+          "end_time": 1569.912,
+          "gt": "12a Athletic.mp3",
+          "pred": "12a Athletic.mp3",
+          "correct": true,
+          "confidence": 0.6483325958251953
+        },
+        {
+          "start_time": 1569.912,
+          "end_time": 1580.25,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6775346398353577
+        },
+        {
+          "start_time": 1580.25,
+          "end_time": 1588.536,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6360899806022644
+        },
+        {
+          "start_time": 1588.536,
+          "end_time": 1624.808,
+          "gt": "15a Haunted House.mp3",
+          "pred": "15a Haunted House.mp3",
+          "correct": true,
+          "confidence": 0.6616132855415344
+        },
+        {
+          "start_time": 1624.808,
+          "end_time": 1634.808,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.6435253024101257
+        },
+        {
+          "start_time": 1634.808,
+          "end_time": 1641.536,
+          "gt": "04 Wandering the Plains.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "confidence": 0.5863657593727112
+        },
+        {
+          "start_time": 1641.536,
+          "end_time": 1660.536,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.3719712793827057
+        },
+        {
+          "start_time": 1660.536,
+          "end_time": 1662.75,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.5723546147346497
+        },
+        {
+          "start_time": 1662.75,
+          "end_time": 1670.536,
+          "gt": "11b Overworld (Yoshi).mp3",
+          "pred": "11b Overworld (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.8259813189506531
+        },
+        {
+          "start_time": 1670.536,
+          "end_time": 1684.536,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.6201447248458862
+        },
+        {
+          "start_time": 1684.536,
+          "end_time": 1696.536,
+          "gt": "13a Underground.mp3",
+          "pred": "25 Fade Out!.mp3",
+          "correct": false,
+          "confidence": 0.21501852571964264
+        },
+        {
+          "start_time": 1696.536,
+          "end_time": 1703.536,
+          "gt": "11a Overworld.mp3",
+          "pred": "11a Overworld.mp3",
+          "correct": true,
+          "confidence": 0.6307355165481567
+        },
+        {
+          "start_time": 1703.536,
+          "end_time": 1711.5,
+          "gt": "11b Overworld (Yoshi).mp3",
+          "pred": "11b Overworld (Yoshi).mp3",
+          "correct": true,
+          "confidence": 0.8344540596008301
+        },
+        {
+          "start_time": 1711.5,
+          "end_time": 1727.536,
+          "gt": "18a Invincible.mp3",
+          "pred": "18a Invincible.mp3",
+          "correct": true,
+          "confidence": 0.5509756207466125
+        },
+        {
+          "start_time": 1727.536,
+          "end_time": 1737.536,
+          "gt": "24 Course Clear.mp3",
+          "pred": "24 Course Clear.mp3",
+          "correct": true,
+          "confidence": 0.623207688331604
+        },
+        {
+          "start_time": 1737.536,
+          "end_time": 1740.56,
+          "gt": "03 Yoshi's Island.mp3",
+          "pred": "04 Wandering the Plains.mp3",
+          "correct": false,
+          "confidence": 0.6055868268013
+        },
+        {
+          "start_time": 1740.56,
+          "end_time": 1800.1,
+          "gt": "16a Fortress.mp3",
+          "pred": "16a Fortress.mp3",
+          "correct": true,
+          "confidence": 0.37512680888175964
+        }
+      ]
+    },
+    "super-metroid": {
+      "segment_accuracy": 0.7143,
+      "effective_limit_sec": 1800.0,
+      "segments": [
+        {
+          "start_time": 0.0,
+          "end_time": 32.75,
+          "gt": "super-metroid_audio_0001.mp3",
+          "pred": "super-metroid_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.39527207612991333
+        },
+        {
+          "start_time": 32.75,
+          "end_time": 159.75,
+          "gt": "super-metroid_audio_0002.mp3",
+          "pred": "super-metroid_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.15308049321174622
+        },
+        {
+          "start_time": 160.84,
+          "end_time": 195.75,
+          "gt": "super-metroid_audio_0029.mp3",
+          "pred": "super-metroid_audio_0029.mp3",
+          "correct": true,
+          "confidence": 0.8441326022148132
+        },
+        {
+          "start_time": 205.25,
+          "end_time": 286.096,
+          "gt": "super-metroid_audio_0014.mp3",
+          "pred": "super-metroid_audio_0035.mp3",
+          "correct": false,
+          "confidence": 0.22800789773464203
+        },
+        {
+          "start_time": 286.096,
+          "end_time": 332.096,
+          "gt": "super-metroid_audio_0022.mp3",
+          "pred": "super-metroid_audio_0022.mp3",
+          "correct": true,
+          "confidence": 0.774048924446106
+        },
+        {
+          "start_time": 344.5,
+          "end_time": 539.176,
+          "gt": "super-metroid_audio_0003.mp3",
+          "pred": "super-metroid_audio_0030.mp3",
+          "correct": false,
+          "confidence": 0.3356926441192627
+        },
+        {
+          "start_time": 539.176,
+          "end_time": 633.36,
+          "gt": "super-metroid_audio_0004.mp3",
+          "pred": "super-metroid_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7145029306411743
+        },
+        {
+          "start_time": 636.416,
+          "end_time": 642.56,
+          "gt": "super-metroid_audio_0017.mp3",
+          "pred": "super-metroid_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.9278892278671265
+        },
+        {
+          "start_time": 657.0,
+          "end_time": 685.216,
+          "gt": "super-metroid_audio_0014.mp3",
+          "pred": "super-metroid_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.4351280927658081
+        },
+        {
+          "start_time": 688.352,
+          "end_time": 766.936,
+          "gt": "super-metroid_audio_0004.mp3",
+          "pred": "super-metroid_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.3738955557346344
+        },
+        {
+          "start_time": 776.104,
+          "end_time": 889.25,
+          "gt": "super-metroid_audio_0005.mp3",
+          "pred": "super-metroid_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.19349928200244904
+        },
+        {
+          "start_time": 889.5,
+          "end_time": 985.856,
+          "gt": "super-metroid_audio_0013.mp3",
+          "pred": "super-metroid_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.5263651013374329
+        },
+        {
+          "start_time": 1010.75,
+          "end_time": 1131.75,
+          "gt": "super-metroid_audio_0005.mp3",
+          "pred": "super-metroid_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.33840060234069824
+        },
+        {
+          "start_time": 1131.75,
+          "end_time": 1227.136,
+          "gt": "super-metroid_audio_0006.mp3",
+          "pred": "super-metroid_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.6085283756256104
+        },
+        {
+          "start_time": 1227.136,
+          "end_time": 1233.016,
+          "gt": "super-metroid_audio_0032.mp3",
+          "pred": "super-metroid_audio_0032.mp3",
+          "correct": true,
+          "confidence": 0.649590015411377
+        },
+        {
+          "start_time": 1233.016,
+          "end_time": 1336.176,
+          "gt": "super-metroid_audio_0007.mp3",
+          "pred": "super-metroid_audio_0035.mp3",
+          "correct": false,
+          "confidence": 0.3430885076522827
+        },
+        {
+          "start_time": 1362.176,
+          "end_time": 1390.744,
+          "gt": "super-metroid_audio_0006.mp3",
+          "pred": "super-metroid_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.46456241607666016
+        },
+        {
+          "start_time": 1392.744,
+          "end_time": 1467.648,
+          "gt": "super-metroid_audio_0015.mp3",
+          "pred": "super-metroid_audio_0033.mp3",
+          "correct": false,
+          "confidence": 0.23658913373947144
+        },
+        {
+          "start_time": 1482.25,
+          "end_time": 1524.096,
+          "gt": "super-metroid_audio_0007.mp3",
+          "pred": "super-metroid_audio_0032.mp3",
+          "correct": false,
+          "confidence": 0.5871086716651917
+        },
+        {
+          "start_time": 1524.5,
+          "end_time": 1577.088,
+          "gt": "super-metroid_audio_0006.mp3",
+          "pred": "super-metroid_audio_0006.mp3",
+          "correct": true,
+          "confidence": 0.401730477809906
+        },
+        {
+          "start_time": 1580.088,
+          "end_time": 1800.12,
+          "gt": "super-metroid_audio_0007.mp3",
+          "pred": "super-metroid_audio_0035.mp3",
+          "correct": false,
+          "confidence": 0.3134180009365082
+        }
+      ]
+    },
+    "tetris-attack": {
+      "segment_accuracy": 1.0,
+      "effective_limit_sec": 1741.9,
+      "segments": [
+        {
+          "start_time": 2.194,
+          "end_time": 3.677,
+          "gt": "tetris-attack_audio_0001.mp3",
+          "pred": "tetris-attack_audio_0001.mp3",
+          "correct": true,
+          "confidence": 0.851811408996582
+        },
+        {
+          "start_time": 7.414,
+          "end_time": 37.662,
+          "gt": "tetris-attack_audio_0002.mp3",
+          "pred": "tetris-attack_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.7021041512489319
+        },
+        {
+          "start_time": 37.899,
+          "end_time": 139.972,
+          "gt": "tetris-attack_audio_0005.mp3",
+          "pred": "tetris-attack_audio_0005.mp3",
+          "correct": true,
+          "confidence": 0.5360332727432251
+        },
+        {
+          "start_time": 140.387,
+          "end_time": 156.104,
+          "gt": "tetris-attack_audio_0002.mp3",
+          "pred": "tetris-attack_audio_0002.mp3",
+          "correct": true,
+          "confidence": 0.6462067365646362
+        },
+        {
+          "start_time": 156.341,
+          "end_time": 185.344,
+          "gt": "tetris-attack_audio_0004.mp3",
+          "pred": "tetris-attack_audio_0004.mp3",
+          "correct": true,
+          "confidence": 0.7356073260307312
+        },
+        {
+          "start_time": 185.64,
+          "end_time": 210.017,
+          "gt": "tetris-attack_audio_0007.mp3",
+          "pred": "tetris-attack_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8129326105117798
+        },
+        {
+          "start_time": 216.304,
+          "end_time": 270.869,
+          "gt": "tetris-attack_audio_0008.mp3",
+          "pred": "tetris-attack_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.3072620928287506
+        },
+        {
+          "start_time": 280.714,
+          "end_time": 324.189,
+          "gt": "tetris-attack_audio_0008.mp3",
+          "pred": "tetris-attack_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.2748713195323944
+        },
+        {
+          "start_time": 333.322,
+          "end_time": 407.934,
+          "gt": "tetris-attack_audio_0008.mp3",
+          "pred": "tetris-attack_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.3047439455986023
+        },
+        {
+          "start_time": 417.068,
+          "end_time": 512.142,
+          "gt": "tetris-attack_audio_0008.mp3",
+          "pred": "tetris-attack_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.2897568643093109
+        },
+        {
+          "start_time": 522.521,
+          "end_time": 595.591,
+          "gt": "tetris-attack_audio_0008.mp3",
+          "pred": "tetris-attack_audio_0008.mp3",
+          "correct": true,
+          "confidence": 0.2823742926120758
+        },
+        {
+          "start_time": 610.004,
+          "end_time": 637.998,
+          "gt": "tetris-attack_audio_0007.mp3",
+          "pred": "tetris-attack_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8092691898345947
+        },
+        {
+          "start_time": 643.988,
+          "end_time": 724.769,
+          "gt": "tetris-attack_audio_0013.mp3",
+          "pred": "tetris-attack_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.4940493702888489
+        },
+        {
+          "start_time": 735.444,
+          "end_time": 801.16,
+          "gt": "tetris-attack_audio_0013.mp3",
+          "pred": "tetris-attack_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.2598637640476227
+        },
+        {
+          "start_time": 812.903,
+          "end_time": 875.594,
+          "gt": "tetris-attack_audio_0013.mp3",
+          "pred": "tetris-attack_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.4917794167995453
+        },
+        {
+          "start_time": 886.804,
+          "end_time": 963.61,
+          "gt": "tetris-attack_audio_0013.mp3",
+          "pred": "tetris-attack_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.27970749139785767
+        },
+        {
+          "start_time": 975.709,
+          "end_time": 982.589,
+          "gt": "tetris-attack_audio_0014.mp3",
+          "pred": "tetris-attack_audio_0014.mp3",
+          "correct": true,
+          "confidence": 0.7088544368743896
+        },
+        {
+          "start_time": 982.649,
+          "end_time": 1060.167,
+          "gt": "tetris-attack_audio_0013.mp3",
+          "pred": "tetris-attack_audio_0013.mp3",
+          "correct": true,
+          "confidence": 0.6835724711418152
+        },
+        {
+          "start_time": 1070.843,
+          "end_time": 1100.616,
+          "gt": "tetris-attack_audio_0007.mp3",
+          "pred": "tetris-attack_audio_0007.mp3",
+          "correct": true,
+          "confidence": 0.8202016949653625
+        },
+        {
+          "start_time": 1106.784,
+          "end_time": 1209.687,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.34481629729270935
+        },
+        {
+          "start_time": 1220.304,
+          "end_time": 1226.887,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3497750759124756
+        },
+        {
+          "start_time": 1226.769,
+          "end_time": 1251.56,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.5328553318977356
+        },
+        {
+          "start_time": 1251.56,
+          "end_time": 1291.832,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.5075992345809937
+        },
+        {
+          "start_time": 1301.025,
+          "end_time": 1305.532,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3374682664871216
+        },
+        {
+          "start_time": 1305.532,
+          "end_time": 1315.378,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.5699802041053772
+        },
+        {
+          "start_time": 1315.378,
+          "end_time": 1373.205,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.2784826457500458
+        },
+        {
+          "start_time": 1383.881,
+          "end_time": 1392.244,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.4813222885131836
+        },
+        {
+          "start_time": 1392.244,
+          "end_time": 1427.533,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.597277820110321
+        },
+        {
+          "start_time": 1427.592,
+          "end_time": 1439.514,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.4428108334541321
+        },
+        {
+          "start_time": 1439.454,
+          "end_time": 1454.697,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.5602889657020569
+        },
+        {
+          "start_time": 1454.638,
+          "end_time": 1470.651,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.3341143727302551
+        },
+        {
+          "start_time": 1482.158,
+          "end_time": 1502.264,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.6029216051101685
+        },
+        {
+          "start_time": 1502.323,
+          "end_time": 1532.986,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.45527946949005127
+        },
+        {
+          "start_time": 1532.986,
+          "end_time": 1535.537,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.3923397958278656
+        },
+        {
+          "start_time": 1535.477,
+          "end_time": 1552.44,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.42026686668395996
+        },
+        {
+          "start_time": 1552.499,
+          "end_time": 1564.658,
+          "gt": "tetris-attack_audio_0018.mp3",
+          "pred": "tetris-attack_audio_0018.mp3",
+          "correct": true,
+          "confidence": 0.6250165700912476
+        },
+        {
+          "start_time": 1564.539,
+          "end_time": 1587.255,
+          "gt": "tetris-attack_audio_0017.mp3",
+          "pred": "tetris-attack_audio_0017.mp3",
+          "correct": true,
+          "confidence": 0.36210939288139343
+        },
+        {
+          "start_time": 1601.549,
+          "end_time": 1623.79,
+          "gt": "tetris-attack_audio_0030.mp3",
+          "pred": "tetris-attack_audio_0030.mp3",
+          "correct": true,
+          "confidence": 0.7502580881118774
+        },
+        {
+          "start_time": 1633.28,
+          "end_time": 1657.834,
+          "gt": "tetris-attack_audio_0035.mp3",
+          "pred": "tetris-attack_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.17899726331233978
+        },
+        {
+          "start_time": 1657.715,
+          "end_time": 1665.485,
+          "gt": "tetris-attack_audio_0034.mp3",
+          "pred": "tetris-attack_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.6661257147789001
+        },
+        {
+          "start_time": 1665.485,
+          "end_time": 1698.758,
+          "gt": "tetris-attack_audio_0035.mp3",
+          "pred": "tetris-attack_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.505870521068573
+        },
+        {
+          "start_time": 1698.639,
+          "end_time": 1704.036,
+          "gt": "tetris-attack_audio_0034.mp3",
+          "pred": "tetris-attack_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.7217209339141846
+        },
+        {
+          "start_time": 1703.918,
+          "end_time": 1713.052,
+          "gt": "tetris-attack_audio_0035.mp3",
+          "pred": "tetris-attack_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.5727856159210205
+        },
+        {
+          "start_time": 1712.933,
+          "end_time": 1714.178,
+          "gt": "tetris-attack_audio_0034.mp3",
+          "pred": "tetris-attack_audio_0034.mp3",
+          "correct": true,
+          "confidence": 0.8054293394088745
+        },
+        {
+          "start_time": 1714.119,
+          "end_time": 1725.862,
+          "gt": "tetris-attack_audio_0035.mp3",
+          "pred": "tetris-attack_audio_0035.mp3",
+          "correct": true,
+          "confidence": 0.5771070122718811
+        },
+        {
+          "start_time": 1731.082,
+          "end_time": 1741.936,
+          "gt": "tetris-attack_audio_0038.mp3",
+          "pred": "tetris-attack_audio_0038.mp3",
+          "correct": true,
+          "confidence": 0.8318808674812317
+        }
+      ]
+    }
+  }
+}

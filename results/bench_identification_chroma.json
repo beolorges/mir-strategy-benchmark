@@ -2,26 +2,26 @@
   "method": "chroma",
   "source_separation": "none",
   "items_evaluated": 19,
-  "mean_segment_accuracy": 0.6983,
+  "mean_segment_accuracy": 0.6858,
   "items": {
     "bust-a-move": {
       "segment_accuracy": 0.0976,
       "effective_limit_sec": 1800.0
     },
     "capcoms-soccer-shootout": {
-      "segment_accuracy": 0.7143,
+      "segment_accuracy": 0.6892,
       "effective_limit_sec": 1800.0
     },
     "chrono-trigger": {
-      "segment_accuracy": 0.4615,
+      "segment_accuracy": 0.5172,
       "effective_limit_sec": 1763.8
     },
     "clock-tower": {
-      "segment_accuracy": 0.6667,
+      "segment_accuracy": 0.6,
       "effective_limit_sec": 1798.0
     },
     "donkey-kong-country": {
-      "segment_accuracy": 0.9583,
+      "segment_accuracy": 0.96,
       "effective_limit_sec": 1800.0
     },
     "doom": {
@@ -33,11 +33,11 @@
       "effective_limit_sec": 1800.0
     },
     "final-fantasy-iv": {
-      "segment_accuracy": 0.6667,
+      "segment_accuracy": 0.6304,
       "effective_limit_sec": 1800.0
     },
     "front-mission-gun-hazard": {
-      "segment_accuracy": 0.8621,
+      "segment_accuracy": 0.8438,
       "effective_limit_sec": 1800.0
     },
     "jurassic-park": {
@@ -45,11 +45,11 @@
       "effective_limit_sec": 1800.0
     },
     "legend-of-zelda-the-a-link-to-the-past": {
-      "segment_accuracy": 0.9545,
+      "segment_accuracy": 0.7273,
       "effective_limit_sec": 1800.0
     },
     "mortal-kombat": {
-      "segment_accuracy": 0.5789,
+      "segment_accuracy": 0.5902,
       "effective_limit_sec": 1163.7
     },
     "simcity": {
@@ -69,11 +69,11 @@
       "effective_limit_sec": 1800.0
     },
     "super-mario-world": {
-      "segment_accuracy": 0.3776,
+      "segment_accuracy": 0.4141,
       "effective_limit_sec": 1800.0
     },
     "super-metroid": {
-      "segment_accuracy": 0.619,
+      "segment_accuracy": 0.65,
       "effective_limit_sec": 1800.0
     },
     "tetris-attack": {

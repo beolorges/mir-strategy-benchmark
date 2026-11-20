@@ -3,14 +3,14 @@
   "items_evaluated": 19,
   "mean": {
     "0.5s": {
-      "precision": 0.2401,
-      "recall": 0.3872,
-      "f1": 0.2519
+      "precision": 0.2716,
+      "recall": 0.4202,
+      "f1": 0.2868
     },
     "3.0s": {
-      "precision": 0.383,
-      "recall": 0.5867,
-      "f1": 0.3966
+      "precision": 0.4109,
+      "recall": 0.6047,
+      "f1": 0.4261
     }
   },
   "items": {
@@ -34,68 +34,68 @@
     "capcoms-soccer-shootout": {
       "windows": {
         "0.5s": {
-          "precision": 0.625,
-          "recall": 0.1575,
-          "f1": 0.2516
+          "precision": 0.6562,
+          "recall": 0.1721,
+          "f1": 0.2727
         },
         "3.0s": {
-          "precision": 0.9062,
-          "recall": 0.2283,
-          "f1": 0.3648
+          "precision": 0.9375,
+          "recall": 0.2459,
+          "f1": 0.3896
         }
       },
-      "gt_segments": 77,
+      "gt_segments": 74,
       "pred_segments": 28,
       "effective_limit_sec": 1800.0
     },
     "chrono-trigger": {
       "windows": {
         "0.5s": {
-          "precision": 0.1026,
-          "recall": 0.2308,
-          "f1": 0.142
+          "precision": 0.1538,
+          "recall": 0.3214,
+          "f1": 0.2081
         },
         "3.0s": {
-          "precision": 0.265,
-          "recall": 0.5962,
-          "f1": 0.3669
+          "precision": 0.3077,
+          "recall": 0.6429,
+          "f1": 0.4162
         }
       },
-      "gt_segments": 26,
+      "gt_segments": 29,
       "pred_segments": 91,
       "effective_limit_sec": 1763.8
     },
     "clock-tower": {
       "windows": {
         "0.5s": {
-          "precision": 0.0813,
-          "recall": 0.625,
-          "f1": 0.1439
+          "precision": 0.0976,
+          "recall": 0.6667,
+          "f1": 0.1702
         },
         "3.0s": {
-          "precision": 0.0976,
-          "recall": 0.75,
-          "f1": 0.1727
+          "precision": 0.1138,
+          "recall": 0.7778,
+          "f1": 0.1986
         }
       },
-      "gt_segments": 9,
+      "gt_segments": 10,
       "pred_segments": 63,
       "effective_limit_sec": 1798.0
     },
     "donkey-kong-country": {
       "windows": {
         "0.5s": {
-          "precision": 0.2055,
-          "recall": 0.1596,
-          "f1": 0.1796
+          "precision": 0.2466,
+          "recall": 0.1837,
+          "f1": 0.2105
         },
         "3.0s": {
-          "precision": 0.3288,
-          "recall": 0.2553,
-          "f1": 0.2874
+          "precision": 0.3699,
+          "recall": 0.2755,
+          "f1": 0.3158
         }
       },
-      "gt_segments": 48,
+      "gt_segments": 50,
       "pred_segments": 61,
       "effective_limit_sec": 1800.0
     },
@@ -136,34 +136,34 @@
     "final-fantasy-iv": {
       "windows": {
         "0.5s": {
-          "precision": 0.2128,
-          "recall": 0.3571,
-          "f1": 0.2667
+          "precision": 0.2553,
+          "recall": 0.4,
+          "f1": 0.3117
         },
         "3.0s": {
-          "precision": 0.266,
-          "recall": 0.4464,
-          "f1": 0.3333
+          "precision": 0.3085,
+          "recall": 0.4833,
+          "f1": 0.3766
         }
       },
-      "gt_segments": 42,
+      "gt_segments": 46,
       "pred_segments": 81,
       "effective_limit_sec": 1800.0
     },
     "front-mission-gun-hazard": {
       "windows": {
         "0.5s": {
-          "precision": 0.3394,
-          "recall": 0.7255,
-          "f1": 0.4625
+          "precision": 0.367,
+          "recall": 0.7407,
+          "f1": 0.4908
         },
         "3.0s": {
-          "precision": 0.367,
-          "recall": 0.7843,
-          "f1": 0.5
+          "precision": 0.3945,
+          "recall": 0.7963,
+          "f1": 0.5276
         }
       },
-      "gt_segments": 29,
+      "gt_segments": 32,
       "pred_segments": 80,
       "effective_limit_sec": 1800.0
     },
@@ -187,34 +187,34 @@
     "legend-of-zelda-the-a-link-to-the-past": {
       "windows": {
         "0.5s": {
-          "precision": 0.1479,
-          "recall": 0.6364,
-          "f1": 0.24
+          "precision": 0.2394,
+          "recall": 0.7727,
+          "f1": 0.3656
         },
         "3.0s": {
-          "precision": 0.2113,
-          "recall": 0.9091,
-          "f1": 0.3429
+          "precision": 0.2958,
+          "recall": 0.9545,
+          "f1": 0.4516
         }
       },
-      "gt_segments": 22,
+      "gt_segments": 33,
       "pred_segments": 123,
       "effective_limit_sec": 1800.0
     },
     "mortal-kombat": {
       "windows": {
         "0.5s": {
-          "precision": 0.4132,
-          "recall": 0.4464,
-          "f1": 0.4292
+          "precision": 0.4711,
+          "recall": 0.4957,
+          "f1": 0.4831
         },
         "3.0s": {
-          "precision": 0.6116,
-          "recall": 0.6607,
-          "f1": 0.6352
+          "precision": 0.6529,
+          "recall": 0.687,
+          "f1": 0.6695
         }
       },
-      "gt_segments": 57,
+      "gt_segments": 61,
       "pred_segments": 80,
       "effective_limit_sec": 1163.7
     },
@@ -289,34 +289,34 @@
     "super-mario-world": {
       "windows": {
         "0.5s": {
-          "precision": 0.2569,
-          "recall": 0.2593,
-          "f1": 0.2581
+          "precision": 0.3028,
+          "recall": 0.3028,
+          "f1": 0.3028
         },
         "3.0s": {
-          "precision": 0.4862,
-          "recall": 0.4907,
-          "f1": 0.4885
+          "precision": 0.4954,
+          "recall": 0.4954,
+          "f1": 0.4954
         }
       },
-      "gt_segments": 98,
+      "gt_segments": 99,
       "pred_segments": 77,
       "effective_limit_sec": 1800.0
     },
     "super-metroid": {
       "windows": {
         "0.5s": {
-          "precision": 0.1754,
-          "recall": 0.5556,
-          "f1": 0.2667
+          "precision": 0.3684,
+          "recall": 0.7241,
+          "f1": 0.4884
         },
         "3.0s": {
-          "precision": 0.2281,
-          "recall": 0.7222,
-          "f1": 0.3467
+          "precision": 0.4211,
+          "recall": 0.8276,
+          "f1": 0.5581
         }
       },
-      "gt_segments": 21,
+      "gt_segments": 40,
       "pred_segments": 86,
       "effective_limit_sec": 1800.0
     },

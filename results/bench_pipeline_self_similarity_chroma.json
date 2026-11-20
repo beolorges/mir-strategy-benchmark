@@ -4,7 +4,7 @@
   "source_separation": "none",
   "metric": "frame",
   "items_evaluated": 19,
-  "mean_frame_accuracy": 0.4316,
+  "mean_frame_accuracy": 0.444,
   "items": {
     "bust-a-move": {
       "frame_accuracy": 0.245,
@@ -13,27 +13,27 @@
       "pred_segments": 96
     },
     "capcoms-soccer-shootout": {
-      "frame_accuracy": 0.6272,
+      "frame_accuracy": 0.7144,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 77,
+      "gt_segments": 74,
       "pred_segments": 28
     },
     "chrono-trigger": {
-      "frame_accuracy": 0.5011,
+      "frame_accuracy": 0.5249,
       "effective_limit_sec": 1763.8,
-      "gt_segments": 26,
+      "gt_segments": 29,
       "pred_segments": 91
     },
     "clock-tower": {
       "frame_accuracy": 0.4705,
       "effective_limit_sec": 1798.0,
-      "gt_segments": 9,
+      "gt_segments": 10,
       "pred_segments": 63
     },
     "donkey-kong-country": {
-      "frame_accuracy": 0.4039,
+      "frame_accuracy": 0.4106,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 48,
+      "gt_segments": 50,
       "pred_segments": 61
     },
     "doom": {
@@ -51,13 +51,13 @@
     "final-fantasy-iv": {
       "frame_accuracy": 0.3406,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 42,
+      "gt_segments": 46,
       "pred_segments": 81
     },
     "front-mission-gun-hazard": {
-      "frame_accuracy": 0.4906,
+      "frame_accuracy": 0.4978,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 29,
+      "gt_segments": 32,
       "pred_segments": 80
     },
     "jurassic-park": {
@@ -67,15 +67,15 @@
       "pred_segments": 67
     },
     "legend-of-zelda-the-a-link-to-the-past": {
-      "frame_accuracy": 0.3272,
+      "frame_accuracy": 0.3189,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 22,
+      "gt_segments": 33,
       "pred_segments": 123
     },
     "mortal-kombat": {
-      "frame_accuracy": 0.2715,
+      "frame_accuracy": 0.2801,
       "effective_limit_sec": 1163.7,
-      "gt_segments": 57,
+      "gt_segments": 61,
       "pred_segments": 80
     },
     "simcity": {
@@ -103,15 +103,15 @@
       "pred_segments": 76
     },
     "super-mario-world": {
-      "frame_accuracy": 0.3106,
+      "frame_accuracy": 0.3483,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 98,
+      "gt_segments": 99,
       "pred_segments": 77
     },
     "super-metroid": {
-      "frame_accuracy": 0.2811,
+      "frame_accuracy": 0.355,
       "effective_limit_sec": 1800.0,
-      "gt_segments": 21,
+      "gt_segments": 40,
       "pred_segments": 86
     },
     "tetris-attack": {

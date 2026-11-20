@@ -3,14 +3,14 @@
   "items_evaluated": 19,
   "mean": {
     "0.5s": {
-      "precision": 0.0419,
-      "recall": 0.1081,
+      "precision": 0.0422,
+      "recall": 0.1038,
       "f1": 0.0555
     },
     "3.0s": {
-      "precision": 0.1785,
-      "recall": 0.4758,
-      "f1": 0.2388
+      "precision": 0.1852,
+      "recall": 0.4724,
+      "f1": 0.2467
     }
   },
   "items": {
@@ -34,17 +34,17 @@
     "capcoms-soccer-shootout": {
       "windows": {
         "0.5s": {
-          "precision": 0.0773,
-          "recall": 0.1102,
-          "f1": 0.0909
+          "precision": 0.0718,
+          "recall": 0.1066,
+          "f1": 0.0858
         },
         "3.0s": {
-          "precision": 0.2376,
-          "recall": 0.3386,
-          "f1": 0.2792
+          "precision": 0.2265,
+          "recall": 0.3361,
+          "f1": 0.2706
         }
       },
-      "gt_segments": 77,
+      "gt_segments": 74,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
@@ -52,16 +52,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.0281,
-          "recall": 0.0962,
-          "f1": 0.0435
+          "recall": 0.0893,
+          "f1": 0.0427
         },
         "3.0s": {
-          "precision": 0.1461,
-          "recall": 0.5,
-          "f1": 0.2261
+          "precision": 0.1629,
+          "recall": 0.5179,
+          "f1": 0.2479
         }
       },
-      "gt_segments": 26,
+      "gt_segments": 29,
       "pred_segments": 177,
       "effective_limit_sec": 1763.8
     },
@@ -69,16 +69,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.011,
-          "recall": 0.125,
-          "f1": 0.0203
+          "recall": 0.1111,
+          "f1": 0.0201
         },
         "3.0s": {
           "precision": 0.0497,
-          "recall": 0.5625,
-          "f1": 0.0914
+          "recall": 0.5,
+          "f1": 0.0905
         }
       },
-      "gt_segments": 9,
+      "gt_segments": 10,
       "pred_segments": 180,
       "effective_limit_sec": 1798.0
     },
@@ -86,16 +86,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.0497,
-          "recall": 0.0957,
-          "f1": 0.0655
+          "recall": 0.0918,
+          "f1": 0.0645
         },
         "3.0s": {
-          "precision": 0.2376,
-          "recall": 0.4574,
-          "f1": 0.3127
+          "precision": 0.2431,
+          "recall": 0.449,
+          "f1": 0.3154
         }
       },
-      "gt_segments": 48,
+      "gt_segments": 50,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
@@ -137,16 +137,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.0221,
-          "recall": 0.0714,
-          "f1": 0.0338
+          "recall": 0.0667,
+          "f1": 0.0332
         },
         "3.0s": {
-          "precision": 0.1381,
-          "recall": 0.4464,
-          "f1": 0.211
+          "precision": 0.1492,
+          "recall": 0.45,
+          "f1": 0.2241
         }
       },
-      "gt_segments": 42,
+      "gt_segments": 46,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
@@ -154,16 +154,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.0442,
-          "recall": 0.1569,
-          "f1": 0.069
+          "recall": 0.1481,
+          "f1": 0.0681
         },
         "3.0s": {
-          "precision": 0.1326,
-          "recall": 0.4706,
-          "f1": 0.2069
+          "precision": 0.1492,
+          "recall": 0.5,
+          "f1": 0.2298
         }
       },
-      "gt_segments": 29,
+      "gt_segments": 32,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
@@ -187,17 +187,17 @@
     "legend-of-zelda-the-a-link-to-the-past": {
       "windows": {
         "0.5s": {
-          "precision": 0.0166,
+          "precision": 0.0221,
           "recall": 0.0909,
-          "f1": 0.028
+          "f1": 0.0356
         },
         "3.0s": {
-          "precision": 0.0773,
-          "recall": 0.4242,
-          "f1": 0.1308
+          "precision": 0.0994,
+          "recall": 0.4091,
+          "f1": 0.16
         }
       },
-      "gt_segments": 22,
+      "gt_segments": 33,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
@@ -205,16 +205,16 @@
       "windows": {
         "0.5s": {
           "precision": 0.1271,
-          "recall": 0.1339,
-          "f1": 0.1304
+          "recall": 0.1304,
+          "f1": 0.1288
         },
         "3.0s": {
-          "precision": 0.4492,
-          "recall": 0.4732,
-          "f1": 0.4609
+          "precision": 0.4661,
+          "recall": 0.4783,
+          "f1": 0.4721
         }
       },
-      "gt_segments": 57,
+      "gt_segments": 61,
       "pred_segments": 117,
       "effective_limit_sec": 1163.7
     },
@@ -290,33 +290,33 @@
       "windows": {
         "0.5s": {
           "precision": 0.0663,
-          "recall": 0.1111,
-          "f1": 0.083
+          "recall": 0.1101,
+          "f1": 0.0828
         },
         "3.0s": {
-          "precision": 0.3481,
-          "recall": 0.5833,
-          "f1": 0.436
+          "precision": 0.3425,
+          "recall": 0.5688,
+          "f1": 0.4276
         }
       },
-      "gt_segments": 98,
+      "gt_segments": 99,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },
     "super-metroid": {
       "windows": {
         "0.5s": {
-          "precision": 0.0276,
-          "recall": 0.1389,
-          "f1": 0.0461
+          "precision": 0.0331,
+          "recall": 0.1034,
+          "f1": 0.0502
         },
         "3.0s": {
-          "precision": 0.0994,
-          "recall": 0.5,
-          "f1": 0.1659
+          "precision": 0.1547,
+          "recall": 0.4828,
+          "f1": 0.2343
         }
       },
-      "gt_segments": 21,
+      "gt_segments": 40,
       "pred_segments": 180,
       "effective_limit_sec": 1800.0
     },

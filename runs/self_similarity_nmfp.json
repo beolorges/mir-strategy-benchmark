@@ -41,7 +41,7 @@
           "end_time": 108.62294784580499,
           "pred": "bust_a_move_010.mp3",
           "confidence": 0.13631273806095123,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -1076,10 +1076,10 @@
           "end_time": 460.82321995464855,
           "pred": "capcoms-soccer-shootout_audio_0002.mp3",
           "confidence": 0.8070589303970337,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "capcoms-soccer-shootout_audio_0002.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 460.82321995464855,
@@ -1186,10 +1186,10 @@
           "end_time": 1532.8885260770976,
           "pred": "capcoms-soccer-shootout_audio_0017.mp3",
           "confidence": 0.5961278676986694,
-          "gt": "capcoms-soccer-shootout_audio_0021.mp3",
-          "correct": false,
-          "gt_purity": 0.5867,
-          "gt_labels": 4
+          "gt": "capcoms-soccer-shootout_audio_0017.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 1532.8885260770976,
@@ -1199,7 +1199,7 @@
           "gt": "capcoms-soccer-shootout_audio_0034.mp3",
           "correct": true,
           "gt_purity": 0.4303,
-          "gt_labels": 3
+          "gt_labels": 4
         },
         {
           "start_time": 1558.6626757369615,
@@ -1371,27 +1371,27 @@
           "end_time": 177.12181405895691,
           "pred": "chrono-trigger_audio_0001.mp3",
           "confidence": 0.7285760641098022,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "chrono-trigger_audio_0001.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 177.12181405895691,
           "end_time": 194.0,
           "pred": "chrono-trigger_audio_0001.mp3",
           "confidence": 0.824458122253418,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "chrono-trigger_audio_0001.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 214.5,
           "end_time": 243.25,
           "pred": "chrono-trigger_audio_0084.mp3",
           "confidence": 0.18411314487457275,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -1931,17 +1931,17 @@
           "end_time": 1260.7506575963719,
           "pred": "chrono-trigger_audio_0042.mp3",
           "confidence": 0.7744811773300171,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "chrono-trigger_audio_0042.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 1326.75,
           "end_time": 1360.75,
           "pred": "chrono-trigger_audio_0081.mp3",
           "confidence": 0.20941537618637085,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -1951,7 +1951,7 @@
           "end_time": 1424.25,
           "pred": "chrono-trigger_audio_0043.mp3",
           "confidence": 0.2059709131717682,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -1971,10 +1971,10 @@
           "end_time": 1481.9903854875283,
           "pred": "chrono-trigger_audio_0005.mp3",
           "confidence": 0.862323522567749,
-          "gt": "chrono-trigger_audio_0007.mp3",
-          "correct": false,
-          "gt_purity": 0.9636,
-          "gt_labels": 2
+          "gt": "chrono-trigger_audio_0005.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 3
         },
         {
           "start_time": 1495.3186394557822,
@@ -2196,7 +2196,7 @@
           "end_time": 61.75,
           "pred": "clock-tower_audio_0002.mp3",
           "confidence": 0.4303399622440338,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2226,7 +2226,7 @@
           "end_time": 164.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.4160129427909851,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2246,7 +2246,7 @@
           "end_time": 318.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.42196911573410034,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2256,7 +2256,7 @@
           "end_time": 370.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.2845562696456909,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2266,7 +2266,7 @@
           "end_time": 421.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.312717467546463,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2276,7 +2276,7 @@
           "end_time": 430.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.42423033714294434,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2286,7 +2286,7 @@
           "end_time": 453.25,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.3400668799877167,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2296,7 +2296,7 @@
           "end_time": 501.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.24743688106536865,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2306,27 +2306,27 @@
           "end_time": 524.8174149659864,
           "pred": "clock-tower_audio_0009.mp3",
           "confidence": 0.30577272176742554,
-          "gt": "__silence__",
-          "correct": false,
+          "gt": "clock-tower_audio_0009.mp3",
+          "correct": true,
           "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt_labels": 1
         },
         {
           "start_time": 524.8174149659864,
           "end_time": 544.3221768707483,
           "pred": "clock-tower_audio_0009.mp3",
           "confidence": 0.8290043473243713,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "clock-tower_audio_0009.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 557.25,
           "end_time": 564.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3748760521411896,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2336,7 +2336,7 @@
           "end_time": 632.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.21566903591156006,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2346,7 +2346,7 @@
           "end_time": 659.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.38478511571884155,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2356,7 +2356,7 @@
           "end_time": 667.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3644079566001892,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2366,7 +2366,7 @@
           "end_time": 708.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.4062391519546509,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2376,7 +2376,7 @@
           "end_time": 759.0,
           "pred": "clock-tower_audio_0021.mp3",
           "confidence": 0.161568745970726,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2386,7 +2386,7 @@
           "end_time": 769.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.38017672300338745,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2396,7 +2396,7 @@
           "end_time": 784.0914285714285,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.34644562005996704,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2406,7 +2406,7 @@
           "end_time": 800.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3283209800720215,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2416,7 +2416,7 @@
           "end_time": 830.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3304740786552429,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2426,7 +2426,7 @@
           "end_time": 840.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3519909381866455,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2436,7 +2436,7 @@
           "end_time": 849.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.396056205034256,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2446,7 +2446,7 @@
           "end_time": 891.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.33926355838775635,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2456,7 +2456,7 @@
           "end_time": 953.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.34336376190185547,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2466,7 +2466,7 @@
           "end_time": 1011.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3266308903694153,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2476,7 +2476,7 @@
           "end_time": 1030.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.4272698760032654,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2486,7 +2486,7 @@
           "end_time": 1083.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.30174821615219116,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2496,7 +2496,7 @@
           "end_time": 1093.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.402459055185318,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2506,7 +2506,7 @@
           "end_time": 1107.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.39804744720458984,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2516,7 +2516,7 @@
           "end_time": 1128.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3433961868286133,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2526,7 +2526,7 @@
           "end_time": 1145.75,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.3233914375305176,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2536,7 +2536,7 @@
           "end_time": 1159.5,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.36351361870765686,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2546,7 +2546,7 @@
           "end_time": 1166.25,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.3542322814464569,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2556,7 +2556,7 @@
           "end_time": 1176.0,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.3960476219654083,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2576,7 +2576,7 @@
           "end_time": 1234.25,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.24710723757743835,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2586,7 +2586,7 @@
           "end_time": 1266.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3065033555030823,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2596,7 +2596,7 @@
           "end_time": 1279.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3648401200771332,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2606,7 +2606,7 @@
           "end_time": 1292.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.40455833077430725,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2616,7 +2616,7 @@
           "end_time": 1303.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.42302945256233215,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2626,7 +2626,7 @@
           "end_time": 1320.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.41418150067329407,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2636,7 +2636,7 @@
           "end_time": 1396.75,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.396884560585022,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2646,7 +2646,7 @@
           "end_time": 1410.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.4326213002204895,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2656,7 +2656,7 @@
           "end_time": 1424.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.39121416211128235,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2666,7 +2666,7 @@
           "end_time": 1436.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3746024966239929,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2676,7 +2676,7 @@
           "end_time": 1455.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3738195300102234,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2686,7 +2686,7 @@
           "end_time": 1473.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.34927698969841003,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2706,7 +2706,7 @@
           "end_time": 1511.0,
           "pred": "clock-tower_audio_0020.mp3",
           "confidence": 0.41646385192871094,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2716,7 +2716,7 @@
           "end_time": 1530.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3238205313682556,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2726,7 +2726,7 @@
           "end_time": 1540.0,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.41858187317848206,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2736,7 +2736,7 @@
           "end_time": 1557.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.43040019273757935,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2746,7 +2746,7 @@
           "end_time": 1571.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.36645442247390747,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2756,7 +2756,7 @@
           "end_time": 1593.5,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.30045586824417114,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2766,7 +2766,7 @@
           "end_time": 1604.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.3758314251899719,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2776,7 +2776,7 @@
           "end_time": 1710.0,
           "pred": "clock-tower_audio_0002.mp3",
           "confidence": 0.3803102970123291,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2786,7 +2786,7 @@
           "end_time": 1719.25,
           "pred": "clock-tower_audio_0004.mp3",
           "confidence": 0.4193516969680786,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -2811,10 +2811,10 @@
           "end_time": 8.25,
           "pred": "donkey-kong-country_audio_0027.mp3",
           "confidence": 0.8650640845298767,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "donkey-kong-country_audio_0027.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 11.25,
@@ -3071,10 +3071,10 @@
           "end_time": 649.9729705215419,
           "pred": "donkey-kong-country_audio_0002.mp3",
           "confidence": 0.8775338530540466,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "donkey-kong-country_audio_0002.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 649.9729705215419,
@@ -3084,7 +3084,7 @@
           "gt": "donkey-kong-country_audio_0011.mp3",
           "correct": true,
           "gt_purity": 0.9923,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 677.1867573696145,
@@ -3161,7 +3161,7 @@
           "end_time": 939.0,
           "pred": "donkey-kong-country_audio_0016.mp3",
           "confidence": 0.38885828852653503,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -3171,7 +3171,7 @@
           "end_time": 990.3775056689342,
           "pred": "donkey-kong-country_audio_0016.mp3",
           "confidence": 0.28996703028678894,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -4366,7 +4366,7 @@
           "end_time": 42.25,
           "pred": "final-fantasy-iv_audio_0065.mp3",
           "confidence": 0.16208161413669586,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -4836,10 +4836,10 @@
           "end_time": 1033.4273015873016,
           "pred": "final-fantasy-iv_audio_0007.mp3",
           "confidence": 0.810241162776947,
-          "gt": "final-fantasy-iv_audio_0005.mp3",
-          "correct": false,
+          "gt": "final-fantasy-iv_audio_0007.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1033.4273015873016,
@@ -4896,10 +4896,10 @@
           "end_time": 1157.514739229025,
           "pred": "final-fantasy-iv_audio_0013.mp3",
           "confidence": 0.7840811014175415,
-          "gt": "final-fantasy-iv_audio_0009.mp3",
-          "correct": false,
+          "gt": "final-fantasy-iv_audio_0013.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1157.514739229025,
@@ -4909,7 +4909,7 @@
           "gt": "final-fantasy-iv_audio_0009.mp3",
           "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1194.2487074829933,
@@ -5156,7 +5156,7 @@
           "end_time": 1725.25,
           "pred": "final-fantasy-iv_audio_0044.mp3",
           "confidence": 0.15217117965221405,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -5301,7 +5301,7 @@
           "end_time": 212.5,
           "pred": "front-mission-gun-hazard_audio_0006.mp3",
           "confidence": 0.14079365134239197,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -5311,7 +5311,7 @@
           "end_time": 236.5,
           "pred": "front-mission-gun-hazard_audio_0006.mp3",
           "confidence": 0.21607039868831635,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -5321,7 +5321,7 @@
           "end_time": 269.0,
           "pred": "front-mission-gun-hazard_audio_0001.mp3",
           "confidence": 0.13938361406326294,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -5331,7 +5331,7 @@
           "end_time": 287.25,
           "pred": "front-mission-gun-hazard_audio_0001.mp3",
           "confidence": 0.15220385789871216,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -5661,8 +5661,8 @@
           "end_time": 1234.25,
           "pred": "front-mission-gun-hazard_audio_0008.mp3",
           "confidence": 0.7282141447067261,
-          "gt": "front-mission-gun-hazard_audio_0006.mp3",
-          "correct": false,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -5941,10 +5941,10 @@
           "end_time": 1720.25,
           "pred": "front-mission-gun-hazard_audio_0003.mp3",
           "confidence": 0.5705371499061584,
-          "gt": "front-mission-gun-hazard_audio_0007.mp3",
-          "correct": false,
+          "gt": "front-mission-gun-hazard_audio_0003.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1721.0,
@@ -5961,8 +5961,8 @@
           "end_time": 1745.25,
           "pred": "front-mission-gun-hazard_audio_0008.mp3",
           "confidence": 0.6386306285858154,
-          "gt": "front-mission-gun-hazard_audio_0006.mp3",
-          "correct": false,
+          "gt": "front-mission-gun-hazard_audio_0008.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -5996,7 +5996,7 @@
           "end_time": 54.75,
           "pred": "jurassic-park_audio_0002.mp3",
           "confidence": 0.19532567262649536,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -6566,7 +6566,7 @@
           "end_time": 1428.3987301587301,
           "pred": "jurassic-park_audio_0001.mp3",
           "confidence": 0.14599023759365082,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -6636,7 +6636,7 @@
           "end_time": 1712.0,
           "pred": "jurassic-park_audio_0002.mp3",
           "confidence": 0.19437412917613983,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -6851,10 +6851,10 @@
           "end_time": 301.3485714285714,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
           "confidence": 0.7673375010490417,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0005.mp3",
-          "correct": false,
-          "gt_purity": 0.7824,
-          "gt_labels": 3
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0004.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 301.3485714285714,
@@ -6864,15 +6864,15 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 3
         },
         {
           "start_time": 328.2372789115646,
           "end_time": 335.4819047619048,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7700918912887573,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -6884,7 +6884,7 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 371.5657142857143,
@@ -6901,18 +6901,18 @@
           "end_time": 406.16344671201813,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7729485630989075,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 406.16344671201813,
           "end_time": 413.50095238095236,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.8240967392921448,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -6921,10 +6921,10 @@
           "end_time": 433.5165532879819,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.6336207985877991,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
-          "gt_purity": 0.7076,
-          "gt_labels": 2
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 433.5165532879819,
@@ -6933,16 +6933,16 @@
           "confidence": 0.9105905890464783,
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0008.mp3",
           "correct": true,
-          "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_purity": 0.9999,
+          "gt_labels": 2
         },
         {
           "start_time": 452.04607709750564,
           "end_time": 478.33106575963717,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7667686343193054,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -6951,8 +6951,8 @@
           "end_time": 485.9936507936508,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.9241136908531189,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -6964,7 +6964,7 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 521.7523809523809,
@@ -6994,15 +6994,15 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 614.446439909297,
           "end_time": 635.1121995464853,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7521697282791138,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -7011,8 +7011,8 @@
           "end_time": 642.1710657596371,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7450676560401917,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -7021,10 +7021,10 @@
           "end_time": 668.688253968254,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.5874714851379395,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 668.688253968254,
@@ -7044,15 +7044,15 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 692.8834467120181,
           "end_time": 713.0848072562359,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.8098654747009277,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -7061,8 +7061,8 @@
           "end_time": 720.4687528344671,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
           "confidence": 0.7420136332511902,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0006.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -7074,7 +7074,7 @@
           "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0007.mp3",
           "correct": false,
           "gt_purity": 0.6132,
-          "gt_labels": 2
+          "gt_labels": 3
         },
         {
           "start_time": 763.7507482993198,
@@ -7231,10 +7231,10 @@
           "end_time": 987.4053514739229,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
           "confidence": 0.8619881868362427,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0011.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 987.4053514739229,
@@ -7561,10 +7561,10 @@
           "end_time": 1405.921814058957,
           "pred": "legend-of-zelda-the-a-link-to-the-past_audio_0002.mp3",
           "confidence": 0.8260508179664612,
-          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0010.mp3",
-          "correct": false,
+          "gt": "legend-of-zelda-the-a-link-to-the-past_audio_0002.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1412.2840816326532,
@@ -7936,10 +7936,10 @@
           "end_time": 95.75,
           "pred": "mortal-kombat_audio_0020.mp3",
           "confidence": 0.5382788181304932,
-          "gt": "mortal-kombat_audio_0018.mp3",
-          "correct": false,
-          "gt_purity": 0.5971,
-          "gt_labels": 1
+          "gt": "mortal-kombat_audio_0020.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 2
         },
         {
           "start_time": 96.45569160997732,
@@ -8078,17 +8078,17 @@
           "confidence": 0.49163100123405457,
           "gt": "mortal-kombat_audio_0025.mp3",
           "correct": true,
-          "gt_purity": 0.9842,
-          "gt_labels": 1
+          "gt_purity": 0.9841,
+          "gt_labels": 2
         },
         {
           "start_time": 261.82820861678005,
           "end_time": 269.25,
           "pred": "mortal-kombat_audio_0026.mp3",
           "confidence": 0.6434363126754761,
-          "gt": "mortal-kombat_audio_0025.mp3",
-          "correct": false,
-          "gt_purity": 0.8971,
+          "gt": "mortal-kombat_audio_0026.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
           "gt_labels": 1
         },
         {
@@ -8126,9 +8126,9 @@
           "end_time": 323.4075283446712,
           "pred": "mortal-kombat_audio_0013.mp3",
           "confidence": 0.5028678178787231,
-          "gt": "mortal-kombat_audio_0024.mp3",
-          "correct": false,
-          "gt_purity": 0.541,
+          "gt": "mortal-kombat_audio_0013.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
           "gt_labels": 2
         },
         {
@@ -8139,7 +8139,7 @@
           "gt": "mortal-kombat_audio_0024.mp3",
           "correct": true,
           "gt_purity": 0.9897,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 339.75,
@@ -8196,10 +8196,10 @@
           "end_time": 429.1047619047619,
           "pred": "mortal-kombat_audio_0017.mp3",
           "confidence": 0.5531321167945862,
-          "gt": "mortal-kombat_audio_0015.mp3",
-          "correct": false,
-          "gt_purity": 0.9747,
-          "gt_labels": 1
+          "gt": "mortal-kombat_audio_0017.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 2
         },
         {
           "start_time": 429.1047619047619,
@@ -8209,7 +8209,7 @@
           "gt": "mortal-kombat_audio_0015.mp3",
           "correct": true,
           "gt_purity": 0.8177,
-          "gt_labels": 2
+          "gt_labels": 3
         },
         {
           "start_time": 453.34639455782315,
@@ -10636,7 +10636,7 @@
           "end_time": 1277.4225850340135,
           "pred": "04 Race Fanfare.mp3",
           "confidence": 0.33023136854171753,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -10796,7 +10796,7 @@
           "end_time": 1597.6721995464852,
           "pred": "04 Race Fanfare.mp3",
           "confidence": 0.32447943091392517,
-          "gt": "__silence__",
+          "gt": "silence.wav",
           "correct": false,
           "gt_purity": 0.0,
           "gt_labels": 0
@@ -10991,30 +10991,30 @@
           "end_time": 309.4291156462585,
           "pred": "12b Athletic (Yoshi).mp3",
           "confidence": 0.7062873840332031,
-          "gt": "12a Athletic.mp3",
-          "correct": false,
+          "gt": "12b Athletic (Yoshi).mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 309.4291156462585,
           "end_time": 337.2466213151927,
           "pred": "12b Athletic (Yoshi).mp3",
           "confidence": 0.5069205164909363,
-          "gt": "12a Athletic.mp3",
-          "correct": false,
-          "gt_purity": 0.7607,
-          "gt_labels": 2
+          "gt": "12b Athletic (Yoshi).mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 337.2466213151927,
           "end_time": 368.40780045351477,
           "pred": "12b Athletic (Yoshi).mp3",
           "confidence": 0.7147752642631531,
-          "gt": "12a Athletic.mp3",
-          "correct": false,
-          "gt_purity": 0.9758,
-          "gt_labels": 2
+          "gt": "12b Athletic (Yoshi).mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 368.40780045351477,
@@ -11024,7 +11024,7 @@
           "gt": "24 Course Clear.mp3",
           "correct": true,
           "gt_purity": 0.7889,
-          "gt_labels": 2
+          "gt_labels": 3
         },
         {
           "start_time": 383.4543310657596,
@@ -11081,10 +11081,10 @@
           "end_time": 502.1082993197279,
           "pred": "17d P-Switch (Cave Hurry).mp3",
           "confidence": 0.5292925834655762,
-          "gt": "17a P-Switch.mp3",
-          "correct": false,
-          "gt_purity": 0.849,
-          "gt_labels": 2
+          "gt": "17d P-Switch (Cave Hurry).mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 502.1082993197279,
@@ -11261,10 +11261,10 @@
           "end_time": 1175.6727437641723,
           "pred": "04 Wandering the Plains.mp3",
           "confidence": 0.648126482963562,
-          "gt": "03 Yoshi's Island.mp3",
-          "correct": false,
-          "gt_purity": 0.9123,
-          "gt_labels": 2
+          "gt": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 1177.0,
@@ -11321,9 +11321,9 @@
           "end_time": 1271.25,
           "pred": "04 Wandering the Plains.mp3",
           "confidence": 0.6399394273757935,
-          "gt": "03 Yoshi's Island.mp3",
-          "correct": false,
-          "gt_purity": 0.9231,
+          "gt": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
           "gt_labels": 1
         },
         {
@@ -11411,10 +11411,10 @@
           "end_time": 1424.0,
           "pred": "04 Wandering the Plains.mp3",
           "confidence": 0.8041298389434814,
-          "gt": "08 Valley of Bowser.mp3",
-          "correct": false,
-          "gt_purity": 0.9701,
-          "gt_labels": 2
+          "gt": "04 Wandering the Plains.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 1425.25,
@@ -11531,8 +11531,8 @@
           "end_time": 1588.0126984126985,
           "pred": "04 Wandering the Plains.mp3",
           "confidence": 0.6515027284622192,
-          "gt": "03 Yoshi's Island.mp3",
-          "correct": false,
+          "gt": "04 Wandering the Plains.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -11706,8 +11706,8 @@
           "end_time": 159.75,
           "pred": "super-metroid_audio_0028.mp3",
           "confidence": 0.840701162815094,
-          "gt": "super-metroid_audio_0002.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0028.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -11816,18 +11816,18 @@
           "end_time": 343.5,
           "pred": "super-metroid_audio_0030.mp3",
           "confidence": 0.5885924100875854,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "super-metroid_audio_0030.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 344.5,
           "end_time": 352.15383219954646,
           "pred": "super-metroid_audio_0030.mp3",
           "confidence": 0.9510241746902466,
-          "gt": "super-metroid_audio_0003.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0030.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -11836,8 +11836,8 @@
           "end_time": 361.0,
           "pred": "super-metroid_audio_0030.mp3",
           "confidence": 0.945168673992157,
-          "gt": "super-metroid_audio_0003.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0030.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -11899,17 +11899,17 @@
           "gt": "super-metroid_audio_0003.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 438.11410430839004,
           "end_time": 448.28444444444443,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.5313948392868042,
-          "gt": "super-metroid_audio_0003.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 448.75,
@@ -11929,17 +11929,17 @@
           "gt": "super-metroid_audio_0003.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 467.6034467120181,
           "end_time": 477.309387755102,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.628118097782135,
-          "gt": "super-metroid_audio_0003.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 485.0,
@@ -11956,10 +11956,10 @@
           "end_time": 507.25,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.5371946096420288,
-          "gt": "super-metroid_audio_0003.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 507.5,
@@ -12046,10 +12046,10 @@
           "end_time": 649.2763718820862,
           "pred": "super-metroid_audio_0032.mp3",
           "confidence": 0.8441616296768188,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "super-metroid_audio_0032.mp3",
+          "correct": true,
+          "gt_purity": 0.9999,
+          "gt_labels": 1
         },
         {
           "start_time": 654.8956009070295,
@@ -12226,10 +12226,10 @@
           "end_time": 1004.2630385487529,
           "pred": "super-metroid_audio_0032.mp3",
           "confidence": 0.5202447772026062,
-          "gt": "super-metroid_audio_0013.mp3",
-          "correct": false,
-          "gt_purity": 0.0041,
-          "gt_labels": 1
+          "gt": "super-metroid_audio_0032.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 2
         },
         {
           "start_time": 1010.75,
@@ -12329,15 +12329,15 @@
           "gt": "super-metroid_audio_0007.mp3",
           "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1274.6361904761904,
           "end_time": 1284.2956916099772,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.6230137348175049,
-          "gt": "super-metroid_audio_0007.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
           "gt_purity": 1.0,
           "gt_labels": 1
         },
@@ -12349,17 +12349,17 @@
           "gt": "super-metroid_audio_0007.mp3",
           "correct": false,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1294.0945124716554,
           "end_time": 1300.2245804988663,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.9363769888877869,
-          "gt": "super-metroid_audio_0007.mp3",
-          "correct": false,
-          "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
+          "gt_purity": 0.9999,
+          "gt_labels": 2
         },
         {
           "start_time": 1300.2245804988663,
@@ -12369,17 +12369,17 @@
           "gt": "super-metroid_audio_0007.mp3",
           "correct": true,
           "gt_purity": 0.7734,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1346.7109297052154,
           "end_time": 1362.268299319728,
           "pred": "super-metroid_audio_0032.mp3",
           "confidence": 0.6671239733695984,
-          "gt": "super-metroid_audio_0006.mp3",
-          "correct": false,
-          "gt_purity": 0.0059,
-          "gt_labels": 1
+          "gt": "super-metroid_audio_0032.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 2
         },
         {
           "start_time": 1362.268299319728,
@@ -12399,26 +12399,26 @@
           "gt": "super-metroid_audio_0015.mp3",
           "correct": false,
           "gt_purity": 0.8819,
-          "gt_labels": 2
+          "gt_labels": 3
         },
         {
           "start_time": 1475.3030385487527,
           "end_time": 1481.9439455782313,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.7609608173370361,
-          "gt": "__silence__",
-          "correct": false,
-          "gt_purity": 0.0,
-          "gt_labels": 0
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
+          "gt_labels": 1
         },
         {
           "start_time": 1482.25,
           "end_time": 1524.1113832199546,
           "pred": "super-metroid_audio_0032.mp3",
           "confidence": 0.5871086716651917,
-          "gt": "super-metroid_audio_0007.mp3",
-          "correct": false,
-          "gt_purity": 0.9996,
+          "gt": "super-metroid_audio_0032.mp3",
+          "correct": true,
+          "gt_purity": 1.0,
           "gt_labels": 1
         },
         {
@@ -12506,10 +12506,10 @@
           "end_time": 1791.2801814058957,
           "pred": "super-metroid_audio_0017.mp3",
           "confidence": 0.9360374212265015,
-          "gt": "super-metroid_audio_0007.mp3",
-          "correct": false,
+          "gt": "super-metroid_audio_0017.mp3",
+          "correct": true,
           "gt_purity": 1.0,
-          "gt_labels": 1
+          "gt_labels": 2
         },
         {
           "start_time": 1791.2801814058957,
