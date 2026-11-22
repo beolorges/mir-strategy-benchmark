@@ -162,26 +162,24 @@ def tex_segmentation(d: dict) -> str:
                   "tab:segmentation", "lcccccc", "Method & P@0.5s & R@0.5s & F1@0.5s & P@3s & R@3s & F1@3s", rows)
 
 
-def tex_seg_summary(d: dict, ceilings: dict) -> str:
-    """Tabela da seção de segmentação: F1 de fronteiras, teto `A*` e onde está a perda, por segmentador."""
-    f1 = {e["method"]: e["mean"]["3.0s"]["f1"] for e in d["segmentation"]}
+def tex_seg_summary(ceilings: dict) -> str:
+    """Tabela da seção de segmentação: teto `A*` e onde está a perda, por segmentador (sem F1 de fronteiras: ver o parágrafo de métricas do paper)."""
     segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -ceilings[s]["a_star"][0])
-    rows = [f"{tt(s)} & {f3(f1.get(s))} & {f3(ceilings[s]['a_star'][0])} & {f3(ceilings[s]['music_uncovered'])} & "
+    rows = [f"{tt(s)} & {f3(ceilings[s]['a_star'][0])} & {f3(ceilings[s]['music_uncovered'])} & "
             f"{f3(ceilings[s]['silence_mixing'])} & {f3(ceilings[s]['track_mixing'])}" for s in segs]
     n = next(iter(ceilings.values()))["n_items"]
     return _table(f"Segmenters on {n} items, ordered by ceiling $A^{{*}}$. The last three columns split $1-A^{{*}}$ (shares of the video duration): "
                   "music that no segment covers, segments that mix music with time that has no annotated music (silence, effects, dialogue), and segments that mix tracks.",
-                  "tab:seg-summary", "lccccc",
-                  "Segmenter & Boundary F1 (3\\,s) & $A^{*}$ & Music uncovered & Silence--music mixing & Track mixing", rows, small=True)
+                  "tab:seg-summary", "lcccc",
+                  "Segmenter & $A^{*}$ & Music uncovered & Silence--music mixing & Track mixing", rows, small=True)
 
 
-def tex_identification(d: dict, time_acc: dict[str, float] | None = None) -> str:
+def tex_identification(d: dict) -> str:
     n = d["identification"][0]["items_evaluated"]
-    time_acc = time_acc or {}
-    rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f} & {f3(time_acc.get(e['method']))}" for e in d["identification"]]
-    return _table(f"Identification on the ground-truth boundaries, over {n} items. Segment accuracy counts segments; "
-                  "time-weighted accuracy counts the annotated music time labeled correctly.",
-                  "tab:identification", "lcc", "Method & Segment accuracy & Time-weighted accuracy", rows, small=True)
+    rows = [f"{tt(e['method'])} & {e['mean_segment_accuracy']:.3f}" for e in d["identification"]]
+    return _table(f"Identification on the ground-truth boundaries, over {n} items. Segment accuracy is the fraction of "
+                  "annotated segments whose track is identified correctly.",
+                  "tab:identification", "lc", "Method & Segment accuracy", rows, small=True)
 
 
 def game_order(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELINE_IDENTIFIERS) -> list[str]:
@@ -191,8 +189,9 @@ def game_order(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELINE
 
 
 def tex_heatmap(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELINE_IDENTIFIERS, caption: str | None = None,
-                label: str = "tab:heatmap", order: list[str] | None = None) -> str:
-    """Acerto por jogo e identificador; a cor de cada célula cresce com o acerto. `order` fixa a ordem dos jogos (padrão: `game_order`)."""
+                label: str = "tab:heatmap", order: list[str] | None = None, ceiling: dict[str, float] | None = None) -> str:
+    """Acerto por jogo e identificador; a cor de cada célula cresce com o acerto. `order` fixa a ordem dos jogos (padrão: `game_order`).
+    `ceiling` (jogo -> `A*` do segmentador) acrescenta uma coluna de teto antes dos identificadores."""
     ids = tuple(i for i in ids if i in acc)
     items = [g for g in (order if order is not None else game_order(acc, ids)) if any(g in acc[i] for i in ids)]
 
@@ -201,24 +200,36 @@ def tex_heatmap(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELIN
             return "--"
         return f"\\cellcolor{{blue!{int(round(HEATMAP_MAX_SHADE * v))}}}{v:.3f}"
 
-    rows = [f"{game_name(g)} & " + " & ".join(cell(acc[i].get(g)) for i in ids) for g in items]
+    ceil = ceiling or {}
+    lead = (lambda g: f"{cell(ceil.get(g))} & ") if ceiling else (lambda g: "")
+    rows = [f"{game_name(g)} & " + lead(g) + " & ".join(cell(acc[i].get(g)) for i in ids) for g in items]
     rows.append("\\midrule")
-    rows.append("Mean & " + " & ".join(f"{np.mean([acc[i][g] for g in items if g in acc[i]]):.3f}" for i in ids))
-    header = "Game & " + " & ".join(tt(i) for i in ids)
+    rows.append("Mean & " + (f"{np.mean([ceil[g] for g in items if g in ceil]):.3f} & " if ceiling else "")
+                + " & ".join(f"{np.mean([acc[i][g] for g in items if g in acc[i]]):.3f}" for i in ids))
+    header = "Game & " + ("$A^{*}$ & " if ceiling else "") + " & ".join(tt(i) for i in ids)
     caption = caption or (f"Segment accuracy of each identifier on the ground-truth boundaries, by game (darker is higher). Games are ordered by the mean over identifiers; "
                           f"the last row is the mean over the {len(items)} games.")
-    return _table(caption, label, "l" + "c" * len(ids), header, rows, small=True, tabcolsep="3pt")
+    spec = "l" + ("c@{\\hspace{10pt}}" if ceiling else "") + "c" * len(ids)
+    return _table(caption, label, spec, header, rows, small=True, tabcolsep="3pt")
 
 
 PIPELINE_HEATMAP_SEG = "gated_grid"
 PIPELINE_HEATMAP_TITLE = (f"**Pipeline `{PIPELINE_HEATMAP_SEG}` + cada identificador, por jogo** (`frame_accuracy`, grade de 1 s contra o GT inteiro; "
-                          "jogos na mesma ordem do heatmap anterior)")
+                          "`A*` é o teto do segmentador no jogo com classificador perfeito; jogos na mesma ordem do heatmap anterior)")
 
 
-def pipeline_heatmap_caption(acc: dict[str, dict[str, float]]) -> str:
+def pipeline_heatmap_caption(acc: dict[str, dict[str, float]], with_ceiling: bool = False) -> str:
     n = len({g for v in acc.values() for g in v})
-    return (f"Timeline accuracy of the pipeline with {tt(PIPELINE_HEATMAP_SEG)} followed by each identifier, by game (darker is higher). "
-            f"Games are in the same order as in Table~\\ref{{tab:heatmap}}; the last row is the mean over the {n} games.")
+    ceil = (f" $A^{{*}}$ is the ceiling of {tt(PIPELINE_HEATMAP_SEG)} on that game with a perfect classifier, so no cell in its row can exceed it."
+            if with_ceiling else "")
+    return (f"Timeline accuracy of the pipeline with {tt(PIPELINE_HEATMAP_SEG)} followed by each identifier, by game (darker is higher)."
+            f"{ceil} Games are in the same order as in Table~\\ref{{tab:heatmap}}; the last row is the mean over the {n} games.")
+
+
+def item_ceiling(path: Path, seg: str = PIPELINE_HEATMAP_SEG) -> dict[str, float]:
+    """`A*` por item de um segmentador, de `ceiling_table.json`."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return {item: v["a_star"] for item, v in raw.get(seg, {}).items()}
 
 
 def item_pipeline_accuracy(results_dir: Path, seg: str, ident: str) -> dict[str, float]:
@@ -265,14 +276,17 @@ def md_ceiling(ceilings: dict) -> str:
 
 
 def md_heatmap(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELINE_IDENTIFIERS, title: str | None = None,
-               order: list[str] | None = None) -> str:
+               order: list[str] | None = None, ceiling: dict[str, float] | None = None) -> str:
     ids = tuple(i for i in ids if i in acc)
     items = [g for g in (order if order is not None else game_order(acc, ids)) if any(g in acc[i] for i in ids)]
-    rows = [[game_name(g)] + [f3(acc[i].get(g)) for i in ids] for g in items]
-    rows.append(["**média**"] + [f"{np.mean([acc[i][g] for g in items if g in acc[i]]):.3f}" for i in ids])
+    ceil = ceiling or {}
+    lead = (lambda g: [f3(ceil.get(g))]) if ceiling else (lambda g: [])
+    rows = [[game_name(g)] + lead(g) + [f3(acc[i].get(g)) for i in ids] for g in items]
+    rows.append(["**média**"] + ([f"{np.mean([ceil[g] for g in items if g in ceil]):.3f}"] if ceiling else [])
+                + [f"{np.mean([acc[i][g] for g in items if g in acc[i]]):.3f}" for i in ids])
     title = title or "**Acerto por jogo com a segmentação perfeita** (`segment_accuracy` de cada identificador nas fronteiras do GT, só música; jogos em ordem decrescente da média)"
     return (title + "\n\n"
-            + _md(["Jogo"] + [f"`{i}`" for i in ids], rows))
+            + _md(["Jogo"] + (["A*"] if ceiling else []) + [f"`{i}`" for i in ids], rows))
 
 
 def md_identification_time(core: dict, time_acc: dict[str, float], gt_acc: dict[str, float]) -> str:
@@ -337,13 +351,15 @@ def main(argv: list[str] | None = None) -> int:
     has_runs = runs_dir.is_dir()
     acc = item_accuracy(results_dir)
     pipe_acc = pipeline_item_accuracy(results_dir)
+    pipe_ceiling = item_ceiling(Path(args.exp_results) / "ceiling_table.json")
 
     tables = {
         "tab_segmentation": tex_segmentation(core),
-        "tab_seg_summary": tex_seg_summary(core, ceilings),
-        "tab_identification": tex_identification(core, time_accuracy(runs_dir) if has_runs else None),
+        "tab_seg_summary": tex_seg_summary(ceilings),
+        "tab_identification": tex_identification(core),
         "tab_heatmap": tex_heatmap(acc),
-        "tab_heatmap_pipeline": tex_heatmap(pipe_acc, caption=pipeline_heatmap_caption(pipe_acc), label="tab:heatmap-pipeline", order=game_order(acc)) if pipe_acc else None,
+        "tab_heatmap_pipeline": tex_heatmap(pipe_acc, caption=pipeline_heatmap_caption(pipe_acc, bool(pipe_ceiling)), label="tab:heatmap-pipeline",
+                                         order=game_order(acc), ceiling=pipe_ceiling or None) if pipe_acc else None,
         "tab_pipeline_matrix": tex_pipeline_matrix(core, ceilings, gt_boundary_frame_accuracy(runs_dir) if has_runs else None),
     }
     if args.tex_dir:
@@ -362,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
             text = replace_block(text, "heatmap", md_heatmap(acc))
         gt_acc = gt_boundary_frame_accuracy(runs_dir) if has_runs else {}
         if "<!-- mirbench:paper:heatmap-pipeline -->" in text and pipe_acc:
-            text = replace_block(text, "heatmap-pipeline", md_heatmap(pipe_acc, title=PIPELINE_HEATMAP_TITLE, order=game_order(acc)))
+            text = replace_block(text, "heatmap-pipeline", md_heatmap(pipe_acc, title=PIPELINE_HEATMAP_TITLE, order=game_order(acc), ceiling=pipe_ceiling or None))
         if "<!-- mirbench:paper:identification-time -->" in text:
             text = replace_block(text, "identification-time", md_identification_time(core, time_accuracy(runs_dir) if has_runs else {}, gt_acc))
         if "<!-- mirbench:paper:pipeline-matrix -->" in text:

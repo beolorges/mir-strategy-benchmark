@@ -134,34 +134,35 @@ O identificador roda sobre as fronteiras que o **segmentador** produziu, então 
 O pipeline com o `gated_grid` e cada identificador, por jogo:
 
 <!-- mirbench:paper:heatmap-pipeline -->
-**Pipeline `gated_grid` + cada identificador, por jogo** (`frame_accuracy`, grade de 1 s contra o GT inteiro; jogos na mesma ordem do heatmap anterior)
+**Pipeline `gated_grid` + cada identificador, por jogo** (`frame_accuracy`, grade de 1 s contra o GT inteiro; `A*` é o teto do segmentador no jogo com classificador perfeito; jogos na mesma ordem do heatmap anterior)
 
-| Jogo | `nmfp` | `dejavu_tuned` | `dejavu` | `chroma` | `encodec` | `imagebind` |
-|---|---|---|---|---|---|---|
-| Donkey Kong Country | 0.704 | 0.728 | 0.697 | 0.278 | 0.611 | 0.164 |
-| Front Mission: Gun Hazard | 0.831 | 0.887 | 0.898 | 0.276 | 0.619 | 0.262 |
-| Street Fighter II | 0.774 | 0.720 | 0.695 | 0.276 | 0.602 | 0.207 |
-| Doom | 0.979 | 0.941 | 0.887 | 0.461 | 0.234 | 0.173 |
-| Tetris Attack | 0.846 | 0.618 | 0.588 | 0.199 | 0.782 | 0.318 |
-| Capcom's Soccer Shootout | 0.809 | 0.769 | 0.759 | 0.179 | 0.082 | 0.280 |
-| Clock Tower | 0.516 | 0.496 | 0.496 | 0.397 | 0.490 | 0.461 |
-| SimCity | 0.908 | 0.953 | 0.953 | 0.159 | 0.583 | 0.202 |
-| F-Zero | 0.923 | 0.852 | 0.852 | 0.297 | 0.236 | 0.045 |
-| Zelda: A Link to the Past | 0.801 | 0.778 | 0.732 | 0.246 | 0.556 | 0.218 |
-| Super Mario Kart | 0.809 | 0.624 | 0.683 | 0.109 | 0.367 | 0.138 |
-| Super Metroid | 0.790 | 0.749 | 0.729 | 0.311 | 0.421 | 0.231 |
-| Chrono Trigger | 0.777 | 0.703 | 0.710 | 0.301 | 0.382 | 0.382 |
-| Final Fantasy IV | 0.815 | 0.843 | 0.839 | 0.325 | 0.126 | 0.321 |
-| Star Fox | 0.707 | 0.719 | 0.716 | 0.245 | 0.074 | 0.158 |
-| Mortal Kombat | 0.861 | 0.683 | 0.635 | 0.275 | 0.187 | 0.214 |
-| Super Mario World | 0.696 | 0.652 | 0.596 | 0.189 | 0.415 | 0.047 |
-| Jurassic Park | 0.937 | 0.289 | 0.131 | 0.559 | 0.025 | 0.395 |
-| Bust-A-Move | 0.917 | 0.320 | 0.317 | 0.119 | 0.051 | 0.051 |
-| **média** | 0.811 | 0.701 | 0.680 | 0.274 | 0.360 | 0.225 |
+| Jogo | A* | `nmfp` | `dejavu_tuned` | `dejavu` | `chroma` | `encodec` | `imagebind` |
+|---|---|---|---|---|---|---|---|
+| Donkey Kong Country | 0.876 | 0.704 | 0.728 | 0.697 | 0.278 | 0.611 | 0.164 |
+| Front Mission: Gun Hazard | 0.986 | 0.831 | 0.887 | 0.898 | 0.276 | 0.619 | 0.262 |
+| Street Fighter II | 0.851 | 0.774 | 0.720 | 0.695 | 0.276 | 0.602 | 0.207 |
+| Doom | 0.996 | 0.979 | 0.941 | 0.887 | 0.461 | 0.234 | 0.173 |
+| Tetris Attack | 0.917 | 0.846 | 0.618 | 0.588 | 0.199 | 0.782 | 0.318 |
+| Capcom's Soccer Shootout | 0.903 | 0.809 | 0.769 | 0.759 | 0.179 | 0.082 | 0.280 |
+| Clock Tower | 0.974 | 0.516 | 0.496 | 0.496 | 0.397 | 0.490 | 0.461 |
+| SimCity | 0.974 | 0.908 | 0.953 | 0.953 | 0.159 | 0.583 | 0.202 |
+| F-Zero | 0.957 | 0.923 | 0.852 | 0.852 | 0.297 | 0.236 | 0.045 |
+| Zelda: A Link to the Past | 0.954 | 0.801 | 0.778 | 0.732 | 0.246 | 0.556 | 0.218 |
+| Super Mario Kart | 0.844 | 0.809 | 0.624 | 0.683 | 0.109 | 0.367 | 0.138 |
+| Super Metroid | 0.934 | 0.790 | 0.749 | 0.729 | 0.311 | 0.421 | 0.231 |
+| Chrono Trigger | 0.957 | 0.777 | 0.703 | 0.710 | 0.301 | 0.382 | 0.382 |
+| Final Fantasy IV | 0.927 | 0.815 | 0.843 | 0.839 | 0.325 | 0.126 | 0.321 |
+| Star Fox | 0.928 | 0.707 | 0.719 | 0.716 | 0.245 | 0.074 | 0.158 |
+| Mortal Kombat | 0.907 | 0.861 | 0.683 | 0.635 | 0.275 | 0.187 | 0.214 |
+| Super Mario World | 0.862 | 0.696 | 0.652 | 0.596 | 0.189 | 0.415 | 0.047 |
+| Jurassic Park | 0.989 | 0.937 | 0.289 | 0.131 | 0.559 | 0.025 | 0.395 |
+| Bust-A-Move | 0.984 | 0.917 | 0.320 | 0.317 | 0.119 | 0.051 | 0.051 |
+| **média** | 0.933 | 0.811 | 0.701 | 0.680 | 0.274 | 0.360 | 0.225 |
 <!-- /mirbench:paper:heatmap-pipeline -->
 
 - O `nmfp` é o melhor identificador em 14 dos 19 jogos; o `dejavu_tuned` em quatro (Donkey Kong Country, Final Fantasy IV, SimCity e Star Fox) e o `dejavu` em um (Front Mission).
 - A distância entre identificadores depende do jogo: em Jurassic Park e Bust-A-Move o `nmfp` faz 0,937 e 0,917 e o Dejavu fica entre 0,131 e 0,320. O Clock Tower é o jogo mais difícil para todos (0,397 a 0,516).
+- A coluna `A*` mostra que o segmentador não explica essas diferenças: o teto do `gated_grid` fica entre 0,844 (Super Mario Kart) e 0,996 (Doom) e passa de 0,97 em seis jogos. No Clock Tower o teto é 0,974 e o melhor identificador chega a 0,516, então quase toda a perda vem da identificação; no Doom o `nmfp` fica a 0,017 do teto.
 
 Lista completa dos pares rodados, em ordem decrescente:
 

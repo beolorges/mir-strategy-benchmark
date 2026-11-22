@@ -53,7 +53,7 @@ def test_ceiling_block_and_table_show_the_ceiling_and_the_three_losses(inputs, t
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--readme", str(doc), "--tex-dir", str(out)])
     assert "| `gated_grid` | 0.850 (0.850-0.850) | 0.050 | 0.040 | 0.060 |" in doc.read_text(encoding="utf-8")
     tex = (out / "tab_seg_summary.tex").read_text(encoding="utf-8")
-    assert "\\texttt{gated\\_grid} & -- & 0.850 & 0.050 & 0.040 & 0.060" in tex      # sem F1 no fixture
+    assert "\\texttt{gated\\_grid} & 0.850 & 0.050 & 0.040 & 0.060" in tex and "F1" not in tex      # a tabela do paper não traz o F1
     assert "Music uncovered" in tex and "Silence--music mixing" in tex and "Track mixing" in tex
     assert "Silence covered" not in tex
 
@@ -113,14 +113,14 @@ def _runs(tmp_path):
     return runs
 
 
-def test_identification_table_has_time_weighted_accuracy_from_runs_with_silence_as_a_class(inputs, tmp_path):
+def test_time_accuracy_comes_from_runs_with_silence_as_a_class_and_the_paper_table_has_only_segment_accuracy(inputs, tmp_path):
     results, exp = inputs
     runs = _runs(tmp_path)
     assert pt.time_accuracy(runs) == {"nmfp": pytest.approx(20 / 50)}
     out = tmp_path / "tables"
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--runs-dir", str(runs), "--tex-dir", str(out)])
     text = (out / "tab_identification.tex").read_text(encoding="utf-8")
-    assert "\\texttt{nmfp} & 0.900 & 0.400" in text and "Time-weighted accuracy" in text and "Music-time" not in text
+    assert "\\texttt{nmfp} & 0.900\\\\" in text and "Time-weighted" not in text and "{lc}" in text     # só o segment accuracy
 
 
 def test_pipeline_matrix_has_one_block_the_ceiling_and_the_annotated_boundaries_row(inputs, tmp_path):
@@ -192,6 +192,21 @@ def test_pipeline_heatmap_has_one_column_per_identifier_run_with_the_segmenter(t
     assert pt.game_order(ident) == ["i1", "i0"]
     md = pt.md_heatmap(acc, title=pt.PIPELINE_HEATMAP_TITLE)
     assert "Pipeline `gated_grid`" in md and "| I0 | 0.900 | 0.500 |" in md and "| **média** | 0.800 | 0.400 |" in md
+
+
+def test_pipeline_heatmap_ceiling_column(tmp_path):
+    acc = {"nmfp": {"i0": 0.9, "i1": 0.7}, "dejavu": {"i0": 0.5, "i1": 0.3}}
+    ceiling = {"i0": 0.95, "i1": 0.80}
+    tex = pt.tex_heatmap(acc, caption=pt.pipeline_heatmap_caption(acc, True), ceiling=ceiling)
+    assert "Game & $A^{*}$ & \\texttt{nmfp}" in tex and "I0 & \\cellcolor{blue!62}0.950 & \\cellcolor{blue!58}0.900" in tex
+    assert "Mean & 0.875 & 0.800 & 0.400" in tex and "c@{\\hspace{10pt}}cc" in tex and "no cell in its row can exceed it" in tex
+    plain = pt.tex_heatmap(acc)                                                       # sem teto: tabela como antes
+    assert "A^{*}" not in plain and "{lcc}" in plain
+    md = pt.md_heatmap(acc, ceiling=ceiling)
+    assert "| Jogo | A* | `nmfp` | `dejavu` |" in md and "| I0 | 0.950 | 0.900 | 0.500 |" in md and "| **média** | 0.875 | 0.800 | 0.400 |" in md
+    path = tmp_path / "ceiling_table.json"
+    _write(path, {"gated_grid": {"i0": {"a_star": 0.95}, "i1": {"a_star": 0.8}}, "fixed_grid": {"i0": {"a_star": 0.1}}})
+    assert pt.item_ceiling(path) == ceiling
 
 
 def test_replace_block_requires_the_markers():
