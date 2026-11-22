@@ -182,7 +182,7 @@ def tex_heatmap(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELIN
                 + " & ".join(f"{np.mean([acc[i][g] for g in items if g in acc[i]]):.3f}" for i in ids))
     header = "Game & " + ("$A^{*}$ & " if ceiling else "") + " & ".join(tt(i) for i in ids)
     caption = caption or (f"Segment accuracy of each identifier on the ground-truth boundaries, by game (darker is higher). Games are ordered by the mean over identifiers; "
-                          f"the last row is the mean over the {len(items)} games.")
+                          f"the last row is the mean over the {len(items)} games, which is the segment accuracy of each identifier.")
     spec = "l" + ("c@{\\hspace{10pt}}" if ceiling else "") + "c" * len(ids)
     return _table(caption, label, spec, header, rows, small=True, tabcolsep="3pt")
 
