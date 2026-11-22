@@ -123,16 +123,15 @@ def test_time_accuracy_comes_from_runs_with_silence_as_a_class_and_the_paper_tab
     assert "\\texttt{nmfp} & 0.900\\\\" in text and "Time-weighted" not in text and "{lc}" in text     # só o segment accuracy
 
 
-def test_pipeline_matrix_has_one_block_the_ceiling_and_the_annotated_boundaries_row(inputs, tmp_path):
+def test_pipeline_matrix_has_one_block_and_the_ceiling_column_but_no_annotated_boundaries_row(inputs, tmp_path):
     results, exp = inputs
     runs = _runs(tmp_path)
-    assert pt.gt_boundary_frame_accuracy(runs) == {"nmfp": pytest.approx(20 / 50)}
     out = tmp_path / "tables"
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--runs-dir", str(runs), "--tex-dir", str(out)])
     matrix = (out / "tab_pipeline_matrix.tex").read_text(encoding="utf-8")
-    assert "\\texttt{gated\\_grid} & 0.850 & 0.750" in matrix and "Annotated boundaries & 1.000 & 0.400" in matrix
+    assert "\\texttt{gated\\_grid} & 0.850 & 0.750" in matrix and "Annotated boundaries" not in matrix    # a tabela do paper não traz essa linha
     assert "\\label{tab:pipeline}" in matrix and "\\texttt{imagebind}" in matrix
-    assert "Predicted-segment" not in matrix and matrix.count("\\midrule") == 2   # abaixo do cabeçalho e antes das fronteiras anotadas
+    assert "Predicted-segment" not in matrix and matrix.count("\\midrule") == 1   # só abaixo do cabeçalho
 
 
 def test_heatmap_shades_each_game_by_its_accuracy_and_orders_games_by_the_mean(inputs, tmp_path):
@@ -158,9 +157,9 @@ def test_doc_blocks_for_time_accuracy_and_pipeline_matrix_are_filled_only_when_t
     pt.main(["--results-dir", str(results), "--exp-results", str(exp), "--runs-dir", str(runs), "--readme", str(doc)])
     text = doc.read_text(encoding="utf-8")
     assert "velho" not in text
-    assert "| `nmfp` | 0.400 | 0.400 |" in text
+    assert "| Identificador | acerto ponderado |\n|---|---|\n| `nmfp` | 0.400 |\n" in text
     assert "| `gated_grid` | 0.850 | 0.750 | — | — | — | — | — |" in text
-    assert "| **fronteiras anotadas** | 1.000 | 0.400 |" in text
+    assert "fronteiras anotadas" not in text
     # sem os marcadores o documento não ganha os blocos
     bare = tmp_path / "bare.md"
     bare.write_text("<!-- mirbench:paper:ceiling -->\n<!-- /mirbench:paper:ceiling -->\n", encoding="utf-8")

@@ -6,7 +6,7 @@ acerta quando nenhum trecho previsto o cobre (ver `mirbench.silence`). O paper t
 1. o segmentador: `A*` (teto com classificador perfeito) e onde está a perda (`ceiling_table.py`);
 2. o identificador com segmentação perfeita: `segment_accuracy` e acurácia ponderada pelo tempo (`bench_identification_*`), mais o
    heatmap de acerto por jogo e identificador;
-3. o pipeline completo: `frame_accuracy` (1 s, segundo a segundo contra o GT), com o teto `A*` e a linha das fronteiras anotadas.
+3. o pipeline completo: `frame_accuracy` (1 s, segundo a segundo contra o GT), com o teto `A*` do segmentador.
 
 Os blocos `<!-- mirbench:paper:... -->` de `docs/results.md` (`--readme`) e o resumo do `README.md` (`--summary`) saem dos mesmos
 arquivos, então documentação e paper têm os mesmos números.
@@ -26,7 +26,6 @@ import numpy as np
 
 from experiments.segmentation_ablation.ceiling_table import _ci
 from experiments.segmentation_ablation.paired_comparisons import compute_rows, md_paired
-from mirbench.benchmark.pipeline import frame_accuracy, frame_labels
 from mirbench.benchmark.report import _load_results
 
 REPO = Path(__file__).resolve().parents[2]
@@ -113,31 +112,6 @@ def time_accuracy(runs_dir: Path) -> dict[str, float]:
         if per_item:
             out[data["method"]] = float(np.mean(per_item))
     return out
-
-
-def gt_boundary_frame_accuracy_by_item(runs_dir: Path) -> dict[str, dict[str, float]]:
-    """`frame_accuracy` por identificador e item com as fronteiras do GT como segmentação, a partir de `runs/`.
-
-    É a métrica do pipeline com segmentação perfeita; o tempo sem segmento do GT conta como silêncio (sem música anotada)."""
-    out: dict[str, dict[str, float]] = {}
-    for path in sorted(Path(runs_dir).glob("bench_identification_*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if data.get("source_separation", "none") != "none":
-            continue
-        per_item = {}
-        for item_id, item in data["items"].items():
-            limit = item["effective_limit_sec"]
-            gt = [(s["start_time"], s["end_time"], s["gt"]) for s in item["segments"]]
-            pred = [(s["start_time"], s["end_time"], s["pred"]) for s in item["segments"]]
-            per_item[item_id] = frame_accuracy(frame_labels(gt, 1.0, limit), frame_labels(pred, 1.0, limit))
-        if per_item:
-            out[data["method"]] = per_item
-    return out
-
-
-def gt_boundary_frame_accuracy(runs_dir: Path) -> dict[str, float]:
-    """Média dos itens de `gt_boundary_frame_accuracy_by_item`."""
-    return {m: float(np.mean(list(v.values()))) for m, v in gt_boundary_frame_accuracy_by_item(runs_dir).items()}
 
 
 def item_accuracy(results_dir: Path) -> dict[str, dict[str, float]]:
@@ -247,20 +221,17 @@ def pipeline_item_accuracy(results_dir: Path, seg: str = PIPELINE_HEATMAP_SEG, i
     return {i: v for i, v in out.items() if v}
 
 
-def tex_pipeline_matrix(d: dict, ceilings: dict, gt_acc: dict[str, float] | None = None) -> str:
-    """Pipeline segmentador x identificador em timeline accuracy (`frame_accuracy`), com o teto do segmentador e as fronteiras anotadas."""
+def tex_pipeline_matrix(d: dict, ceilings: dict) -> str:
+    """Pipeline segmentador x identificador em timeline accuracy (`frame_accuracy`), com o teto do segmentador. Sem a linha das fronteiras
+    anotadas: o classificador com segmentação perfeita se mede pelo segment accuracy (heatmap), não por esta régua."""
     ids = PIPELINE_IDENTIFIERS
     frame = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in d["frame"]}
     segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -frame.get((s, ids[0]), -1.0))
     rows = [f"{tt(s)} & {f3(ceilings[s]['a_star'][0])} & " + " & ".join(f3(frame.get((s, i))) for i in ids) for s in segs]
-    if gt_acc:
-        rows.append("\\midrule")
-        rows.append("Annotated boundaries & 1.000 & " + " & ".join(f3(gt_acc.get(i)) for i in ids))
     n = next(iter(ceilings.values()))["n_items"]
     header = "Segmenter & $A^{*}$ & " + " & ".join(tt(i) for i in ids)
     return _table(f"End-to-end pipeline (segmenter followed by identifier) over {n} items, in timeline accuracy: each second of the video is compared with the ground truth, "
-                  "where time without annotated music counts as silence and is correct only if no segment covers it. $A^{*}$ is the ceiling of the segmenter with a perfect classifier. "
-                  "Annotated boundaries gives each identifier with perfect segmentation."
+                  "where time without annotated music counts as silence and is correct only if no segment covers it. $A^{*}$ is the ceiling of the segmenter with a perfect classifier."
                   + (" A dash means the pair was not run." if any((s, i) not in frame for s in segs for i in ids) else ""),
                   "tab:pipeline", "l" + "c" * (len(ids) + 1), header, rows, small=True, tabcolsep="4pt")
 
@@ -289,23 +260,21 @@ def md_heatmap(acc: dict[str, dict[str, float]], ids: tuple[str, ...] = PIPELINE
             + _md(["Jogo"] + (["A*"] if ceiling else []) + [f"`{i}`" for i in ids], rows))
 
 
-def md_identification_time(core: dict, time_acc: dict[str, float], gt_acc: dict[str, float]) -> str:
-    """Identificação com segmentação perfeita medida por tempo (as duas colunas além do `segment_accuracy` do bloco `results:identification`)."""
-    rows = [[f"`{e['method']}`", f3(time_acc.get(e["method"])), f3(gt_acc.get(e["method"]))] for e in core["identification"]]
-    return ("**Identificação com segmentação perfeita, medida por tempo** (acerto ponderado: tempo de música anotada rotulado certo ÷ tempo de música anotada; "
-            "`frame_accuracy`: grade de 1 s contra o GT inteiro, onde o tempo sem música anotada conta como silêncio e só acerta se nenhum trecho o cobre; médias dos itens)\n\n"
-            + _md(["Identificador", "acerto ponderado", "`frame_accuracy`"], rows))
+def md_identification_time(core: dict, time_acc: dict[str, float]) -> str:
+    """Identificação com segmentação perfeita medida por tempo (a coluna além do `segment_accuracy` do bloco `results:identification`)."""
+    rows = [[f"`{e['method']}`", f3(time_acc.get(e["method"]))] for e in core["identification"]]
+    return ("**Identificação com segmentação perfeita, medida por tempo** (acerto ponderado: tempo de música anotada rotulado certo ÷ tempo de música anotada; média dos itens; fora do paper)\n\n"
+            + _md(["Identificador", "acerto ponderado"], rows))
 
 
-def md_pipeline_matrix(core: dict, ceilings: dict, gt_acc: dict[str, float]) -> str:
-    """Matriz segmentador × identificador em `frame_accuracy`, com o teto `A*` e a linha das fronteiras anotadas (espelha `tex_pipeline_matrix`)."""
+def md_pipeline_matrix(core: dict, ceilings: dict) -> str:
+    """Matriz segmentador × identificador em `frame_accuracy`, com o teto `A*` (espelha `tex_pipeline_matrix`)."""
     ids = PIPELINE_IDENTIFIERS
     frame = {(e["seg_method"], e["id_method"]): e["mean_frame_accuracy"] for e in core["frame"]}
     segs = sorted((s for s in CEILING_SEGMENTERS if s in ceilings), key=lambda s: -frame.get((s, ids[0]), -1.0))
     rows = [[f"`{s}`", f3(ceilings[s]["a_star"][0])] + [f3(frame.get((s, i))) if (s, i) in frame else "—" for i in ids] for s in segs]
-    rows.append(["**fronteiras anotadas**", "1.000"] + [f3(gt_acc.get(i)) for i in ids])
     return ("**Pipeline completo** (`frame_accuracy`, grade de 1 s contra o GT; `A*` é o teto do segmentador com classificador perfeito; "
-            "a última linha dá cada identificador com segmentação perfeita; `—` = par não rodado)\n\n"
+            "`—` = par não rodado)\n\n"
             + _md(["Segmentador", "A*"] + [f"`{i}`" for i in ids], rows))
 
 
@@ -360,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
         "tab_heatmap": tex_heatmap(acc),
         "tab_heatmap_pipeline": tex_heatmap(pipe_acc, caption=pipeline_heatmap_caption(pipe_acc, bool(pipe_ceiling)), label="tab:heatmap-pipeline",
                                          order=game_order(acc), ceiling=pipe_ceiling or None) if pipe_acc else None,
-        "tab_pipeline_matrix": tex_pipeline_matrix(core, ceilings, gt_boundary_frame_accuracy(runs_dir) if has_runs else None),
+        "tab_pipeline_matrix": tex_pipeline_matrix(core, ceilings),
     }
     if args.tex_dir:
         out = Path(args.tex_dir)
@@ -376,13 +345,12 @@ def main(argv: list[str] | None = None) -> int:
         text = replace_block(text, "ceiling", md_ceiling(ceilings))
         if "<!-- mirbench:paper:heatmap -->" in text:
             text = replace_block(text, "heatmap", md_heatmap(acc))
-        gt_acc = gt_boundary_frame_accuracy(runs_dir) if has_runs else {}
         if "<!-- mirbench:paper:heatmap-pipeline -->" in text and pipe_acc:
             text = replace_block(text, "heatmap-pipeline", md_heatmap(pipe_acc, title=PIPELINE_HEATMAP_TITLE, order=game_order(acc), ceiling=pipe_ceiling or None))
         if "<!-- mirbench:paper:identification-time -->" in text:
-            text = replace_block(text, "identification-time", md_identification_time(core, time_accuracy(runs_dir) if has_runs else {}, gt_acc))
+            text = replace_block(text, "identification-time", md_identification_time(core, time_accuracy(runs_dir) if has_runs else {}))
         if "<!-- mirbench:paper:pipeline-matrix -->" in text:
-            text = replace_block(text, "pipeline-matrix", md_pipeline_matrix(core, ceilings, gt_acc))
+            text = replace_block(text, "pipeline-matrix", md_pipeline_matrix(core, ceilings))
         if "<!-- mirbench:paper:paired -->" in text:
             text = replace_block(text, "paired", md_paired(compute_rows(args.results_dir, args.exp_results)))
         path.write_text(text, encoding="utf-8")

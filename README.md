@@ -38,7 +38,7 @@ Nos 19 itens validados do dataset (detalhes, heatmap por jogo e comparações pa
 - **A segmentação limita o resultado.** O teto é o `frame_accuracy` de um classificador perfeito sobre as fronteiras daquele segmentador; o pipeline com o `nmfp` fica perto dele nos três melhores segmentadores.
 - **O F1 de fronteiras não prediz o pipeline.** A grade cega (`fixed_grid`) tem o pior F1 e um teto acima do `self_similarity`; o `energy` tem o melhor F1 e o pior teto.
 - **O melhor classificador é o `nmfp`** (fingerprint neural), com folga sobre o fingerprinting exato (Dejavu) e o croma; `encodec` e `imagebind` ficam bem atrás.
-- **A perda do pipeline se reparte entre as duas etapas.** Com `gated_grid` × `nmfp` (0,811), a segmentação custa 0,067 (`1 − A*`) e o `nmfp` com segmentação perfeita custa 0,097; o resto é interação.
+- **A perda do pipeline se reparte entre as duas etapas.** Com `gated_grid` × `nmfp` (0,811), a segmentação custa 0,067 (`1 − A*`) e o classificador custa 0,122 (`A* − A`).
 
 ## Início rápido
 

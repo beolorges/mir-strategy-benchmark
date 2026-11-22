@@ -63,19 +63,19 @@ Cada identificador roda sobre as fronteiras do GT, o que isola o erro de classif
 | `imagebind` | 0.362 |
 <!-- /mirbench:results:identification -->
 
-A mesma situação medida por **tempo**, que pesa mais os trechos longos e é a medida compatível com a do pipeline:
+A mesma situação medida por **tempo**, que pesa mais os trechos longos (esta medida não entra no paper):
 
 <!-- mirbench:paper:identification-time -->
-**Identificação com segmentação perfeita, medida por tempo** (acerto ponderado: tempo de música anotada rotulado certo ÷ tempo de música anotada; `frame_accuracy`: grade de 1 s contra o GT inteiro, onde o tempo sem música anotada conta como silêncio e só acerta se nenhum trecho o cobre; médias dos itens)
+**Identificação com segmentação perfeita, medida por tempo** (acerto ponderado: tempo de música anotada rotulado certo ÷ tempo de música anotada; média dos itens; fora do paper)
 
-| Identificador | acerto ponderado | `frame_accuracy` |
-|---|---|---|
-| `nmfp` | 0.893 | 0.903 |
-| `dejavu_tuned` | 0.812 | 0.833 |
-| `dejavu` | 0.842 | 0.861 |
-| `chroma` | 0.727 | 0.762 |
-| `encodec` | 0.487 | 0.527 |
-| `imagebind` | 0.293 | 0.365 |
+| Identificador | acerto ponderado |
+|---|---|
+| `nmfp` | 0.893 |
+| `dejavu_tuned` | 0.812 |
+| `dejavu` | 0.842 |
+| `chroma` | 0.727 |
+| `encodec` | 0.487 |
+| `imagebind` | 0.293 |
 <!-- /mirbench:paper:identification-time -->
 
 O fingerprint neural (`nmfp`) lidera em todas as medidas, seguido do fingerprinting exato (Dejavu) e do croma. Entre `dejavu` e `dejavu_tuned` a diferença é pequena e troca de sinal conforme a medida (por contagem o ajustado vence, +0,017 com IC de −0,026 a +0,051; por tempo vence o base). `encodec` e `imagebind` ficam bem atrás: reduzem cada candidato a um único vetor, por uma janela curta (60 s e três clipes de 2 s), e descartam parte da referência quando ela é mais longa que isso, o que é a norma no dataset (mediana de 71 s por faixa). A procedência do `nmfp` está em [methods-and-metrics.md](methods-and-metrics.md).
@@ -117,10 +117,10 @@ O heatmap mostra onde cada identificador erra:
 
 ## 3. Pipeline completo
 
-O identificador roda sobre as fronteiras que o **segmentador** produziu, então as duas etapas contribuem para o erro. A métrica é a `frame_accuracy` (grade de 1 s, o ponto central de cada segundo contra o GT), que também pune música não coberta e rótulo dado a tempo sem música. A tabela traz, ao lado de cada segmentador, o teto `A*` dele, e na última linha cada identificador com segmentação perfeita:
+O identificador roda sobre as fronteiras que o **segmentador** produziu, então as duas etapas contribuem para o erro. A métrica é a `frame_accuracy` (grade de 1 s, o ponto central de cada segundo contra o GT), que também pune música não coberta e rótulo dado a tempo sem música. A tabela traz, ao lado de cada segmentador, o teto `A*` dele:
 
 <!-- mirbench:paper:pipeline-matrix -->
-**Pipeline completo** (`frame_accuracy`, grade de 1 s contra o GT; `A*` é o teto do segmentador com classificador perfeito; a última linha dá cada identificador com segmentação perfeita; `—` = par não rodado)
+**Pipeline completo** (`frame_accuracy`, grade de 1 s contra o GT; `A*` é o teto do segmentador com classificador perfeito; `—` = par não rodado)
 
 | Segmentador | A* | `nmfp` | `dejavu_tuned` | `dejavu` | `chroma` | `encodec` | `imagebind` |
 |---|---|---|---|---|---|---|---|
@@ -128,7 +128,6 @@ O identificador roda sobre as fronteiras que o **segmentador** produziu, então 
 | `fixed_grid` | 0.909 | 0.754 | 0.654 | 0.635 | 0.202 | 0.310 | 0.174 |
 | `self_similarity` | 0.871 | 0.746 | 0.654 | 0.650 | 0.444 | 0.378 | 0.258 |
 | `energy` | 0.717 | 0.519 | 0.524 | 0.530 | 0.428 | 0.274 | 0.189 |
-| **fronteiras anotadas** | 1.000 | 0.903 | 0.833 | 0.861 | 0.762 | 0.527 | 0.365 |
 <!-- /mirbench:paper:pipeline-matrix -->
 
 O pipeline com o `gated_grid` e cada identificador, por jogo:
@@ -195,8 +194,8 @@ Lista completa dos pares rodados, em ordem decrescente:
 | `fixed_grid` | `imagebind` | 0.174 |
 <!-- /mirbench:results:pipeline -->
 
-- **Quanto o pipeline perde para cada etapa.** Com `gated_grid` × `nmfp` (0,811) a segmentação custa 0,067 (`1 − A*`) e o `nmfp` com fronteiras perfeitas custa 0,097 (`1 − 0,903`); somados dão 0,164 e a diferença para a perda total (0,189) é a interação das duas etapas. A razão pipeline/teto (`ceiling_table.md`) é 0,869 na `gated_grid`, 0,857 na `self_similarity`, 0,830 na `fixed_grid` e 0,724 no `energy`.
-- **O melhor pipeline é `gated_grid` × `nmfp`**, 0,092 abaixo do `nmfp` com segmentação perfeita.
+- **Quanto o pipeline perde para cada etapa.** Com `gated_grid` × `nmfp` (0,811) a segmentação custa 0,067 (`1 − A*`) e o classificador custa 0,122 (`A* − A`); somados dão a perda total (0,189). A razão pipeline/teto (`ceiling_table.md`) é 0,869 na `gated_grid`, 0,857 na `self_similarity`, 0,830 na `fixed_grid` e 0,724 no `energy`.
+- **O melhor pipeline é `gated_grid` × `nmfp`**, 0,122 abaixo do teto do segmentador (`A*` = 0,933).
 - **O segmentador pesa tanto quanto o identificador.** Com o `nmfp`, `energy` faz 0,519 e `gated_grid` 0,811; trocar o `nmfp` pelo `dejavu_tuned` sobre a `gated_grid` custa 0,109 (IC de +0,033 a +0,202).
 - **A identificação fraca desaba em janelas curtas.** O `chroma` faz 0,202 na grade de 10 s e 0,444 no `self_similarity`, de trechos mais longos (69,8 por item contra 171,9); o `energy`, de trechos ainda mais longos, faz 0,428. A ordem dos segmentadores com o `chroma` segue a duração dos trechos, o que é coerente com a correlação cromática precisar de janelas longas (não foi testado isolando a duração).
 - **`gated_grid` (grade só dentro das regiões de música).** +0,057 sobre a `fixed_grid` com o `nmfp` (IC de +0,024 a +0,102; melhor em 15 dos 19 itens). O ganho vem de não rotular o tempo sem música.
