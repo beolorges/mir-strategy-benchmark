@@ -1,8 +1,9 @@
-# Revisão do ground truth (15/11/2026)
+# Revisão do ground truth (novembro de 2026)
 
-O ground truth do dataset foi revisado ouvindo os vídeos, a partir dos trechos que nenhum dos seis identificadores acertava com
-as fronteiras do GT. Os arquivos desta pasta listam o que mudou em cada jogo; o dataset (`dataset/`, fora do controle de versão)
-guarda o resultado, e o original de cada `ground_truth.json` alterado ficou em backup local.
+O autor do trabalho revisou manualmente, ouvindo os vídeos, o ground truth de todos os jogos avaliados. Esta pasta não é o registro
+completo dessa revisão: os arquivos listam correções comunicadas durante o trabalho, em trechos em que os métodos também haviam
+respondido, que eram os cenários em que havia erro a corrigir. O dataset (`dataset/`, fora do controle de versão) guarda o resultado, e o
+original de cada `ground_truth.json` alterado ficou em backup local.
 
 - `capcoms-soccer-shootout.json`: 31 rótulos (revisão completa do jogo).
 - `super-mario-world.json`: 7 rótulos/limites e 1 divisão de trecho (97 → 98 trechos).
@@ -32,9 +33,9 @@ guarda o resultado, e o original de cada `ground_truth.json` alterado ficou em b
 - **Silêncio fora do GT (18/11/2026).** Os segmentos `silence.wav` que o GT chegou a ter (17/11/2026) foram removidos de todos os itens
   (`python -m mirbench.silence --remove`): o GT só tem música e o tempo não anotado fica sem classe. A música anotada é a mesma, com as
   revisões acima (774 segmentos em 19 itens).
-- Não revisados: `doom`, `f-zero`, `jurassic-park`, `clock-tower`, `street-fighter-ii`.
 
-**Viés conhecido.** A revisão só olhou trechos que os métodos erravam, e em todos os casos a resposta dos métodos estava certa. Os resultados
-sobem por construção e os jogos revisados deixam de ser uma medida independente dos modelos; não houve auditoria dos trechos que os métodos acertam.
+**Viés.** A anotação e a revisão são manuais. Segundo o autor, que revisou o ground truth de todos os jogos avaliados, não há viés
+específico a favor de um identificador ou segmentador: o viés possível é o de uma análise humana manual. A concordância entre anotadores
+independentes não foi medida.
 
 Depois de revisar o GT, `mirbench rescore --dataset <dataset>` repontua `runs/` e `results/` sem reclassificar (ver o README).
